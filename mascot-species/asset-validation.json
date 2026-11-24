@@ -1,0 +1,148 @@
+{
+  "mascots": 10,
+  "independent_body_plans": 10,
+  "preserved_nubi": true,
+  "two_head_tentacles_each": true,
+  "results": [
+    {
+      "id": "nubi",
+      "body_plan": "Classic big-headed alien",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        396,
+        196,
+        1184,
+        1461
+      ]
+    },
+    {
+      "id": "zip",
+      "body_plan": "Tall teardrop sprinter",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        441,
+        275,
+        1120,
+        1405
+      ]
+    },
+    {
+      "id": "mimi",
+      "body_plan": "Single-bodied pear creature",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        425,
+        398,
+        1099,
+        1397
+      ]
+    },
+    {
+      "id": "pip",
+      "body_plan": "One-eyed egg creature",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        468,
+        335,
+        1068,
+        1410
+      ]
+    },
+    {
+      "id": "bop",
+      "body_plan": "Wide four-legged loaf creature",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        289,
+        598,
+        1257,
+        1412
+      ]
+    },
+    {
+      "id": "sage",
+      "body_plan": "Shelled alien tortoise",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        356,
+        463,
+        1301,
+        1405
+      ]
+    },
+    {
+      "id": "nova",
+      "body_plan": "Floating jelly creature",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        390,
+        339,
+        1171,
+        1375
+      ]
+    },
+    {
+      "id": "dot",
+      "body_plan": "Boxy alien automaton",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        432,
+        332,
+        1155,
+        1404
+      ]
+    },
+    {
+      "id": "lux",
+      "body_plan": "Five-lobed star creature",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        297,
+        311,
+        1256,
+        1384
+      ]
+    },
+    {
+      "id": "mochi",
+      "body_plan": "Curled baby alien dragon",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        266,
+        771,
+        1250,
+        1384
+      ]
+    }
+  ]
+}

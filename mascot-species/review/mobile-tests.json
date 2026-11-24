@@ -1,0 +1,235 @@
+{
+  "pass": true,
+  "checks": 56,
+  "results": [
+    {
+      "name": "Ten characters are available",
+      "pass": true
+    },
+    {
+      "name": "Ten labelled selection buttons",
+      "pass": true
+    },
+    {
+      "name": "Nubi selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Nubi has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Zip selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Zip has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Mimi selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Mimi has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Pip selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Pip has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Bop selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Bop has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Sage selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Sage has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Nova selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Nova has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Dot selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Dot has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Lux selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Lux has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Mochi selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Mochi has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Ten distinct geometry/pose combinations",
+      "pass": true
+    },
+    {
+      "name": "skin picker updates the actual SVG",
+      "pass": true
+    },
+    {
+      "name": "skin picker updates the hex field",
+      "pass": true
+    },
+    {
+      "name": "outfit picker updates the actual SVG",
+      "pass": true
+    },
+    {
+      "name": "outfit picker updates the hex field",
+      "pass": true
+    },
+    {
+      "name": "accent picker updates the actual SVG",
+      "pass": true
+    },
+    {
+      "name": "accent picker updates the hex field",
+      "pass": true
+    },
+    {
+      "name": "Hex field changes the picker and SVG",
+      "pass": true
+    },
+    {
+      "name": "Highlight tones follow the selected colour",
+      "pass": true
+    },
+    {
+      "name": "Invalid hex is rejected and explained",
+      "pass": true
+    },
+    {
+      "name": "Character switching preserves colour changes",
+      "pass": true
+    },
+    {
+      "name": "Ground shadow toggle updates live SVG",
+      "pass": true
+    },
+    {
+      "name": "Export is valid standalone SVG",
+      "pass": true
+    },
+    {
+      "name": "Export has resolved colours, no CSS variable dependencies",
+      "pass": true
+    },
+    {
+      "name": "Shadow preference is baked into the export",
+      "pass": true
+    },
+    {
+      "name": "PNG export returns a real PNG blob",
+      "pass": true
+    },
+    {
+      "name": "PNG export is 1536 square",
+      "pass": true
+    },
+    {
+      "name": "PNG retains a transparent corner",
+      "pass": true
+    },
+    {
+      "name": "PNG contains visible rendered character artwork",
+      "pass": true
+    },
+    {
+      "name": "Background control changes the preview",
+      "pass": true
+    },
+    {
+      "name": "Apply palette to all changes all ten characters",
+      "pass": true
+    },
+    {
+      "name": "SVG download button produces a named Blob download",
+      "pass": true
+    },
+    {
+      "name": "Nubi reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Zip reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Mimi reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Pip reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Bop reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Sage reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Nova reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Dot reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Lux reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "Mochi reset restores default palette",
+      "pass": true
+    },
+    {
+      "name": "No document horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Main controls have touch-size targets",
+      "pass": true
+    }
+  ],
+  "viewport": [
+    390,
+    844
+  ],
+  "source_sha256": "5b6139b7f90d88af68c471ba099bc441c76d27ef1c858e2e4647f0ac282f8562"
+}

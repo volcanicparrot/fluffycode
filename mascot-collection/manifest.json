@@ -1,0 +1,213 @@
+{
+  "name": "Fluffy Friends",
+  "mascots": 10,
+  "png_size": [
+    1536,
+    1536
+  ],
+  "colour_roles": [
+    "skin",
+    "outfit",
+    "accent"
+  ],
+  "browser_checks": {
+    "desktop": 56,
+    "mobile": 56
+  },
+  "design_detector": {
+    "hard_findings": 0,
+    "advisory": "Repeating pattern is the functional, optional transparency checkerboard, not decorative stripes."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7715,
+      "sha256": "c50b8f95e6703bb726dc8ef6ea7d3351f3175fc5a8d463a6d8dac5ddfda6f210"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 3486,
+      "sha256": "f1407727a71f60eb387e4c2a2e6c0ddd78a8d6f5770e00dd512bbf281b612d91"
+    },
+    {
+      "path": "characters.json",
+      "bytes": 3986,
+      "sha256": "482685129f60178a7dbfe7459e55e699115f1809cd57484bea2a4ad1f4a82560"
+    },
+    {
+      "path": "customizer.html",
+      "bytes": 220504,
+      "sha256": "e9b592247579d62d671277fedd9e3a8160f90ab828f3948c8196693758570e0b"
+    },
+    {
+      "path": "fluffy-friends-lineup.png",
+      "bytes": 671018,
+      "sha256": "d32bf88ea4df60a5c12bf048bbadb4a53420db1e636b3e1ac5f268446c9b24fd"
+    },
+    {
+      "path": "nubi-before-after.png",
+      "bytes": 366707,
+      "sha256": "ab5de6aea7423fc9bd764bb3243eb9cc7b554f05cfc030eb04396c3b8cda5cf9"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 3426,
+      "sha256": "cd0f084a9e77c852e6a5724dc51437bc14c60d54a3cadd502bf277e13ee78dc9"
+    },
+    {
+      "path": "browser-validation.json",
+      "bytes": 296,
+      "sha256": "d1ae5a1e3965b46133dd021ca82c6abeffb0ed6b8d81a83587a5e5bcb31aad92"
+    },
+    {
+      "path": "svg/nubi.svg",
+      "bytes": 17150,
+      "sha256": "0a41df74937e2e1ddb0ece90544671dbba01be87433a578ebae9a3e36fe73624"
+    },
+    {
+      "path": "png/nubi.png",
+      "bytes": 725212,
+      "sha256": "3be13226142c2edbd5fec11c7b86150e1362273d6ec7b92431e1f57b625bdf99"
+    },
+    {
+      "path": "svg/zip.svg",
+      "bytes": 17400,
+      "sha256": "519c292f5c118258e2498c413a05a8916a77a16bb3ded876d99cd52df164ee47"
+    },
+    {
+      "path": "png/zip.png",
+      "bytes": 761096,
+      "sha256": "ed1b3f3f7b6a11427e8456187cfcd8f6d05ece823649ee79ff294de69bf71321"
+    },
+    {
+      "path": "svg/mimi.svg",
+      "bytes": 16483,
+      "sha256": "574813d5f802afb6af49913fd2df7c1a46d4c0c3d85e4a19dc538e30f5dda1af"
+    },
+    {
+      "path": "png/mimi.png",
+      "bytes": 663498,
+      "sha256": "a86ed29b24fbeac4734f472e22e4ee3446b015394314c8571cfcd4263d05ee6e"
+    },
+    {
+      "path": "svg/pip.svg",
+      "bytes": 17321,
+      "sha256": "93a644921b10da71613137a8adc1bf49a599e84921158914309ff8e485af7c43"
+    },
+    {
+      "path": "png/pip.png",
+      "bytes": 747980,
+      "sha256": "ed6948cec5106ca0e4c34ef31c5b74d7c7456b4d035a558da095ecdbffe366f2"
+    },
+    {
+      "path": "svg/bop.svg",
+      "bytes": 17049,
+      "sha256": "ade90409e4295294eea26a13c4a4f52514a31ec1de19fdab0617e11a897acebb"
+    },
+    {
+      "path": "png/bop.png",
+      "bytes": 691549,
+      "sha256": "82e2a4addfb398d07d6ee5be46d78639fb087e616ce60ac57cf8975c4ae5513f"
+    },
+    {
+      "path": "svg/sage.svg",
+      "bytes": 16657,
+      "sha256": "6fb31f0cdc789dc1f7e9ff667bf2e476a56a7563a29b71a202292e8216fb6c9a"
+    },
+    {
+      "path": "png/sage.png",
+      "bytes": 647233,
+      "sha256": "132f70ee8e8398ffcc169c43dda6e530e31e110f20949b79c853c916bc806f47"
+    },
+    {
+      "path": "svg/nova.svg",
+      "bytes": 17063,
+      "sha256": "15d1a3b11ae360abcb0abd79d40116e0efa1b4e065bfc80e588b38ec65fa7ca1"
+    },
+    {
+      "path": "png/nova.png",
+      "bytes": 717214,
+      "sha256": "97ac470c36821964a53d26e2187727961bd1f7b05744109662021c05091de8b2"
+    },
+    {
+      "path": "svg/dot.svg",
+      "bytes": 17128,
+      "sha256": "ed41ccb28387f08ef7f5bf3cba09fda3025f415a3e2b97a0301e8d3819f0f6d5"
+    },
+    {
+      "path": "png/dot.png",
+      "bytes": 663012,
+      "sha256": "a2591a824acc9ce76673dc9d7faed4b1b806ab270a578fed1dca7b667fdc9f12"
+    },
+    {
+      "path": "svg/lux.svg",
+      "bytes": 17384,
+      "sha256": "49141f7844ebd767c9ac297054328d3fb28e5550eea9894b72826e3b79da7968"
+    },
+    {
+      "path": "png/lux.png",
+      "bytes": 722176,
+      "sha256": "517a450e1baf473c920409516e509ab01ec96b657e73a66cae730eb7139b9ad9"
+    },
+    {
+      "path": "svg/mochi.svg",
+      "bytes": 16039,
+      "sha256": "b9eecc95d92f73fa0177f47be841a0e832f77e24e1f34169360f06fd6cfb950c"
+    },
+    {
+      "path": "png/mochi.png",
+      "bytes": 650459,
+      "sha256": "dd1c42e3fc1b84079e0c817b467822eb06c249e0906b330ce579b1627b48eaf7"
+    },
+    {
+      "path": "source/draw_collection.py",
+      "bytes": 33936,
+      "sha256": "c2c6674fad5f3adc1c4a44a9cbb0c05be93adef8229b1e09a147ec83086103b5"
+    },
+    {
+      "path": "source/customizer-template.html",
+      "bytes": 18289,
+      "sha256": "796d2c78b18c0cd385931d0239b2d3f532bb71ef83e37ef2a2b607c134010feb"
+    },
+    {
+      "path": "source/browser-tests.js",
+      "bytes": 6431,
+      "sha256": "1d9049a2d21a4cb33c785992e3ac02970671dd29b871e3de012f9b4601e77b35"
+    },
+    {
+      "path": "source/verify_customizer.py",
+      "bytes": 1288,
+      "sha256": "e7c7a6aa69e3d80e246f65bfd626862673710d8c8aa3a5b2b16a61072726c75f"
+    },
+    {
+      "path": "source/verify-browser.mjs",
+      "bytes": 5892,
+      "sha256": "d25a8eeb4a559c4b933d2b8ba408206cfc8b1a117d86ffaf5ab1af516db53cd7"
+    },
+    {
+      "path": "source/package_collection.py",
+      "bytes": 4123,
+      "sha256": "78ca20634c89e35cb0cd9037873d06fb2f3e0eae63a2fd9e7ca0f704d68a15b8"
+    },
+    {
+      "path": "review/desktop.png",
+      "bytes": 260262,
+      "sha256": "6c0c40009114c3ec7ccc2fa152d53dc490b3a4fb9855b869187611fe898f1186"
+    },
+    {
+      "path": "review/mobile.png",
+      "bytes": 112084,
+      "sha256": "e7b3643b9d81ca3cc62812910f60a1fdb74cfce29b1e85a18db9ce5c9fd8ff68"
+    },
+    {
+      "path": "review/desktop-tests.json",
+      "bytes": 5010,
+      "sha256": "1ad2daa225de781533e080bab8bbf28d7d18407e4fee790bc47d4f3aa19f3317"
+    },
+    {
+      "path": "review/mobile-tests.json",
+      "bytes": 5009,
+      "sha256": "fd8b302a28f88603780fa7b2c3a0c9fb749805973bee645df6fbcbc18a53fd85"
+    }
+  ]
+}

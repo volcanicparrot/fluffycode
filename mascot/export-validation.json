@@ -1,0 +1,78 @@
+{
+  "tentacle_groups": [
+    "tentacle-left",
+    "tentacle-right"
+  ],
+  "files": {
+    "nubi-mascot.svg": {
+      "xml": "valid",
+      "references": "local and resolved"
+    },
+    "nubi-avatar.svg": {
+      "xml": "valid",
+      "references": "local and resolved"
+    },
+    "nubi-head.svg": {
+      "xml": "valid",
+      "references": "local and resolved"
+    },
+    "nubi-mascot.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "artwork_bounds": [
+        518,
+        168,
+        1579,
+        1835
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "nubi-avatar.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "artwork_bounds": [
+        0,
+        0,
+        1024,
+        1024
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "nubi-head.png": {
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "artwork_bounds": [
+        143,
+        82,
+        886,
+        951
+      ],
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "nubi-character-sheet.png": {
+      "size": [
+        1800,
+        1280
+      ],
+      "mode": "RGB"
+    }
+  }
+}

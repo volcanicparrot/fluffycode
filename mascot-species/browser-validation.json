@@ -1,0 +1,22 @@
+{
+  "actual_chrome_tests": [
+    {
+      "viewport": "desktop",
+      "size": [
+        1440,
+        960
+      ],
+      "checks": 56,
+      "pass": true
+    },
+    {
+      "viewport": "mobile",
+      "size": [
+        390,
+        844
+      ],
+      "checks": 56,
+      "pass": true
+    }
+  ]
+}

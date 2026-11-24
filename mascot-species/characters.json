@@ -1,0 +1,112 @@
+[
+  {
+    "id": "nubi",
+    "name": "Nubi",
+    "role": "The welcoming buddy",
+    "personality": "Warm, encouraging, and always first to say hello.",
+    "species": "Classic big-headed alien",
+    "signature": "The original dimensional Nubi, kept intact.",
+    "skin": "#A891E6",
+    "outfit": "#65BCA6",
+    "accent": "#F2AF83"
+  },
+  {
+    "id": "zip",
+    "name": "Zip",
+    "role": "The restless sprinter",
+    "personality": "Quick, daring, and impatient to try the next idea.",
+    "species": "Tall teardrop sprinter",
+    "signature": "Small tapered head, narrow torso, long running legs.",
+    "skin": "#EEA07B",
+    "outfit": "#539CA9",
+    "accent": "#F4CF72"
+  },
+  {
+    "id": "mimi",
+    "name": "Mimi",
+    "role": "The gentle introvert",
+    "personality": "Quiet, thoughtful, and happiest taking things at her own pace.",
+    "species": "Single-bodied pear creature",
+    "signature": "A bottom-heavy pear body, tiny face, and floppy feelers.",
+    "skin": "#8FC9BF",
+    "outfit": "#ABA0DA",
+    "accent": "#E4AAC2"
+  },
+  {
+    "id": "pip",
+    "name": "Pip",
+    "role": "The curious cyclops",
+    "personality": "Sees every little thing and asks wonderfully odd questions.",
+    "species": "One-eyed egg creature",
+    "signature": "One enormous eye, egg-shaped body, broad paddle feet.",
+    "skin": "#EBC46D",
+    "outfit": "#7798BD",
+    "accent": "#90CDB9"
+  },
+  {
+    "id": "bop",
+    "name": "Bop",
+    "role": "The bouncy troublemaker",
+    "personality": "A happy handful, forever bouncing into harmless mischief.",
+    "species": "Wide four-legged loaf creature",
+    "signature": "A low, wide loaf body with four splayed little paws.",
+    "skin": "#C59CD8",
+    "outfit": "#B5C875",
+    "accent": "#EAAF7A"
+  },
+  {
+    "id": "sage",
+    "name": "Sage",
+    "role": "The patient wanderer",
+    "personality": "Slow, wise, and very good at noticing what others miss.",
+    "species": "Shelled alien tortoise",
+    "signature": "A large domed shell and a small forward-facing head.",
+    "skin": "#A1BE96",
+    "outfit": "#C9AD89",
+    "accent": "#7AA7A3"
+  },
+  {
+    "id": "nova",
+    "name": "Nova",
+    "role": "The floating dreamer",
+    "personality": "Drifts through ideas and finds possibility everywhere.",
+    "species": "Floating jelly creature",
+    "signature": "A bell-shaped body, scalloped skirt, and hanging limbs.",
+    "skin": "#91B6DE",
+    "outfit": "#B2A1D5",
+    "accent": "#ECC977"
+  },
+  {
+    "id": "dot",
+    "name": "Dot",
+    "role": "The tidy little thinker",
+    "personality": "Methodical, reliable, and delighted by a well-made plan.",
+    "species": "Boxy alien automaton",
+    "signature": "Rounded-square head, compact block torso, chunky feet.",
+    "skin": "#8ABFC4",
+    "outfit": "#E6AF80",
+    "accent": "#A395CE"
+  },
+  {
+    "id": "lux",
+    "name": "Lux",
+    "role": "The expressive spark",
+    "personality": "Inventive and exuberant, with a different idea every minute.",
+    "species": "Five-lobed star creature",
+    "signature": "The body itself is a soft five-pointed star.",
+    "skin": "#E4B0A5",
+    "outfit": "#C68CA9",
+    "accent": "#88BBA6"
+  },
+  {
+    "id": "mochi",
+    "name": "Mochi",
+    "role": "The cosy sleepyhead",
+    "personality": "Gentle, affectionate, and a big believer in little breaks.",
+    "species": "Curled baby alien dragon",
+    "signature": "A long snout, curled tail, small wing, and sleeping pose.",
+    "skin": "#CCB8C4",
+    "outfit": "#A6ADD7",
+    "accent": "#E2AB92"
+  }
+]

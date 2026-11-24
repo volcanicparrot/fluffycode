@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title description">
+<title id="title">Nubi transparent head</title><desc id="description">The original Nubi alien head, with exactly two tentacles and no background.</desc>
+<defs xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <linearGradient id="skin" x1="0.25" y1="0" x2="0.7" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#E1CCFF" /><stop offset="0.52" stop-color="#C5A1F3" /><stop offset="1" stop-color="#A77CE0" />
+    </linearGradient>
+    <radialGradient id="face-light" cx="0.36" cy="0.18" r="0.82">
+      <stop stop-color="#EDDFFF" /><stop offset="0.5" stop-color="#D1B2F8" /><stop offset="1" stop-color="#B38BE8" />
+    </radialGradient>
+    <linearGradient id="hoodie" x1="0.22" y1="0" x2="0.78" y2="1">
+      <stop stop-color="#BFF4DE" /><stop offset="0.55" stop-color="#8DDCBD" /><stop offset="1" stop-color="#65BEA3" />
+    </linearGradient>
+    <linearGradient id="hoodie-sleeve" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ADEAD1" /><stop offset="1" stop-color="#76C8AF" />
+    </linearGradient>
+    <linearGradient id="eye" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#554168" /><stop offset="1" stop-color="#352448" />
+    </linearGradient>
+    <clipPath id="head-clip"><path d="M320 177 C260 169 215 187 189 226 C165 262 158 312 175 354 C193 397 244 420 320 420 C397 420 448 397 467 354 C484 312 475 262 451 226 C425 187 380 169 320 177Z" /></clipPath>
+    <clipPath id="mouth-clip"><path d="M298 347 Q320 362 342 347 C341 368 331 378 320 378 C309 378 299 368 298 347Z" /></clipPath>
+    <g id="nubi-tentacles" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      
+      <g id="tentacle-left">
+        <path d="M266 192 C254 160 237 147 227 120 C217 94 221 74 238 74 C252 74 257 91 245 96" stroke="#49345D" stroke-width="43" />
+        <path d="M266 192 C254 160 237 147 227 120 C217 94 221 74 238 74 C252 74 257 91 245 96" stroke="url(#skin)" stroke-width="32" />
+        <path d="M257 177 C245 151 232 137 224 111 C217 91 225 79 236 80" stroke="#F2E5FF" stroke-width="5" opacity="0.72" />
+      </g>
+      <g id="tentacle-right">
+        <path d="M374 192 C387 157 410 151 422 125 C437 94 430 74 413 78 C400 82 402 97 413 97" stroke="#49345D" stroke-width="43" />
+        <path d="M374 192 C387 157 410 151 422 125 C437 94 430 74 413 78 C400 82 402 97 413 97" stroke="url(#skin)" stroke-width="32" />
+        <path d="M379 178 C392 152 414 143 423 117 C431 96 423 82 415 84" stroke="#F2E5FF" stroke-width="5" opacity="0.65" />
+      </g>
+    </g>
+    <g id="nubi-face">
+      <use xlink:href="#nubi-tentacles" />
+      
+      <path d="M320 177 C260 169 215 187 189 226 C165 262 158 312 175 354 C193 397 244 420 320 420 C397 420 448 397 467 354 C484 312 475 262 451 226 C425 187 380 169 320 177Z" fill="url(#face-light)" stroke="#49345D" stroke-width="7" />
+      <g clip-path="url(#head-clip)">
+        <path d="M169 320 C185 378 244 403 321 403 C399 404 454 380 477 324 L486 434 H159Z" fill="#9365CC" opacity="0.17" />
+        <path d="M196 261 C206 224 236 202 274 198" fill="none" stroke="#F8EEFF" stroke-width="9" stroke-linecap="round" opacity="0.72" />
+        <ellipse cx="292" cy="194" rx="9" ry="4" fill="#F8EEFF" opacity="0.7" transform="rotate(-4 292 194)" />
+      </g>
+      
+      <path d="M229 253 Q246 241 263 249 M377 249 Q394 241 411 253" fill="none" stroke="#72508D" stroke-width="5.5" stroke-linecap="round" />
+      <g id="eye-left" transform="rotate(-7 250 299)">
+        <ellipse cx="250" cy="299" rx="36" ry="44" fill="#FFF9F1" stroke="#49345D" stroke-width="5.5" />
+        <ellipse cx="255" cy="305" rx="24" ry="30" fill="url(#eye)" />
+        <ellipse cx="247" cy="291" rx="9" ry="10" fill="#FFFDF9" />
+        <circle cx="265" cy="312" r="4.5" fill="#FFFDF9" />
+        <path d="M242 324 Q253 331 263 325" fill="none" stroke="#8E6BAA" stroke-width="3.5" stroke-linecap="round" opacity="0.65" />
+      </g>
+      <g id="eye-right" transform="rotate(7 390 299)">
+        <ellipse cx="390" cy="299" rx="36" ry="44" fill="#FFF9F1" stroke="#49345D" stroke-width="5.5" />
+        <ellipse cx="385" cy="305" rx="24" ry="30" fill="url(#eye)" />
+        <ellipse cx="377" cy="291" rx="9" ry="10" fill="#FFFDF9" />
+        <circle cx="395" cy="312" r="4.5" fill="#FFFDF9" />
+        <path d="M372 324 Q383 331 393 325" fill="none" stroke="#8E6BAA" stroke-width="3.5" stroke-linecap="round" opacity="0.65" />
+      </g>
+      <ellipse cx="205" cy="343" rx="23" ry="14" fill="#F3A3BD" opacity="0.85" transform="rotate(9 205 343)" />
+      <ellipse cx="435" cy="343" rx="23" ry="14" fill="#F3A3BD" opacity="0.85" transform="rotate(-9 435 343)" />
+      <g fill="none" stroke="#D37DAD" stroke-width="3" stroke-linecap="round" opacity="0.65">
+        <path d="M198 339 L196 346 M208 341 L206 348 M432 341 L434 348 M442 339 L444 346" />
+      </g>
+      <path d="M314 327 Q320 332 326 327" fill="none" stroke="#9C71BA" stroke-width="4" stroke-linecap="round" />
+      <path d="M298 347 Q320 362 342 347 C341 368 331 378 320 378 C309 378 299 368 298 347Z" fill="#49345D" stroke="#49345D" stroke-width="4" stroke-linejoin="round" />
+      <g clip-path="url(#mouth-clip)">
+        <ellipse cx="321" cy="377" rx="18" ry="12" fill="#F4A6BF" />
+        <path d="M319 371 Q323 367 327 371" fill="none" stroke="#FFD0DC" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <path d="M290 345 Q294 341 299 343 M341 343 Q346 341 350 345" fill="none" stroke="#72508D" stroke-width="3.5" stroke-linecap="round" />
+    </g>
+    <g id="nubi-body" stroke="#49345D" stroke-linecap="round" stroke-linejoin="round">
+      
+      <path d="M255 525 C245 534 242 550 249 561 C253 569 279 573 292 566 C301 561 298 545 290 534Z" fill="url(#skin)" stroke-width="6.5" />
+      <path d="M350 532 C341 545 340 559 347 565 C360 574 386 570 393 562 C401 552 394 536 386 525Z" fill="url(#skin)" stroke-width="6.5" />
+      <path d="M254 558 Q271 565 286 560 M355 560 Q372 565 388 558" fill="none" stroke="#E5CFFF" stroke-width="4" opacity="0.8" />
+      
+      <path d="M220 468 C202 471 192 486 196 501 C199 513 210 519 222 514 C231 511 234 501 229 493 C239 490 238 478 229 473Z" fill="url(#skin)" stroke-width="6" />
+      <path d="M207 499 Q213 504 220 502" fill="none" stroke="#9365B8" stroke-width="3" />
+      <path d="M251 414 C226 413 208 432 205 455 L207 481 C216 488 233 490 245 482 L268 443Z" fill="url(#hoodie-sleeve)" stroke-width="6.5" />
+      <path d="M209 472 Q225 480 244 474" fill="none" stroke="#4D9E88" stroke-width="3.5" />
+      
+      <path d="M385 418 C402 421 413 438 428 439 L449 424 L468 449 C452 470 428 487 404 479 L377 453Z" fill="url(#hoodie-sleeve)" stroke-width="6.5" />
+      <path d="M438 440 Q447 450 454 454" fill="none" stroke="#4D9E88" stroke-width="3.5" />
+      <path d="M441 447 C432 438 431 429 434 420 C436 414 443 415 446 421 L449 426 L448 407 C448 399 458 397 462 404 L465 422 L470 411 C474 404 484 409 482 416 L477 432 C482 427 492 430 490 438 C487 451 476 461 464 461 C454 461 449 455 441 447Z" fill="url(#skin)" stroke-width="6" />
+      <path d="M450 434 Q458 429 465 435" fill="none" stroke="#9365B8" stroke-width="3" />
+      <path d="M456 408 L458 418" fill="none" stroke="#F0DDFF" stroke-width="3.5" />
+      
+      <path d="M271 399 C248 408 233 431 232 466 L232 518 C236 539 268 549 320 549 C370 549 401 539 406 518 L406 467 C404 432 390 408 368 399Z" fill="url(#hoodie)" stroke-width="7" />
+      <path d="M239 466 C241 437 252 421 268 413" fill="none" stroke="#DCFFEC" stroke-width="6" opacity="0.75" />
+      <path d="M240 519 C267 535 374 537 398 519 L395 532 C365 548 272 548 243 534Z" fill="#56AA92" stroke="none" opacity="0.35" />
+      <path d="M244 531 Q319 551 394 531" fill="none" stroke="#4D9E88" stroke-width="3.5" />
+      <path d="M272 401 C282 421 300 433 320 433 C341 433 359 421 368 401" fill="#74C5AD" stroke-width="5" />
+      
+      <path d="M299 450 Q320 440 341 450 L345 478 Q321 490 296 479Z" fill="#FFF9F1" stroke-width="3.5" />
+      <path d="M311 458 L304 464 L311 470 M331 458 L338 464 L331 470" fill="none" stroke="#6D4C8B" stroke-width="3.8" />
+      <path d="M323 456 L318 473" fill="none" stroke="#86CDB2" stroke-width="3.3" />
+      
+      <path d="M284 503 Q320 512 357 503 L364 522 Q320 536 277 522Z" fill="#92DCC1" stroke="#4D9E88" stroke-width="3" />
+      <path d="M285 509 L282 519 M355 509 L358 519" fill="none" stroke="#C5F7E2" stroke-width="3" />
+    </g>
+    <g id="nubi-character"><use xlink:href="#nubi-body" /><use xlink:href="#nubi-face" /></g>
+  </defs>
+  
+<use xlink:href="#nubi-face" transform="translate(-118 -20) scale(1.17)"/>
+</svg>

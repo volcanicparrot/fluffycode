@@ -1,0 +1,17 @@
+# Keep repository documentation portable.
+/.gitignore text eol=lf
+/.gitattributes text eol=lf
+/README.md text eol=lf
+
+# The exported kits include SHA-256 manifests and PNG source provenance.
+# Preserve their exact bytes rather than normalizing LF/CRLF on checkout.
+mascot/** -text whitespace=cr-at-eol
+mascot-collection/** -text whitespace=cr-at-eol
+mascot-species/** -text whitespace=cr-at-eol
+*.zip -text
+
+# These two historical SVGs retain whitespace-only indentation emitted by
+# ElementTree. Keep the delivered originals unchanged; other files retain
+# the standard whitespace checks.
+mascot/nubi-avatar.svg -text whitespace=-blank-at-eol,cr-at-eol
+mascot/nubi-head.svg -text whitespace=-blank-at-eol,cr-at-eol

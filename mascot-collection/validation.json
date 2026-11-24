@@ -1,0 +1,187 @@
+{
+  "mascots": 10,
+  "exactly_two_tentacles_each": true,
+  "original_svg_paths": true,
+  "raster_checks": [
+    {
+      "id": "nubi",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        396,
+        196,
+        1184,
+        1461
+      ],
+      "svg_sha256": "0a41df74937e2e1ddb0ece90544671dbba01be87433a578ebae9a3e36fe73624"
+    },
+    {
+      "id": "zip",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        309,
+        173,
+        1271,
+        1461
+      ],
+      "svg_sha256": "519c292f5c118258e2498c413a05a8916a77a16bb3ded876d99cd52df164ee47"
+    },
+    {
+      "id": "mimi",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        397,
+        217,
+        1164,
+        1461
+      ],
+      "svg_sha256": "574813d5f802afb6af49913fd2df7c1a46d4c0c3d85e4a19dc538e30f5dda1af"
+    },
+    {
+      "id": "pip",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        396,
+        180,
+        1202,
+        1461
+      ],
+      "svg_sha256": "93a644921b10da71613137a8adc1bf49a599e84921158914309ff8e485af7c43"
+    },
+    {
+      "id": "bop",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        382,
+        213,
+        1170,
+        1461
+      ],
+      "svg_sha256": "ade90409e4295294eea26a13c4a4f52514a31ec1de19fdab0617e11a897acebb"
+    },
+    {
+      "id": "sage",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        397,
+        256,
+        1166,
+        1461
+      ],
+      "svg_sha256": "6fb31f0cdc789dc1f7e9ff667bf2e476a56a7563a29b71a202292e8216fb6c9a"
+    },
+    {
+      "id": "nova",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        396,
+        159,
+        1168,
+        1461
+      ],
+      "svg_sha256": "15d1a3b11ae360abcb0abd79d40116e0efa1b4e065bfc80e588b38ec65fa7ca1"
+    },
+    {
+      "id": "dot",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        396,
+        242,
+        1166,
+        1461
+      ],
+      "svg_sha256": "ed41ccb28387f08ef7f5bf3cba09fda3025f415a3e2b97a0301e8d3819f0f6d5"
+    },
+    {
+      "id": "lux",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        396,
+        191,
+        1180,
+        1461
+      ],
+      "svg_sha256": "49141f7844ebd767c9ac297054328d3fb28e5550eea9894b72826e3b79da7968"
+    },
+    {
+      "id": "mochi",
+      "dimensions": [
+        1536,
+        1536
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "bounds": [
+        397,
+        250,
+        1240,
+        1461
+      ],
+      "svg_sha256": "b9eecc95d92f73fa0177f47be841a0e832f77e24e1f34169360f06fd6cfb950c"
+    }
+  ]
+}

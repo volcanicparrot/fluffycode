@@ -1,0 +1,12 @@
+# Python-generated caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporary browser-debug captures from mascot development
+mascot-collection/review/browser-test.html
+mascot-collection/review/*-dom.html
+
+# Local editor/OS files
+.DS_Store
+Thumbs.db

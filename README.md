@@ -1,0 +1,53 @@
+# FluffyCode mascot collection
+
+Ten approved, original mascot designs with different body plans, soft dimensional lighting, and editable colours.
+
+![Approved mascot family](mascot-species/new-species-lineup.png)
+
+## Current approved collection
+
+The current designs are in [mascot-species](mascot-species/). Nubi is the original welcoming alien; the other nine have independently drawn anatomy rather than sharing Nubi's head-and-hoodie template.
+
+| Mascot | Structural identity |
+|---|---|
+| Nubi | Classic oversized-head alien |
+| Zip | Tall, slender sprinter |
+| Mimi | Pear-shaped creature |
+| Pip | One-eyed egg creature |
+| Bop | Wide four-legged loaf creature |
+| Sage | Shelled alien tortoise |
+| Nova | Floating jelly creature |
+| Dot | Boxy alien automaton |
+| Lux | Five-lobed star creature |
+| Mochi | Curled baby alien dragon |
+
+- [Character and integration guide](mascot-species/README.md)
+- [SVG artwork](mascot-species/svg/)
+- [1536 × 1536 transparent PNGs](mascot-species/png/)
+- [Silhouette comparison](mascot-species/silhouette-comparison.png)
+- [Complete approved download kit](new-species-mascot-kit.zip)
+
+## Colour studio
+
+Download [the self-contained colour studio](mascot-species/customizer.html) and open the downloaded file in current Chrome or Edge. GitHub displays HTML source; it does not run the studio in the repository viewer.
+
+Choose a mascot and change its skin, body/clothing details, and accent colours. Highlights and shadows adjust automatically. The studio supports per-character palettes, apply-to-all, reset, preview backgrounds, optional floor shadows, and SVG or transparent PNG export.
+
+It runs locally without a server, account, uploads, or third-party scripts. The editable art uses SVG gradients and filters for a 2.5D illustration finish; these are not 3D meshes or rigged models.
+
+## Source and verification
+
+The approved drawing code is [draw_species.py](mascot-species/source/draw_species.py). [lighting.py](mascot-species/source/lighting.py) shares rendering materials, not character anatomy.
+
+PNG dimensions, transparency, SVG references, and source provenance were checked. The colour studio passed 56 functional checks each in desktop and mobile Chrome. Reports and screenshots are included in [the review folder](mascot-species/review/).
+
+Rebuilding artwork requires Python with Pillow and a local Chrome installation. The optional real-browser verifier additionally requires Node 22+. The scripts do not install dependencies automatically; see [the collection guide](mascot-species/README.md) for commands and SVG integration notes.
+
+## Earlier design explorations
+
+Earlier iterations are preserved for reference, not marked as the current approved family:
+
+- [Original flat Nubi](mascot/) and [its download kit](nubi-mascot-kit.zip).
+- [Earlier dimensional family](mascot-collection/) and [its download kit](fluffy-friends-mascot-kit.zip).
+
+This repository currently contains mascot artwork, design tools, and export sources. It does not yet contain or deploy an application interface.
