@@ -22,6 +22,35 @@ Choose this language independently. Work in milestone order. Complete three dist
 
   - [Text/code material index](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c10/c10s1/)
 
+## Syntax reference
+
+Educational Beta/UASM only. R31 reads as zero. Addresses count bytes; 32-bit word strides are4 bytes. Declare initial state and a stopping condition.
+
+These fragments need the language context stated above; they are a reference across milestones, not all prerequisites for the first lesson. Reconstruct each relevant construct from memory during its unit.
+
+**Bindings / domain structure:**
+
+```beta-assembly
+CMOVE(2,R1)
+CMOVE(3,R2)
+ADD(R1,R2,R3)
+```
+
+**Control / procedure or composition:**
+
+```beta-assembly
+loop: ADD(R3,R1,R3)
+SUBC(R1,1,R1)
+BNE(R1,loop,R31)
+```
+
+**Collections / domain data:**
+
+```beta-assembly
+LD(R1,0,R2)
+ADDC(R1,4,R1)
+```
+
 ## 1. Machine words and registers
 
 **Unit ID:** `beta-assembly-m01` · **Before this unit:** preparation bridge only
@@ -67,19 +96,19 @@ Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). U
 
 ### 3. Tracing arithmetic — debug-and-explain
 
-Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Store the desired arithmetic result in Beta R31. Witness: Read R31 after adding2 and3 into it. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Store the desired arithmetic result in Beta R31. Witness: Read R31 after adding2 and3 into it. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "word-stride",
-  "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
-  "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
-  "expected": "Three word-aligned loads produce sum 12.",
-  "mutant_result": "The second address is misaligned and violates the memory contract.",
+  "kind": "zero-register",
+  "mutation": "Store the desired arithmetic result in Beta R31.",
+  "witness": "Read R31 after adding2 and3 into it.",
+  "expected": "R31 still reads0; put the wanted5 in a writable result register.",
+  "mutant_result": "Expecting5 from R31 mistakes the zero register for storage.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -96,7 +125,7 @@ Track regression exercise: Advance a 32-bit word-array pointer by one byte inste
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses. Answer criterion: Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.
+- **diagnose:** Seed this fault: Store the desired arithmetic result in Beta R31. Explain what the witness demonstrates: Read R31 after adding2 and3 into it. Answer criterion: Correct: R31 still reads0; put the wanted5 in a writable result register. Mutant: Expecting5 from R31 mistakes the zero register for storage.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -171,19 +200,19 @@ Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). U
 
 ### 3. Loop termination — debug-and-explain
 
-Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Execute one extra loop body after summing1 through4. Witness: Trace the first counter value after the intended fourth term. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Execute one extra loop body after summing1 through4. Witness: Trace the first counter value after the intended fourth term. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "word-stride",
-  "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
-  "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
-  "expected": "Three word-aligned loads produce sum 12.",
-  "mutant_result": "The second address is misaligned and violates the memory contract.",
+  "kind": "loop-boundary",
+  "mutation": "Execute one extra loop body after summing1 through4.",
+  "witness": "Trace the first counter value after the intended fourth term.",
+  "expected": "The loop terminates with sum10.",
+  "mutant_result": "The extra term5 makes sum15.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -200,7 +229,7 @@ Track regression exercise: Advance a 32-bit word-array pointer by one byte inste
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses. Answer criterion: Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.
+- **diagnose:** Seed this fault: Execute one extra loop body after summing1 through4. Explain what the witness demonstrates: Trace the first counter value after the intended fourth term. Answer criterion: Correct: The loop terminates with sum10. Mutant: The extra term5 makes sum15.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 

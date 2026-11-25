@@ -15,7 +15,7 @@ def main():
             with open("/work/input.json", encoding="utf-8") as handle:
                 fixture = json.load(handle)
             value = module.solve(fixture)
-        payload = {"kind": "result", "value": value}
+        payload = {"kind": "result", "value": value, "input_after": fixture}
         serialized = json.dumps(payload, allow_nan=False)
     except BaseException as error:
         serialized = json.dumps({"kind": "student_error", "message": f"{type(error).__name__}: {error}"})

@@ -114,7 +114,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair truth-table simulation in Verilog using a distinct practice task.",
-          "instruction": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Implement XOR output using a AND b. Witness: Set a=1,b=0. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -122,13 +122,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Implement XOR output using a AND b. Witness: Set a=1,b=0. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "verilog-m01-l03-case-01",
-                "scenario": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-                "expected": "count becomes 0.",
-                "mutant_result": "count becomes 4.",
+                "scenario": "Set a=1,b=0.",
+                "expected": "XOR output is1.",
+                "mutant_result": "The AND mutant outputs0.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -136,11 +136,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "reset-priority",
-            "mutation": "Check enable before reset in the counter's clocked block.",
-            "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-            "expected": "count becomes 0.",
-            "mutant_result": "count becomes 4.",
+            "kind": "xor-vs-and",
+            "mutation": "Implement XOR output using a AND b.",
+            "witness": "Set a=1,b=0.",
+            "expected": "XOR output is1.",
+            "mutant_result": "The AND mutant outputs0.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -170,8 +170,8 @@
         {
           "id": "verilog-m01-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3.",
-          "answer": "Correct: count becomes 0. Mutant: count becomes 4.",
+          "question": "Seed this fault: Implement XOR output using a AND b. Explain what the witness demonstrates: Set a=1,b=0.",
+          "answer": "Correct: XOR output is1. Mutant: The AND mutant outputs0.",
           "points": 20
         },
         {
@@ -332,7 +332,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair multiplexers in Verilog using a distinct practice task.",
-          "instruction": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Store a four-bit15 plus1 in only four output bits. Witness: Inspect the required five-bit full sum. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -340,13 +340,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Store a four-bit15 plus1 in only four output bits. Witness: Inspect the required five-bit full sum. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "verilog-m02-l03-case-01",
-                "scenario": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-                "expected": "count becomes 0.",
-                "mutant_result": "count becomes 4.",
+                "scenario": "Inspect the required five-bit full sum.",
+                "expected": "Full sum is10000 binary.",
+                "mutant_result": "The four-bit mutant loses carry and produces0000.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -354,11 +354,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "reset-priority",
-            "mutation": "Check enable before reset in the counter's clocked block.",
-            "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-            "expected": "count becomes 0.",
-            "mutant_result": "count becomes 4.",
+            "kind": "sum-width",
+            "mutation": "Store a four-bit15 plus1 in only four output bits.",
+            "witness": "Inspect the required five-bit full sum.",
+            "expected": "Full sum is10000 binary.",
+            "mutant_result": "The four-bit mutant loses carry and produces0000.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -388,8 +388,8 @@
         {
           "id": "verilog-m02-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3.",
-          "answer": "Correct: count becomes 0. Mutant: count becomes 4.",
+          "question": "Seed this fault: Store a four-bit15 plus1 in only four output bits. Explain what the witness demonstrates: Inspect the required five-bit full sum.",
+          "answer": "Correct: Full sum is10000 binary. Mutant: The four-bit mutant loses carry and produces0000.",
           "points": 20
         },
         {
@@ -552,7 +552,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair complete case/default behavior in Verilog using a distinct practice task.",
-          "instruction": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Omit the op11 assignment without a default in a combinational decoder. Witness: Change op from00 to11 with a=10,b=12. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -560,13 +560,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Omit the op11 assignment without a default in a combinational decoder. Witness: Change op from00 to11 with a=10,b=12. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "verilog-m03-l03-case-01",
-                "scenario": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-                "expected": "count becomes 0.",
-                "mutant_result": "count becomes 4.",
+                "scenario": "Change op from00 to11 with a=10,b=12.",
+                "expected": "Output changes to6 (XOR).",
+                "mutant_result": "Output can retain10; a latch/incomplete assignment appears.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -574,11 +574,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "reset-priority",
-            "mutation": "Check enable before reset in the counter's clocked block.",
-            "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-            "expected": "count becomes 0.",
-            "mutant_result": "count becomes 4.",
+            "kind": "decoder-path",
+            "mutation": "Omit the op11 assignment without a default in a combinational decoder.",
+            "witness": "Change op from00 to11 with a=10,b=12.",
+            "expected": "Output changes to6 (XOR).",
+            "mutant_result": "Output can retain10; a latch/incomplete assignment appears.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -608,8 +608,8 @@
         {
           "id": "verilog-m03-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3.",
-          "answer": "Correct: count becomes 0. Mutant: count becomes 4.",
+          "question": "Seed this fault: Omit the op11 assignment without a default in a combinational decoder. Explain what the witness demonstrates: Change op from00 to11 with a=10,b=12.",
+          "answer": "Correct: Output changes to6 (XOR). Mutant: Output can retain10; a latch/incomplete assignment appears.",
           "points": 20
         },
         {
@@ -2245,5 +2245,24 @@
         30
       ]
     }
-  ]
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "module gate(input a,b, output y);\n  assign y = a ^ b;\nendmodule"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": "always @(posedge clk) begin\n  if (reset) count <= 4'd0;\n  else if (enable) count <= count + 4'd1;\nend"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "wire [4:0] full_sum = {1'b0,a} + {1'b0,b};"
+      }
+    ],
+    "explanation": "Verilog-2001 fragments describe concurrent hardware. Declare ports/register widths. Nonblocking assignments update clocked state; combinational blocks must assign every path.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  }
 }

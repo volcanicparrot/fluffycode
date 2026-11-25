@@ -1,8 +1,9 @@
 from typing import Any, Protocol
+from math import isfinite
 
 from .adapters import check_source
 from .comparators import matches
-from .model import Evaluation, Handoff, Status, TestResult
+from .model import CheckResult, Evaluation, Handoff, Status, TestResult
 
 
 class SandboxExecutor(Protocol):
@@ -19,7 +20,28 @@ def evaluate_submission(
     plan: dict[str, Any],
     sandbox: SandboxExecutor | None = None,
 ) -> Evaluation:
-    syntax = check_source(language, source)
+    declared_language = (plan.get("runner_contract") or {}).get("language")
+    plan_error = None
+    seen_ids = set()
+    for case in plan.get("automated_cases", []):
+        comparator = case.get("comparator", {})
+        tolerance = comparator.get("absolute_tolerance")
+        if not isinstance(case.get("id"), str) or case["id"] in seen_ids or "expected" not in case or "input" not in case:
+            plan_error = "A trusted case is missing its input/expected value or has an invalid/duplicate ID."
+            break
+        seen_ids.add(case["id"])
+        if comparator.get("kind") != "json_exact":
+            plan_error = "The plan requests an unsupported comparator."
+            break
+        if tolerance is not None and (type(tolerance) not in (int,float) or not isfinite(tolerance) or tolerance < 0):
+            plan_error = "The plan's numeric tolerance is invalid."
+            break
+    if plan_error:
+        syntax = CheckResult("assessment-plan",Status.UNAVAILABLE,plan_error)
+    elif declared_language and declared_language != language:
+        syntax = CheckResult("language-contract",Status.UNAVAILABLE,"The selected language does not match this execution plan.")
+    else:
+        syntax = check_source(language, source)
     machine_cases = plan.get("automated_cases", [])
     manual_case_ids = tuple(case["id"] for case in plan.get("manual_cases", []))
     results: list[TestResult] = []
@@ -44,7 +66,7 @@ def evaluate_submission(
             observation = observations.get(case["id"])
             if runner_error:
                 results.append(TestResult(case["id"], Status.UNAVAILABLE, case.get("expected"), detail=runner_error))
-            elif observation and observation.get("status") == "runtime_error":
+            elif observation and observation.get("status") in ("runtime_error", "contract_violation"):
                 results.append(TestResult(case["id"], Status.FAIL, case.get("expected"), detail=observation.get("detail", "A reproducible runtime error occurred on this valid case.")))
             elif not observation or observation.get("status") != "completed" or "actual" not in observation:
                 detail = (observation or {}).get("detail", "The sandbox did not return a completed observation for this case.")

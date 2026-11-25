@@ -24,6 +24,35 @@ Choose this language independently. Work in milestone order. Complete three dist
 
   - [Text/code material index](https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/pages/labs/)
 
+## Syntax reference
+
+Verilog-2001 fragments describe concurrent hardware. Declare ports/register widths. Nonblocking assignments update clocked state; combinational blocks must assign every path.
+
+These fragments need the language context stated above; they are a reference across milestones, not all prerequisites for the first lesson. Reconstruct each relevant construct from memory during its unit.
+
+**Bindings / domain structure:**
+
+```verilog
+module gate(input a,b, output y);
+  assign y = a ^ b;
+endmodule
+```
+
+**Control / procedure or composition:**
+
+```verilog
+always @(posedge clk) begin
+  if (reset) count <= 4'd0;
+  else if (enable) count <= count + 4'd1;
+end
+```
+
+**Collections / domain data:**
+
+```verilog
+wire [4:0] full_sum = {1'b0,a} + {1'b0,b};
+```
+
 ## 1. Signals and combinational gates
 
 **Unit ID:** `verilog-m01` · **Before this unit:** preparation bridge only
@@ -69,19 +98,19 @@ Implement the stated behavior from a blank file in Verilog. Use the language con
 
 ### 3. Truth-table simulation — debug-and-explain
 
-Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Implement XOR output using a AND b. Witness: Set a=1,b=0. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Implement XOR output using a AND b. Witness: Set a=1,b=0. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "reset-priority",
-  "mutation": "Check enable before reset in the counter's clocked block.",
-  "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-  "expected": "count becomes 0.",
-  "mutant_result": "count becomes 4.",
+  "kind": "xor-vs-and",
+  "mutation": "Implement XOR output using a AND b.",
+  "witness": "Set a=1,b=0.",
+  "expected": "XOR output is1.",
+  "mutant_result": "The AND mutant outputs0.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -98,7 +127,7 @@ Track regression exercise: Check enable before reset in the counter's clocked bl
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3. Answer criterion: Correct: count becomes 0. Mutant: count becomes 4.
+- **diagnose:** Seed this fault: Implement XOR output using a AND b. Explain what the witness demonstrates: Set a=1,b=0. Answer criterion: Correct: XOR output is1. Mutant: The AND mutant outputs0.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -173,19 +202,19 @@ Implement the stated behavior from a blank file in Verilog. Use the language con
 
 ### 3. Multiplexers — debug-and-explain
 
-Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Store a four-bit15 plus1 in only four output bits. Witness: Inspect the required five-bit full sum. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Store a four-bit15 plus1 in only four output bits. Witness: Inspect the required five-bit full sum. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "reset-priority",
-  "mutation": "Check enable before reset in the counter's clocked block.",
-  "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-  "expected": "count becomes 0.",
-  "mutant_result": "count becomes 4.",
+  "kind": "sum-width",
+  "mutation": "Store a four-bit15 plus1 in only four output bits.",
+  "witness": "Inspect the required five-bit full sum.",
+  "expected": "Full sum is10000 binary.",
+  "mutant_result": "The four-bit mutant loses carry and produces0000.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -202,7 +231,7 @@ Track regression exercise: Check enable before reset in the counter's clocked bl
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3. Answer criterion: Correct: count becomes 0. Mutant: count becomes 4.
+- **diagnose:** Seed this fault: Store a four-bit15 plus1 in only four output bits. Explain what the witness demonstrates: Inspect the required five-bit full sum. Answer criterion: Correct: Full sum is10000 binary. Mutant: The four-bit mutant loses carry and produces0000.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -277,19 +306,19 @@ Implement the stated behavior from a blank file in Verilog. Use the language con
 
 ### 3. Complete case/default behavior — debug-and-explain
 
-Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Omit the op11 assignment without a default in a combinational decoder. Witness: Change op from00 to11 with a=10,b=12. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Omit the op11 assignment without a default in a combinational decoder. Witness: Change op from00 to11 with a=10,b=12. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "reset-priority",
-  "mutation": "Check enable before reset in the counter's clocked block.",
-  "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-  "expected": "count becomes 0.",
-  "mutant_result": "count becomes 4.",
+  "kind": "decoder-path",
+  "mutation": "Omit the op11 assignment without a default in a combinational decoder.",
+  "witness": "Change op from00 to11 with a=10,b=12.",
+  "expected": "Output changes to6 (XOR).",
+  "mutant_result": "Output can retain10; a latch/incomplete assignment appears.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -306,7 +335,7 @@ Track regression exercise: Check enable before reset in the counter's clocked bl
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3. Answer criterion: Correct: count becomes 0. Mutant: count becomes 4.
+- **diagnose:** Seed this fault: Omit the op11 assignment without a default in a combinational decoder. Explain what the witness demonstrates: Change op from00 to11 with a=10,b=12. Answer criterion: Correct: Output changes to6 (XOR). Mutant: Output can retain10; a latch/incomplete assignment appears.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 

@@ -1,6 +1,6 @@
 # Content model for the future app
 
-This describes the **organized material**, not an implemented API, UI, learner-code runner or scheduler. It lets the app be built later without mixing source rights, content completeness, assessment or learner progress.
+This describes the **organized material**, includes a local checker API and isolated Python/JavaScript runner; the learner UI and review scheduler remain to be implemented. It lets the app be built later without mixing source rights, content completeness, assessment or learner progress.
 
 ## Files and responsibilities
 
@@ -80,8 +80,12 @@ This example remains in progress. It does not unlock milestone4, even if the lea
 - Concurrency compares declared terminal outcomes and required ordering rather than sorting away duplicate events.
 - File projects use disposable fixtures; malformed data must not corrupt previously accepted state.
 
-At this stage these are **manual acceptance specifications**. Implementing a sandbox, compiler fleet, hidden tests, cheating controls or storage API is explicitly outside this material task.
+The original milestone contracts are still manually assessed unless their invocation adapter is explicitly defined. The new [task bank](<data/interactive-tasks.json>) defines exact oracles and input domains for twelve reusable designs. The [checker](<checker/ARCHITECTURE.md>) supports two isolated runtimes, generated domain cases, input-preservation rules and strict AI gating. Other compiler/browser/simulator providers and learner progress storage remain incomplete.
 
 ## Content-only completion boundary
 
 For the present work, completion means a supported course has an ordered sequence, written reading/explanation route, exercises, milestone projects, expected cases and mastery rules, with explicit source/provenance limits. It does not require building the app or claiming every language ever mentioned in an unbounded historical publication. The separate inventory gap file records any undiscovered/unsupported choices honestly.
+
+## Additive interactive fields
+
+`syntax_reference` records contextual syntax fragments with separate verification status. `competency_map` binds each skill group to lesson/project evidence and review intervals. `reasoning_practice` stores exact prediction answers and explanations. `interactive_exercise_ids` references the shared bank instead of duplicating its contracts. `portfolio_projects` uses track-appropriate domains. Each bank case declares `oracle_kind: json_value`; prose cases remain manual. Only the server loads expected answers. Source/contract hashes bind review packets to the code that actually passed.

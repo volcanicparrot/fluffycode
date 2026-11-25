@@ -8,6 +8,7 @@ import tempfile
 import uuid
 from pathlib import Path
 from typing import Any
+from .comparators import matches
 
 
 IMAGES = {"python": "python:3.12-slim", "javascript": "node:22-slim"}
@@ -24,6 +25,8 @@ class DockerSandbox:
 
     def execute(self, plan: dict[str, Any], source: str) -> dict[str, Any]:
         cases = plan["automated_cases"]
+        if plan.get("runner_contract", {}).get("language", self.language) != self.language:
+            return {case["id"]: {"status":"unavailable","detail":"Sandbox language does not match the plan."} for case in cases}
         if not self.docker:
             return {case["id"]: {"status": "unavailable", "detail": "Docker is not installed. No host execution fallback is permitted."} for case in cases}
         if plan.get("runner_contract", {}).get("protocol") != "json_function_v1":
@@ -32,7 +35,13 @@ class DockerSandbox:
         results = {}
         # A fresh container and source mount per test prevents cross-case state leakage.
         for case in cases:
-            results[case["id"]] = self._execute_case(source, case["input"])
+            observation = self._execute_case(source, case["input"])
+            if observation.get("status") == "completed" and plan.get("preserves_input"):
+                if "input_after" not in observation:
+                    observation = {"status":"unavailable","detail":"Input-preservation evidence is missing."}
+                elif not matches(case["input"], observation["input_after"]):
+                    observation = {"status":"contract_violation","detail":"The solution changed its input, violating this task's explicit preservation rule."}
+            results[case["id"]] = observation
         return results
 
     def _execute_case(self, source: str, input_value: Any) -> dict[str, Any]:
@@ -41,6 +50,9 @@ class DockerSandbox:
         command = ["python", "-I", "-B", "/work/harness.py"] if self.language == "python" else ["node", "/work/harness.mjs"]
         with tempfile.TemporaryDirectory(prefix="fluffycode-run-") as directory:
             work = Path(directory)
+            # TemporaryDirectory is mode0700 on Linux; the unprivileged container
+            # needs traverse/read permission, never write permission.
+            work.chmod(0o755)
             (work / f"submission.{suffix}").write_text(source, encoding="utf-8")
             (work / "input.json").write_text(json.dumps(input_value, allow_nan=False), encoding="utf-8")
             shutil.copyfile(ROOT / "harnesses" / f"harness.{suffix}", work / f"harness.{suffix}")
@@ -77,11 +89,16 @@ class DockerSandbox:
                     process.kill()
                     process.wait(timeout=3)
             self._remove_container(container_name)
+            if (work / "stdout.log").stat().st_size + (work / "stderr.log").stat().st_size > 65536:
+                return {"status":"unavailable","detail":"The isolated run exceeded its output limit."}
             if interrupted:
                 return {"status": "unavailable", "detail": interrupted}
-            raw = (work / "stdout.log").read_bytes()[:65536]
+            with (work / "stdout.log").open("rb") as handle:
+                raw = handle.read(65537)
             if process.returncode != 0:
-                return {"status": "unavailable", "detail": "The container failed to start or the runtime crashed. Check the installed image and runner health."}
+                with (work / "stderr.log").open("rb") as handle:
+                    diagnostic = handle.read(1000).decode("utf-8",errors="replace")
+                return {"status": "unavailable", "detail": "The container failed to start or the runtime crashed: " + diagnostic}
             try:
                 envelope = json.loads(raw)
             except (ValueError, UnicodeDecodeError):
@@ -90,7 +107,7 @@ class DockerSandbox:
                 return {"status": "runtime_error", "detail": envelope.get("message", "The learner program raised an error.")[:2000]}
             if envelope.get("kind") != "result" or "value" not in envelope:
                 return {"status": "unavailable", "detail": "The runtime result envelope was incomplete."}
-            return {"status": "completed", "actual": envelope["value"]}
+            return {"status": "completed", "actual": envelope["value"], "input_after": envelope.get("input_after")}
 
     def _remove_container(self, name: str) -> None:
         try:

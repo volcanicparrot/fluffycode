@@ -48,4 +48,4 @@ TASKS = [
 
 
 def build_task_bank():
-    return {"schema_version":"1.0.0", "authorship":"original_fluffycode", "supported_execution_languages":["python","javascript"], "transport":"json_function_v1", "tasks":TASKS}
+    return {"schema_version":"1.0.0", "authorship":"original_fluffycode", "supported_execution_languages":["python","javascript"], "transport":"json_function_v1", "tasks":[{**task,"preserves_input":task['id'] in ('running-total','tokens','stable-unique','search')} for task in TASKS]}

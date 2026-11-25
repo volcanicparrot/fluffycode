@@ -53,7 +53,11 @@ def _run_tool(command: list[str], *, cwd: str, code: str) -> CheckResult:
 
 def check_source(language: str, source: str) -> CheckResult:
     language = language.casefold().replace("_", "-")
-    if len(source.encode("utf-8")) > MAX_SOURCE_BYTES:
+    try:
+        source_size = len(source.encode("utf-8"))
+    except UnicodeEncodeError:
+        return CheckResult("source-encoding", Status.UNAVAILABLE, "Source contains invalid Unicode scalar values; submit UTF-8 text.")
+    if source_size > MAX_SOURCE_BYTES:
         return CheckResult("source-size", Status.UNAVAILABLE, f"Source exceeds the {MAX_SOURCE_BYTES}-byte local check limit.")
 
     if language == "python":
@@ -68,6 +72,8 @@ def check_source(language: str, source: str) -> CheckResult:
                 code="python-syntax",
             )
             return CheckResult("python-syntax", Status.FAIL, "Python rejected the source syntax.", (diagnostic,))
+        except (MemoryError, RecursionError, ValueError):
+            return CheckResult("python-parser-limit", Status.UNAVAILABLE, "The parser could not assess this source within its complexity limits.")
         return CheckResult("python-syntax", Status.PASS, "Python parsed the source; names, types, and behavior were not checked.")
 
     tool = None

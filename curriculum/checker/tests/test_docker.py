@@ -43,6 +43,24 @@ class DockerIntegrationTests(unittest.TestCase):
         result = evaluate_submission("python",source,plan,DockerSandbox("python"))
         self.assertEqual(result.handoff.state,"review",result.to_dict())
 
+    def test_mutating_solution_is_rejected_even_with_correct_output(self):
+        source = "def solve(value):\n    result=list(dict.fromkeys(value))\n    value.clear()\n    return result\n"
+        result=evaluate_submission("python",source,task_plan("stable-unique","python"),DockerSandbox("python"))
+        self.assertTrue(any(case.status=="fail" for case in result.tests),result.to_dict())
+        self.assertFalse(result.handoff.may_review_with_ai)
+
+    def test_timeout_is_unavailable_not_a_failed_grade(self):
+        source = "def solve(value):\n    while True: pass\n"
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"python"},"automated_cases":[{"id":"timeout","input":None,"expected":None,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        result=evaluate_submission("python",source,plan,DockerSandbox("python"))
+        self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
+
+    def test_output_flood_is_unavailable(self):
+        source = "def solve(value):\n    print('x'*100000)\n    return 1\n"
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"python"},"automated_cases":[{"id":"output","input":None,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        result=evaluate_submission("python",source,plan,DockerSandbox("python"))
+        self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
+
 
 if __name__ == "__main__":
     unittest.main()

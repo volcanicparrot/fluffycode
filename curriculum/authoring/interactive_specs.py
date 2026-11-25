@@ -54,6 +54,34 @@ KIND_FAULTS = {
     "assembly": ("word-stride", "Advance a 32-bit word-array pointer by one byte instead of four.", "Trace loads of the words [2,4,6] from word-aligned addresses.", "Three word-aligned loads produce sum 12.", "The second address is misaligned and violates the memory contract."),
 }
 
+EARLY_FAULTS = {
+    "markup": [
+        ("document-language","Remove the lang attribute from html.","Inspect the root of the study page.","html declares lang=en.","The document language is unspecified."),
+        ("relative-link","Change one local link destination to missing.html.","Follow that resource link.","The expected local resource opens.","The local destination does not exist."),
+        ("table-headers","Replace the minutes column th with td.","Inspect the study-report header row.","Every data column has its associated header.","The minutes column has no semantic header."),
+    ],
+    "style": [
+        ("source-order","Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity.","Compute the color of a matching paragraph.","The later rule wins: red.","Claiming blue ignores source order."),
+        KIND_FAULTS["style"],
+        ("fixed-grid","Use three fixed300px columns at a320px viewport.","Render the three-card directory at320px.","Cards fit without page overflow.","The fixed columns overflow the page."),
+    ],
+    "query": [
+        ("filter-boundary","Replace minutes>=20 with minutes>20 in a report requiring at least20.","Query rows with minutes20 and30.","Both rows are selected.","The20-minute row is omitted."),
+        ("null-count","Use COUNT(minutes) as row_count instead of COUNT(*).","Group rows [30,NULL] for sql.","row_count is2; known-value count is1.","Reported row_count is1."),
+        ("inner-join","Replace LEFT JOIN with INNER JOIN in the all-learners report.","Seed Ada with sessions and Bo with none.","Ada and Bo both appear; Bo has total0.","Bo disappears."),
+    ],
+    "hardware-description": [
+        ("xor-vs-and","Implement XOR output using a AND b.","Set a=1,b=0.","XOR output is1.","The AND mutant outputs0."),
+        ("sum-width","Store a four-bit15 plus1 in only four output bits.","Inspect the required five-bit full sum.","Full sum is10000 binary.","The four-bit mutant loses carry and produces0000."),
+        ("decoder-path","Omit the op11 assignment without a default in a combinational decoder.","Change op from00 to11 with a=10,b=12.","Output changes to6 (XOR).","Output can retain10; a latch/incomplete assignment appears."),
+    ],
+    "assembly": [
+        ("zero-register","Store the desired arithmetic result in Beta R31.","Read R31 after adding2 and3 into it.","R31 still reads0; put the wanted5 in a writable result register.","Expecting5 from R31 mistakes the zero register for storage."),
+        ("loop-boundary","Execute one extra loop body after summing1 through4.","Trace the first counter value after the intended fourth term.","The loop terminates with sum10.","The extra term5 makes sum15."),
+        KIND_FAULTS["assembly"],
+    ],
+}
+
 
 def refine_course(course):
     kind = course["language_kind"]
@@ -71,7 +99,7 @@ def refine_course(course):
             first["practice"]["prompt"] = f"Before coding {unit['project']['title']}, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant."
             first["instruction"] = first["practice"]["prompt"] + " Read the assigned explanation and connect each requirement to an observable check."
         if kind in KIND_FAULTS:
-            key, mutation, witness, expected, mutant = KIND_FAULTS[kind]
+            key, mutation, witness, expected, mutant = EARLY_FAULTS[kind][n-1] if n<=3 else KIND_FAULTS[kind]
             # These are explicit track exercises, separate from projects that may use other concepts.
             fault = {"kind": key, "mutation": mutation, "witness": witness, "expected": expected, "mutant_result": mutant, "evaluation": "manual_track_exercise; requires appropriate fixture"}
             debug = unit["lessons"][2]

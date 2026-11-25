@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from typing import Any
+from .generated_cases import generated_cases
 
 
 CURRICULUM_ROOT = Path(__file__).resolve().parents[1]
@@ -56,16 +57,19 @@ def project_plan(course_id: str, milestone_id: str) -> dict[str, Any]:
 
 def task_plan(task_id: str, language: str) -> dict[str, Any]:
     bank = json.loads((CURRICULUM_ROOT / "data" / "interactive-tasks.json").read_text(encoding="utf-8"))
+    if language not in bank["supported_execution_languages"]:
+        raise ValueError(f"No execution provider is enabled for {language!r}.")
     task = next((item for item in bank["tasks"] if item["id"] == task_id), None)
     if task is None:
         raise ValueError(f"Unknown interactive task: {task_id!r}")
     return {
         "schema_version": "1.0.0", "task_id": task_id,
         "contract": task["contract"], "domain": task["domain"],
+        "preserves_input": task.get("preserves_input", False),
         "runner_contract": {"protocol": bank["transport"], "language": language},
         "automated_cases": [
             {"id": f"{task_id}-case-{index:02d}", "input": case["input"], "expected": case["expected"], "tags": case["tags"], "comparator": {"kind": "json_exact", "absolute_tolerance": task.get("absolute_tolerance")}}
             for index,case in enumerate(task["cases"],1)
-        ],
+        ] + generated_cases(task_id),
         "manual_cases": [{"id": task_id + "-explanation", "reason": "After deterministic checks, review decomposition and the learner's independent explanation."}],
     }

@@ -33,6 +33,31 @@ a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
 Predict the result before running. For arithmetic examples the computed numeric value is **2250**; whitespace/presentation may differ by runtime. Change the quantity to 0 and then 4; explain the new result. HTML/CSS examples are inspected in the browser rather than treated as numeric programs.
 
+## Syntax reference
+
+Selectors choose elements; declarations set properties. Cascade, specificity and source order determine the winner. Focus must survive reset rules.
+
+These fragments need the language context stated above; they are a reference across milestones, not all prerequisites for the first lesson. Reconstruct each relevant construct from memory during its unit.
+
+**Bindings / domain structure:**
+
+```css
+* { box-sizing: border-box; }
+main { max-width: 60rem; margin-inline: auto; }
+```
+
+**Control / procedure or composition:**
+
+```css
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+```
+
+**Collections / domain data:**
+
+```css
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+```
+
 ## 1. Cascade and selectors
 
 **Unit ID:** `css-m01` · **Before this unit:** preparation bridge only
@@ -80,19 +105,19 @@ Implement the stated behavior from a blank file in CSS. Use the language constru
 
 ### 3. Specificity and source order — debug-and-explain
 
-Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color of a matching paragraph. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color of a matching paragraph. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "fixed-height-clipping",
-  "mutation": "Give a text card height:20px and overflow:hidden.",
-  "witness": "Render the card with a 200-character label at 320px width.",
-  "expected": "All text remains available without clipping.",
-  "mutant_result": "Text is clipped.",
+  "kind": "source-order",
+  "mutation": "Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity.",
+  "witness": "Compute the color of a matching paragraph.",
+  "expected": "The later rule wins: red.",
+  "mutant_result": "Claiming blue ignores source order.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -109,7 +134,7 @@ Track regression exercise: Give a text card height:20px and overflow:hidden. Wit
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width. Answer criterion: Correct: All text remains available without clipping. Mutant: Text is clipped.
+- **diagnose:** Seed this fault: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Explain what the witness demonstrates: Compute the color of a matching paragraph. Answer criterion: Correct: The later rule wins: red. Mutant: Claiming blue ignores source order.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -288,19 +313,19 @@ Implement the stated behavior from a blank file in CSS. Use the language constru
 
 ### 3. Media queries and reflow — debug-and-explain
 
-Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Use three fixed300px columns at a320px viewport. Witness: Render the three-card directory at320px. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Use three fixed300px columns at a320px viewport. Witness: Render the three-card directory at320px. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "fixed-height-clipping",
-  "mutation": "Give a text card height:20px and overflow:hidden.",
-  "witness": "Render the card with a 200-character label at 320px width.",
-  "expected": "All text remains available without clipping.",
-  "mutant_result": "Text is clipped.",
+  "kind": "fixed-grid",
+  "mutation": "Use three fixed300px columns at a320px viewport.",
+  "witness": "Render the three-card directory at320px.",
+  "expected": "Cards fit without page overflow.",
+  "mutant_result": "The fixed columns overflow the page.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -317,7 +342,7 @@ Track regression exercise: Give a text card height:20px and overflow:hidden. Wit
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width. Answer criterion: Correct: All text remains available without clipping. Mutant: Text is clipped.
+- **diagnose:** Seed this fault: Use three fixed300px columns at a320px viewport. Explain what the witness demonstrates: Render the three-card directory at320px. Answer criterion: Correct: Cards fit without page overflow. Mutant: The fixed columns overflow the page.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 

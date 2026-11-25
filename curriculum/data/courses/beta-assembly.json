@@ -114,7 +114,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair tracing arithmetic in Assembly (MIT Beta / UASM) using a distinct practice task.",
-          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Store the desired arithmetic result in Beta R31. Witness: Read R31 after adding2 and3 into it. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -122,13 +122,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Store the desired arithmetic result in Beta R31. Witness: Read R31 after adding2 and3 into it. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "beta-assembly-m01-l03-case-01",
-                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
-                "expected": "Three word-aligned loads produce sum 12.",
-                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "scenario": "Read R31 after adding2 and3 into it.",
+                "expected": "R31 still reads0; put the wanted5 in a writable result register.",
+                "mutant_result": "Expecting5 from R31 mistakes the zero register for storage.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -136,11 +136,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "word-stride",
-            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
-            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
-            "expected": "Three word-aligned loads produce sum 12.",
-            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "kind": "zero-register",
+            "mutation": "Store the desired arithmetic result in Beta R31.",
+            "witness": "Read R31 after adding2 and3 into it.",
+            "expected": "R31 still reads0; put the wanted5 in a writable result register.",
+            "mutant_result": "Expecting5 from R31 mistakes the zero register for storage.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -170,8 +170,8 @@
         {
           "id": "beta-assembly-m01-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
-          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "question": "Seed this fault: Store the desired arithmetic result in Beta R31. Explain what the witness demonstrates: Read R31 after adding2 and3 into it.",
+          "answer": "Correct: R31 still reads0; put the wanted5 in a writable result register. Mutant: Expecting5 from R31 mistakes the zero register for storage.",
           "points": 20
         },
         {
@@ -334,7 +334,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair loop termination in Assembly (MIT Beta / UASM) using a distinct practice task.",
-          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Execute one extra loop body after summing1 through4. Witness: Trace the first counter value after the intended fourth term. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -342,13 +342,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Execute one extra loop body after summing1 through4. Witness: Trace the first counter value after the intended fourth term. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "beta-assembly-m02-l03-case-01",
-                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
-                "expected": "Three word-aligned loads produce sum 12.",
-                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "scenario": "Trace the first counter value after the intended fourth term.",
+                "expected": "The loop terminates with sum10.",
+                "mutant_result": "The extra term5 makes sum15.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -356,11 +356,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "word-stride",
-            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
-            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
-            "expected": "Three word-aligned loads produce sum 12.",
-            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "kind": "loop-boundary",
+            "mutation": "Execute one extra loop body after summing1 through4.",
+            "witness": "Trace the first counter value after the intended fourth term.",
+            "expected": "The loop terminates with sum10.",
+            "mutant_result": "The extra term5 makes sum15.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -390,8 +390,8 @@
         {
           "id": "beta-assembly-m02-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
-          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "question": "Seed this fault: Execute one extra loop body after summing1 through4. Explain what the witness demonstrates: Trace the first counter value after the intended fourth term.",
+          "answer": "Correct: The loop terminates with sum10. Mutant: The extra term5 makes sum15.",
           "points": 20
         },
         {
@@ -2204,5 +2204,24 @@
         30
       ]
     }
-  ]
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "CMOVE(2,R1)\nCMOVE(3,R2)\nADD(R1,R2,R3)"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": "loop: ADD(R3,R1,R3)\nSUBC(R1,1,R1)\nBNE(R1,loop,R31)"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "LD(R1,0,R2)\nADDC(R1,4,R1)"
+      }
+    ],
+    "explanation": "Educational Beta/UASM only. R31 reads as zero. Addresses count bytes; 32-bit word strides are4 bytes. Declare initial state and a stopping condition.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  }
 }

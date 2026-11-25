@@ -1,6 +1,6 @@
 # Project fixtures and assessment contracts
 
-These are **original exercise data**, not copied MIT/freeCodeCamp assignments. The guide uses manual expected-result checks. No executable grader, hidden test bank or reference implementation is included.
+These are **original exercise data**, not copied MIT/freeCodeCamp assignments. These original milestone contracts remain manual until a specific invocation adapter is authored. The separate [interactive task bank](<data/interactive-tasks.json>) has executable JSON contracts and independent reference oracles. Do not reinterpret prose as an exact output or silently change an original print-oriented project into a function task.
 
 ## Common first four programming milestones
 

@@ -28,7 +28,7 @@ class TaskOracleTests(unittest.TestCase):
     def test_task_plan_has_explicit_execution_contract(self):
         plan = task_plan("receipt", "python")
         self.assertEqual(plan["runner_contract"]["protocol"], "json_function_v1")
-        self.assertEqual(len(plan["automated_cases"]),4)
+        self.assertEqual(len(plan["automated_cases"]),8)
 
     def test_unseen_fare_boundaries(self):
         for age in range(121):

@@ -104,7 +104,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair filtering and explicit ordering in SQL using a distinct practice task.",
-          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Replace minutes>=20 with minutes>20 in a report requiring at least20. Witness: Query rows with minutes20 and30. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -112,13 +112,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Replace minutes>=20 with minutes>20 in a report requiring at least20. Witness: Query rows with minutes20 and30. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "sql-m01-l03-case-01",
-                "scenario": "Query a table containing exactly one row with a NULL value.",
-                "expected": "The missing-value row is selected.",
-                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "scenario": "Query rows with minutes20 and30.",
+                "expected": "Both rows are selected.",
+                "mutant_result": "The20-minute row is omitted.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -126,11 +126,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "null-equality",
-            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-            "witness": "Query a table containing exactly one row with a NULL value.",
-            "expected": "The missing-value row is selected.",
-            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "kind": "filter-boundary",
+            "mutation": "Replace minutes>=20 with minutes>20 in a report requiring at least20.",
+            "witness": "Query rows with minutes20 and30.",
+            "expected": "Both rows are selected.",
+            "mutant_result": "The20-minute row is omitted.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -160,8 +160,8 @@
         {
           "id": "sql-m01-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
-          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "question": "Seed this fault: Replace minutes>=20 with minutes>20 in a report requiring at least20. Explain what the witness demonstrates: Query rows with minutes20 and30.",
+          "answer": "Correct: Both rows are selected. Mutant: The20-minute row is omitted.",
           "points": 20
         },
         {
@@ -320,7 +320,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair null and duplicate handling in SQL using a distinct practice task.",
-          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Use COUNT(minutes) as row_count instead of COUNT(*). Witness: Group rows [30,NULL] for sql. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -328,13 +328,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Use COUNT(minutes) as row_count instead of COUNT(*). Witness: Group rows [30,NULL] for sql. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "sql-m02-l03-case-01",
-                "scenario": "Query a table containing exactly one row with a NULL value.",
-                "expected": "The missing-value row is selected.",
-                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "scenario": "Group rows [30,NULL] for sql.",
+                "expected": "row_count is2; known-value count is1.",
+                "mutant_result": "Reported row_count is1.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -342,11 +342,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "null-equality",
-            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-            "witness": "Query a table containing exactly one row with a NULL value.",
-            "expected": "The missing-value row is selected.",
-            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "kind": "null-count",
+            "mutation": "Use COUNT(minutes) as row_count instead of COUNT(*).",
+            "witness": "Group rows [30,NULL] for sql.",
+            "expected": "row_count is2; known-value count is1.",
+            "mutant_result": "Reported row_count is1.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -376,8 +376,8 @@
         {
           "id": "sql-m02-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
-          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "question": "Seed this fault: Use COUNT(minutes) as row_count instead of COUNT(*). Explain what the witness demonstrates: Group rows [30,NULL] for sql.",
+          "answer": "Correct: row_count is2; known-value count is1. Mutant: Reported row_count is1.",
           "points": 20
         },
         {
@@ -536,7 +536,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair subqueries and ctes in SQL using a distinct practice task.",
-          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Replace LEFT JOIN with INNER JOIN in the all-learners report. Witness: Seed Ada with sessions and Bo with none. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -544,13 +544,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Replace LEFT JOIN with INNER JOIN in the all-learners report. Witness: Seed Ada with sessions and Bo with none. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "sql-m03-l03-case-01",
-                "scenario": "Query a table containing exactly one row with a NULL value.",
-                "expected": "The missing-value row is selected.",
-                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "scenario": "Seed Ada with sessions and Bo with none.",
+                "expected": "Ada and Bo both appear; Bo has total0.",
+                "mutant_result": "Bo disappears.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -558,11 +558,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "null-equality",
-            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-            "witness": "Query a table containing exactly one row with a NULL value.",
-            "expected": "The missing-value row is selected.",
-            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "kind": "inner-join",
+            "mutation": "Replace LEFT JOIN with INNER JOIN in the all-learners report.",
+            "witness": "Seed Ada with sessions and Bo with none.",
+            "expected": "Ada and Bo both appear; Bo has total0.",
+            "mutant_result": "Bo disappears.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -592,8 +592,8 @@
         {
           "id": "sql-m03-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
-          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "question": "Seed this fault: Replace LEFT JOIN with INNER JOIN in the all-learners report. Explain what the witness demonstrates: Seed Ada with sessions and Bo with none.",
+          "answer": "Correct: Ada and Bo both appear; Bo has total0. Mutant: Bo disappears.",
           "points": 20
         },
         {
@@ -2244,5 +2244,24 @@
         30
       ]
     }
-  ]
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "SELECT id, minutes FROM sessions WHERE minutes >= 20 ORDER BY id;"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": "SELECT topic, COUNT(*) AS n FROM sessions GROUP BY topic;"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "SELECT id FROM sessions WHERE minutes IS NULL;"
+      }
+    ],
+    "explanation": "These fragments target the declared PostgreSQL schema. NULL requires IS NULL; rows have no guaranteed order without ORDER BY; joins can multiply rows.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  }
 }

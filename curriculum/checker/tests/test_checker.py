@@ -29,6 +29,22 @@ class CheckerTests(unittest.TestCase):
         self.assertFalse(matches(1.0, 1.0001))
         self.assertTrue(matches(1.0, 1.0001, absolute_tolerance=0.001))
 
+    def test_enormous_integer_does_not_crash_tolerance_comparison(self):
+        self.assertFalse(matches(1.0,10**400,absolute_tolerance=0.000001))
+
+    def test_lone_surrogate_is_unavailable(self):
+        self.assertEqual(check_source("python",chr(0xD800)).status,Status.UNAVAILABLE)
+
+    def test_parser_resource_failure_is_unavailable(self):
+        with patch("builtins.compile",side_effect=MemoryError):
+            self.assertEqual(check_source("python","x=1").status,Status.UNAVAILABLE)
+
+    def test_language_mismatch_cannot_reach_ai(self):
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"javascript"},"automated_cases":[],"manual_cases":[]}
+        result=evaluate_submission("python","x=1",plan)
+        self.assertEqual(result.syntax.status,Status.UNAVAILABLE)
+        self.assertFalse(result.handoff.may_review_with_ai)
+
     def test_project_plan_keeps_prose_cases_manual(self):
         plan = project_plan("python", "python-m01")
         self.assertTrue(plan["automated_cases"])
@@ -38,7 +54,7 @@ class CheckerTests(unittest.TestCase):
     def test_ai_handoff_is_blocked_when_runner_is_unavailable(self):
         plan = {
             "runner_contract": {"protocol": "test"},
-            "automated_cases": [{"id": "case-1", "expected": 2, "comparator": {"kind": "json_exact"}}],
+            "automated_cases": [{"id": "case-1", "input":None, "expected": 2, "comparator": {"kind": "json_exact"}}],
             "manual_cases": [],
         }
         result = evaluate_submission("python", "result = 2", plan)
@@ -53,7 +69,7 @@ class CheckerTests(unittest.TestCase):
 
         plan = {
             "runner_contract": {"protocol": "test"},
-            "automated_cases": [{"id": "case-1", "expected": 2, "comparator": {"kind": "json_exact"}}],
+            "automated_cases": [{"id": "case-1", "input":None, "expected": 2, "comparator": {"kind": "json_exact"}}],
             "manual_cases": [],
         }
         result = evaluate_submission("python", "result = 3", plan, CompletedSandbox())

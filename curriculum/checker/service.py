@@ -19,10 +19,31 @@ class CheckerServer(ThreadingHTTPServer):
     def __init__(self, address, token):
         self.token = token
         self.capacity = threading.BoundedSemaphore(2)
+        self.http_slots = threading.BoundedSemaphore(8)
         super().__init__(address, CheckerHandler)
+
+    def process_request(self, request, client_address):
+        if not self.http_slots.acquire(blocking=False):
+            self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request,client_address)
+        except BaseException:
+            self.http_slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request,client_address)
+        finally:
+            self.http_slots.release()
 
 
 class CheckerHandler(BaseHTTPRequestHandler):
+    def setup(self):
+        self.request.settimeout(5)
+        super().setup()
+
     def log_message(self, *_):
         pass  # Never log learner source, credentials, or request bodies.
 
@@ -61,6 +82,7 @@ class CheckerHandler(BaseHTTPRequestHandler):
             body = json.loads(self.rfile.read(length))
             if not isinstance(body, dict) or any(not isinstance(body.get(key), str) for key in ("task_id", "language", "source")):
                 raise ValueError("task_id, language, and source must be strings")
+            body["source"].encode("utf-8")
             if body["language"] not in ("python", "javascript"):
                 self.respond(422, {"error": "unsupported_execution_language", "status": "unavailable"})
                 return

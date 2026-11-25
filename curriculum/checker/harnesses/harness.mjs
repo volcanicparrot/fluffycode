@@ -7,7 +7,7 @@ try {
   const input = JSON.parse(fs.readFileSync('/work/input.json', 'utf8'));
   const value = await submission.solve(input);
   if (value === undefined) throw new TypeError('solve(input) returned undefined; return the required JSON value.');
-  write(JSON.stringify({kind: 'result', value}));
+  write(JSON.stringify({kind: 'result', value, input_after: input}));
 } catch (error) {
   write(JSON.stringify({kind: 'student_error', message: `${error.name}: ${error.message}`}));
 }

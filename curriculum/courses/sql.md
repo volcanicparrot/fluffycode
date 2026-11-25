@@ -28,6 +28,30 @@ SELECT 750 * 3 AS total_cents;
 
 Predict the result before running. For arithmetic examples the computed numeric value is **2250**; whitespace/presentation may differ by runtime. Change the quantity to 0 and then 4; explain the new result. HTML/CSS examples are inspected in the browser rather than treated as numeric programs.
 
+## Syntax reference
+
+These fragments target the declared PostgreSQL schema. NULL requires IS NULL; rows have no guaranteed order without ORDER BY; joins can multiply rows.
+
+These fragments need the language context stated above; they are a reference across milestones, not all prerequisites for the first lesson. Reconstruct each relevant construct from memory during its unit.
+
+**Bindings / domain structure:**
+
+```sql
+SELECT id, minutes FROM sessions WHERE minutes >= 20 ORDER BY id;
+```
+
+**Control / procedure or composition:**
+
+```sql
+SELECT topic, COUNT(*) AS n FROM sessions GROUP BY topic;
+```
+
+**Collections / domain data:**
+
+```sql
+SELECT id FROM sessions WHERE minutes IS NULL;
+```
+
 ## 1. Relations and selections
 
 **Unit ID:** `sql-m01` · **Before this unit:** preparation bridge only
@@ -73,19 +97,19 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 
 ### 3. Filtering and explicit ordering — debug-and-explain
 
-Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Replace minutes>=20 with minutes>20 in a report requiring at least20. Witness: Query rows with minutes20 and30. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Replace minutes>=20 with minutes>20 in a report requiring at least20. Witness: Query rows with minutes20 and30. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "null-equality",
-  "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-  "witness": "Query a table containing exactly one row with a NULL value.",
-  "expected": "The missing-value row is selected.",
-  "mutant_result": "No row is selected because NULL comparison is unknown.",
+  "kind": "filter-boundary",
+  "mutation": "Replace minutes>=20 with minutes>20 in a report requiring at least20.",
+  "witness": "Query rows with minutes20 and30.",
+  "expected": "Both rows are selected.",
+  "mutant_result": "The20-minute row is omitted.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -102,7 +126,7 @@ Track regression exercise: Replace IS NULL with = NULL in a missing-value query.
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value. Answer criterion: Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.
+- **diagnose:** Seed this fault: Replace minutes>=20 with minutes>20 in a report requiring at least20. Explain what the witness demonstrates: Query rows with minutes20 and30. Answer criterion: Correct: Both rows are selected. Mutant: The20-minute row is omitted.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -177,19 +201,19 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 
 ### 3. NULL and duplicate handling — debug-and-explain
 
-Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Use COUNT(minutes) as row_count instead of COUNT(*). Witness: Group rows [30,NULL] for sql. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Use COUNT(minutes) as row_count instead of COUNT(*). Witness: Group rows [30,NULL] for sql. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "null-equality",
-  "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-  "witness": "Query a table containing exactly one row with a NULL value.",
-  "expected": "The missing-value row is selected.",
-  "mutant_result": "No row is selected because NULL comparison is unknown.",
+  "kind": "null-count",
+  "mutation": "Use COUNT(minutes) as row_count instead of COUNT(*).",
+  "witness": "Group rows [30,NULL] for sql.",
+  "expected": "row_count is2; known-value count is1.",
+  "mutant_result": "Reported row_count is1.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -206,7 +230,7 @@ Track regression exercise: Replace IS NULL with = NULL in a missing-value query.
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value. Answer criterion: Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.
+- **diagnose:** Seed this fault: Use COUNT(minutes) as row_count instead of COUNT(*). Explain what the witness demonstrates: Group rows [30,NULL] for sql. Answer criterion: Correct: row_count is2; known-value count is1. Mutant: Reported row_count is1.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -281,19 +305,19 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 
 ### 3. Subqueries and CTEs — debug-and-explain
 
-Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Replace LEFT JOIN with INNER JOIN in the all-learners report. Witness: Seed Ada with sessions and Bo with none. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Replace LEFT JOIN with INNER JOIN in the all-learners report. Witness: Seed Ada with sessions and Bo with none. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "null-equality",
-  "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-  "witness": "Query a table containing exactly one row with a NULL value.",
-  "expected": "The missing-value row is selected.",
-  "mutant_result": "No row is selected because NULL comparison is unknown.",
+  "kind": "inner-join",
+  "mutation": "Replace LEFT JOIN with INNER JOIN in the all-learners report.",
+  "witness": "Seed Ada with sessions and Bo with none.",
+  "expected": "Ada and Bo both appear; Bo has total0.",
+  "mutant_result": "Bo disappears.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -310,7 +334,7 @@ Track regression exercise: Replace IS NULL with = NULL in a missing-value query.
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value. Answer criterion: Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.
+- **diagnose:** Seed this fault: Replace LEFT JOIN with INNER JOIN in the all-learners report. Explain what the witness demonstrates: Seed Ada with sessions and Bo with none. Answer criterion: Correct: Ada and Bo both appear; Bo has total0. Mutant: Bo disappears.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 

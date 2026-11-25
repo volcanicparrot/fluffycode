@@ -125,7 +125,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair semantic main content in HTML using a distinct practice task.",
-          "instruction": "Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Remove the lang attribute from html. Witness: Inspect the root of the study page. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -133,13 +133,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Remove the lang attribute from html. Witness: Inspect the root of the study page. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "html-m01-l03-case-01",
-                "scenario": "Activate the label for the email input.",
-                "expected": "The email input receives focus.",
-                "mutant_result": "No associated input receives focus.",
+                "scenario": "Inspect the root of the study page.",
+                "expected": "html declares lang=en.",
+                "mutant_result": "The document language is unspecified.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -147,11 +147,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "label-reference",
-            "mutation": "Change a label's for attribute to an ID that does not exist.",
-            "witness": "Activate the label for the email input.",
-            "expected": "The email input receives focus.",
-            "mutant_result": "No associated input receives focus.",
+            "kind": "document-language",
+            "mutation": "Remove the lang attribute from html.",
+            "witness": "Inspect the root of the study page.",
+            "expected": "html declares lang=en.",
+            "mutant_result": "The document language is unspecified.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -181,8 +181,8 @@
         {
           "id": "html-m01-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input.",
-          "answer": "Correct: The email input receives focus. Mutant: No associated input receives focus.",
+          "question": "Seed this fault: Remove the lang attribute from html. Explain what the witness demonstrates: Inspect the root of the study page.",
+          "answer": "Correct: html declares lang=en. Mutant: The document language is unspecified.",
           "points": 20
         },
         {
@@ -349,7 +349,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair relative paths in HTML using a distinct practice task.",
-          "instruction": "Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Change one local link destination to missing.html. Witness: Follow that resource link. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -357,13 +357,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Change one local link destination to missing.html. Witness: Follow that resource link. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "html-m02-l03-case-01",
-                "scenario": "Activate the label for the email input.",
-                "expected": "The email input receives focus.",
-                "mutant_result": "No associated input receives focus.",
+                "scenario": "Follow that resource link.",
+                "expected": "The expected local resource opens.",
+                "mutant_result": "The local destination does not exist.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -371,11 +371,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "label-reference",
-            "mutation": "Change a label's for attribute to an ID that does not exist.",
-            "witness": "Activate the label for the email input.",
-            "expected": "The email input receives focus.",
-            "mutant_result": "No associated input receives focus.",
+            "kind": "relative-link",
+            "mutation": "Change one local link destination to missing.html.",
+            "witness": "Follow that resource link.",
+            "expected": "The expected local resource opens.",
+            "mutant_result": "The local destination does not exist.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -405,8 +405,8 @@
         {
           "id": "html-m02-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input.",
-          "answer": "Correct: The email input receives focus. Mutant: No associated input receives focus.",
+          "question": "Seed this fault: Change one local link destination to missing.html. Explain what the witness demonstrates: Follow that resource link.",
+          "answer": "Correct: The expected local resource opens. Mutant: The local destination does not exist.",
           "points": 20
         },
         {
@@ -572,7 +572,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair tables with captions and headers in HTML using a distinct practice task.",
-          "instruction": "Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Replace the minutes column th with td. Witness: Inspect the study-report header row. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -580,13 +580,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Replace the minutes column th with td. Witness: Inspect the study-report header row. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "html-m03-l03-case-01",
-                "scenario": "Activate the label for the email input.",
-                "expected": "The email input receives focus.",
-                "mutant_result": "No associated input receives focus.",
+                "scenario": "Inspect the study-report header row.",
+                "expected": "Every data column has its associated header.",
+                "mutant_result": "The minutes column has no semantic header.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -594,11 +594,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "label-reference",
-            "mutation": "Change a label's for attribute to an ID that does not exist.",
-            "witness": "Activate the label for the email input.",
-            "expected": "The email input receives focus.",
-            "mutant_result": "No associated input receives focus.",
+            "kind": "table-headers",
+            "mutation": "Replace the minutes column th with td.",
+            "witness": "Inspect the study-report header row.",
+            "expected": "Every data column has its associated header.",
+            "mutant_result": "The minutes column has no semantic header.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -628,8 +628,8 @@
         {
           "id": "html-m03-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input.",
-          "answer": "Correct: The email input receives focus. Mutant: No associated input receives focus.",
+          "question": "Seed this fault: Replace the minutes column th with td. Explain what the witness demonstrates: Inspect the study-report header row.",
+          "answer": "Correct: Every data column has its associated header. Mutant: The minutes column has no semantic header.",
           "points": 20
         },
         {
@@ -2249,5 +2249,24 @@
         30
       ]
     }
-  ]
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "<!doctype html>\n<html lang=\"en\"><head><title>Study</title></head><body><main><h1>Study</h1></main></body></html>"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": "<label for=\"email\">Email</label>\n<input id=\"email\" type=\"email\" required>"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "<ul><li><a href=\"notes.html\">Study notes</a></li></ul>"
+      }
+    ],
+    "explanation": "HTML conveys document meaning; labels refer to element IDs. Void elements such as input have no closing tag; do not invent procedural HTML syntax.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  }
 }

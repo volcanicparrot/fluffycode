@@ -4,13 +4,13 @@
 
 A learner chooses **a programming language**, like choosing a language in Duolingo. They are not forced into a web-development or automation career track. Each choice has its own ordered course, projects, progress, assessment and capstone. Switching languages preserves progress in the original course; completing Python does not automatically complete Java.
 
-This pack is learning material and content structure, **not an app implementation**. No video lessons, transcripts, audio lessons, paid courses or scraped copies of external books are bundled.
+This pack includes learning material, content structure and local checking infrastructure. It does not include the learner application interface. No video lessons, transcripts, audio lessons, paid courses or scraped copies of external books are bundled.
 
 ## What “full course” means here
 
 A finite foundations-to-capstone course: environment literacy; language fundamentals; decisions and repetition; decomposition and collections; language-specific abstractions; I/O or domain boundaries; testing and debugging; an independent final project. It does not mean exhaustive coverage of every language feature, framework, career specialty or university degree.
 
-Written source readings provide the extended explanations and examples. Original lesson briefs specify what to learn, retrieve from memory and implement. Original projects and acceptance cases turn those readings into a course rather than an unordered link list. These are organized syllabi and activity specifications with linked readings. Where provider foundations are sparse, an original eight-chapter written companion can supply the explanations/examples; provider evidence is still labeled supplemental. Executable graders, starter repositories and reference solutions are **not yet implemented or runtime-verified**. Original chapter presence, hashes and remaining foundation gaps are visible separately from source depth.
+Written source readings provide the extended explanations and examples. Original lesson briefs specify what to learn, retrieve from memory and implement. Original projects and acceptance cases turn those readings into a course rather than an unordered link list. These are organized syllabi and activity specifications with linked readings. Where provider foundations are sparse, an original eight-chapter written companion can supply the explanations/examples; provider evidence is still labeled supplemental. The checker core, Python/JavaScript Docker provider, local API and a twelve-task executable bank are implemented. The other runtime providers, original project invocation adapters and complete starter repositories remain incomplete; read [checker coverage](<checker/ARCHITECTURE.md>). Original chapter presence, hashes and remaining foundation gaps are visible separately from source depth.
 
 ## Language eligibility and catalog honesty
 
@@ -73,4 +73,8 @@ Complete every required milestone project, pass final review, finish the capston
 
 ## Publication boundary
 
-Content may be browsed as a local guide now. Before an app release: complete editorial review, validate current toolchains, implement and adversarially test graders, test accessibility, review external links and settle redistribution/licensing permissions. No learner code has been executed by this material-pack validation.
+Content may be browsed as a local guide now. Before an app release: complete editorial review, validate current toolchains, implement and adversarially test graders, test accessibility, review external links and settle redistribution/licensing permissions. Material-pack validation does not execute learner code. Separate checker tests execute only repository-authored fixtures in isolated containers.
+
+## Evidence before completion
+
+Use the [competency gate](<CORE-COMPETENCIES.md>) alongside milestone rules. Require predictions, a detected/repaired seeded fault and an unseen capstone change. Deterministic failures or unavailable checks block AI review; an AI opinion cannot override a required check. Extra portfolio projects are optional transfer work, adapted to the language category.

@@ -2,6 +2,12 @@
 
 A **language-selection course catalog**, not a compulsory career track and not an app. The learner chooses a language, works through an ordered sequence and builds a project at every milestone.
 
+## Interactive assessment infrastructure
+
+The repository now includes a [deterministic checker](<checker/README.md>), [local API contract](<checker/ARCHITECTURE.md>), and [twelve reusable executable mini-project designs](<data/interactive-tasks.json>). Python and JavaScript have Docker execution adapters. Other course runtimes and the original print/file/UI project invocation adapters remain explicit integration work; their presence in the catalog is not a runnable badge.
+
+The updated courses have distinct syntax/design prediction, implementation, and seeded debugging activities, a competency map, 24 language-neutral reasoning predictions for programming/shell tracks, and three additional portfolio projects adapted to the language category. These are course assignments of reusable designs, not hundreds of independently invented problem domains. Read [completion competencies](<CORE-COMPETENCIES.md>) and [language expansion recommendations](<LANGUAGE-EXPANSION.md>).
+
 ## Start here
 
 - [Choose a language](<LANGUAGE-CATALOG.md>) — course choices and visible source-depth/readiness labels.
@@ -32,8 +38,8 @@ This is the **organized material/authoring pack**, not a claim that every course
 - **23 choices have substantive written anchors.** Some MIT anchors are scientific course sections, old toolchains or notebook-based material; they still require lesson-level review and modern extensions.
 - **8 choices have supplemental-only provider sources:** Kotlin, Dart, Haskell, Scala, Rust, Ruby, Erlang and Elixir. Each now has an original eight-chapter written companion with explanations, examples, exercises, expected cases and debugging. These **64 original chapters** fill the foundation gaps without upgrading or reattributing the providers' narrower source coverage.
 - This is **not an exhaustive inventory of every language ever published by freeCodeCamp/MIT**. Discovery used official direct pages, publication/tag indexes and source indexes; search and some article requests were unavailable. Lua, Perl, OCaml and x86 assembly remain unverified candidates, not falsely advertised complete courses.
-- Toolchain snippets, upstream downloads/notebooks, starter repositories, solutions and executable graders have **not** been runtime-validated. The current checks validate content structure and consistency only.
-- All mastery checks are manual specifications. XP/streaks/read clicks alone do not complete a milestone; automatic tracking belongs to the future app.
+- Toolchain snippets, upstream downloads/notebooks, upstream starter repositories and learner-language toolchains have **not all** been runtime-validated. Checker evidence is recorded separately; do not infer full-catalog runtime support. The content validator checks structure and consistency; checker regression tests separately exercise deterministic feedback and the supported runtimes.
+- Original milestone projects still need their specific invocation adapters; the new executable task bank has deterministic checks, with explanation/design reviewed after those pass. XP/streaks/read clicks alone do not complete a milestone; automatic tracking belongs to the future app.
 
 ## Using the material now
 
@@ -60,4 +66,4 @@ The builder regenerates its own course guides and data from the original specifi
 
 ## Before the app
 
-Extend discovery if literal all-language historical coverage is required; review actual source bodies and current runtime compatibility; settle reuse rights; implement starters/solutions/graders; test their behavior; then design the selection/progress UI. Foundation explanation routes for every currently supported choice are organized, but this is not a claim of a tested deployed learning app.
+Extend discovery if literal all-language historical coverage is required; review actual source bodies and current runtime compatibility; settle reuse rights; complete the remaining project/runtime adapters; test their behavior; then design the selection/progress UI. Foundation explanation routes for every currently supported choice are organized, but this is not a claim of a tested deployed learning app.

@@ -16,11 +16,12 @@ def matches(expected: Any, actual: Any, *, absolute_tolerance: float | None = No
         return False
     if isinstance(expected, (int, float)) and not isinstance(expected, bool):
         if absolute_tolerance is not None:
-            return (
-                isfinite(float(expected))
-                and isfinite(float(actual))
-                and abs(float(expected) - float(actual)) <= absolute_tolerance
-            )
+            try:
+                expected_number, actual_number = float(expected), float(actual)
+                return (isfinite(expected_number) and isfinite(actual_number)
+                        and abs(expected_number - actual_number) <= absolute_tolerance)
+            except (OverflowError, ValueError):
+                return False
         return expected == actual
     if isinstance(expected, dict):
         return expected.keys() == actual.keys() and all(

@@ -7,6 +7,7 @@ from enrich_content import enrich, ORIGINAL_FOUNDATIONS
 from portfolio_specs import build_portfolio_projects
 from interactive_specs import refine_course
 from assessment_specs import build_task_bank, TASKS
+from syntax_specs import syntax_reference
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -299,6 +300,9 @@ def render_course(c, byid):
         lines += ['## Original written foundations\n',f"Read the [complete original {c['title']} foundations](<../{foundation['path']}>). It supplies eight chapters of explanations, examples, exercises and debugging guidance. Its authorship is separate from the supplemental provider source; it has not been compiler/runtime-verified.\n"]
     if c.get('first_example'):
         lines.extend(['## Original first example\n',f"```{c['code_fence']}\n{c['first_example']}\n```\n",'Predict the result before running. For arithmetic examples the computed numeric value is **2250**; whitespace/presentation may differ by runtime. Change the quantity to 0 and then 4; explain the new result. HTML/CSS examples are inspected in the browser rather than treated as numeric programs.\n'])
+    lines += ['## Syntax reference\n',c['syntax_reference']['explanation']+'\n','These fragments need the language context stated above; they are a reference across milestones, not all prerequisites for the first lesson. Reconstruct each relevant construct from memory during its unit.\n']
+    for construct in c['syntax_reference']['constructs']:
+        lines += [f"**{construct['title']}:**\n",f"```{c['code_fence']}\n{construct['code']}\n```\n"]
     for u in c['milestones']:
         lines += [f"## {u['order']}. {u['title']}\n",f"**Unit ID:** `{u['id']}` · **Before this unit:** {', '.join(u['prerequisite_milestone_ids']) or 'preparation bridge only'}\n",u['teaching_note']+'\n',f"**Reading coverage:** {u['source_mapping_status']}. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.\n"]
         if u.get('original_reading'):
@@ -380,6 +384,7 @@ def main():
                 d['q']='Why record units, shapes, tolerances and the input fixture alongside a numerical result?'; d['answer']='They make the computation interpretable and reproducible; a plausible number without those assumptions cannot be independently checked.'
             course['milestones'].append(build_unit(lid,name,n,d,note,sids if n in (5,6,7) else [],'original extension / capstone; consult linked source only where it actually covers the topic'))
         course=refine_course(enrich(course,byid))
+        course['syntax_reference'] = syntax_reference(lid)
         for unit in course['milestones']:
             unit['interactive_exercise_ids'] = [task['id'] for task in TASKS if task['milestone'] == unit['order']] if kind in ('programming','shell') else []
         save(ROOT/'data'/'courses'/f'{lid}.json',course)

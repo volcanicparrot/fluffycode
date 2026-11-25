@@ -34,6 +34,32 @@ Choose this language independently. Work in milestone order. Complete three dist
 
 Predict the result before running. For arithmetic examples the computed numeric value is **2250**; whitespace/presentation may differ by runtime. Change the quantity to 0 and then 4; explain the new result. HTML/CSS examples are inspected in the browser rather than treated as numeric programs.
 
+## Syntax reference
+
+HTML conveys document meaning; labels refer to element IDs. Void elements such as input have no closing tag; do not invent procedural HTML syntax.
+
+These fragments need the language context stated above; they are a reference across milestones, not all prerequisites for the first lesson. Reconstruct each relevant construct from memory during its unit.
+
+**Bindings / domain structure:**
+
+```html
+<!doctype html>
+<html lang="en"><head><title>Study</title></head><body><main><h1>Study</h1></main></body></html>
+```
+
+**Control / procedure or composition:**
+
+```html
+<label for="email">Email</label>
+<input id="email" type="email" required>
+```
+
+**Collections / domain data:**
+
+```html
+<ul><li><a href="notes.html">Study notes</a></li></ul>
+```
+
 ## 1. Document structure
 
 **Unit ID:** `html-m01` · **Before this unit:** preparation bridge only
@@ -81,19 +107,19 @@ Implement the stated behavior from a blank file in HTML. Use the language constr
 
 ### 3. Semantic main content — debug-and-explain
 
-Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Remove the lang attribute from html. Witness: Inspect the root of the study page. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Remove the lang attribute from html. Witness: Inspect the root of the study page. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "label-reference",
-  "mutation": "Change a label's for attribute to an ID that does not exist.",
-  "witness": "Activate the label for the email input.",
-  "expected": "The email input receives focus.",
-  "mutant_result": "No associated input receives focus.",
+  "kind": "document-language",
+  "mutation": "Remove the lang attribute from html.",
+  "witness": "Inspect the root of the study page.",
+  "expected": "html declares lang=en.",
+  "mutant_result": "The document language is unspecified.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -110,7 +136,7 @@ Track regression exercise: Change a label's for attribute to an ID that does not
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input. Answer criterion: Correct: The email input receives focus. Mutant: No associated input receives focus.
+- **diagnose:** Seed this fault: Remove the lang attribute from html. Explain what the witness demonstrates: Inspect the root of the study page. Answer criterion: Correct: html declares lang=en. Mutant: The document language is unspecified.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -185,19 +211,19 @@ Implement the stated behavior from a blank file in HTML. Use the language constr
 
 ### 3. Relative paths — debug-and-explain
 
-Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Change one local link destination to missing.html. Witness: Follow that resource link. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Change one local link destination to missing.html. Witness: Follow that resource link. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "label-reference",
-  "mutation": "Change a label's for attribute to an ID that does not exist.",
-  "witness": "Activate the label for the email input.",
-  "expected": "The email input receives focus.",
-  "mutant_result": "No associated input receives focus.",
+  "kind": "relative-link",
+  "mutation": "Change one local link destination to missing.html.",
+  "witness": "Follow that resource link.",
+  "expected": "The expected local resource opens.",
+  "mutant_result": "The local destination does not exist.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -214,7 +240,7 @@ Track regression exercise: Change a label's for attribute to an ID that does not
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input. Answer criterion: Correct: The email input receives focus. Mutant: No associated input receives focus.
+- **diagnose:** Seed this fault: Change one local link destination to missing.html. Explain what the witness demonstrates: Follow that resource link. Answer criterion: Correct: The expected local resource opens. Mutant: The local destination does not exist.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -289,19 +315,19 @@ Implement the stated behavior from a blank file in HTML. Use the language constr
 
 ### 3. Tables with captions and headers — debug-and-explain
 
-Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Replace the minutes column th with td. Witness: Inspect the study-report header row. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Replace the minutes column th with td. Witness: Inspect the study-report header row. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "label-reference",
-  "mutation": "Change a label's for attribute to an ID that does not exist.",
-  "witness": "Activate the label for the email input.",
-  "expected": "The email input receives focus.",
-  "mutant_result": "No associated input receives focus.",
+  "kind": "table-headers",
+  "mutation": "Replace the minutes column th with td.",
+  "witness": "Inspect the study-report header row.",
+  "expected": "Every data column has its associated header.",
+  "mutant_result": "The minutes column has no semantic header.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
@@ -318,7 +344,7 @@ Track regression exercise: Change a label's for attribute to an ID that does not
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input. Answer criterion: Correct: The email input receives focus. Mutant: No associated input receives focus.
+- **diagnose:** Seed this fault: Replace the minutes column th with td. Explain what the witness demonstrates: Inspect the study-report header row. Answer criterion: Correct: Every data column has its associated header. Mutant: The minutes column has no semantic header.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 

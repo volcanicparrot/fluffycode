@@ -122,7 +122,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair specificity and source order in CSS using a distinct practice task.",
-          "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color of a matching paragraph. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -130,13 +130,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color of a matching paragraph. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "css-m01-l03-case-01",
-                "scenario": "Render the card with a 200-character label at 320px width.",
-                "expected": "All text remains available without clipping.",
-                "mutant_result": "Text is clipped.",
+                "scenario": "Compute the color of a matching paragraph.",
+                "expected": "The later rule wins: red.",
+                "mutant_result": "Claiming blue ignores source order.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -144,11 +144,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "fixed-height-clipping",
-            "mutation": "Give a text card height:20px and overflow:hidden.",
-            "witness": "Render the card with a 200-character label at 320px width.",
-            "expected": "All text remains available without clipping.",
-            "mutant_result": "Text is clipped.",
+            "kind": "source-order",
+            "mutation": "Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity.",
+            "witness": "Compute the color of a matching paragraph.",
+            "expected": "The later rule wins: red.",
+            "mutant_result": "Claiming blue ignores source order.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -178,8 +178,8 @@
         {
           "id": "css-m01-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width.",
-          "answer": "Correct: All text remains available without clipping. Mutant: Text is clipped.",
+          "question": "Seed this fault: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Explain what the witness demonstrates: Compute the color of a matching paragraph.",
+          "answer": "Correct: The later rule wins: red. Mutant: Claiming blue ignores source order.",
           "points": 20
         },
         {
@@ -563,7 +563,7 @@
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
           "objective": "Diagnose and repair media queries and reflow in CSS using a distinct practice task.",
-          "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+          "instruction": "Track regression exercise: Use three fixed300px columns at a320px viewport. Witness: Render the three-card directory at320px. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
             "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
@@ -571,13 +571,13 @@
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Use three fixed300px columns at a320px viewport. Witness: Render the three-card directory at320px. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "css-m03-l03-case-01",
-                "scenario": "Render the card with a 200-character label at 320px width.",
-                "expected": "All text remains available without clipping.",
-                "mutant_result": "Text is clipped.",
+                "scenario": "Render the three-card directory at320px.",
+                "expected": "Cards fit without page overflow.",
+                "mutant_result": "The fixed columns overflow the page.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -585,11 +585,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "fixed-height-clipping",
-            "mutation": "Give a text card height:20px and overflow:hidden.",
-            "witness": "Render the card with a 200-character label at 320px width.",
-            "expected": "All text remains available without clipping.",
-            "mutant_result": "Text is clipped.",
+            "kind": "fixed-grid",
+            "mutation": "Use three fixed300px columns at a320px viewport.",
+            "witness": "Render the three-card directory at320px.",
+            "expected": "Cards fit without page overflow.",
+            "mutant_result": "The fixed columns overflow the page.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -619,8 +619,8 @@
         {
           "id": "css-m03-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width.",
-          "answer": "Correct: All text remains available without clipping. Mutant: Text is clipped.",
+          "question": "Seed this fault: Use three fixed300px columns at a320px viewport. Explain what the witness demonstrates: Render the three-card directory at320px.",
+          "answer": "Correct: Cards fit without page overflow. Mutant: The fixed columns overflow the page.",
           "points": 20
         },
         {
@@ -2235,5 +2235,24 @@
         30
       ]
     }
-  ]
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "* { box-sizing: border-box; }\nmain { max-width: 60rem; margin-inline: auto; }"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }"
+      }
+    ],
+    "explanation": "Selectors choose elements; declarations set properties. Cascade, specificity and source order determine the winner. Focus must survive reset rules.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  }
 }

@@ -59,3 +59,11 @@ A content-only, language-selection curriculum pack is now available. It organize
 - [Download the organized material pack](fluffycode-learning-materials.zip).
 
 This repository contains mascot artwork, design tools, export sources and organized curriculum material. It does not yet contain or deploy an application interface.
+
+## Interactive curriculum development
+
+The curriculum now includes distinct prediction/implementation/debugging activities, explicit completion competencies, track-appropriate portfolio projects, and a deterministic checker with Python/JavaScript Docker execution and a local API. AI review is blocked until required deterministic checks pass. Other runtime and original project adapters remain visibly incomplete.
+
+- [Interactive checker and commands](curriculum/checker/README.md)
+- [Completion competency gate](curriculum/CORE-COMPETENCIES.md)
+- [Recommended language additions](curriculum/LANGUAGE-EXPANSION.md)

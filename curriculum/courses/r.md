@@ -34,6 +34,32 @@ print(price_cents * quantity)
 
 Predict the result before running. For arithmetic examples the computed numeric value is **2250**; whitespace/presentation may differ by runtime. Change the quantity to 0 and then 4; explain the new result. HTML/CSS examples are inspected in the browser rather than treated as numeric programs.
 
+## Syntax reference
+
+Indices start at1. NA is missing, not zero. Vector recycling and ==NA can surprise; use is.na for missingness.
+
+These fragments need the language context stated above; they are a reference across milestones, not all prerequisites for the first lesson. Reconstruct each relevant construct from memory during its unit.
+
+**Bindings / domain structure:**
+
+```r
+count <- 3
+if (count > 0) count <- count - 1
+```
+
+**Control / procedure or composition:**
+
+```r
+twice <- function(value) value * 2
+```
+
+**Collections / domain data:**
+
+```r
+items <- c(1, 2)
+counts <- c(code = 2)
+```
+
 ## 1. First program and values
 
 **Unit ID:** `r-m01` · **Before this unit:** preparation bridge only
@@ -1235,7 +1261,7 @@ These three projects are cross-language transfer challenges. Each course gets it
 
 ### Study planner
 
-Build a planner that accepts appointments in input order. Each appointment has a unique non-empty id and integer start/end minutes in 0..1440. Intervals are half-open [start,end): adjacent appointments are allowed. Reject duplicate IDs, invalid intervals, and appointments that overlap already accepted appointments. Rejections must not alter accepted appointments. Return accepted IDs and rejection records in input order; overlap conflict IDs use accepted input order.
+Build a planner that accepts appointments in input order. Each appointment has a unique non-empty id and integer start/end minutes in 0..1440. Intervals are half-open [start,end): adjacent appointments are allowed. Reject duplicate IDs, invalid intervals, and appointments that overlap already accepted appointments. Rejections must not alter accepted appointments. Return accepted IDs and rejection records in input order; overlap conflict IDs use accepted input order. Inputs are arrays of objects with string IDs and JSON numeric times. Validation priority is invalid_id (missing/non-string/empty id), duplicate_id (an already accepted id), invalid_interval (non-integer/boolean/out-of-range time or end<=start), then overlap. Rejected IDs are echoed as supplied, or null when missing; all non-overlap rejections use conflicts_with:[]. Only accepted records reserve their IDs.
 
 **Language focus:** Use the course's language-specific data abstraction and error/result conventions.
 
@@ -1347,13 +1373,113 @@ Build a planner that accepts appointments in input order. Each appointment has a
       "day-boundary"
     ],
     "oracle_kind": "json_value"
+  },
+  {
+    "input": {
+      "appointments": []
+    },
+    "expected": {
+      "accepted_ids": [],
+      "rejected": []
+    },
+    "tags": [
+      "empty"
+    ],
+    "oracle_kind": "json_value"
+  },
+  {
+    "input": {
+      "appointments": [
+        {
+          "id": "A",
+          "start": 0,
+          "end": 1
+        },
+        {
+          "id": "A",
+          "start": 2,
+          "end": 3
+        },
+        {
+          "id": "",
+          "start": 2,
+          "end": 3
+        },
+        {
+          "id": "B",
+          "start": true,
+          "end": 3
+        }
+      ]
+    },
+    "expected": {
+      "accepted_ids": [
+        "A"
+      ],
+      "rejected": [
+        {
+          "id": "A",
+          "reason": "duplicate_id",
+          "conflicts_with": []
+        },
+        {
+          "id": "",
+          "reason": "invalid_id",
+          "conflicts_with": []
+        },
+        {
+          "id": "B",
+          "reason": "invalid_interval",
+          "conflicts_with": []
+        }
+      ]
+    },
+    "tags": [
+      "duplicate",
+      "invalid-id",
+      "boolean-time"
+    ],
+    "oracle_kind": "json_value"
+  },
+  {
+    "input": {
+      "appointments": [
+        {
+          "id": "A",
+          "start": -1,
+          "end": 2
+        },
+        {
+          "id": "A",
+          "start": 0,
+          "end": 1440
+        }
+      ]
+    },
+    "expected": {
+      "accepted_ids": [
+        "A"
+      ],
+      "rejected": [
+        {
+          "id": "A",
+          "reason": "invalid_interval",
+          "conflicts_with": []
+        }
+      ]
+    },
+    "tags": [
+      "range",
+      "rejected-id-reuse"
+    ],
+    "oracle_kind": "json_value"
   }
 ]
 ```
 
 ### Offline expense ledger
 
-Validate a supplied list of expense records. Each record needs a non-empty unique id, non-empty category, and nonnegative integer amount_cents. Reject each invalid record without losing other valid records. Return accepted/rejected IDs in input order and category totals sorted by category; use integer cents throughout.
+Validate a supplied list of expense records. Each record needs a non-empty unique id, non-empty category, and nonnegative integer amount_cents. Reject each invalid record without losing other valid records. Return accepted/rejected IDs in input order and category totals sorted by category; use integer cents throughout. Validate in this order: invalid_id (missing/non-string/empty), duplicate_id (already accepted ID), invalid_category (missing/non-string/empty), invalid_amount (missing/non-integer/boolean/negative). Echo a rejected record's id as supplied, or null if missing. Only accepted records reserve IDs. Amounts are bounded0..1000000 and there are at most100 records; no string-to-number coercion.
 
 **Language focus:** Use the course's language-specific file/data boundary and validation features; keep parsing separate from totals.
 
@@ -1470,6 +1596,90 @@ Validate a supplied list of expense records. Each record needs a non-empty uniqu
       "duplicate",
       "invalid",
       "partial-acceptance"
+    ],
+    "oracle_kind": "json_value"
+  },
+  {
+    "input": {
+      "entries": [
+        {
+          "id": "A",
+          "category": "",
+          "amount_cents": 0
+        },
+        {
+          "id": "A",
+          "category": "food",
+          "amount_cents": 0
+        },
+        {
+          "id": "B",
+          "category": "food",
+          "amount_cents": true
+        }
+      ]
+    },
+    "expected": {
+      "accepted_ids": [
+        "A"
+      ],
+      "rejected": [
+        {
+          "id": "A",
+          "reason": "invalid_category"
+        },
+        {
+          "id": "B",
+          "reason": "invalid_amount"
+        }
+      ],
+      "category_totals": [
+        [
+          "food",
+          0
+        ]
+      ],
+      "total_cents": 0
+    },
+    "tags": [
+      "category",
+      "boolean-amount",
+      "rejected-id-reuse"
+    ],
+    "oracle_kind": "json_value"
+  },
+  {
+    "input": {
+      "entries": [
+        {
+          "category": "food",
+          "amount_cents": 1
+        },
+        {
+          "id": "",
+          "category": "food",
+          "amount_cents": 1
+        }
+      ]
+    },
+    "expected": {
+      "accepted_ids": [],
+      "rejected": [
+        {
+          "id": null,
+          "reason": "invalid_id"
+        },
+        {
+          "id": "",
+          "reason": "invalid_id"
+        }
+      ],
+      "category_totals": [],
+      "total_cents": 0
+    },
+    "tags": [
+      "missing-id",
+      "empty-id"
     ],
     "oracle_kind": "json_value"
   }

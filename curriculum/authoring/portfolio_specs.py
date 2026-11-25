@@ -101,6 +101,19 @@ TRACK_PORTFOLIOS = {
     ],
 }
 
+# Make exact rejection output an authored contract rather than an evaluator guess.
+PORTFOLIO_PROJECTS[0]["brief"] += " Inputs are arrays of objects with string IDs and JSON numeric times. Validation priority is invalid_id (missing/non-string/empty id), duplicate_id (an already accepted id), invalid_interval (non-integer/boolean/out-of-range time or end<=start), then overlap. Rejected IDs are echoed as supplied, or null when missing; all non-overlap rejections use conflicts_with:[]. Only accepted records reserve their IDs."
+PORTFOLIO_PROJECTS[0]["cases"] += [
+    {"input":{"appointments":[]},"expected":{"accepted_ids":[],"rejected":[]},"tags":["empty"]},
+    {"input":{"appointments":[{"id":"A","start":0,"end":1},{"id":"A","start":2,"end":3},{"id":"","start":2,"end":3},{"id":"B","start":True,"end":3}]},"expected":{"accepted_ids":["A"],"rejected":[{"id":"A","reason":"duplicate_id","conflicts_with":[]},{"id":"","reason":"invalid_id","conflicts_with":[]},{"id":"B","reason":"invalid_interval","conflicts_with":[]}]},"tags":["duplicate","invalid-id","boolean-time"]},
+    {"input":{"appointments":[{"id":"A","start":-1,"end":2},{"id":"A","start":0,"end":1440}]},"expected":{"accepted_ids":["A"],"rejected":[{"id":"A","reason":"invalid_interval","conflicts_with":[]}]},"tags":["range","rejected-id-reuse"]},
+]
+PORTFOLIO_PROJECTS[1]["brief"] += " Validate in this order: invalid_id (missing/non-string/empty), duplicate_id (already accepted ID), invalid_category (missing/non-string/empty), invalid_amount (missing/non-integer/boolean/negative). Echo a rejected record's id as supplied, or null if missing. Only accepted records reserve IDs. Amounts are bounded0..1000000 and there are at most100 records; no string-to-number coercion."
+PORTFOLIO_PROJECTS[1]["cases"] += [
+    {"input":{"entries":[{"id":"A","category":"","amount_cents":0},{"id":"A","category":"food","amount_cents":0},{"id":"B","category":"food","amount_cents":True}]},"expected":{"accepted_ids":["A"],"rejected":[{"id":"A","reason":"invalid_category"},{"id":"B","reason":"invalid_amount"}],"category_totals":[["food",0]],"total_cents":0},"tags":["category","boolean-amount","rejected-id-reuse"]},
+    {"input":{"entries":[{"category":"food","amount_cents":1},{"id":"","category":"food","amount_cents":1}]},"expected":{"accepted_ids":[],"rejected":[{"id":None,"reason":"invalid_id"},{"id":"","reason":"invalid_id"}],"category_totals":[],"total_cents":0},"tags":["missing-id","empty-id"]},
+]
+
 
 def runner_contract(language_kind: str, language_id: str, toolchain_target: str) -> dict:
     if language_kind == "markup" or language_kind == "style":
