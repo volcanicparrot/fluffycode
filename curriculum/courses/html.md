@@ -10,13 +10,15 @@
 
 > No JavaScript or CSS required for initial semantic milestones; visual polish is a separate course.
 
-> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides non-executing syntax adapters and structured test plans; an isolated behavior runner is not deployed.
+> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides source diagnostics, structured test plans and a CI-tested isolated Python/JavaScript runner. Other runtime adapters remain incomplete.
 
 ## Getting started
 
 Choose this language independently. Work in milestone order. Complete three distinct lesson sessions and the required project before attempting the next milestone. Finish optional portfolio projects after the capstone for additional transfer practice. See [progression rules](<../DESIGN.md>) and [bridges](<../BRIDGES.md>).
 
 ## Written sources
+
+**Checker coverage for this track:** source diagnostics: adapter_required; behavior: adapter_required. No track is fully automated yet.
 
 - [The HTML Handbook – Learn HTML for Beginners](https://www.freecodecamp.org/news/the-html-handbook/) — freeCodeCamp. Fetched HTTP 200 HTML; inspected article headings, prose length, and preformatted code blocks. Video embeds are not curriculum resources.
 
@@ -124,9 +126,9 @@ Track regression exercise: Remove the lang attribute from html. Witness: Inspect
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named document-language defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: html declares lang=en. Seeded faulty behavior: The document language is unspecified.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -228,9 +230,9 @@ Track regression exercise: Change one local link destination to missing.html. Wi
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named relative-link defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: The expected local resource opens. Seeded faulty behavior: The local destination does not exist.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -332,9 +334,9 @@ Track regression exercise: Replace the minutes column th with td. Witness: Inspe
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named table-headers defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Every data column has its associated header. Seeded faulty behavior: The minutes column has no semantic header.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -419,26 +421,26 @@ Implement the stated behavior from a blank file in HTML. Use the language constr
 
 ### 3. Instructions and constraints — debug-and-explain
 
-Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Remove min=5 and max=120 from the numeric minutes field. Witness: Submit minutes4 and121. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Remove min=5 and max=120 from the numeric minutes field. Witness: Submit minutes4 and121. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "label-reference",
-  "mutation": "Change a label's for attribute to an ID that does not exist.",
-  "witness": "Activate the label for the email input.",
-  "expected": "The email input receives focus.",
-  "mutant_result": "No associated input receives focus.",
+  "kind": "minutes-constraint",
+  "mutation": "Remove min=5 and max=120 from the numeric minutes field.",
+  "witness": "Submit minutes4 and121.",
+  "expected": "Both values are rejected by native constraints.",
+  "mutant_result": "The out-of-range values are accepted.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named minutes-constraint defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Both values are rejected by native constraints. Seeded faulty behavior: The out-of-range values are accepted.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -448,7 +450,7 @@ Track regression exercise: Change a label's for attribute to an ID that does not
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input. Answer criterion: Correct: The email input receives focus. Mutant: No associated input receives focus.
+- **diagnose:** Seed this fault: Remove min=5 and max=120 from the numeric minutes field. Explain what the witness demonstrates: Submit minutes4 and121. Answer criterion: Correct: Both values are rejected by native constraints. Mutant: The out-of-range values are accepted.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -486,7 +488,7 @@ Forms associate labels with controls; browser constraint validation is not serve
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Domain model — read-and-retrieve
+### 1. Semantic document invariants — read-and-retrieve
 
 Before coding Accessible form document, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -494,11 +496,11 @@ Before coding Accessible form document, write its accepted input/state contract,
 
 **Written/code reading:** [The HTML Handbook – Learn HTML for Beginners](https://www.freecodecamp.org/news/the-html-handbook/) — The  input  tag; Form submit; Form validation; Enforce a specific format; aria-label; aria-labelledby. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Valid state and invariants — implement
+### 2. Accessible relationships and navigation — implement
 
 Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -523,11 +525,11 @@ Implement the stated behavior from a blank file in HTML. Use the language constr
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to valid state and invariants in HTML; the result must agree with the first implementation case.
+**Answer check:** Forms associate labels with controls; browser constraint validation is not server-side security.
 
-### 3. Representation and API boundaries — debug-and-explain
+### 3. Local document validation — debug-and-explain
 
 Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
 
@@ -546,13 +548,13 @@ Track regression exercise: Change a label's for attribute to an ID that does not
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named label-reference defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: The email input receives focus. Seeded faulty behavior: No associated input receives focus.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Forms associate labels with controls; browser constraint validation is not server-side security.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: Correct unique input receives focus
 
@@ -606,7 +608,7 @@ Use local images/text and relative paths; no network embeds or tracking.
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Fixture parsing or domain inputs — read-and-retrieve
+### 1. Semantic document invariants — read-and-retrieve
 
 Before coding Linked document collection, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -614,11 +616,11 @@ Before coding Linked document collection, write its accepted input/state contrac
 
 **Written/code reading:** [The HTML Handbook – Learn HTML for Beginners](https://www.freecodecamp.org/news/the-html-handbook/) — The  link  tag; URL; Responsive images using  srcset; Use  alt  attributes for images. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Validation and failure outcomes — implement
+### 2. Accessible relationships and navigation — implement
 
 Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -643,42 +645,42 @@ Implement the stated behavior from a blank file in HTML. Use the language constr
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to validation and failure outcomes in HTML; the result must agree with the first implementation case.
+**Answer check:** Use local images/text and relative paths; no network embeds or tracking.
 
-### 3. Safe local I/O or domain integration — debug-and-explain
+### 3. Local document validation — debug-and-explain
 
-Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Change a local image source to a non-existent path. Witness: Load the linked collection offline. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Change a local image source to a non-existent path. Witness: Load the linked collection offline. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "label-reference",
-  "mutation": "Change a label's for attribute to an ID that does not exist.",
-  "witness": "Activate the label for the email input.",
-  "expected": "The email input receives focus.",
-  "mutant_result": "No associated input receives focus.",
+  "kind": "asset-path",
+  "mutation": "Change a local image source to a non-existent path.",
+  "witness": "Load the linked collection offline.",
+  "expected": "The informative image loads from its relative local path.",
+  "mutant_result": "The image is broken.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named asset-path defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: The informative image loads from its relative local path. Seeded faulty behavior: The image is broken.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Use local images/text and relative paths; no network embeds or tracking.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: Meaningful controls reachable; focus visible
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Every required structure/style behavior demonstrated
 
-- **diagnose:** Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input. Answer criterion: Correct: The email input receives focus. Mutant: No associated input receives focus.
+- **diagnose:** Seed this fault: Change a local image source to a non-existent path. Explain what the witness demonstrates: Load the linked collection offline. Answer criterion: Correct: The informative image loads from its relative local path. Mutant: The image is broken.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -726,7 +728,7 @@ Tests are examples of the contract, not proofs of all behavior. Separate expecte
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Example-based checks — read-and-retrieve
+### 1. Semantic document invariants — read-and-retrieve
 
 Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -734,11 +736,11 @@ Before coding Regression and repair lab, write its accepted input/state contract
 
 **Written/code reading:** [The HTML Handbook – Learn HTML for Beginners](https://www.freecodecamp.org/news/the-html-handbook/) — Form validation; Use semantic HTML. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Boundary/failure regression — implement
+### 2. Accessible relationships and navigation — implement
 
 Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -763,42 +765,42 @@ Implement the stated behavior from a blank file in HTML. Use the language constr
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to boundary/failure regression in HTML; the result must agree with the first implementation case.
+**Answer check:** Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.
 
-### 3. Reproducibility and explanatory review — debug-and-explain
+### 3. Local document validation — debug-and-explain
 
-Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Give the email and name inputs the same id. Witness: Validate IDs and activate each field label. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Give the email and name inputs the same id. Witness: Validate IDs and activate each field label. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "label-reference",
-  "mutation": "Change a label's for attribute to an ID that does not exist.",
-  "witness": "Activate the label for the email input.",
-  "expected": "The email input receives focus.",
-  "mutant_result": "No associated input receives focus.",
+  "kind": "duplicate-id",
+  "mutation": "Give the email and name inputs the same id.",
+  "witness": "Validate IDs and activate each field label.",
+  "expected": "IDs are unique and each label identifies one control.",
+  "mutant_result": "The label association is ambiguous.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named duplicate-id defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: IDs are unique and each label identifies one control. Seeded faulty behavior: The label association is ambiguous.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: Correct unique input receives focus
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Every control reachable with meaningful instruction
 
-- **diagnose:** Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input. Answer criterion: Correct: The email input receives focus. Mutant: No associated input receives focus.
+- **diagnose:** Seed this fault: Give the email and name inputs the same id. Explain what the witness demonstrates: Validate IDs and activate each field label. Answer criterion: Correct: IDs are unique and each label identifies one control. Mutant: The label association is ambiguous.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -866,17 +868,17 @@ Start from a blank project, write the accepted input grammar and domain rules fi
 
 **Reading coverage:** Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Plan and decompose — read-and-retrieve
+### 1. State the domain contract — read-and-retrieve
 
 Before coding Semantic learning resource site, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
 **Exercise:** Before coding Semantic learning resource site, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Build and verify — implement
+### 2. Build an independent deliverable — implement
 
 Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -901,42 +903,42 @@ Implement the stated behavior from a blank file in HTML. Use the language constr
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to build and verify in HTML; the result must agree with the first implementation case.
+**Answer check:** Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.
 
-### 3. Explain and deliver — debug-and-explain
+### 3. Explain and verify an unseen change — debug-and-explain
 
-Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Copy the first page title unchanged into all three final pages. Witness: Open the resource and contact pages. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Copy the first page title unchanged into all three final pages. Witness: Open the resource and contact pages. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "label-reference",
-  "mutation": "Change a label's for attribute to an ID that does not exist.",
-  "witness": "Activate the label for the email input.",
-  "expected": "The email input receives focus.",
-  "mutant_result": "No associated input receives focus.",
+  "kind": "page-title",
+  "mutation": "Copy the first page title unchanged into all three final pages.",
+  "witness": "Open the resource and contact pages.",
+  "expected": "Each browser title identifies its own page.",
+  "mutant_result": "Both pages announce the unrelated first title.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named page-title defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Each browser title identifies its own page. Seeded faulty behavior: Both pages announce the unrelated first title.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: Meaningful controls reachable; focus visible
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Every required structure/style behavior demonstrated
 
-- **diagnose:** Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input. Answer criterion: Correct: The email input receives focus. Mutant: No associated input receives focus.
+- **diagnose:** Seed this fault: Copy the first page title unchanged into all three final pages. Explain what the witness demonstrates: Open the resource and contact pages. Answer criterion: Correct: Each browser title identifies its own page. Mutant: Both pages announce the unrelated first title.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 

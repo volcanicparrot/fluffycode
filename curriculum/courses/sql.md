@@ -10,13 +10,15 @@
 
 > PostgreSQL and SQLite differ in types, functions and transaction details; dialect is part of each exercise contract.
 
-> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides non-executing syntax adapters and structured test plans; an isolated behavior runner is not deployed.
+> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides source diagnostics, structured test plans and a CI-tested isolated Python/JavaScript runner. Other runtime adapters remain incomplete.
 
 ## Getting started
 
 Choose this language independently. Work in milestone order. Complete three distinct lesson sessions and the required project before attempting the next milestone. Finish optional portfolio projects after the capstone for additional transfer practice. See [progression rules](<../DESIGN.md>) and [bridges](<../BRIDGES.md>).
 
 ## Written sources
+
+**Checker coverage for this track:** source diagnostics: adapter_required; behavior: adapter_required. No track is fully automated yet.
 
 - [Relational Databases: SQL](https://www.freecodecamp.org/learn/relational-databases-v9/) — freeCodeCamp. Official README identifies interactive lessons/workshops/labs/reviews/quizzes. Inspected source index and one Markdown instructional challenge; source-index validation, not a live runtime test or full challenge inventory.
 
@@ -97,26 +99,26 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 
 ### 3. Filtering and explicit ordering — debug-and-explain
 
-Track regression exercise: Replace minutes>=20 with minutes>20 in a report requiring at least20. Witness: Query rows with minutes20 and30. Predict the wrong result, then repair the declared defect.
+Track regression exercise: In the study-session report, filter topic='sql' instead of topic='python'. Witness: Seed sessions(1,python,20),(2,sql,30),(3,python,10), then run the report. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace minutes>=20 with minutes>20 in a report requiring at least20. Witness: Query rows with minutes20 and30. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: In the study-session report, filter topic='sql' instead of topic='python'. Witness: Seed sessions(1,python,20),(2,sql,30),(3,python,10), then run the report. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "filter-boundary",
-  "mutation": "Replace minutes>=20 with minutes>20 in a report requiring at least20.",
-  "witness": "Query rows with minutes20 and30.",
-  "expected": "Both rows are selected.",
-  "mutant_result": "The20-minute row is omitted.",
+  "kind": "topic-filter",
+  "mutation": "In the study-session report, filter topic='sql' instead of topic='python'.",
+  "witness": "Seed sessions(1,python,20),(2,sql,30),(3,python,10), then run the report.",
+  "expected": "Selected IDs are1,3 and total minutes30.",
+  "mutant_result": "Selected ID is2; the coincidentally equal total30 hides the wrong rows.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named topic-filter defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Selected IDs are1,3 and total minutes30. Seeded faulty behavior: Selected ID is2; the coincidentally equal total30 hides the wrong rows.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -126,7 +128,7 @@ Track regression exercise: Replace minutes>=20 with minutes>20 in a report requi
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Replace minutes>=20 with minutes>20 in a report requiring at least20. Explain what the witness demonstrates: Query rows with minutes20 and30. Answer criterion: Correct: Both rows are selected. Mutant: The20-minute row is omitted.
+- **diagnose:** Seed this fault: In the study-session report, filter topic='sql' instead of topic='python'. Explain what the witness demonstrates: Seed sessions(1,python,20),(2,sql,30),(3,python,10), then run the report. Answer criterion: Correct: Selected IDs are1,3 and total minutes30. Mutant: Selected ID is2; the coincidentally equal total30 hides the wrong rows.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -218,9 +220,9 @@ Track regression exercise: Use COUNT(minutes) as row_count instead of COUNT(*). 
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named null-count defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: row_count is2; known-value count is1. Seeded faulty behavior: Reported row_count is1.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -322,9 +324,9 @@ Track regression exercise: Replace LEFT JOIN with INNER JOIN in the all-learners
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named inner-join defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Ada and Bo both appear; Bo has total0. Seeded faulty behavior: Bo disappears.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -409,26 +411,26 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 
 ### 3. Transactions and rollback — debug-and-explain
 
-Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Remove CHECK(minutes>0) from the session schema. Witness: Insert a row with minutes=-1. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Remove CHECK(minutes>0) from the session schema. Witness: Insert a row with minutes=-1. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "null-equality",
-  "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-  "witness": "Query a table containing exactly one row with a NULL value.",
-  "expected": "The missing-value row is selected.",
-  "mutant_result": "No row is selected because NULL comparison is unknown.",
+  "kind": "missing-check",
+  "mutation": "Remove CHECK(minutes>0) from the session schema.",
+  "witness": "Insert a row with minutes=-1.",
+  "expected": "The write is rejected; accepted rows are unchanged.",
+  "mutant_result": "The invalid row is stored.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named missing-check defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: The write is rejected; accepted rows are unchanged. Seeded faulty behavior: The invalid row is stored.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -438,7 +440,7 @@ Track regression exercise: Replace IS NULL with = NULL in a missing-value query.
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Use the documented project case and state the boundary or invariant it exercises.
 
-- **diagnose:** Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value. Answer criterion: Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.
+- **diagnose:** Seed this fault: Remove CHECK(minutes>0) from the session schema. Explain what the witness demonstrates: Insert a row with minutes=-1. Answer criterion: Correct: The write is rejected; accepted rows are unchanged. Mutant: The invalid row is stored.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -476,7 +478,7 @@ Constraints and transactions protect invariants; a failed multi-step operation m
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Domain model — read-and-retrieve
+### 1. Relational schema invariants — read-and-retrieve
 
 Before coding Invariant-preserving schema, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -484,11 +486,11 @@ Before coding Invariant-preserving schema, write its accepted input/state contra
 
 **Written/code reading:** [Relational Databases: SQL](https://www.freecodecamp.org/learn/relational-databases-v9/) — What Is Normalization in SQL?. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Valid state and invariants — implement
+### 2. Row cardinality and missing-value policy — implement
 
 Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -513,42 +515,42 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to valid state and invariants in SQL; the result must agree with the first implementation case.
+**Answer check:** Constraints and transactions protect invariants; a failed multi-step operation must not leave partial state.
 
-### 3. Representation and API boundaries — debug-and-explain
+### 3. Constraint and transaction evidence — debug-and-explain
 
-Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Remove the unique constraint on the declared identifier. Witness: Insert the same identifier twice. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Remove the unique constraint on the declared identifier. Witness: Insert the same identifier twice. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "null-equality",
-  "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-  "witness": "Query a table containing exactly one row with a NULL value.",
-  "expected": "The missing-value row is selected.",
-  "mutant_result": "No row is selected because NULL comparison is unknown.",
+  "kind": "missing-unique",
+  "mutation": "Remove the unique constraint on the declared identifier.",
+  "witness": "Insert the same identifier twice.",
+  "expected": "The second write is rejected.",
+  "mutant_result": "Two accepted rows share the supposedly unique identifier.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named missing-unique defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: The second write is rejected. Seeded faulty behavior: Two accepted rows share the supposedly unique identifier.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Constraints and transactions protect invariants; a failed multi-step operation must not leave partial state.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: Rejected; existing rows unchanged
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: CHECK rejects it
 
-- **diagnose:** Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value. Answer criterion: Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.
+- **diagnose:** Seed this fault: Remove the unique constraint on the declared identifier. Explain what the witness demonstrates: Insert the same identifier twice. Answer criterion: Correct: The second write is rejected. Mutant: Two accepted rows share the supposedly unique identifier.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -596,7 +598,7 @@ Use only a disposable local database with supplied rows; do not modify productio
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Fixture parsing or domain inputs — read-and-retrieve
+### 1. Relational schema invariants — read-and-retrieve
 
 Before coding Transactional transfer database, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -604,11 +606,11 @@ Before coding Transactional transfer database, write its accepted input/state co
 
 **Written/code reading:** [Relational Databases: SQL](https://www.freecodecamp.org/learn/relational-databases-v9/) — Written curriculum index: locate inputs, outputs and boundaries; one inspected sample does not establish complete topic coverage.. Coverage: source_index_only; original note/project provide course contract. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Validation and failure outcomes — implement
+### 2. Row cardinality and missing-value policy — implement
 
 Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -633,42 +635,42 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to validation and failure outcomes in SQL; the result must agree with the first implementation case.
+**Answer check:** Use only a disposable local database with supplied rows; do not modify production or personal data.
 
-### 3. Safe local I/O or domain integration — debug-and-explain
+### 3. Constraint and transaction evidence — debug-and-explain
 
-Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+Track regression exercise: After debiting accountA, force the credit step to fail and commit instead of rolling back. Witness: Begin with A500,B100 and attempt transfer100. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: After debiting accountA, force the credit step to fail and commit instead of rolling back. Witness: Begin with A500,B100 and attempt transfer100. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "null-equality",
-  "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-  "witness": "Query a table containing exactly one row with a NULL value.",
-  "expected": "The missing-value row is selected.",
-  "mutant_result": "No row is selected because NULL comparison is unknown.",
+  "kind": "missing-rollback",
+  "mutation": "After debiting accountA, force the credit step to fail and commit instead of rolling back.",
+  "witness": "Begin with A500,B100 and attempt transfer100.",
+  "expected": "Rollback restores A500,B100.",
+  "mutant_result": "A debit can survive without its credit.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named missing-rollback defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Rollback restores A500,B100. Seeded faulty behavior: A debit can survive without its credit.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Use only a disposable local database with supplied rows; do not modify production or personal data.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: A=400,B=200; total600 conserved
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: CHECK rejects overdraft; A=500,B=100 in fresh fixture; neither partial debit nor credit persists
 
-- **diagnose:** Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value. Answer criterion: Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.
+- **diagnose:** Seed this fault: After debiting accountA, force the credit step to fail and commit instead of rolling back. Explain what the witness demonstrates: Begin with A500,B100 and attempt transfer100. Answer criterion: Correct: Rollback restores A500,B100. Mutant: A debit can survive without its credit.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -716,7 +718,7 @@ Tests are examples of the contract, not proofs of all behavior. Separate expecte
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Example-based checks — read-and-retrieve
+### 1. Relational schema invariants — read-and-retrieve
 
 Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -724,11 +726,11 @@ Before coding Regression and repair lab, write its accepted input/state contract
 
 **Written/code reading:** [Relational Databases: SQL](https://www.freecodecamp.org/learn/relational-databases-v9/) — Written curriculum index: locate testing, debugging and reliability; one inspected sample does not establish complete topic coverage.. Coverage: source_index_only; original note/project provide course contract. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Boundary/failure regression — implement
+### 2. Row cardinality and missing-value policy — implement
 
 Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -753,42 +755,42 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to boundary/failure regression in SQL; the result must agree with the first implementation case.
+**Answer check:** Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.
 
-### 3. Reproducibility and explanatory review — debug-and-explain
+### 3. Constraint and transaction evidence — debug-and-explain
 
-Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Change an expected rejected-write test to accept the invalid row. Witness: Run the known invalid-quantity fixture. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Change an expected rejected-write test to accept the invalid row. Witness: Run the known invalid-quantity fixture. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "null-equality",
-  "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-  "witness": "Query a table containing exactly one row with a NULL value.",
-  "expected": "The missing-value row is selected.",
-  "mutant_result": "No row is selected because NULL comparison is unknown.",
+  "kind": "weakened-regression",
+  "mutation": "Change an expected rejected-write test to accept the invalid row.",
+  "witness": "Run the known invalid-quantity fixture.",
+  "expected": "The regression still requires rejection and unchanged state.",
+  "mutant_result": "The weakened test hides a bad write.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named weakened-regression defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: The regression still requires rejection and unchanged state. Seeded faulty behavior: The weakened test hides a bad write.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: Rejected; existing rows unchanged
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: CHECK rejects it
 
-- **diagnose:** Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value. Answer criterion: Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.
+- **diagnose:** Seed this fault: Change an expected rejected-write test to accept the invalid row. Explain what the witness demonstrates: Run the known invalid-quantity fixture. Answer criterion: Correct: The regression still requires rejection and unchanged state. Mutant: The weakened test hides a bad write.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -856,17 +858,17 @@ Start from a blank project, write the accepted input grammar and domain rules fi
 
 **Reading coverage:** Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Plan and decompose — read-and-retrieve
+### 1. State the domain contract — read-and-retrieve
 
 Before coding Local lending database, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
 **Exercise:** Before coding Local lending database, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Build and verify — implement
+### 2. Build an independent deliverable — implement
 
 Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -891,42 +893,42 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to build and verify in SQL; the result must agree with the first implementation case.
+**Answer check:** Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.
 
-### 3. Explain and deliver — debug-and-explain
+### 3. Explain and verify an unseen change — debug-and-explain
 
-Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Use INNER JOIN where the final report must include available books with no borrower. Witness: Seed available bookA and borrowed bookB. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Use INNER JOIN where the final report must include available books with no borrower. Witness: Seed available bookA and borrowed bookB. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "null-equality",
-  "mutation": "Replace IS NULL with = NULL in a missing-value query.",
-  "witness": "Query a table containing exactly one row with a NULL value.",
-  "expected": "The missing-value row is selected.",
-  "mutant_result": "No row is selected because NULL comparison is unknown.",
+  "kind": "report-join",
+  "mutation": "Use INNER JOIN where the final report must include available books with no borrower.",
+  "witness": "Seed available bookA and borrowed bookB.",
+  "expected": "Both books appear in the report.",
+  "mutant_result": "BookA is omitted.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named report-join defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Both books appear in the report. Seeded faulty behavior: BookA is omitted.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: Applicable constraints reject write
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Pre-transaction rows restored
 
-- **diagnose:** Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value. Answer criterion: Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.
+- **diagnose:** Seed this fault: Use INNER JOIN where the final report must include available books with no borrower. Explain what the witness demonstrates: Seed available bookA and borrowed bookB. Answer criterion: Correct: Both books appear in the report. Mutant: BookA is omitted.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 

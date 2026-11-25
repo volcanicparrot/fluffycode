@@ -42,8 +42,9 @@
   "remaining_release_work": [
     "Complete historical language inventory if every available language is required",
     "Review exact source selectors and linked binary/notebook assets",
-    "Implement starters, reference solutions and executable graders",
-    "Validate all declared toolchains and examples",
+    "Implement remaining original-project invocation adapters and runtime providers beyond Python/JavaScript",
+    "Validate the remaining declared toolchains and examples",
+    "Deploy learner UI, progress storage and AI provider integration",
     "Review licensing for future hosting/monetization"
   ]
 }

@@ -87,8 +87,11 @@ class CheckerHandler(BaseHTTPRequestHandler):
                 self.respond(422, {"error": "unsupported_execution_language", "status": "unavailable"})
                 return
             plan = task_plan(body["task_id"], body["language"])
-        except (ValueError, KeyError, UnicodeDecodeError) as error:
+        except (ValueError, KeyError, UnicodeError) as error:
             self.respond(400, {"error": "invalid_request", "detail": str(error)})
+            return
+        except TimeoutError:
+            self.respond(408, {"error":"request_timeout"})
             return
         if not self.server.capacity.acquire(blocking=False):
             self.respond(429, {"error": "checker_busy", "status": "unavailable"})

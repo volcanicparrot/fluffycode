@@ -61,12 +61,12 @@ EARLY_FAULTS = {
         ("table-headers","Replace the minutes column th with td.","Inspect the study-report header row.","Every data column has its associated header.","The minutes column has no semantic header."),
     ],
     "style": [
-        ("source-order","Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity.","Compute the color of a matching paragraph.","The later rule wins: red.","Claiming blue ignores source order."),
+        ("source-order","The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity.","Compute the color, then repair the unintended override.","The final winning declaration makes the paragraph blue.","The seeded later red rule wins, violating the blue contract."),
         KIND_FAULTS["style"],
         ("fixed-grid","Use three fixed300px columns at a320px viewport.","Render the three-card directory at320px.","Cards fit without page overflow.","The fixed columns overflow the page."),
     ],
     "query": [
-        ("filter-boundary","Replace minutes>=20 with minutes>20 in a report requiring at least20.","Query rows with minutes20 and30.","Both rows are selected.","The20-minute row is omitted."),
+        ("topic-filter","In the study-session report, filter topic='sql' instead of topic='python'.","Seed sessions(1,python,20),(2,sql,30),(3,python,10), then run the report.","Selected IDs are1,3 and total minutes30.","Selected ID is2; the coincidentally equal total30 hides the wrong rows."),
         ("null-count","Use COUNT(minutes) as row_count instead of COUNT(*).","Group rows [30,NULL] for sql.","row_count is2; known-value count is1.","Reported row_count is1."),
         ("inner-join","Replace LEFT JOIN with INNER JOIN in the all-learners report.","Seed Ada with sessions and Bo with none.","Ada and Bo both appear; Bo has total0.","Bo disappears."),
     ],
@@ -79,6 +79,44 @@ EARLY_FAULTS = {
         ("zero-register","Store the desired arithmetic result in Beta R31.","Read R31 after adding2 and3 into it.","R31 still reads0; put the wanted5 in a writable result register.","Expecting5 from R31 mistakes the zero register for storage."),
         ("loop-boundary","Execute one extra loop body after summing1 through4.","Trace the first counter value after the intended fourth term.","The loop terminates with sum10.","The extra term5 makes sum15."),
         KIND_FAULTS["assembly"],
+    ],
+}
+
+LATER_FAULTS = {
+    'markup': [
+        ('minutes-constraint','Remove min=5 and max=120 from the numeric minutes field.','Submit minutes4 and121.','Both values are rejected by native constraints.','The out-of-range values are accepted.'),
+        KIND_FAULTS['markup'],
+        ('asset-path','Change a local image source to a non-existent path.','Load the linked collection offline.','The informative image loads from its relative local path.','The image is broken.'),
+        ('duplicate-id','Give the email and name inputs the same id.','Validate IDs and activate each field label.','IDs are unique and each label identifies one control.','The label association is ambiguous.'),
+        ('page-title','Copy the first page title unchanged into all three final pages.','Open the resource and contact pages.','Each browser title identifies its own page.','Both pages announce the unrelated first title.'),
+    ],
+    'style': [
+        ('hidden-focus','Remove outline without an equivalent focus-visible indicator.','Tab to the component link.','Keyboard focus has a visible indicator.','Focus location cannot be seen.'),
+        ('token-bypass','Hard-code one card border color instead of using the documented --border token.','Change --border in the root theme.','Every intended card border updates consistently.','The hard-coded card keeps its old color.'),
+        ('reduced-motion','Keep a nonessential infinite animation active in prefers-reduced-motion:reduce.','Enable reduced motion.','Nonessential animation stops while content remains available.','The animation continues.'),
+        KIND_FAULTS['style'],
+        ('mobile-overflow','Give the final dashboard min-width:900px.','Use a320px-wide viewport.','Dashboard content reflows without horizontal page scrolling.','The dashboard overflows the viewport.'),
+    ],
+    'query': [
+        ('missing-check','Remove CHECK(minutes>0) from the session schema.','Insert a row with minutes=-1.','The write is rejected; accepted rows are unchanged.','The invalid row is stored.'),
+        ('missing-unique','Remove the unique constraint on the declared identifier.','Insert the same identifier twice.','The second write is rejected.','Two accepted rows share the supposedly unique identifier.'),
+        ('missing-rollback','After debiting accountA, force the credit step to fail and commit instead of rolling back.','Begin with A500,B100 and attempt transfer100.','Rollback restores A500,B100.','A debit can survive without its credit.'),
+        ('weakened-regression','Change an expected rejected-write test to accept the invalid row.','Run the known invalid-quantity fixture.','The regression still requires rejection and unchanged state.','The weakened test hides a bad write.'),
+        ('report-join','Use INNER JOIN where the final report must include available books with no borrower.','Seed available bookA and borrowed bookB.','Both books appear in the report.','BookA is omitted.'),
+    ],
+    'hardware-description': [
+        KIND_FAULTS['hardware-description'],
+        ('missing-next-state','Omit the YELLOW-to-RED transition from the traffic controller.','Advance through the documented yellow duration.','The next state is RED with only red output asserted.','The controller remains in YELLOW or an old state.'),
+        ('enable-ignored','Increment the counter even when enable=0.','Start count3 then apply a disabled rising edge.','Count remains3.','Count changes to4.'),
+        ('counter-wrap','Saturate the four-bit modular counter at15.','Start count15 and apply one enabled rising edge.','The modular count wraps to0.','The mutant remains15.'),
+        ('fsm-reset-state','Reset the traffic controller to GREEN rather than RED.','Assert reset on a rising edge.','RED is active and no green output is asserted.','The reset state is GREEN.'),
+    ],
+    'assembly': [
+        ('callee-clobber','Overwrite a register documented as callee-preserved without restoring it.','Set that register to99 before the two-call exercise.','The caller reads99 after each return.','The caller observes the temporary computation value.'),
+        ('macro-address','Expand a macro with a one-byte pointer step instead of a four-byte word step.','Trace array words2,4,6.','The expanded loads use aligned addresses base,base+4,base+8.','The expansion reads a misaligned second address.'),
+        ('return-address','Overwrite the saved return address before returning.','Trace the call and first instruction after the return.','Control resumes at the documented caller continuation.','Control transfers to an incorrect address.'),
+        ('sentinel-load','Use index<=length instead of index<length for the array loop.','Put sentinel99 after three words2,4,6.','Exactly3 loads produce12; sentinel is untouched.','A fourth load includes99 and produces111.'),
+        ('capstone-count','Pass length4 for the required five-word capstone fixture.','Trace words2,4,6,8,10.','Sum30,count5.','The mutant reports sum20,count4.'),
     ],
 }
 
@@ -98,8 +136,11 @@ def refine_course(course):
             first["practice"]["kind"] = "design_prediction"
             first["practice"]["prompt"] = f"Before coding {unit['project']['title']}, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant."
             first["instruction"] = first["practice"]["prompt"] + " Read the assigned explanation and connect each requirement to an observable check."
+            first['objective']=f"State and predict the observable requirements of {unit['project']['title']} before implementation."
+            first['retrieval']={'question':'Which project invariant must hold before and after this operation, and which case demonstrates it?','expected_answer':'Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.'}
+            first['completion']='Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases.'
         if kind in KIND_FAULTS:
-            key, mutation, witness, expected, mutant = EARLY_FAULTS[kind][n-1] if n<=3 else KIND_FAULTS[kind]
+            key, mutation, witness, expected, mutant = EARLY_FAULTS[kind][n-1] if n<=3 else LATER_FAULTS[kind][n-4]
             # These are explicit track exercises, separate from projects that may use other concepts.
             fault = {"kind": key, "mutation": mutation, "witness": witness, "expected": expected, "mutant_result": mutant, "evaluation": "manual_track_exercise; requires appropriate fixture"}
             debug = unit["lessons"][2]
@@ -107,7 +148,23 @@ def refine_course(course):
             debug["practice"]["prompt"] = f"Track regression exercise: {mutation} Witness: {witness} Predict the wrong result, then repair the declared defect."
             debug["practice"]["cases"] = [{"id": f"{debug['id']}-case-01", "scenario": witness, "expected": expected, "mutant_result": mutant, "method": "manual reproducible track fixture"}]
             debug["instruction"] = debug["practice"]["prompt"]
+            debug['objective']='Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.'
+            debug['retrieval']={'question':f"Why does the named {key} defect violate its contract?",'expected_answer':f"Expected: {expected} Seeded faulty behavior: {mutant}"}
             unit["checkpoint"][3].update(question=f"Seed this fault: {mutation} Explain what the witness demonstrates: {witness}", answer=f"Correct: {expected} Mutant: {mutant}")
+
+        if kind in ('markup','style','query','hardware-description','assembly') and n>=5:
+            concepts={
+                'markup':('Semantic document invariants','Accessible relationships and navigation','Local document validation'),
+                'style':('Layout and cascade requirements','Reflow, focus and state visibility','Browser fixture comparison'),
+                'query':('Relational schema invariants','Row cardinality and missing-value policy','Constraint and transaction evidence'),
+                'hardware-description':('Ports, widths and state encoding','Clock/reset invariants','Timed trace and simulator evidence'),
+                'assembly':('Register and memory layout','Bounds and calling convention','Instruction trace and preservation evidence'),
+            }[kind]
+            unit['skills']=list(concepts) if n<8 else ['State the domain contract','Build an independent deliverable','Explain and verify an unseen change']
+            for lesson,title in zip(unit['lessons'],unit['skills']):
+                lesson['title']=title
+            unit['lessons'][1]['retrieval']={'question':'Which observable native-domain requirement is implemented here, and how does this track express it?','expected_answer':unit['teaching_note']}
+            unit['checkpoint'][0].update(question='Name a native-domain requirement from this project, the relevant language construct, and its witness.',answer=unit['teaching_note'])
 
     course["competency_map"] = [
         {"id": f"{course['id']}-competency-{unit['order']:02d}", "milestone_id": unit["id"], "skills": unit["skills"], "syntax_or_domain_note": unit["teaching_note"], "required_evidence": [unit["lessons"][0]["id"], unit["lessons"][1]["id"], unit["lessons"][2]["id"], unit["project"]["id"]], "transfer_requirement": "Explain and implement an unseen change without a generated solution.", "retention_days": [1, 3, 7, 14, 30]}

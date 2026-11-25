@@ -1403,7 +1403,7 @@
           "title": "Domain model",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for domain model in Scala using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Immutable workflow model before implementation.",
           "instruction": "Before coding Immutable workflow model, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -1419,8 +1419,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1435,7 +1435,7 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result.",
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases.",
           "original_reading": {
             "path": "foundations/scala.md",
             "authorship": "original_fluffycode_teaching",
@@ -1713,12 +1713,12 @@
           "title": "Fixture parsing or domain inputs",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for fixture parsing or domain inputs in Scala using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Typed text importer before implementation.",
           "instruction": "Before coding Typed text importer, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1733,7 +1733,7 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result.",
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases.",
           "original_reading": {
             "path": "foundations/scala.md",
             "authorship": "original_fluffycode_teaching",
@@ -2007,7 +2007,7 @@
           "title": "Example-based checks",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for example-based checks in Scala using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Regression and repair lab before implementation.",
           "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -2025,8 +2025,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -2041,7 +2041,7 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result.",
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases.",
           "original_reading": {
             "path": "foundations/scala.md",
             "authorship": "original_fluffycode_teaching",
@@ -2366,12 +2366,12 @@
           "title": "Plan and decompose",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for plan and decompose in Scala using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Immutable study planner before implementation.",
           "instruction": "Before coding Immutable study planner, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -2386,7 +2386,7 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result.",
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases.",
           "original_reading": {
             "path": "foundations/scala.md",
             "authorship": "original_fluffycode_teaching",
@@ -3549,5 +3549,10 @@
     "explanation": "These references use Scala3 syntax. Prefer immutable val and values; express missing results with Option instead of null.",
     "scope": "contextual syntax fragments; not standalone programs",
     "runtime_verified": false
+  },
+  "checker_support": {
+    "syntax": "adapter_required",
+    "behavior": "adapter_required",
+    "full_course_automated": false
   }
 }

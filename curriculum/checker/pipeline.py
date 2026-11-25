@@ -43,11 +43,11 @@ def evaluate_submission(
     else:
         syntax = check_source(language, source)
     machine_cases = plan.get("automated_cases", [])
-    manual_case_ids = tuple(case["id"] for case in plan.get("manual_cases", []))
+    manual_case_ids = tuple(case.get("id", "manual-case-unspecified") for case in plan.get("manual_cases", []))
     results: list[TestResult] = []
 
     if syntax.status != Status.PASS:
-        results.extend(TestResult(case["id"], Status.SKIPPED, detail="Source must pass deterministic diagnostics before behavior runs.") for case in machine_cases)
+        results.extend(TestResult(case.get("id",f"invalid-case-{index}"), Status.SKIPPED, detail="Source and assessment plan must pass deterministic checks before behavior runs.") for index,case in enumerate(machine_cases))
     elif not machine_cases:
         results.append(TestResult("behavior-suite", Status.UNAVAILABLE, detail="No structured behavior cases are available for this project."))
     elif not plan.get("runner_contract"):

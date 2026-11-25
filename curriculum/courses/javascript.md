@@ -10,13 +10,15 @@
 
 > DOM and Node file APIs are different environments; each milestone names which one it uses.
 
-> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides non-executing syntax adapters and structured test plans; an isolated behavior runner is not deployed.
+> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides source diagnostics, structured test plans and a CI-tested isolated Python/JavaScript runner. Other runtime adapters remain incomplete.
 
 ## Getting started
 
 Choose this language independently. Work in milestone order. Complete three distinct lesson sessions and the required project before attempting the next milestone. Finish optional portfolio projects after the capstone for additional transfer practice. See [progression rules](<../DESIGN.md>) and [bridges](<../BRIDGES.md>).
 
 ## Written sources
+
+**Checker coverage for this track:** source diagnostics: available_native_adapter; behavior: docker_adapter_implemented_and_ci_tested. No track is fully automated yet.
 
 - [The JavaScript Beginner's Handbook](https://www.freecodecamp.org/news/the-complete-javascript-handbook-f26b2c71719c/) — freeCodeCamp. HTTP200; inspected written article headings, prose, and code blocks; no video resource included.
 
@@ -153,7 +155,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available
 
-**Additional interactive mini-projects:** `receipt`, `duration`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `receipt`, `duration`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). Use the checker CLI/API for this track.
 
 ### Predict before running
 
@@ -312,7 +314,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available
 
-**Additional interactive mini-projects:** `fare`, `running-total`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `fare`, `running-total`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). Use the checker CLI/API for this track.
 
 ### Predict before running
 
@@ -472,7 +474,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available
 
-**Additional interactive mini-projects:** `temperature`, `clamp`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `temperature`, `clamp`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). Use the checker CLI/API for this track.
 
 ### Predict before running
 
@@ -656,7 +658,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available
 
-**Additional interactive mini-projects:** `tokens`, `stable-unique`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `tokens`, `stable-unique`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). Use the checker CLI/API for this track.
 
 ### Predict before running
 
@@ -746,9 +748,9 @@ Before coding Async fixture loader, write its accepted input/state contract, pre
 
 **Written/code reading:** [The JavaScript Beginner's Handbook](https://www.freecodecamp.org/news/the-complete-javascript-handbook-f26b2c71719c/) — Object types; Objects; Object Properties; Object Methods; Classes. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
 ### 2. Valid state and invariants — implement
 
@@ -804,7 +806,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
 
-**Additional interactive mini-projects:** `inventory`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `inventory`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). Use the checker CLI/API for this track.
 
 ### Predict before running
 
@@ -880,9 +882,9 @@ Before coding Offline reading list, write its accepted input/state contract, pre
 
 **Written/code reading:** [The JavaScript Beginner's Handbook](https://www.freecodecamp.org/news/the-complete-javascript-handbook-f26b2c71719c/) — Asynchonous Programming and Callbacks; Async and Await. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
 ### 2. Validation and failure outcomes — implement
 
@@ -938,7 +940,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
 
-**Additional interactive mini-projects:** `parse-integers`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `parse-integers`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). Use the checker CLI/API for this track.
 
 ### Predict before running
 
@@ -1019,9 +1021,9 @@ Before coding Regression and repair lab, write its accepted input/state contract
 
 **Written/code reading:** [JavaScript interactive curriculum](https://www.freecodecamp.org/learn/javascript-v9/) — Written curriculum index: locate testing, debugging and reliability; one inspected sample does not establish complete topic coverage.. Coverage: source_index_only; original note/project provide course contract. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
 ### 2. Boundary/failure regression — implement
 
@@ -1077,7 +1079,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
 
-**Additional interactive mini-projects:** `intervals`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `intervals`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). Use the checker CLI/API for this track.
 
 ### Predict before running
 
@@ -1176,9 +1178,9 @@ Before coding Accessible habit tracker, write its accepted input/state contract,
 
 **Exercise:** Before coding Accessible habit tracker, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
 ### 2. Build and verify — implement
 
@@ -1234,7 +1236,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
 
-**Additional interactive mini-projects:** `search`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `search`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). Use the checker CLI/API for this track.
 
 ### Predict before running
 

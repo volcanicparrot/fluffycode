@@ -35,6 +35,14 @@ for c in courses:
     cp=ROOT/c['data_path']; gp=ROOT/c['guide_path']
     check(cp.exists() and gp.exists(),c['id']+': data and readable guide exist')
     d=load(cp)
+    check(len(d.get('competency_map',[]))==8,c['id']+': competency map covers every milestone')
+    check(len(d.get('syntax_reference',{}).get('constructs',[]))==3,c['id']+': original syntax reference has contextual examples')
+    check(d.get('checker_support',{}).get('full_course_automated') is False,c['id']+': incomplete runtime coverage is explicit')
+    check(len(d.get('portfolio_projects',[]))==3,c['id']+': three additional portfolio contracts')
+    for project in d.get('portfolio_projects',[]):
+        check(project['id'] not in ids,project['id']+': stable unique portfolio ID');ids.add(project['id'])
+        check(sum(item['points'] for item in project['rubric'])==100,project['id']+': rubric totals100')
+        check(len(project['acceptance_cases'])>=2,project['id']+': at least normal and boundary fixture')
     check(d['id']==c['id'],c['id']+': catalog/data identity matches')
     check(d['runtime_verified'] is False,c['id']+': no false runtime verification claim')
     check(len(d['milestones'])==8,c['id']+': eight ordered milestones')
@@ -75,6 +83,9 @@ for c in courses:
         check(u['mastery_gate']['grader_status']=='checker_core_requires_sandbox_adapter',u['id']+': checker core and deployment requirements explicit')
         check(len({l['practice']['kind'] for l in u['lessons']})==3,u['id']+': three distinct exercise modes')
         check('debug_fault' in u['lessons'][2],u['id']+': seeded debug contract is explicit')
+        check(u['lessons'][2]['debug_fault'].get('expected')!=u['lessons'][2]['debug_fault'].get('mutant_result'),u['id']+': named mutant differs from correct result')
+        if u['order']>=5:
+            check('syntax for' not in u['lessons'][0]['objective'],u['id']+': later design objective is not mislabeled syntax')
         if original:
             check(u.get('original_reading',{}).get('section')==f'milestone-{n}',u['id']+': original chapter section matches milestone')
             check(u['lessons'][0].get('original_reading',{}).get('sha256')==original['sha256'],u['id']+': lesson retains original reading hash')
@@ -136,6 +147,8 @@ for s in eligible:
 schema={'$schema':'https://json-schema.org/draft/2020-12/schema','title':'FluffyCode course content v1','type':'object','required':['schema_version','id','title','language_kind','toolchain_target','preparation','source_ids','coverage_tier','release_readiness','runtime_verified','milestones','completion_policy'],'properties':{'schema_version':{'const':'1.0.0'},'id':{'type':'string','pattern':'^[a-z][a-z0-9-]*$'},'title':{'type':'string','minLength':1},'language_kind':{'enum':['programming','markup','style','query','shell','assembly','hardware-description']},'source_ids':{'type':'array','minItems':1,'uniqueItems':True,'items':{'type':'string'}},'coverage_tier':{'enum':['supplemental_only','substantial_written_anchor']},'release_readiness':{'enum':['foundation_expansion_required','editorial_and_runtime_review_required']},'runtime_verified':{'const':False},'milestones':{'type':'array','minItems':8,'maxItems':8,'items':{'type':'object','required':['id','order','title','prerequisite_milestone_ids','lessons','checkpoint','project','mastery_gate'],'properties':{'order':{'type':'integer','minimum':1,'maximum':8},'lessons':{'type':'array','minItems':3,'maxItems':3,'items':{'type':'object','required':['id','order','title','mode','objective','instruction','reading_assignments','retrieval','practice','completion']}},'checkpoint':{'type':'array','minItems':5,'maxItems':5},'project':{'type':'object','required':['id','title','brief','fixture_contract_path','acceptance_cases','deliverables','critical_constraints','rubric','evaluation_status']}}}}}}
 schema['required'].append('original_foundation')
 schema['properties']['original_foundation']={'anyOf':[{'type':'null'},{'type':'object','required':['path','authorship','sha256','chapter_count','content_status','runtime_verified'],'properties':{'path':{'type':'string'},'authorship':{'const':'original_fluffycode_teaching'},'sha256':{'type':'string','pattern':'^[0-9a-f]{64}$'},'chapter_count':{'const':8},'runtime_verified':{'const':False}}}]}
+schema['required'] += ['competency_map','syntax_reference','checker_support','portfolio_projects']
+schema['properties'].update({'competency_map':{'type':'array','minItems':8,'maxItems':8},'syntax_reference':{'type':'object','required':['constructs','explanation','scope','runtime_verified']},'checker_support':{'type':'object','required':['syntax','behavior','full_course_automated']},'portfolio_projects':{'type':'array','minItems':3,'maxItems':3}})
 dump(ROOT/'data/course.schema.json',schema)
 # Local Markdown destinations, not remote link health, are checked after generation.
 for p in ROOT.rglob('*.md'):

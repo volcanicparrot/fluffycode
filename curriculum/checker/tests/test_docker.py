@@ -1,12 +1,17 @@
 """Run with FLUFFYCODE_DOCKER_TESTS=1 after installing the documented images."""
 import inspect
+import json
 import os
 import unittest
+from pathlib import Path
+import http.client
+import threading
 
 from curriculum.checker.docker_runner import DockerSandbox
 from curriculum.checker.oracles import reference
 from curriculum.checker.pipeline import evaluate_submission
 from curriculum.checker.plans import task_plan
+from curriculum.checker.service import CheckerServer
 
 
 @unittest.skipUnless(os.environ.get("FLUFFYCODE_DOCKER_TESTS") == "1", "Docker execution is opt-in; core tests do not claim sandbox verification.")
@@ -24,6 +29,45 @@ class DockerIntegrationTests(unittest.TestCase):
         source = "export function solve({price_cents: p, quantity: q}) { const s = q * p; return {total_cents: 100 + s, subtotal_cents: s}; }"
         result = evaluate_submission("javascript",source,task_plan("receipt","javascript"),DockerSandbox("javascript"))
         self.assertEqual(result.handoff.state,"review",result.to_dict())
+
+    def test_correct_javascript_solutions_for_every_task(self):
+        solutions=json.loads((Path(__file__).parent / "javascript_solutions.json").read_text(encoding="utf-8"))
+        for task_id,source in solutions.items():
+            with self.subTest(task=task_id):
+                result=evaluate_submission("javascript",source,task_plan(task_id,"javascript"),DockerSandbox("javascript"))
+                self.assertEqual(result.handoff.state,"review",result.to_dict())
+
+    def test_mutating_javascript_solution_is_rejected(self):
+        source="export function solve(words) { const result=[...new Set(words)]; words.splice(0); return result; }"
+        result=evaluate_submission("javascript",source,task_plan("stable-unique","javascript"),DockerSandbox("javascript"))
+        self.assertTrue(any(case.status=="fail" for case in result.tests),result.to_dict())
+
+    def test_malformed_javascript_result_is_unavailable(self):
+        source="export function solve(value) { process.stdout.write('garbage'); process.exit(0); }"
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"javascript"},"automated_cases":[{"id":"malformed","input":None,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        result=evaluate_submission("javascript",source,plan,DockerSandbox("javascript"))
+        self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
+
+    def test_actual_api_to_docker_and_ai_gating(self):
+        token="docker-api-regression-"+"0"*24
+        server=CheckerServer(("127.0.0.1",0),token)
+        thread=threading.Thread(target=server.serve_forever,daemon=True)
+        thread.start()
+        try:
+            for source,passed in [("def solve(v):\n    s=v['price_cents']*v['quantity']\n    return {'subtotal_cents':s,'total_cents':s+100}\n",True),("def solve(v):\n    return 0\n",False)]:
+                client=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=60)
+                client.request("POST","/check",json.dumps({"task_id":"receipt","language":"python","source":source}),{"Content-Type":"application/json","Authorization":"Bearer "+token})
+                response=client.getresponse()
+                result=json.loads(response.read())
+                client.close()
+                self.assertEqual(response.status,200,result)
+                self.assertEqual(result['ai_review_packet'] is not None,passed,result)
+                self.assertEqual(len(result['source_sha256']),64)
+                self.assertEqual(len(result['contract_sha256']),64)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
 
     def test_wrong_javascript_boundary_is_rejected(self):
         source = "export function solve(ages) { const fares = ages.map(a => a <= 12 ? 200 : a < 65 ? 500 : 300); return {fares, total_cents: fares.reduce((a,b)=>a+b,0)}; }"

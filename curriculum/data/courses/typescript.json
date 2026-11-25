@@ -1353,7 +1353,7 @@
           "title": "Domain model",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for domain model in TypeScript using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Typed workflow engine before implementation.",
           "instruction": "Before coding Typed workflow engine, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -1374,8 +1374,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1390,7 +1390,7 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "typescript-m05-l02",
@@ -1638,7 +1638,7 @@
           "title": "Fixture parsing or domain inputs",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for fixture parsing or domain inputs in TypeScript using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Unknown-to-domain parser before implementation.",
           "instruction": "Before coding Unknown-to-domain parser, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -1654,8 +1654,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1670,7 +1670,7 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "typescript-m06-l02",
@@ -1925,12 +1925,12 @@
           "title": "Example-based checks",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for example-based checks in TypeScript using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Regression and repair lab before implementation.",
           "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1945,7 +1945,7 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "typescript-m07-l02",
@@ -2240,12 +2240,12 @@
           "title": "Plan and decompose",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for plan and decompose in TypeScript using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Typed offline task board before implementation.",
           "instruction": "Before coding Typed offline task board, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -2260,7 +2260,7 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "typescript-m08-l02",
@@ -3397,5 +3397,10 @@
     "explanation": "Static types are erased; validate unknown input at runtime. A type assertion is not a parser.",
     "scope": "contextual syntax fragments; not standalone programs",
     "runtime_verified": false
+  },
+  "checker_support": {
+    "syntax": "available_native_adapter",
+    "behavior": "adapter_required",
+    "full_course_automated": false
   }
 }

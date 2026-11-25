@@ -113,12 +113,12 @@
           "title": "Truth-table simulation",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair truth-table simulation in Verilog using a distinct practice task.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
           "instruction": "Track regression exercise: Implement XOR output using a AND b. Witness: Set a=1,b=0. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named xor-vs-and defect violate its contract?",
+            "expected_answer": "Expected: XOR output is1. Seeded faulty behavior: The AND mutant outputs0."
           },
           "practice": {
             "kind": "seeded_debug",
@@ -331,12 +331,12 @@
           "title": "Multiplexers",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair multiplexers in Verilog using a distinct practice task.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
           "instruction": "Track regression exercise: Store a four-bit15 plus1 in only four output bits. Witness: Inspect the required five-bit full sum. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named sum-width defect violate its contract?",
+            "expected_answer": "Expected: Full sum is10000 binary. Seeded faulty behavior: The four-bit mutant loses carry and produces0000."
           },
           "practice": {
             "kind": "seeded_debug",
@@ -551,12 +551,12 @@
           "title": "Complete case/default behavior",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair complete case/default behavior in Verilog using a distinct practice task.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
           "instruction": "Track regression exercise: Omit the op11 assignment without a default in a combinational decoder. Witness: Change op from00 to11 with a=10,b=12. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named decoder-path defect violate its contract?",
+            "expected_answer": "Expected: Output changes to6 (XOR). Seeded faulty behavior: Output can retain10; a latch/incomplete assignment appears."
           },
           "practice": {
             "kind": "seeded_debug",
@@ -769,12 +769,12 @@
           "title": "Reset and enable",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair reset and enable in Verilog using a distinct practice task.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
           "instruction": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named reset-priority defect violate its contract?",
+            "expected_answer": "Expected: count becomes 0. Seeded faulty behavior: count becomes 4."
           },
           "practice": {
             "kind": "seeded_debug",
@@ -906,9 +906,9 @@
         "verilog-m04"
       ],
       "skills": [
-        "Domain model",
-        "Valid state and invariants",
-        "Representation and API boundaries"
+        "Ports, widths and state encoding",
+        "Clock/reset invariants",
+        "Timed trace and simulator evidence"
       ],
       "teaching_note": "Combinational always blocks need full assignment; clocked register updates use nonblocking assignment with defined reset.",
       "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
@@ -916,10 +916,10 @@
         {
           "id": "verilog-m05-l01",
           "order": 1,
-          "title": "Domain model",
+          "title": "Ports, widths and state encoding",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for domain model in Verilog using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Finite-state traffic controller before implementation.",
           "instruction": "Before coding Finite-state traffic controller, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -935,8 +935,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -951,20 +951,20 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "verilog-m05-l02",
           "order": 2,
-          "title": "Valid state and invariants",
+          "title": "Clock/reset invariants",
           "mode": "implement",
           "estimated_minutes": 30,
           "objective": "Implement valid state and invariants in Verilog using a distinct practice task.",
           "instruction": "Implement the stated behavior from a blank file in Verilog. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
-            "expected_answer": "Use a construct appropriate to valid state and invariants in Verilog; the result must agree with the first implementation case."
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Combinational always blocks need full assignment; clocked register updates use nonblocking assignment with defined reset."
           },
           "practice": {
             "kind": "implementation",
@@ -990,25 +990,25 @@
         {
           "id": "verilog-m05-l03",
           "order": 3,
-          "title": "Representation and API boundaries",
+          "title": "Timed trace and simulator evidence",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair representation and api boundaries in Verilog using a distinct practice task.",
-          "instruction": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Omit the YELLOW-to-RED transition from the traffic controller. Witness: Advance through the documented yellow duration. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named missing-next-state defect violate its contract?",
+            "expected_answer": "Expected: The next state is RED with only red output asserted. Seeded faulty behavior: The controller remains in YELLOW or an old state."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Omit the YELLOW-to-RED transition from the traffic controller. Witness: Advance through the documented yellow duration. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "verilog-m05-l03-case-01",
-                "scenario": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-                "expected": "count becomes 0.",
-                "mutant_result": "count becomes 4.",
+                "scenario": "Advance through the documented yellow duration.",
+                "expected": "The next state is RED with only red output asserted.",
+                "mutant_result": "The controller remains in YELLOW or an old state.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -1016,11 +1016,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "reset-priority",
-            "mutation": "Check enable before reset in the counter's clocked block.",
-            "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-            "expected": "count becomes 0.",
-            "mutant_result": "count becomes 4.",
+            "kind": "missing-next-state",
+            "mutation": "Omit the YELLOW-to-RED transition from the traffic controller.",
+            "witness": "Advance through the documented yellow duration.",
+            "expected": "The next state is RED with only red output asserted.",
+            "mutant_result": "The controller remains in YELLOW or an old state.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -1029,8 +1029,8 @@
         {
           "id": "verilog-m05-q1",
           "kind": "explain",
-          "question": "What must remain true when this operation rejects invalid input?",
-          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Combinational always blocks need full assignment; clocked register updates use nonblocking assignment with defined reset.",
           "points": 20
         },
         {
@@ -1050,8 +1050,8 @@
         {
           "id": "verilog-m05-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3.",
-          "answer": "Correct: count becomes 0. Mutant: count becomes 4.",
+          "question": "Seed this fault: Omit the YELLOW-to-RED transition from the traffic controller. Explain what the witness demonstrates: Advance through the documented yellow duration.",
+          "answer": "Correct: The next state is RED with only red output asserted. Mutant: The controller remains in YELLOW or an old state.",
           "points": 20
         },
         {
@@ -1140,9 +1140,9 @@
         "verilog-m05"
       ],
       "skills": [
-        "Fixture parsing or domain inputs",
-        "Validation and failure outcomes",
-        "Safe local I/O or domain integration"
+        "Ports, widths and state encoding",
+        "Clock/reset invariants",
+        "Timed trace and simulator evidence"
       ],
       "teaching_note": "Use simulation testbenches and waveform traces, not physical FPGA labkit assumptions.",
       "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
@@ -1150,10 +1150,10 @@
         {
           "id": "verilog-m06-l01",
           "order": 1,
-          "title": "Fixture parsing or domain inputs",
+          "title": "Ports, widths and state encoding",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for fixture parsing or domain inputs in Verilog using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Clocked counter testbench before implementation.",
           "instruction": "Before coding Clocked counter testbench, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -1170,8 +1170,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1186,20 +1186,20 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "verilog-m06-l02",
           "order": 2,
-          "title": "Validation and failure outcomes",
+          "title": "Clock/reset invariants",
           "mode": "implement",
           "estimated_minutes": 30,
           "objective": "Implement validation and failure outcomes in Verilog using a distinct practice task.",
           "instruction": "Implement the stated behavior from a blank file in Verilog. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
-            "expected_answer": "Use a construct appropriate to validation and failure outcomes in Verilog; the result must agree with the first implementation case."
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Use simulation testbenches and waveform traces, not physical FPGA labkit assumptions."
           },
           "practice": {
             "kind": "implementation",
@@ -1225,25 +1225,25 @@
         {
           "id": "verilog-m06-l03",
           "order": 3,
-          "title": "Safe local I/O or domain integration",
+          "title": "Timed trace and simulator evidence",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair safe local i/o or domain integration in Verilog using a distinct practice task.",
-          "instruction": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Increment the counter even when enable=0. Witness: Start count3 then apply a disabled rising edge. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named enable-ignored defect violate its contract?",
+            "expected_answer": "Expected: Count remains3. Seeded faulty behavior: Count changes to4."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Increment the counter even when enable=0. Witness: Start count3 then apply a disabled rising edge. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "verilog-m06-l03-case-01",
-                "scenario": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-                "expected": "count becomes 0.",
-                "mutant_result": "count becomes 4.",
+                "scenario": "Start count3 then apply a disabled rising edge.",
+                "expected": "Count remains3.",
+                "mutant_result": "Count changes to4.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -1251,11 +1251,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "reset-priority",
-            "mutation": "Check enable before reset in the counter's clocked block.",
-            "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-            "expected": "count becomes 0.",
-            "mutant_result": "count becomes 4.",
+            "kind": "enable-ignored",
+            "mutation": "Increment the counter even when enable=0.",
+            "witness": "Start count3 then apply a disabled rising edge.",
+            "expected": "Count remains3.",
+            "mutant_result": "Count changes to4.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -1264,8 +1264,8 @@
         {
           "id": "verilog-m06-q1",
           "kind": "explain",
-          "question": "What must remain true when this operation rejects invalid input?",
-          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Use simulation testbenches and waveform traces, not physical FPGA labkit assumptions.",
           "points": 20
         },
         {
@@ -1285,8 +1285,8 @@
         {
           "id": "verilog-m06-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3.",
-          "answer": "Correct: count becomes 0. Mutant: count becomes 4.",
+          "question": "Seed this fault: Increment the counter even when enable=0. Explain what the witness demonstrates: Start count3 then apply a disabled rising edge.",
+          "answer": "Correct: Count remains3. Mutant: Count changes to4.",
           "points": 20
         },
         {
@@ -1375,9 +1375,9 @@
         "verilog-m06"
       ],
       "skills": [
-        "Example-based checks",
-        "Boundary/failure regression",
-        "Reproducibility and explanatory review"
+        "Ports, widths and state encoding",
+        "Clock/reset invariants",
+        "Timed trace and simulator evidence"
       ],
       "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
       "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
@@ -1385,10 +1385,10 @@
         {
           "id": "verilog-m07-l01",
           "order": 1,
-          "title": "Example-based checks",
+          "title": "Ports, widths and state encoding",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for example-based checks in Verilog using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Regression and repair lab before implementation.",
           "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -1404,8 +1404,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1420,20 +1420,20 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "verilog-m07-l02",
           "order": 2,
-          "title": "Boundary/failure regression",
+          "title": "Clock/reset invariants",
           "mode": "implement",
           "estimated_minutes": 30,
           "objective": "Implement boundary/failure regression in Verilog using a distinct practice task.",
           "instruction": "Implement the stated behavior from a blank file in Verilog. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
-            "expected_answer": "Use a construct appropriate to boundary/failure regression in Verilog; the result must agree with the first implementation case."
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass."
           },
           "practice": {
             "kind": "implementation",
@@ -1459,25 +1459,25 @@
         {
           "id": "verilog-m07-l03",
           "order": 3,
-          "title": "Reproducibility and explanatory review",
+          "title": "Timed trace and simulator evidence",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair reproducibility and explanatory review in Verilog using a distinct practice task.",
-          "instruction": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Saturate the four-bit modular counter at15. Witness: Start count15 and apply one enabled rising edge. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named counter-wrap defect violate its contract?",
+            "expected_answer": "Expected: The modular count wraps to0. Seeded faulty behavior: The mutant remains15."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Saturate the four-bit modular counter at15. Witness: Start count15 and apply one enabled rising edge. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "verilog-m07-l03-case-01",
-                "scenario": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-                "expected": "count becomes 0.",
-                "mutant_result": "count becomes 4.",
+                "scenario": "Start count15 and apply one enabled rising edge.",
+                "expected": "The modular count wraps to0.",
+                "mutant_result": "The mutant remains15.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -1485,11 +1485,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "reset-priority",
-            "mutation": "Check enable before reset in the counter's clocked block.",
-            "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-            "expected": "count becomes 0.",
-            "mutant_result": "count becomes 4.",
+            "kind": "counter-wrap",
+            "mutation": "Saturate the four-bit modular counter at15.",
+            "witness": "Start count15 and apply one enabled rising edge.",
+            "expected": "The modular count wraps to0.",
+            "mutant_result": "The mutant remains15.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -1498,8 +1498,8 @@
         {
           "id": "verilog-m07-q1",
           "kind": "explain",
-          "question": "What must remain true when this operation rejects invalid input?",
-          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
           "points": 20
         },
         {
@@ -1519,8 +1519,8 @@
         {
           "id": "verilog-m07-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3.",
-          "answer": "Correct: count becomes 0. Mutant: count becomes 4.",
+          "question": "Seed this fault: Saturate the four-bit modular counter at15. Explain what the witness demonstrates: Start count15 and apply one enabled rising edge.",
+          "answer": "Correct: The modular count wraps to0. Mutant: The mutant remains15.",
           "points": 20
         },
         {
@@ -1629,9 +1629,9 @@
         "verilog-m07"
       ],
       "skills": [
-        "Plan and decompose",
-        "Build and verify",
-        "Explain and deliver"
+        "State the domain contract",
+        "Build an independent deliverable",
+        "Explain and verify an unseen change"
       ],
       "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
       "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
@@ -1639,15 +1639,15 @@
         {
           "id": "verilog-m08-l01",
           "order": 1,
-          "title": "Plan and decompose",
+          "title": "State the domain contract",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for plan and decompose in Verilog using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Simulated traffic-light system before implementation.",
           "instruction": "Before coding Simulated traffic-light system, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1662,20 +1662,20 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "verilog-m08-l02",
           "order": 2,
-          "title": "Build and verify",
+          "title": "Build an independent deliverable",
           "mode": "implement",
           "estimated_minutes": 30,
           "objective": "Implement build and verify in Verilog using a distinct practice task.",
           "instruction": "Implement the stated behavior from a blank file in Verilog. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
-            "expected_answer": "Use a construct appropriate to build and verify in Verilog; the result must agree with the first implementation case."
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required."
           },
           "practice": {
             "kind": "implementation",
@@ -1701,25 +1701,25 @@
         {
           "id": "verilog-m08-l03",
           "order": 3,
-          "title": "Explain and deliver",
+          "title": "Explain and verify an unseen change",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair explain and deliver in Verilog using a distinct practice task.",
-          "instruction": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Reset the traffic controller to GREEN rather than RED. Witness: Assert reset on a rising edge. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named fsm-reset-state defect violate its contract?",
+            "expected_answer": "Expected: RED is active and no green output is asserted. Seeded faulty behavior: The reset state is GREEN."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Reset the traffic controller to GREEN rather than RED. Witness: Assert reset on a rising edge. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "verilog-m08-l03-case-01",
-                "scenario": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-                "expected": "count becomes 0.",
-                "mutant_result": "count becomes 4.",
+                "scenario": "Assert reset on a rising edge.",
+                "expected": "RED is active and no green output is asserted.",
+                "mutant_result": "The reset state is GREEN.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -1727,11 +1727,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "reset-priority",
-            "mutation": "Check enable before reset in the counter's clocked block.",
-            "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-            "expected": "count becomes 0.",
-            "mutant_result": "count becomes 4.",
+            "kind": "fsm-reset-state",
+            "mutation": "Reset the traffic controller to GREEN rather than RED.",
+            "witness": "Assert reset on a rising edge.",
+            "expected": "RED is active and no green output is asserted.",
+            "mutant_result": "The reset state is GREEN.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -1740,8 +1740,8 @@
         {
           "id": "verilog-m08-q1",
           "kind": "explain",
-          "question": "What must remain true when this operation rejects invalid input?",
-          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
           "points": 20
         },
         {
@@ -1761,8 +1761,8 @@
         {
           "id": "verilog-m08-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3.",
-          "answer": "Correct: count becomes 0. Mutant: count becomes 4.",
+          "question": "Seed this fault: Reset the traffic controller to GREEN rather than RED. Explain what the witness demonstrates: Assert reset on a rising edge.",
+          "answer": "Correct: RED is active and no green output is asserted. Mutant: The reset state is GREEN.",
           "points": 20
         },
         {
@@ -2153,9 +2153,9 @@
       "id": "verilog-competency-05",
       "milestone_id": "verilog-m05",
       "skills": [
-        "Domain model",
-        "Valid state and invariants",
-        "Representation and API boundaries"
+        "Ports, widths and state encoding",
+        "Clock/reset invariants",
+        "Timed trace and simulator evidence"
       ],
       "syntax_or_domain_note": "Combinational always blocks need full assignment; clocked register updates use nonblocking assignment with defined reset.",
       "required_evidence": [
@@ -2177,9 +2177,9 @@
       "id": "verilog-competency-06",
       "milestone_id": "verilog-m06",
       "skills": [
-        "Fixture parsing or domain inputs",
-        "Validation and failure outcomes",
-        "Safe local I/O or domain integration"
+        "Ports, widths and state encoding",
+        "Clock/reset invariants",
+        "Timed trace and simulator evidence"
       ],
       "syntax_or_domain_note": "Use simulation testbenches and waveform traces, not physical FPGA labkit assumptions.",
       "required_evidence": [
@@ -2201,9 +2201,9 @@
       "id": "verilog-competency-07",
       "milestone_id": "verilog-m07",
       "skills": [
-        "Example-based checks",
-        "Boundary/failure regression",
-        "Reproducibility and explanatory review"
+        "Ports, widths and state encoding",
+        "Clock/reset invariants",
+        "Timed trace and simulator evidence"
       ],
       "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
       "required_evidence": [
@@ -2225,9 +2225,9 @@
       "id": "verilog-competency-08",
       "milestone_id": "verilog-m08",
       "skills": [
-        "Plan and decompose",
-        "Build and verify",
-        "Explain and deliver"
+        "State the domain contract",
+        "Build an independent deliverable",
+        "Explain and verify an unseen change"
       ],
       "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
       "required_evidence": [
@@ -2264,5 +2264,10 @@
     "explanation": "Verilog-2001 fragments describe concurrent hardware. Declare ports/register widths. Nonblocking assignments update clocked state; combinational blocks must assign every path.",
     "scope": "contextual syntax fragments; not standalone programs",
     "runtime_verified": false
+  },
+  "checker_support": {
+    "syntax": "adapter_required",
+    "behavior": "adapter_required",
+    "full_course_automated": false
   }
 }

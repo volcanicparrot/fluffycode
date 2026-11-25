@@ -121,22 +121,22 @@
           "title": "Specificity and source order",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair specificity and source order in CSS using a distinct practice task.",
-          "instruction": "Track regression exercise: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color of a matching paragraph. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color, then repair the unintended override. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named source-order defect violate its contract?",
+            "expected_answer": "Expected: The final winning declaration makes the paragraph blue. Seeded faulty behavior: The seeded later red rule wins, violating the blue contract."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color of a matching paragraph. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color, then repair the unintended override. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "css-m01-l03-case-01",
-                "scenario": "Compute the color of a matching paragraph.",
-                "expected": "The later rule wins: red.",
-                "mutant_result": "Claiming blue ignores source order.",
+                "scenario": "Compute the color, then repair the unintended override.",
+                "expected": "The final winning declaration makes the paragraph blue.",
+                "mutant_result": "The seeded later red rule wins, violating the blue contract.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -145,10 +145,10 @@
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
             "kind": "source-order",
-            "mutation": "Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity.",
-            "witness": "Compute the color of a matching paragraph.",
-            "expected": "The later rule wins: red.",
-            "mutant_result": "Claiming blue ignores source order.",
+            "mutation": "The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity.",
+            "witness": "Compute the color, then repair the unintended override.",
+            "expected": "The final winning declaration makes the paragraph blue.",
+            "mutant_result": "The seeded later red rule wins, violating the blue contract.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -178,8 +178,8 @@
         {
           "id": "css-m01-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Place a later p{color:red} rule after p{color:blue} with equal origin/layer/specificity. Explain what the witness demonstrates: Compute the color of a matching paragraph.",
-          "answer": "Correct: The later rule wins: red. Mutant: Claiming blue ignores source order.",
+          "question": "Seed this fault: The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity. Explain what the witness demonstrates: Compute the color, then repair the unintended override.",
+          "answer": "Correct: The final winning declaration makes the paragraph blue. Mutant: The seeded later red rule wins, violating the blue contract.",
           "points": 20
         },
         {
@@ -340,12 +340,12 @@
           "title": "Intrinsic sizing and overflow",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair intrinsic sizing and overflow in CSS using a distinct practice task.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
           "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named fixed-height-clipping defect violate its contract?",
+            "expected_answer": "Expected: All text remains available without clipping. Seeded faulty behavior: Text is clipped."
           },
           "practice": {
             "kind": "seeded_debug",
@@ -562,12 +562,12 @@
           "title": "Media queries and reflow",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair media queries and reflow in CSS using a distinct practice task.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
           "instruction": "Track regression exercise: Use three fixed300px columns at a320px viewport. Witness: Render the three-card directory at320px. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named fixed-grid defect violate its contract?",
+            "expected_answer": "Expected: Cards fit without page overflow. Seeded faulty behavior: The fixed columns overflow the page."
           },
           "practice": {
             "kind": "seeded_debug",
@@ -783,22 +783,22 @@
           "title": "Visible focus and contrast",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair visible focus and contrast in CSS using a distinct practice task.",
-          "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Remove outline without an equivalent focus-visible indicator. Witness: Tab to the component link. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named hidden-focus defect violate its contract?",
+            "expected_answer": "Expected: Keyboard focus has a visible indicator. Seeded faulty behavior: Focus location cannot be seen."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Remove outline without an equivalent focus-visible indicator. Witness: Tab to the component link. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "css-m04-l03-case-01",
-                "scenario": "Render the card with a 200-character label at 320px width.",
-                "expected": "All text remains available without clipping.",
-                "mutant_result": "Text is clipped.",
+                "scenario": "Tab to the component link.",
+                "expected": "Keyboard focus has a visible indicator.",
+                "mutant_result": "Focus location cannot be seen.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -806,11 +806,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "fixed-height-clipping",
-            "mutation": "Give a text card height:20px and overflow:hidden.",
-            "witness": "Render the card with a 200-character label at 320px width.",
-            "expected": "All text remains available without clipping.",
-            "mutant_result": "Text is clipped.",
+            "kind": "hidden-focus",
+            "mutation": "Remove outline without an equivalent focus-visible indicator.",
+            "witness": "Tab to the component link.",
+            "expected": "Keyboard focus has a visible indicator.",
+            "mutant_result": "Focus location cannot be seen.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -840,8 +840,8 @@
         {
           "id": "css-m04-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width.",
-          "answer": "Correct: All text remains available without clipping. Mutant: Text is clipped.",
+          "question": "Seed this fault: Remove outline without an equivalent focus-visible indicator. Explain what the witness demonstrates: Tab to the component link.",
+          "answer": "Correct: Keyboard focus has a visible indicator. Mutant: Focus location cannot be seen.",
           "points": 20
         },
         {
@@ -920,9 +920,9 @@
         "css-m04"
       ],
       "skills": [
-        "Domain model",
-        "Valid state and invariants",
-        "Representation and API boundaries"
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
       ],
       "teaching_note": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
       "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
@@ -930,10 +930,10 @@
         {
           "id": "css-m05-l01",
           "order": 1,
-          "title": "Domain model",
+          "title": "Layout and cascade requirements",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for domain model in CSS using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Responsive component system before implementation.",
           "instruction": "Before coding Responsive component system, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -953,8 +953,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -969,20 +969,20 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "css-m05-l02",
           "order": 2,
-          "title": "Valid state and invariants",
+          "title": "Reflow, focus and state visibility",
           "mode": "implement",
           "estimated_minutes": 30,
           "objective": "Implement valid state and invariants in CSS using a distinct practice task.",
           "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
-            "expected_answer": "Use a construct appropriate to valid state and invariants in CSS; the result must agree with the first implementation case."
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions."
           },
           "practice": {
             "kind": "implementation",
@@ -1008,25 +1008,25 @@
         {
           "id": "css-m05-l03",
           "order": 3,
-          "title": "Representation and API boundaries",
+          "title": "Browser fixture comparison",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair representation and api boundaries in CSS using a distinct practice task.",
-          "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Hard-code one card border color instead of using the documented --border token. Witness: Change --border in the root theme. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named token-bypass defect violate its contract?",
+            "expected_answer": "Expected: Every intended card border updates consistently. Seeded faulty behavior: The hard-coded card keeps its old color."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Hard-code one card border color instead of using the documented --border token. Witness: Change --border in the root theme. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "css-m05-l03-case-01",
-                "scenario": "Render the card with a 200-character label at 320px width.",
-                "expected": "All text remains available without clipping.",
-                "mutant_result": "Text is clipped.",
+                "scenario": "Change --border in the root theme.",
+                "expected": "Every intended card border updates consistently.",
+                "mutant_result": "The hard-coded card keeps its old color.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -1034,11 +1034,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "fixed-height-clipping",
-            "mutation": "Give a text card height:20px and overflow:hidden.",
-            "witness": "Render the card with a 200-character label at 320px width.",
-            "expected": "All text remains available without clipping.",
-            "mutant_result": "Text is clipped.",
+            "kind": "token-bypass",
+            "mutation": "Hard-code one card border color instead of using the documented --border token.",
+            "witness": "Change --border in the root theme.",
+            "expected": "Every intended card border updates consistently.",
+            "mutant_result": "The hard-coded card keeps its old color.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -1047,8 +1047,8 @@
         {
           "id": "css-m05-q1",
           "kind": "explain",
-          "question": "What must remain true when this operation rejects invalid input?",
-          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
           "points": 20
         },
         {
@@ -1068,8 +1068,8 @@
         {
           "id": "css-m05-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width.",
-          "answer": "Correct: All text remains available without clipping. Mutant: Text is clipped.",
+          "question": "Seed this fault: Hard-code one card border color instead of using the documented --border token. Explain what the witness demonstrates: Change --border in the root theme.",
+          "answer": "Correct: Every intended card border updates consistently. Mutant: The hard-coded card keeps its old color.",
           "points": 20
         },
         {
@@ -1158,9 +1158,9 @@
         "css-m05"
       ],
       "skills": [
-        "Fixture parsing or domain inputs",
-        "Validation and failure outcomes",
-        "Safe local I/O or domain integration"
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
       ],
       "teaching_note": "Use local HTML fixtures and stylesheets; reduced motion and keyboard focus remain visible.",
       "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
@@ -1168,10 +1168,10 @@
         {
           "id": "css-m06-l01",
           "order": 1,
-          "title": "Fixture parsing or domain inputs",
+          "title": "Layout and cascade requirements",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for fixture parsing or domain inputs in CSS using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Accessible state styling before implementation.",
           "instruction": "Before coding Accessible state styling, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -1190,8 +1190,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1206,20 +1206,20 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "css-m06-l02",
           "order": 2,
-          "title": "Validation and failure outcomes",
+          "title": "Reflow, focus and state visibility",
           "mode": "implement",
           "estimated_minutes": 30,
           "objective": "Implement validation and failure outcomes in CSS using a distinct practice task.",
           "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
-            "expected_answer": "Use a construct appropriate to validation and failure outcomes in CSS; the result must agree with the first implementation case."
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Use local HTML fixtures and stylesheets; reduced motion and keyboard focus remain visible."
           },
           "practice": {
             "kind": "implementation",
@@ -1245,25 +1245,25 @@
         {
           "id": "css-m06-l03",
           "order": 3,
-          "title": "Safe local I/O or domain integration",
+          "title": "Browser fixture comparison",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair safe local i/o or domain integration in CSS using a distinct practice task.",
-          "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Keep a nonessential infinite animation active in prefers-reduced-motion:reduce. Witness: Enable reduced motion. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named reduced-motion defect violate its contract?",
+            "expected_answer": "Expected: Nonessential animation stops while content remains available. Seeded faulty behavior: The animation continues."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Keep a nonessential infinite animation active in prefers-reduced-motion:reduce. Witness: Enable reduced motion. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "css-m06-l03-case-01",
-                "scenario": "Render the card with a 200-character label at 320px width.",
-                "expected": "All text remains available without clipping.",
-                "mutant_result": "Text is clipped.",
+                "scenario": "Enable reduced motion.",
+                "expected": "Nonessential animation stops while content remains available.",
+                "mutant_result": "The animation continues.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -1271,11 +1271,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "fixed-height-clipping",
-            "mutation": "Give a text card height:20px and overflow:hidden.",
-            "witness": "Render the card with a 200-character label at 320px width.",
-            "expected": "All text remains available without clipping.",
-            "mutant_result": "Text is clipped.",
+            "kind": "reduced-motion",
+            "mutation": "Keep a nonessential infinite animation active in prefers-reduced-motion:reduce.",
+            "witness": "Enable reduced motion.",
+            "expected": "Nonessential animation stops while content remains available.",
+            "mutant_result": "The animation continues.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -1284,8 +1284,8 @@
         {
           "id": "css-m06-q1",
           "kind": "explain",
-          "question": "What must remain true when this operation rejects invalid input?",
-          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Use local HTML fixtures and stylesheets; reduced motion and keyboard focus remain visible.",
           "points": 20
         },
         {
@@ -1305,8 +1305,8 @@
         {
           "id": "css-m06-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width.",
-          "answer": "Correct: All text remains available without clipping. Mutant: Text is clipped.",
+          "question": "Seed this fault: Keep a nonessential infinite animation active in prefers-reduced-motion:reduce. Explain what the witness demonstrates: Enable reduced motion.",
+          "answer": "Correct: Nonessential animation stops while content remains available. Mutant: The animation continues.",
           "points": 20
         },
         {
@@ -1395,9 +1395,9 @@
         "css-m06"
       ],
       "skills": [
-        "Example-based checks",
-        "Boundary/failure regression",
-        "Reproducibility and explanatory review"
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
       ],
       "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
       "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
@@ -1405,10 +1405,10 @@
         {
           "id": "css-m07-l01",
           "order": 1,
-          "title": "Example-based checks",
+          "title": "Layout and cascade requirements",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for example-based checks in CSS using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Regression and repair lab before implementation.",
           "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [
             {
@@ -1425,8 +1425,8 @@
             }
           ],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1441,20 +1441,20 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "css-m07-l02",
           "order": 2,
-          "title": "Boundary/failure regression",
+          "title": "Reflow, focus and state visibility",
           "mode": "implement",
           "estimated_minutes": 30,
           "objective": "Implement boundary/failure regression in CSS using a distinct practice task.",
           "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
-            "expected_answer": "Use a construct appropriate to boundary/failure regression in CSS; the result must agree with the first implementation case."
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass."
           },
           "practice": {
             "kind": "implementation",
@@ -1480,15 +1480,15 @@
         {
           "id": "css-m07-l03",
           "order": 3,
-          "title": "Reproducibility and explanatory review",
+          "title": "Browser fixture comparison",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair reproducibility and explanatory review in CSS using a distinct practice task.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
           "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named fixed-height-clipping defect violate its contract?",
+            "expected_answer": "Expected: All text remains available without clipping. Seeded faulty behavior: Text is clipped."
           },
           "practice": {
             "kind": "seeded_debug",
@@ -1519,8 +1519,8 @@
         {
           "id": "css-m07-q1",
           "kind": "explain",
-          "question": "What must remain true when this operation rejects invalid input?",
-          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
           "points": 20
         },
         {
@@ -1650,9 +1650,9 @@
         "css-m07"
       ],
       "skills": [
-        "Plan and decompose",
-        "Build and verify",
-        "Explain and deliver"
+        "State the domain contract",
+        "Build an independent deliverable",
+        "Explain and verify an unseen change"
       ],
       "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
       "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
@@ -1660,15 +1660,15 @@
         {
           "id": "css-m08-l01",
           "order": 1,
-          "title": "Plan and decompose",
+          "title": "State the domain contract",
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
-          "objective": "Predict and write syntax for plan and decompose in CSS using a distinct practice task.",
+          "objective": "State and predict the observable requirements of Responsive learning dashboard before implementation.",
           "instruction": "Before coding Responsive learning dashboard, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "What must remain true when this operation rejects invalid input?",
-            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
           },
           "practice": {
             "kind": "design_prediction",
@@ -1683,20 +1683,20 @@
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
           },
-          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
         },
         {
           "id": "css-m08-l02",
           "order": 2,
-          "title": "Build and verify",
+          "title": "Build an independent deliverable",
           "mode": "implement",
           "estimated_minutes": 30,
           "objective": "Implement build and verify in CSS using a distinct practice task.",
           "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
-            "expected_answer": "Use a construct appropriate to build and verify in CSS; the result must agree with the first implementation case."
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required."
           },
           "practice": {
             "kind": "implementation",
@@ -1722,25 +1722,25 @@
         {
           "id": "css-m08-l03",
           "order": 3,
-          "title": "Explain and deliver",
+          "title": "Explain and verify an unseen change",
           "mode": "debug-and-explain",
           "estimated_minutes": 30,
-          "objective": "Diagnose and repair explain and deliver in CSS using a distinct practice task.",
-          "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Give the final dashboard min-width:900px. Witness: Use a320px-wide viewport. Predict the wrong result, then repair the declared defect.",
           "reading_assignments": [],
           "retrieval": {
-            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
-            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+            "question": "Why does the named mobile-overflow defect violate its contract?",
+            "expected_answer": "Expected: Dashboard content reflows without horizontal page scrolling. Seeded faulty behavior: The dashboard overflows the viewport."
           },
           "practice": {
             "kind": "seeded_debug",
-            "prompt": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+            "prompt": "Track regression exercise: Give the final dashboard min-width:900px. Witness: Use a320px-wide viewport. Predict the wrong result, then repair the declared defect.",
             "cases": [
               {
                 "id": "css-m08-l03-case-01",
-                "scenario": "Render the card with a 200-character label at 320px width.",
-                "expected": "All text remains available without clipping.",
-                "mutant_result": "Text is clipped.",
+                "scenario": "Use a320px-wide viewport.",
+                "expected": "Dashboard content reflows without horizontal page scrolling.",
+                "mutant_result": "The dashboard overflows the viewport.",
                 "method": "manual reproducible track fixture"
               }
             ],
@@ -1748,11 +1748,11 @@
           },
           "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
           "debug_fault": {
-            "kind": "fixed-height-clipping",
-            "mutation": "Give a text card height:20px and overflow:hidden.",
-            "witness": "Render the card with a 200-character label at 320px width.",
-            "expected": "All text remains available without clipping.",
-            "mutant_result": "Text is clipped.",
+            "kind": "mobile-overflow",
+            "mutation": "Give the final dashboard min-width:900px.",
+            "witness": "Use a320px-wide viewport.",
+            "expected": "Dashboard content reflows without horizontal page scrolling.",
+            "mutant_result": "The dashboard overflows the viewport.",
             "evaluation": "manual_track_exercise; requires appropriate fixture"
           }
         }
@@ -1761,8 +1761,8 @@
         {
           "id": "css-m08-q1",
           "kind": "explain",
-          "question": "What must remain true when this operation rejects invalid input?",
-          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
           "points": 20
         },
         {
@@ -1782,8 +1782,8 @@
         {
           "id": "css-m08-q4",
           "kind": "diagnose",
-          "question": "Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width.",
-          "answer": "Correct: All text remains available without clipping. Mutant: Text is clipped.",
+          "question": "Seed this fault: Give the final dashboard min-width:900px. Explain what the witness demonstrates: Use a320px-wide viewport.",
+          "answer": "Correct: Dashboard content reflows without horizontal page scrolling. Mutant: The dashboard overflows the viewport.",
           "points": 20
         },
         {
@@ -2143,9 +2143,9 @@
       "id": "css-competency-05",
       "milestone_id": "css-m05",
       "skills": [
-        "Domain model",
-        "Valid state and invariants",
-        "Representation and API boundaries"
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
       ],
       "syntax_or_domain_note": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
       "required_evidence": [
@@ -2167,9 +2167,9 @@
       "id": "css-competency-06",
       "milestone_id": "css-m06",
       "skills": [
-        "Fixture parsing or domain inputs",
-        "Validation and failure outcomes",
-        "Safe local I/O or domain integration"
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
       ],
       "syntax_or_domain_note": "Use local HTML fixtures and stylesheets; reduced motion and keyboard focus remain visible.",
       "required_evidence": [
@@ -2191,9 +2191,9 @@
       "id": "css-competency-07",
       "milestone_id": "css-m07",
       "skills": [
-        "Example-based checks",
-        "Boundary/failure regression",
-        "Reproducibility and explanatory review"
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
       ],
       "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
       "required_evidence": [
@@ -2215,9 +2215,9 @@
       "id": "css-competency-08",
       "milestone_id": "css-m08",
       "skills": [
-        "Plan and decompose",
-        "Build and verify",
-        "Explain and deliver"
+        "State the domain contract",
+        "Build an independent deliverable",
+        "Explain and verify an unseen change"
       ],
       "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
       "required_evidence": [
@@ -2254,5 +2254,10 @@
     "explanation": "Selectors choose elements; declarations set properties. Cascade, specificity and source order determine the winner. Focus must survive reset rules.",
     "scope": "contextual syntax fragments; not standalone programs",
     "runtime_verified": false
+  },
+  "checker_support": {
+    "syntax": "adapter_required",
+    "behavior": "adapter_required",
+    "full_course_automated": false
   }
 }

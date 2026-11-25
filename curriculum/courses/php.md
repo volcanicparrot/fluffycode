@@ -10,13 +10,15 @@
 
 > Do not make browser form processing a prerequisite for learning the language; CLI-first projects need no paid service.
 
-> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides non-executing syntax adapters and structured test plans; an isolated behavior runner is not deployed.
+> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides source diagnostics, structured test plans and a CI-tested isolated Python/JavaScript runner. Other runtime adapters remain incomplete.
 
 ## Getting started
 
 Choose this language independently. Work in milestone order. Complete three distinct lesson sessions and the required project before attempting the next milestone. Finish optional portfolio projects after the capstone for additional transfer practice. See [progression rules](<../DESIGN.md>) and [bridges](<../BRIDGES.md>).
 
 ## Written sources
+
+**Checker coverage for this track:** source diagnostics: adapter_required; behavior: adapter_required. No track is fully automated yet.
 
 - [The PHP Handbook – Learn PHP for Beginners](https://www.freecodecamp.org/news/the-php-handbook/) — freeCodeCamp. Fetched HTTP 200 HTML; inspected article headings, prose length, and preformatted code blocks. Video embeds are not curriculum resources.
 
@@ -153,7 +155,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available
 
-**Additional interactive mini-projects:** `receipt`, `duration`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `receipt`, `duration`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). For this track these are manual/conceptual transfer tasks until its isolated runtime adapter is verified; the CLI currently executes Python/JavaScript only.
 
 ### Predict before running
 
@@ -310,7 +312,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available
 
-**Additional interactive mini-projects:** `fare`, `running-total`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `fare`, `running-total`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). For this track these are manual/conceptual transfer tasks until its isolated runtime adapter is verified; the CLI currently executes Python/JavaScript only.
 
 ### Predict before running
 
@@ -470,7 +472,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available
 
-**Additional interactive mini-projects:** `temperature`, `clamp`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `temperature`, `clamp`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). For this track these are manual/conceptual transfer tasks until its isolated runtime adapter is verified; the CLI currently executes Python/JavaScript only.
 
 ### Predict before running
 
@@ -654,7 +656,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available
 
-**Additional interactive mini-projects:** `tokens`, `stable-unique`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `tokens`, `stable-unique`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). For this track these are manual/conceptual transfer tasks until its isolated runtime adapter is verified; the CLI currently executes Python/JavaScript only.
 
 ### Predict before running
 
@@ -744,9 +746,9 @@ Before coding Validated inventory classes, write its accepted input/state contra
 
 **Written/code reading:** [The PHP Handbook – Learn PHP for Beginners](https://www.freecodecamp.org/news/the-php-handbook/) — Object Oriented Programming in PHP; How to Use Classes and Objects in PHP; How to Compare Objects in PHP; How to Iterate over Object Properties in PHP; How to Clone Objects in PHP; How to Use Constants and Enums in PHP; How to Use the  $_SERVER  Object in PHP. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
 ### 2. Valid state and invariants — implement
 
@@ -802,7 +804,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
 
-**Additional interactive mini-projects:** `inventory`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `inventory`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). For this track these are manual/conceptual transfer tasks until its isolated runtime adapter is verified; the CLI currently executes Python/JavaScript only.
 
 ### Predict before running
 
@@ -883,9 +885,9 @@ Before coding JSON-to-domain import, write its accepted input/state contract, pr
 
 **Written/code reading:** [The PHP Handbook – Learn PHP for Beginners](https://www.freecodecamp.org/news/the-php-handbook/) — How to Include Other PHP Files; Useful Constants, Functions and Variables for Filesystem in PHP; How to Handle Errors in PHP; How to Handle Exceptions in PHP; How to Work with Files and Folders in PHP; How to Work with JSON in PHP. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
 ### 2. Validation and failure outcomes — implement
 
@@ -941,7 +943,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
 
-**Additional interactive mini-projects:** `parse-integers`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `parse-integers`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). For this track these are manual/conceptual transfer tasks until its isolated runtime adapter is verified; the CLI currently executes Python/JavaScript only.
 
 ### Predict before running
 
@@ -1017,9 +1019,9 @@ Before coding Regression and repair lab, write its accepted input/state contract
 
 **Written/code reading:** [The PHP Handbook – Learn PHP for Beginners](https://www.freecodecamp.org/news/the-php-handbook/) — How to Handle Errors in PHP; How to Handle Exceptions in PHP. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
 ### 2. Boundary/failure regression — implement
 
@@ -1075,7 +1077,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
 
-**Additional interactive mini-projects:** `intervals`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `intervals`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). For this track these are manual/conceptual transfer tasks until its isolated runtime adapter is verified; the CLI currently executes Python/JavaScript only.
 
 ### Predict before running
 
@@ -1174,9 +1176,9 @@ Before coding CLI reservation planner, write its accepted input/state contract, 
 
 **Exercise:** Before coding CLI reservation planner, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
 ### 2. Build and verify — implement
 
@@ -1232,7 +1234,7 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 **Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
 
-**Additional interactive mini-projects:** `search`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>); use the checker CLI or local API.
+**Additional interactive mini-projects:** `search`. Full contracts and cases are in [the executable exercise bank](<../data/interactive-tasks.json>). For this track these are manual/conceptual transfer tasks until its isolated runtime adapter is verified; the CLI currently executes Python/JavaScript only.
 
 ### Predict before running
 

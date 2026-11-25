@@ -1,8 +1,8 @@
 # Completion boundary and handoff checklist
 
-## Current content-only objective
+## Curriculum and checker objective
 
-For **each supported catalog language**, organize a language-selectable, video-free course with a written explanation/reading route, ordered lessons, exercises, milestone projects, observable acceptance cases and mastery gates. Preserve source attribution and distinguish original teaching, full written anchors, narrow supplements and legacy limitations. Supply reusable data, without implementing the app.
+For **each supported catalog language**, organize a language-selectable, video-free course with a written explanation/reading route, ordered lessons, exercises, milestone projects, observable acceptance cases and mastery gates. Preserve source attribution and distinguish original teaching, full written anchors, narrow supplements and legacy limitations. Supply reusable data and deterministic checking infrastructure with explicit runtime coverage; the learner app remains a separate component.
 
 This is not a claim that every historical article, incidental language mention or unavailable candidate at either publisher was exhaustively indexed. A blocked page/title alone is not sufficient to invent a supported full course; unknown candidates stay in the coverage ledger.
 
@@ -24,10 +24,18 @@ The [validation report](<validation/report.json>), [source register](<SOURCE-REG
 ## Deliberately not implemented in this phase
 
 - An app interface, language-picker UI, learner accounts, progress storage or scheduling.
-- A learner-code sandbox, automatic graders, hidden test banks or starter/reference-solution repositories.
+- The remaining runtime fleet and original-project adapters beyond the implemented Python/JavaScript task bank; full starter repositories and production workers.
 - Runtime installation, compiler fleets, physical labkits, production deployment or external account/network writes.
 - A provider certification, MIT credit, brand endorsement or blanket commercial-content permission.
 
 ## Next phase, after the app is requested
 
-Review rights for actual hosting/adaptation/monetization; test the declared runtimes and examples; implement isolated language-aware graders; test accessibility and malicious/edge inputs; version progress against content hashes; then build the UI around the content model. Further language discoveries can add a new versioned course without changing an existing learner's completed unrelated language.
+Review rights for actual hosting/adaptation/monetization; test the declared runtimes and examples; finish the remaining isolated language-aware adapters; test accessibility and malicious/edge inputs; version progress against content hashes; then build the UI around the content model. Further language discoveries can add a new versioned course without changing an existing learner's completed unrelated language.
+
+## Interactive checking evidence
+
+- The shared executable bank has exact domains, expected JSON values, boundary/rejection cases and independent reference oracles.
+- Every enabled runtime must pass real Linux Docker tests with correct and alternate solutions, known faults, input mutation, network isolation, read-only files, timeout, output bounds and malformed results.
+- API authentication, request validation, source/contract hashes and AI packet gating must have regressions.
+- AI review is enabled only after required deterministic checks pass. Failure, unavailable tools and skipped checks earn no completion credit.
+- The curriculum review and checker review use separate recorded scores; neither proves full catalog automation or teaching effectiveness for every learner.

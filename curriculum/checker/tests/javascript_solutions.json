@@ -1,0 +1,14 @@
+{
+  "receipt": "export function solve(data) { const subtotal = data.quantity * data.price_cents; return {total_cents: subtotal + 100, subtotal_cents: subtotal}; }",
+  "duration": "export const solve = ({seconds:n}) => ({hours:Math.floor(n/3600), minutes:Math.floor(n%3600/60), seconds:n%60});",
+  "fare": "export function solve(ages) { if (!ages.every(age=>Number.isInteger(age)&&age>=0&&age<=120)) return {error:'invalid_age'}; const fares=ages.map(age=>age<12?200:age<65?500:300); return {fares,total_cents:fares.reduce((a,b)=>a+b,0)}; }",
+  "running-total": "export function solve(numbers) { let total=0; const prefix=numbers.map(number=>(total+=number)); return {prefix,total}; }",
+  "temperature": "export function solve({direction,values}) { return values.map(x=>direction==='c_to_f'?32+x*1.8:(x-32)/1.8); }",
+  "clamp": "export function solve({minimum,maximum,values}) { return values.map(x=>x<minimum?minimum:x>maximum?maximum:x); }",
+  "tokens": "export function solve(words) { const tally=new Map(); for(const word of words) tally.set(word,(tally.get(word)||0)+1); return {counts:[...tally].sort(([a],[b])=>a<b?-1:a>b?1:0),total_tokens:words.length,unique_tokens:tally.size}; }",
+  "stable-unique": "export function solve(words) { const result=[]; for(const word of words) if(!result.includes(word)) result.push(word); return result; }",
+  "inventory": "export function solve({initial,changes}) { let stock=initial; const rejected_indices=[]; changes.forEach((change,index)=>{if(stock+change<0) rejected_indices.push(index); else stock+=change;}); return {stock,rejected_indices}; }",
+  "parse-integers": "export function solve(lines) { const values=[],rejected_indices=[]; lines.forEach((line,index)=>{ const n=Number(line); if(/^-?[0-9]+$/.test(line)&&!/[\\r\\n]$/.test(line)&&n>=-1000000&&n<=1000000) values.push(n); else rejected_indices.push(index); }); return {values,rejected_indices}; }",
+  "intervals": "export function solve(pairs) { return pairs.map(([a,b])=>Math.max(a[0],b[0])<Math.min(a[1],b[1])); }",
+  "search": "export function solve({documents,query}) { const matches=documents.map(doc=>({id:doc.id,count:doc.tokens.filter(word=>word===query).length})).filter(doc=>doc.count>0).sort((a,b)=>b.count-a.count||(a.id<b.id?-1:a.id>b.id?1:0)); return {matches,total_occurrences:matches.reduce((s,r)=>s+r.count,0),documents_matched:matches.length}; }"
+}

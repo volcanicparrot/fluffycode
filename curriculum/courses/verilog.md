@@ -10,13 +10,15 @@
 
 > Original simulation alternatives replace historic lab hardware. Do not advertise SystemVerilog or FPGA timing closure as covered.
 
-> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides non-executing syntax adapters and structured test plans; an isolated behavior runner is not deployed.
+> Content status: 8 required milestone projects plus 3 optional portfolio projects. The checker provides source diagnostics, structured test plans and a CI-tested isolated Python/JavaScript runner. Other runtime adapters remain incomplete.
 
 ## Getting started
 
 Choose this language independently. Work in milestone order. Complete three distinct lesson sessions and the required project before attempting the next milestone. Finish optional portfolio projects after the capstone for additional transfer practice. See [progression rules](<../DESIGN.md>) and [bridges](<../BRIDGES.md>).
 
 ## Written sources
+
+**Checker coverage for this track:** source diagnostics: adapter_required; behavior: adapter_required. No track is fully automated yet.
 
 - [6.111 Introductory Digital Systems Laboratory — Spring 2006](https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/) — MIT OpenCourseWare. Lecture index explicitly lists Introduction to Verilog - combinational logic (L3 PDF) and Simple sequential circuits and Verilog (L5 PDF). Labs explicitly state source files are template Verilog files to modify and list .v assets for digital design, traffic-light FSM, memory tester and Pong labs, plus written lab PDFs.
 
@@ -115,9 +117,9 @@ Track regression exercise: Implement XOR output using a AND b. Witness: Set a=1,
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named xor-vs-and defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: XOR output is1. Seeded faulty behavior: The AND mutant outputs0.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -219,9 +221,9 @@ Track regression exercise: Store a four-bit15 plus1 in only four output bits. Wi
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named sum-width defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Full sum is10000 binary. Seeded faulty behavior: The four-bit mutant loses carry and produces0000.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -323,9 +325,9 @@ Track regression exercise: Omit the op11 assignment without a default in a combi
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named decoder-path defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Output changes to6 (XOR). Seeded faulty behavior: Output can retain10; a latch/incomplete assignment appears.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -427,9 +429,9 @@ Track regression exercise: Check enable before reset in the counter's clocked bl
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named reset-priority defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: count becomes 0. Seeded faulty behavior: count becomes 4.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -477,7 +479,7 @@ Combinational always blocks need full assignment; clocked register updates use n
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Domain model — read-and-retrieve
+### 1. Ports, widths and state encoding — read-and-retrieve
 
 Before coding Finite-state traffic controller, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -485,11 +487,11 @@ Before coding Finite-state traffic controller, write its accepted input/state co
 
 **Written/code reading:** [6.111 Introductory Digital Systems Laboratory — Spring 2006](https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/) — finite-state machines. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Valid state and invariants — implement
+### 2. Clock/reset invariants — implement
 
 Implement the stated behavior from a blank file in Verilog. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -514,42 +516,42 @@ Implement the stated behavior from a blank file in Verilog. Use the language con
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to valid state and invariants in Verilog; the result must agree with the first implementation case.
+**Answer check:** Combinational always blocks need full assignment; clocked register updates use nonblocking assignment with defined reset.
 
-### 3. Representation and API boundaries — debug-and-explain
+### 3. Timed trace and simulator evidence — debug-and-explain
 
-Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Omit the YELLOW-to-RED transition from the traffic controller. Witness: Advance through the documented yellow duration. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Omit the YELLOW-to-RED transition from the traffic controller. Witness: Advance through the documented yellow duration. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "reset-priority",
-  "mutation": "Check enable before reset in the counter's clocked block.",
-  "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-  "expected": "count becomes 0.",
-  "mutant_result": "count becomes 4.",
+  "kind": "missing-next-state",
+  "mutation": "Omit the YELLOW-to-RED transition from the traffic controller.",
+  "witness": "Advance through the documented yellow duration.",
+  "expected": "The next state is RED with only red output asserted.",
+  "mutant_result": "The controller remains in YELLOW or an old state.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named missing-next-state defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: The next state is RED with only red output asserted. Seeded faulty behavior: The controller remains in YELLOW or an old state.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Combinational always blocks need full assignment; clocked register updates use nonblocking assignment with defined reset.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: RED state and red output only
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Exact post-reset state sequence RED,GREEN,GREEN,YELLOW,RED,RED; reset state counts toward the initial two-red phase; one-hot color outputs
 
-- **diagnose:** Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3. Answer criterion: Correct: count becomes 0. Mutant: count becomes 4.
+- **diagnose:** Seed this fault: Omit the YELLOW-to-RED transition from the traffic controller. Explain what the witness demonstrates: Advance through the documented yellow duration. Answer criterion: Correct: The next state is RED with only red output asserted. Mutant: The controller remains in YELLOW or an old state.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -597,7 +599,7 @@ Use simulation testbenches and waveform traces, not physical FPGA labkit assumpt
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Fixture parsing or domain inputs — read-and-retrieve
+### 1. Ports, widths and state encoding — read-and-retrieve
 
 Before coding Clocked counter testbench, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -605,11 +607,11 @@ Before coding Clocked counter testbench, write its accepted input/state contract
 
 **Written/code reading:** [6.111 Introductory Digital Systems Laboratory — Spring 2006](https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/) — sequential circuits and Verilog; timing. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Validation and failure outcomes — implement
+### 2. Clock/reset invariants — implement
 
 Implement the stated behavior from a blank file in Verilog. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -634,42 +636,42 @@ Implement the stated behavior from a blank file in Verilog. Use the language con
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to validation and failure outcomes in Verilog; the result must agree with the first implementation case.
+**Answer check:** Use simulation testbenches and waveform traces, not physical FPGA labkit assumptions.
 
-### 3. Safe local I/O or domain integration — debug-and-explain
+### 3. Timed trace and simulator evidence — debug-and-explain
 
-Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Increment the counter even when enable=0. Witness: Start count3 then apply a disabled rising edge. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Increment the counter even when enable=0. Witness: Start count3 then apply a disabled rising edge. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "reset-priority",
-  "mutation": "Check enable before reset in the counter's clocked block.",
-  "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-  "expected": "count becomes 0.",
-  "mutant_result": "count becomes 4.",
+  "kind": "enable-ignored",
+  "mutation": "Increment the counter even when enable=0.",
+  "witness": "Start count3 then apply a disabled rising edge.",
+  "expected": "Count remains3.",
+  "mutant_result": "Count changes to4.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named enable-ignored defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: Count remains3. Seeded faulty behavior: Count changes to4.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Use simulation testbenches and waveform traces, not physical FPGA labkit assumptions.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: Counter values 0,1,2,3
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Disabled holds value; next enabled edge after15 yields0
 
-- **diagnose:** Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3. Answer criterion: Correct: count becomes 0. Mutant: count becomes 4.
+- **diagnose:** Seed this fault: Increment the counter even when enable=0. Explain what the witness demonstrates: Start count3 then apply a disabled rising edge. Answer criterion: Correct: Count remains3. Mutant: Count changes to4.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -717,7 +719,7 @@ Tests are examples of the contract, not proofs of all behavior. Separate expecte
 
 **Reading coverage:** Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Example-based checks — read-and-retrieve
+### 1. Ports, widths and state encoding — read-and-retrieve
 
 Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
@@ -725,11 +727,11 @@ Before coding Regression and repair lab, write its accepted input/state contract
 
 **Written/code reading:** [6.111 Introductory Digital Systems Laboratory — Spring 2006](https://ocw.mit.edu/courses/6-111-introductory-digital-systems-laboratory-spring-2006/) — timing. Coverage: observed_navigation_topics; body/runtime completeness remains as source record states. Skip any video embed; source-specific limits remain in the source register.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Boundary/failure regression — implement
+### 2. Clock/reset invariants — implement
 
 Implement the stated behavior from a blank file in Verilog. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -754,42 +756,42 @@ Implement the stated behavior from a blank file in Verilog. Use the language con
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to boundary/failure regression in Verilog; the result must agree with the first implementation case.
+**Answer check:** Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.
 
-### 3. Reproducibility and explanatory review — debug-and-explain
+### 3. Timed trace and simulator evidence — debug-and-explain
 
-Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Saturate the four-bit modular counter at15. Witness: Start count15 and apply one enabled rising edge. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Saturate the four-bit modular counter at15. Witness: Start count15 and apply one enabled rising edge. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "reset-priority",
-  "mutation": "Check enable before reset in the counter's clocked block.",
-  "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-  "expected": "count becomes 0.",
-  "mutant_result": "count becomes 4.",
+  "kind": "counter-wrap",
+  "mutation": "Saturate the four-bit modular counter at15.",
+  "witness": "Start count15 and apply one enabled rising edge.",
+  "expected": "The modular count wraps to0.",
+  "mutant_result": "The mutant remains15.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named counter-wrap defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: The modular count wraps to0. Seeded faulty behavior: The mutant remains15.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: RED state and red output only
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Exact post-reset state sequence RED,GREEN,GREEN,YELLOW,RED,RED; reset state counts toward the initial two-red phase; one-hot color outputs
 
-- **diagnose:** Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3. Answer criterion: Correct: count becomes 0. Mutant: count becomes 4.
+- **diagnose:** Seed this fault: Saturate the four-bit modular counter at15. Explain what the witness demonstrates: Start count15 and apply one enabled rising edge. Answer criterion: Correct: The modular count wraps to0. Mutant: The mutant remains15.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -857,17 +859,17 @@ Start from a blank project, write the accepted input grammar and domain rules fi
 
 **Reading coverage:** Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.. Use the original chapter where assigned and the specific external text/code headings below. This does not claim every linked source teaches every modern feature.
 
-### 1. Plan and decompose — read-and-retrieve
+### 1. State the domain contract — read-and-retrieve
 
 Before coding Simulated traffic-light system, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.
 
 **Exercise:** Before coding Simulated traffic-light system, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.
 
-**Retrieval:** What must remain true when this operation rejects invalid input?
+**Retrieval:** Which project invariant must hold before and after this operation, and which case demonstrates it?
 
-**Answer check:** Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+**Answer check:** Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule.
 
-### 2. Build and verify — implement
+### 2. Build an independent deliverable — implement
 
 Implement the stated behavior from a blank file in Verilog. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.
 
@@ -892,42 +894,42 @@ Implement the stated behavior from a blank file in Verilog. Use the language con
 ]
 ```
 
-**Retrieval:** Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?
+**Retrieval:** Which observable native-domain requirement is implemented here, and how does this track express it?
 
-**Answer check:** Use a construct appropriate to build and verify in Verilog; the result must agree with the first implementation case.
+**Answer check:** Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.
 
-### 3. Explain and deliver — debug-and-explain
+### 3. Explain and verify an unseen change — debug-and-explain
 
-Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Reset the traffic controller to GREEN rather than RED. Witness: Assert reset on a rising edge. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: Check enable before reset in the counter's clocked block. Witness: Assert reset=1 and enable=1 on a rising edge when count=3. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Reset the traffic controller to GREEN rather than RED. Witness: Assert reset on a rising edge. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
-  "kind": "reset-priority",
-  "mutation": "Check enable before reset in the counter's clocked block.",
-  "witness": "Assert reset=1 and enable=1 on a rising edge when count=3.",
-  "expected": "count becomes 0.",
-  "mutant_result": "count becomes 4.",
+  "kind": "fsm-reset-state",
+  "mutation": "Reset the traffic controller to GREEN rather than RED.",
+  "witness": "Assert reset on a rising edge.",
+  "expected": "RED is active and no green output is asserted.",
+  "mutant_result": "The reset state is GREEN.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
-**Retrieval:** Which named defect did the witness case expose, and why did the smallest repair restore the contract?
+**Retrieval:** Why does the named fsm-reset-state defect violate its contract?
 
-**Answer check:** The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required
+**Answer check:** Expected: RED is active and no green output is asserted. Seeded faulty behavior: The reset state is GREEN.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
-- **explain:** What must remain true when this operation rejects invalid input? Answer criterion: Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.
+- **explain:** Name a native-domain requirement from this project, the relevant language construct, and its witness. Answer criterion: Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.
 
 - **predict:** Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule. Answer criterion: RED state and red output only
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: Exact post-reset state sequence RED,GREEN,GREEN,YELLOW,RED,RED; reset state counts toward the initial two-red phase; one-hot color outputs
 
-- **diagnose:** Seed this fault: Check enable before reset in the counter's clocked block. Explain what the witness demonstrates: Assert reset=1 and enable=1 on a rising edge when count=3. Answer criterion: Correct: count becomes 0. Mutant: count becomes 4.
+- **diagnose:** Seed this fault: Reset the traffic controller to GREEN rather than RED. Explain what the witness demonstrates: Assert reset on a rising edge. Answer criterion: Correct: RED is active and no green output is asserted. Mutant: The reset state is GREEN.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
