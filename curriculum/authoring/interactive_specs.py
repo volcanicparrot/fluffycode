@@ -1,0 +1,88 @@
+"""Original reasoning practice and track-aware assessment contracts."""
+
+from copy import deepcopy
+
+
+REASONING = [
+    [
+        ("Reassignment", "price = 120; count = 3; total = price * count; count = 4; report total", 360, "total stores the earlier calculation; changing count does not recalculate total."),
+        ("Operator precedence", "report 2 + 3 * 4", 14, "Multiplication is evaluated before addition."),
+        ("Exact cents", "subtotal = 199 * 4; fee = 100; report subtotal + fee", 896, "Use integer cents and add the fee once."),
+    ],
+    [
+        ("Boundary branch", "age = 12; if age < 12 return 200; else if age < 65 return 500; else return 300", 500, "The first comparison is false at exactly 12."),
+        ("Empty repetition", "total = 0; for each item in [] add item to total; report total", 0, "An empty sequence executes the loop body zero times."),
+        ("Loop trace", "n = 4; total = 0; while n > 0: total = total + n; n = n - 1; report total", 10, "The body adds 4, 3, 2, and 1 exactly once."),
+    ],
+    [
+        ("Return and caller", "define double(x): return x * 2; a = 5; result = double(a); report [a, result]", [5, 10], "The returned number is separate from the caller's original number."),
+        ("Composition", "define increment(x): return x + 1; report increment(increment(3))", 5, "Evaluate the inner call before passing its value to the outer call."),
+        ("Local scope", "x = 8; define local(): x = 2; return x; report [local(), x] (local binding is independent)", [2, 8], "A local binding does not rebind the declared outer binding."),
+    ],
+    [
+        ("Duplicate counting", "count each token in [a, b, a, a]; report sorted [token,count] records", [["a", 3], ["b", 1]], "Every occurrence increments its token's count."),
+        ("Search termination", "Find the first index of x in [a, x, x]; indices start at 0; report the index", 1, "The first match terminates this search."),
+        ("No aliasing assumption", "a = [1,2]; b = an independent copy of a; append 3 to b; report [a,b]", [[1, 2], [1, 2, 3]], "The stated copy contract makes b independent; language copying APIs differ."),
+    ],
+    [
+        ("Rejected transition", "state = available; borrow changes available to borrowed; a second borrow rejects unchanged; report state", "borrowed", "Rejection preserves the accepted state."),
+        ("Unique identity", "accepted IDs = [A]; attempt to add A rejects; then add B; report accepted IDs", ["A", "B"], "Rejecting a duplicate does not remove the original."),
+        ("Validation order", "balance = 500; withdraw 600 only if balance >= 600; reject otherwise; report balance", 500, "Validate before mutation, or roll back the entire operation."),
+    ],
+    [
+        ("Parsing is not coercion", "An integer parser accepts optional '-' followed by one or more ASCII digits; classify ['12','12x','-3',''] as valid booleans", [True, False, True, False], "Partial numbers and empty strings do not satisfy the complete grammar."),
+        ("Atomic input", "accepted = [A]; import batch [B, invalid C] with all-or-nothing policy; report accepted", ["A"], "The declared atomic policy rejects the whole batch."),
+        ("Partial input", "accepted = [A]; import batch [B, invalid C] with per-record policy; report accepted", ["A", "B"], "Per-record acceptance is distinct from atomic batches."),
+    ],
+    [
+        ("Find a counterexample", "Spec: age < 12 gets 200; mutant: age <= 12 gets 200. Choose the smallest counterexample from [11,12,13]", 12, "Only 12 distinguishes < from <= at this boundary."),
+        ("Regression witness", "Spec: sum([])=0; mutant initializes total=1. Predict mutant outputs for [] and [2,3]", [1, 6], "A wrong initial value shifts every sum, including the empty case."),
+        ("Property reasoning", "A pure token counter sees [a,b,a]. Append b; report [new total, new unique count]", [4, 2], "Adding a previously seen token increases total but not unique count."),
+    ],
+    [
+        ("Decompose an unseen rule", "Booking A=[540,600), B=[600,660), C=[570,630). Report which pairs overlap: [AB,AC,BC]", [False, True, True], "Half-open overlap is a.start < b.end and b.start < a.end."),
+        ("Deterministic tie", "Sort records [(B,2),(A,2),(C,3)] by descending score then ascending ID; report IDs", ["C", "A", "B"], "The explicit secondary key resolves equal scores."),
+        ("Conservation", "A=500, B=100; atomically move 100 from A to B; report [A,B,A+B]", [400, 200, 600], "A transfer changes distribution while preserving the total."),
+    ],
+]
+
+KIND_FAULTS = {
+    "markup": ("label-reference", "Change a label's for attribute to an ID that does not exist.", "Activate the label for the email input.", "The email input receives focus.", "No associated input receives focus."),
+    "style": ("fixed-height-clipping", "Give a text card height:20px and overflow:hidden.", "Render the card with a 200-character label at 320px width.", "All text remains available without clipping.", "Text is clipped."),
+    "query": ("null-equality", "Replace IS NULL with = NULL in a missing-value query.", "Query a table containing exactly one row with a NULL value.", "The missing-value row is selected.", "No row is selected because NULL comparison is unknown."),
+    "hardware-description": ("reset-priority", "Check enable before reset in the counter's clocked block.", "Assert reset=1 and enable=1 on a rising edge when count=3.", "count becomes 0.", "count becomes 4."),
+    "assembly": ("word-stride", "Advance a 32-bit word-array pointer by one byte instead of four.", "Trace loads of the words [2,4,6] from word-aligned addresses.", "Three word-aligned loads produce sum 12.", "The second address is misaligned and violates the memory contract."),
+}
+
+
+def refine_course(course):
+    kind = course["language_kind"]
+    for unit in course["milestones"]:
+        n = unit["order"]
+        unit["reasoning_practice"] = [
+            {"id": f"{unit['id']}-predict-{i:02d}", "title": title, "notation": "language-neutral pseudocode; not executable source", "prompt": prompt, "expected": expected, "explanation": explanation, "evaluation": "json_value_exact"}
+            for i, (title, prompt, expected, explanation) in enumerate(REASONING[n - 1], 1)
+        ] if kind in ("programming", "shell") else []
+
+        # Syntax practice belongs to early language constructs. Later sessions require design evidence.
+        first = unit["lessons"][0]
+        if n >= 5:
+            first["practice"]["kind"] = "design_prediction"
+            first["practice"]["prompt"] = f"Before coding {unit['project']['title']}, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant."
+            first["instruction"] = first["practice"]["prompt"] + " Read the assigned explanation and connect each requirement to an observable check."
+        if kind in KIND_FAULTS:
+            key, mutation, witness, expected, mutant = KIND_FAULTS[kind]
+            # These are explicit track exercises, separate from projects that may use other concepts.
+            fault = {"kind": key, "mutation": mutation, "witness": witness, "expected": expected, "mutant_result": mutant, "evaluation": "manual_track_exercise; requires appropriate fixture"}
+            debug = unit["lessons"][2]
+            debug["debug_fault"] = fault
+            debug["practice"]["prompt"] = f"Track regression exercise: {mutation} Witness: {witness} Predict the wrong result, then repair the declared defect."
+            debug["practice"]["cases"] = [{"id": f"{debug['id']}-case-01", "scenario": witness, "expected": expected, "mutant_result": mutant, "method": "manual reproducible track fixture"}]
+            debug["instruction"] = debug["practice"]["prompt"]
+            unit["checkpoint"][3].update(question=f"Seed this fault: {mutation} Explain what the witness demonstrates: {witness}", answer=f"Correct: {expected} Mutant: {mutant}")
+
+    course["competency_map"] = [
+        {"id": f"{course['id']}-competency-{unit['order']:02d}", "milestone_id": unit["id"], "skills": unit["skills"], "syntax_or_domain_note": unit["teaching_note"], "required_evidence": [unit["lessons"][0]["id"], unit["lessons"][1]["id"], unit["lessons"][2]["id"], unit["project"]["id"]], "transfer_requirement": "Explain and implement an unseen change without a generated solution.", "retention_days": [1, 3, 7, 14, 30]}
+        for unit in course["milestones"]
+    ]
+    return course

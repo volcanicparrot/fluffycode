@@ -1,0 +1,2248 @@
+{
+  "schema_version": "1.0.0",
+  "id": "sql",
+  "title": "SQL",
+  "language_kind": "query",
+  "toolchain_target": "PostgreSQL 16+; SQLite only for explicitly compatible exercises",
+  "preparation": "None",
+  "caution": "PostgreSQL and SQLite differ in types, functions and transaction details; dialect is part of each exercise contract.",
+  "source_ids": [
+    "fcc-sql-interactive"
+  ],
+  "coverage_tier": "substantial_written_anchor",
+  "release_readiness": "editorial_and_runtime_review_required",
+  "source_limitations": [],
+  "source_coverage_note": "Substantive written course/handbook anchors verified. Modern extensions and exact lesson-to-reading mapping still need editorial review; this is not a provider-authored certification.",
+  "first_example": "SELECT 750 * 3 AS total_cents;",
+  "code_fence": "sql",
+  "content_status": "organized_material; linked_readings; original_activity_specs",
+  "runtime_verified": false,
+  "milestones": [
+    {
+      "id": "sql-m01",
+      "order": 1,
+      "title": "Relations and selections",
+      "prerequisite_milestone_ids": [],
+      "skills": [
+        "Tables and rows",
+        "SELECT and expressions",
+        "Filtering and explicit ordering"
+      ],
+      "teaching_note": "A table is a relation-like collection, not a preordered spreadsheet. Select only needed columns; use ORDER BY for presentation order and IS NULL for missing data.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "sql-m01-l01",
+          "order": 1,
+          "title": "Tables and rows",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for tables and rows in SQL using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal SQL syntax example for tables and rows from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-sql-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/relational-databases-v9/",
+              "selector_type": "verified_course_index",
+              "selectors": [],
+              "selector": "Written curriculum index: locate relations and selections; one inspected sample does not establish complete topic coverage.",
+              "media": "text_and_code_only",
+              "coverage": "source_index_only; original note/project provide course contract"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Selected ids are [1,3]; python total is 30; an absent topic returns no rows and COALESCE(SUM(minutes),0) gives 0."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid SQL construct for tables and rows, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "sql-m01-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Selected ids are [1,3]; python total is 30; an absent topic returns no rows and COALESCE(SUM(minutes),0) gives 0.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "sql-m01-l02",
+          "order": 2,
+          "title": "SELECT and expressions",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement select and expressions in SQL using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to select and expressions in SQL; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Seed sessions(id,topic,minutes) with (1,python,20),(2,sql,30),(3,python,10). Query python sessions in id order and compute total minutes.",
+            "cases": [
+              {
+                "id": "sql-m01-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Selected ids are [1,3]; python total is 30; an absent topic returns no rows and COALESCE(SUM(minutes),0) gives 0.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "sql-m01-l03",
+          "order": 3,
+          "title": "Filtering and explicit ordering",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair filtering and explicit ordering in SQL using a distinct practice task.",
+          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "sql-m01-l03-case-01",
+                "scenario": "Query a table containing exactly one row with a NULL value.",
+                "expected": "The missing-value row is selected.",
+                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "null-equality",
+            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
+            "witness": "Query a table containing exactly one row with a NULL value.",
+            "expected": "The missing-value row is selected.",
+            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "sql-m01-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Selected ids are [1,3]; python total is 30; an absent topic returns no rows and COALESCE(SUM(minutes),0) gives 0.",
+          "points": 20
+        },
+        {
+          "id": "sql-m01-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Selected ids are [1,3]; python total is 30; an absent topic returns no rows and COALESCE(SUM(minutes),0) gives 0.",
+          "points": 20
+        },
+        {
+          "id": "sql-m01-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "sql-m01-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
+          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "points": 20
+        },
+        {
+          "id": "sql-m01-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "sql-m01-project",
+        "title": "Study-session report",
+        "brief": "Seed sessions(id,topic,minutes) with (1,python,20),(2,sql,30),(3,python,10). Query python sessions in id order and compute total minutes.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Selected ids are [1,3]; python total is 30; an absent topic returns no rows and COALESCE(SUM(minutes),0) gives 0.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "sql-m02",
+      "order": 2,
+      "title": "Aggregation and missing data",
+      "prerequisite_milestone_ids": [
+        "sql-m01"
+      ],
+      "skills": [
+        "GROUP BY",
+        "Aggregates and HAVING",
+        "NULL and duplicate handling"
+      ],
+      "teaching_note": "WHERE filters rows before grouping; HAVING filters groups. COUNT(*) counts rows while COUNT(column) skips NULL values. Specify what missing data means.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "sql-m02-l01",
+          "order": 1,
+          "title": "GROUP BY",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for group by in SQL using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal SQL syntax example for group by from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-sql-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/relational-databases-v9/",
+              "selector_type": "verified_course_index",
+              "selectors": [],
+              "selector": "Written curriculum index: locate aggregation and missing data; one inspected sample does not establish complete topic coverage.",
+              "media": "text_and_code_only",
+              "coverage": "source_index_only; original note/project provide course contract"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "python=(2,30,0); sql=(2,30,1); unknown minutes are not falsely reported as a known zero-length session."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid SQL construct for group by, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "sql-m02-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "python=(2,30,0); sql=(2,30,1); unknown minutes are not falsely reported as a known zero-length session.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "sql-m02-l02",
+          "order": 2,
+          "title": "Aggregates and HAVING",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement aggregates and having in SQL using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to aggregates and having in SQL; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Seed python20,python10,sql30 and sqlNULL. Report topic count, known_minutes and missing_count sorted by topic.",
+            "cases": [
+              {
+                "id": "sql-m02-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "python=(2,30,0); sql=(2,30,1); unknown minutes are not falsely reported as a known zero-length session.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "sql-m02-l03",
+          "order": 3,
+          "title": "NULL and duplicate handling",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair null and duplicate handling in SQL using a distinct practice task.",
+          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "sql-m02-l03-case-01",
+                "scenario": "Query a table containing exactly one row with a NULL value.",
+                "expected": "The missing-value row is selected.",
+                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "null-equality",
+            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
+            "witness": "Query a table containing exactly one row with a NULL value.",
+            "expected": "The missing-value row is selected.",
+            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "sql-m02-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "python=(2,30,0); sql=(2,30,1); unknown minutes are not falsely reported as a known zero-length session.",
+          "points": 20
+        },
+        {
+          "id": "sql-m02-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "python=(2,30,0); sql=(2,30,1); unknown minutes are not falsely reported as a known zero-length session.",
+          "points": 20
+        },
+        {
+          "id": "sql-m02-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "sql-m02-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
+          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "points": 20
+        },
+        {
+          "id": "sql-m02-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "sql-m02-project",
+        "title": "Topic summary",
+        "brief": "Seed python20,python10,sql30 and sqlNULL. Report topic count, known_minutes and missing_count sorted by topic.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "python=(2,30,0); sql=(2,30,1); unknown minutes are not falsely reported as a known zero-length session.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "sql-m03",
+      "order": 3,
+      "title": "Joins and composition",
+      "prerequisite_milestone_ids": [
+        "sql-m02"
+      ],
+      "skills": [
+        "Primary/foreign key relationships",
+        "Inner versus left joins",
+        "Subqueries and CTEs"
+      ],
+      "teaching_note": "An inner join drops unmatched rows; a left join retains left-side rows. Multiple matches multiply output rows, so totals must be checked against the intended cardinality.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "sql-m03-l01",
+          "order": 1,
+          "title": "Primary/foreign key relationships",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for primary/foreign key relationships in SQL using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal SQL syntax example for primary/foreign key relationships from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-sql-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/relational-databases-v9/",
+              "selector_type": "verified_course_index",
+              "selectors": [],
+              "selector": "Written curriculum index: locate joins and composition; one inspected sample does not establish complete topic coverage.",
+              "media": "text_and_code_only",
+              "coverage": "source_index_only; original note/project provide course contract"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Ada=30; Bo=0 through an explicit missing-total rule; exactly two output rows; adding a second session does not duplicate learner totals."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid SQL construct for primary/foreign key relationships, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "sql-m03-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Ada=30; Bo=0 through an explicit missing-total rule; exactly two output rows; adding a second session does not duplicate learner totals.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "sql-m03-l02",
+          "order": 2,
+          "title": "Inner versus left joins",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement inner versus left joins in SQL using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to inner versus left joins in SQL; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Seed learners(1,Ada),(2,Bo), sessions(1,1,20),(2,1,10). Include both learners and sum minutes per learner.",
+            "cases": [
+              {
+                "id": "sql-m03-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Ada=30; Bo=0 through an explicit missing-total rule; exactly two output rows; adding a second session does not duplicate learner totals.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "sql-m03-l03",
+          "order": 3,
+          "title": "Subqueries and CTEs",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair subqueries and ctes in SQL using a distinct practice task.",
+          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "sql-m03-l03-case-01",
+                "scenario": "Query a table containing exactly one row with a NULL value.",
+                "expected": "The missing-value row is selected.",
+                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "null-equality",
+            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
+            "witness": "Query a table containing exactly one row with a NULL value.",
+            "expected": "The missing-value row is selected.",
+            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "sql-m03-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Ada=30; Bo=0 through an explicit missing-total rule; exactly two output rows; adding a second session does not duplicate learner totals.",
+          "points": 20
+        },
+        {
+          "id": "sql-m03-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Ada=30; Bo=0 through an explicit missing-total rule; exactly two output rows; adding a second session does not duplicate learner totals.",
+          "points": 20
+        },
+        {
+          "id": "sql-m03-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "sql-m03-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
+          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "points": 20
+        },
+        {
+          "id": "sql-m03-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "sql-m03-project",
+        "title": "Learner-progress query",
+        "brief": "Seed learners(1,Ada),(2,Bo), sessions(1,1,20),(2,1,10). Include both learners and sum minutes per learner.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Ada=30; Bo=0 through an explicit missing-total rule; exactly two output rows; adding a second session does not duplicate learner totals.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "sql-m04",
+      "order": 4,
+      "title": "Schema and safe updates",
+      "prerequisite_milestone_ids": [
+        "sql-m03"
+      ],
+      "skills": [
+        "CREATE TABLE and constraints",
+        "INSERT/UPDATE/DELETE",
+        "Transactions and rollback"
+      ],
+      "teaching_note": "Keys identify rows; foreign keys constrain relationships. A transaction groups related changes so failed operations can roll back rather than persist half an update.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "sql-m04-l01",
+          "order": 1,
+          "title": "CREATE TABLE and constraints",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for create table and constraints in SQL using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal SQL syntax example for create table and constraints from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-sql-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/relational-databases-v9/",
+              "selector_type": "verified_course_index",
+              "selectors": [],
+              "selector": "Written curriculum index: locate schema and safe updates; one inspected sample does not establish complete topic coverage.",
+              "media": "text_and_code_only",
+              "coverage": "source_index_only; original note/project provide course contract"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Duplicate key and invalid foreign key rejected; negative minutes rejected; after rollback all original rows and totals remain."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid SQL construct for create table and constraints, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "sql-m04-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Duplicate key and invalid foreign key rejected; negative minutes rejected; after rollback all original rows and totals remain.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "sql-m04-l02",
+          "order": 2,
+          "title": "INSERT/UPDATE/DELETE",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement insert/update/delete in SQL using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to insert/update/delete in SQL; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Use primary keys, valid learner foreign keys and CHECK(minutes>0). Update one session in a transaction and demonstrate rollback on an invalid second step.",
+            "cases": [
+              {
+                "id": "sql-m04-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Duplicate key and invalid foreign key rejected; negative minutes rejected; after rollback all original rows and totals remain.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "sql-m04-l03",
+          "order": 3,
+          "title": "Transactions and rollback",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair transactions and rollback in SQL using a distinct practice task.",
+          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "sql-m04-l03-case-01",
+                "scenario": "Query a table containing exactly one row with a NULL value.",
+                "expected": "The missing-value row is selected.",
+                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "null-equality",
+            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
+            "witness": "Query a table containing exactly one row with a NULL value.",
+            "expected": "The missing-value row is selected.",
+            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "sql-m04-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Duplicate key and invalid foreign key rejected; negative minutes rejected; after rollback all original rows and totals remain.",
+          "points": 20
+        },
+        {
+          "id": "sql-m04-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Duplicate key and invalid foreign key rejected; negative minutes rejected; after rollback all original rows and totals remain.",
+          "points": 20
+        },
+        {
+          "id": "sql-m04-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "sql-m04-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
+          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "points": 20
+        },
+        {
+          "id": "sql-m04-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "sql-m04-project",
+        "title": "Constrained session store",
+        "brief": "Use primary keys, valid learner foreign keys and CHECK(minutes>0). Update one session in a transaction and demonstrate rollback on an invalid second step.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Duplicate key and invalid foreign key rejected; negative minutes rejected; after rollback all original rows and totals remain.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "sql-m05",
+      "order": 5,
+      "title": "Language-specific abstraction",
+      "prerequisite_milestone_ids": [
+        "sql-m04"
+      ],
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "teaching_note": "Constraints and transactions protect invariants; a failed multi-step operation must not leave partial state.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "sql-m05-l01",
+          "order": 1,
+          "title": "Domain model",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for domain model in SQL using a distinct practice task.",
+          "instruction": "Before coding Invariant-preserving schema, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-sql-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/relational-databases-v9/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "What Is Normalization in SQL?"
+              ],
+              "selector": "What Is Normalization in SQL?",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Invariant-preserving schema, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "sql-m05-l01-case-01",
+                "scenario": "Insert duplicate primary key or invalid foreign key",
+                "expected": "Rejected; existing rows unchanged",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "sql-m05-l02",
+          "order": 2,
+          "title": "Valid state and invariants",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement valid state and invariants in SQL using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to valid state and invariants in SQL; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Invariant-preserving schema; then implement the rejected-input behavior before adding the remaining features. Required project contract: primary/foreign keys; unique/check constraints; deliberate NULL policy.",
+            "cases": [
+              {
+                "id": "sql-m05-l02-case-01",
+                "scenario": "Insert duplicate primary key or invalid foreign key",
+                "expected": "Rejected; existing rows unchanged",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "sql-m05-l02-case-02",
+                "scenario": "Insert required invalid quantity",
+                "expected": "CHECK rejects it",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "sql-m05-l03",
+          "order": 3,
+          "title": "Representation and API boundaries",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair representation and api boundaries in SQL using a distinct practice task.",
+          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "sql-m05-l03-case-01",
+                "scenario": "Query a table containing exactly one row with a NULL value.",
+                "expected": "The missing-value row is selected.",
+                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "null-equality",
+            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
+            "witness": "Query a table containing exactly one row with a NULL value.",
+            "expected": "The missing-value row is selected.",
+            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "sql-m05-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "sql-m05-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Rejected; existing rows unchanged",
+          "points": 20
+        },
+        {
+          "id": "sql-m05-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "CHECK rejects it",
+          "points": 20
+        },
+        {
+          "id": "sql-m05-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
+          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "points": 20
+        },
+        {
+          "id": "sql-m05-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "sql-m05-project",
+        "title": "Invariant-preserving schema",
+        "brief": "primary/foreign keys; unique/check constraints; deliberate NULL policy. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Insert duplicate primary key or invalid foreign key",
+            "expected": "Rejected; existing rows unchanged",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Insert required invalid quantity",
+            "expected": "CHECK rejects it",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Query fresh schema with no records",
+            "expected": "Empty relation; missing policy documented",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "sql-m06",
+      "order": 6,
+      "title": "Inputs, outputs and boundaries",
+      "prerequisite_milestone_ids": [
+        "sql-m05"
+      ],
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "teaching_note": "Use only a disposable local database with supplied rows; do not modify production or personal data.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "sql-m06-l01",
+          "order": 1,
+          "title": "Fixture parsing or domain inputs",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for fixture parsing or domain inputs in SQL using a distinct practice task.",
+          "instruction": "Before coding Transactional transfer database, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-sql-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/relational-databases-v9/",
+              "selector_type": "verified_course_index",
+              "selectors": [],
+              "selector": "Written curriculum index: locate inputs, outputs and boundaries; one inspected sample does not establish complete topic coverage.",
+              "media": "text_and_code_only",
+              "coverage": "source_index_only; original note/project provide course contract"
+            }
+          ],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Transactional transfer database, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "sql-m06-l01-case-01",
+                "scenario": "Accounts A=500,B=100 cents; atomically transfer100 A->B",
+                "expected": "A=400,B=200; total600 conserved",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "sql-m06-l02",
+          "order": 2,
+          "title": "Validation and failure outcomes",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement validation and failure outcomes in SQL using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to validation and failure outcomes in SQL; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Transactional transfer database; then implement the rejected-input behavior before adding the remaining features. Required project contract: begin/commit/rollback; accounts with CHECK(balance_cents>=0); transfer100 cents atomically; reject overdraft.",
+            "cases": [
+              {
+                "id": "sql-m06-l02-case-01",
+                "scenario": "Accounts A=500,B=100 cents; atomically transfer100 A->B",
+                "expected": "A=400,B=200; total600 conserved",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "sql-m06-l02-case-02",
+                "scenario": "Try transferring1000 A->B and explicitly ROLLBACK on failure",
+                "expected": "CHECK rejects overdraft; A=500,B=100 in fresh fixture; neither partial debit nor credit persists",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "sql-m06-l03",
+          "order": 3,
+          "title": "Safe local I/O or domain integration",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair safe local i/o or domain integration in SQL using a distinct practice task.",
+          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "sql-m06-l03-case-01",
+                "scenario": "Query a table containing exactly one row with a NULL value.",
+                "expected": "The missing-value row is selected.",
+                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "null-equality",
+            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
+            "witness": "Query a table containing exactly one row with a NULL value.",
+            "expected": "The missing-value row is selected.",
+            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "sql-m06-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "sql-m06-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "A=400,B=200; total600 conserved",
+          "points": 20
+        },
+        {
+          "id": "sql-m06-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "CHECK rejects overdraft; A=500,B=100 in fresh fixture; neither partial debit nor credit persists",
+          "points": 20
+        },
+        {
+          "id": "sql-m06-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
+          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "points": 20
+        },
+        {
+          "id": "sql-m06-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "sql-m06-project",
+        "title": "Transactional transfer database",
+        "brief": "begin/commit/rollback; accounts with CHECK(balance_cents>=0); transfer100 cents atomically; reject overdraft. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Accounts A=500,B=100 cents; atomically transfer100 A->B",
+            "expected": "A=400,B=200; total600 conserved",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Try transferring1000 A->B and explicitly ROLLBACK on failure",
+            "expected": "CHECK rejects overdraft; A=500,B=100 in fresh fixture; neither partial debit nor credit persists",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Force credit step to fail after debit and ROLLBACK",
+            "expected": "Both balances restored to their pre-transaction values",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "sql-m07",
+      "order": 7,
+      "title": "Testing, debugging and reliability",
+      "prerequisite_milestone_ids": [
+        "sql-m06"
+      ],
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "sql-m07-l01",
+          "order": 1,
+          "title": "Example-based checks",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for example-based checks in SQL using a distinct practice task.",
+          "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-sql-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/relational-databases-v9/",
+              "selector_type": "verified_course_index",
+              "selectors": [],
+              "selector": "Written curriculum index: locate testing, debugging and reliability; one inspected sample does not establish complete topic coverage.",
+              "media": "text_and_code_only",
+              "coverage": "source_index_only; original note/project provide course contract"
+            }
+          ],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "sql-m07-l01-case-01",
+                "scenario": "Insert duplicate primary key or invalid foreign key",
+                "expected": "Rejected; existing rows unchanged",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "sql-m07-l02",
+          "order": 2,
+          "title": "Boundary/failure regression",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement boundary/failure regression in SQL using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to boundary/failure regression in SQL; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Regression and repair lab; then implement the rejected-input behavior before adding the remaining features. Required project contract: Revisit Invariant-preserving schema and Transactional transfer database. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited..",
+            "cases": [
+              {
+                "id": "sql-m07-l02-case-01",
+                "scenario": "Insert duplicate primary key or invalid foreign key",
+                "expected": "Rejected; existing rows unchanged",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "sql-m07-l02-case-02",
+                "scenario": "Insert required invalid quantity",
+                "expected": "CHECK rejects it",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "sql-m07-l03",
+          "order": 3,
+          "title": "Reproducibility and explanatory review",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair reproducibility and explanatory review in SQL using a distinct practice task.",
+          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "sql-m07-l03-case-01",
+                "scenario": "Query a table containing exactly one row with a NULL value.",
+                "expected": "The missing-value row is selected.",
+                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "null-equality",
+            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
+            "witness": "Query a table containing exactly one row with a NULL value.",
+            "expected": "The missing-value row is selected.",
+            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "sql-m07-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "sql-m07-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Rejected; existing rows unchanged",
+          "points": 20
+        },
+        {
+          "id": "sql-m07-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "CHECK rejects it",
+          "points": 20
+        },
+        {
+          "id": "sql-m07-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
+          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "points": 20
+        },
+        {
+          "id": "sql-m07-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "sql-m07-project",
+        "title": "Regression and repair lab",
+        "brief": "Revisit Invariant-preserving schema and Transactional transfer database. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited.. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Insert duplicate primary key or invalid foreign key",
+            "expected": "Rejected; existing rows unchanged",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Insert required invalid quantity",
+            "expected": "CHECK rejects it",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Query fresh schema with no records",
+            "expected": "Empty relation; missing policy documented",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Accounts A=500,B=100 cents; atomically transfer100 A->B",
+            "expected": "A=400,B=200; total600 conserved",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Try transferring1000 A->B and explicitly ROLLBACK on failure",
+            "expected": "CHECK rejects overdraft; A=500,B=100 in fresh fixture; neither partial debit nor credit persists",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Force credit step to fail after debit and ROLLBACK",
+            "expected": "Both balances restored to their pre-transaction values",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Introduce and repair a deliberate defect",
+            "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "sql-m08",
+      "order": 8,
+      "title": "Independent capstone",
+      "prerequisite_milestone_ids": [
+        "sql-m07"
+      ],
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "sql-m08-l01",
+          "order": 1,
+          "title": "Plan and decompose",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for plan and decompose in SQL using a distinct practice task.",
+          "instruction": "Before coding Local lending database, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Local lending database, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "sql-m08-l01-case-01",
+                "scenario": "Insert invalid or duplicate row",
+                "expected": "Applicable constraints reject write",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "sql-m08-l02",
+          "order": 2,
+          "title": "Build and verify",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement build and verify in SQL using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in SQL. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to build and verify in SQL; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Local lending database; then implement the rejected-input behavior before adding the remaining features. Required project contract: schema and seed script; CRUD and joins; constraints; transaction rollback; deterministic reports.",
+            "cases": [
+              {
+                "id": "sql-m08-l02-case-01",
+                "scenario": "Insert invalid or duplicate row",
+                "expected": "Applicable constraints reject write",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "sql-m08-l02-case-02",
+                "scenario": "Begin multi-step write, force failure, ROLLBACK",
+                "expected": "Pre-transaction rows restored",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "sql-m08-l03",
+          "order": 3,
+          "title": "Explain and deliver",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair explain and deliver in SQL using a distinct practice task.",
+          "instruction": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace IS NULL with = NULL in a missing-value query. Witness: Query a table containing exactly one row with a NULL value. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "sql-m08-l03-case-01",
+                "scenario": "Query a table containing exactly one row with a NULL value.",
+                "expected": "The missing-value row is selected.",
+                "mutant_result": "No row is selected because NULL comparison is unknown.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "null-equality",
+            "mutation": "Replace IS NULL with = NULL in a missing-value query.",
+            "witness": "Query a table containing exactly one row with a NULL value.",
+            "expected": "The missing-value row is selected.",
+            "mutant_result": "No row is selected because NULL comparison is unknown.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "sql-m08-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "sql-m08-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Applicable constraints reject write",
+          "points": 20
+        },
+        {
+          "id": "sql-m08-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Pre-transaction rows restored",
+          "points": 20
+        },
+        {
+          "id": "sql-m08-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace IS NULL with = NULL in a missing-value query. Explain what the witness demonstrates: Query a table containing exactly one row with a NULL value.",
+          "answer": "Correct: The missing-value row is selected. Mutant: No row is selected because NULL comparison is unknown.",
+          "points": 20
+        },
+        {
+          "id": "sql-m08-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "sql-m08-project",
+        "title": "Local lending database",
+        "brief": "schema and seed script; CRUD and joins; constraints; transaction rollback; deterministic reports. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Insert invalid or duplicate row",
+            "expected": "Applicable constraints reject write",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Begin multi-step write, force failure, ROLLBACK",
+            "expected": "Pre-transaction rows restored",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Seed books A available,B borrowed and borrower P; produce status report",
+            "expected": "Exactly A available and B borrowed in explicit order; invalid borrower reference rejected",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    }
+  ],
+  "portfolio_projects": [
+    {
+      "id": "sql-portfolio-join-report",
+      "title": "Complete learner report",
+      "brief": "PostgreSQL: learners(id PRIMARY KEY,name), sessions(id PRIMARY KEY,learner_id REFERENCES learners,minutes integer CHECK(minutes>0)). Seed learners (1,Ada),(2,Bo), sessions (1,1,20),(2,1,10). Return learner id, name, total_minutes ordered by id, retaining learners with no sessions.",
+      "language_focus": "Constraints and transactions protect invariants; a failed multi-step operation must not leave partial state.",
+      "toolchain_target": "PostgreSQL 16+; SQLite only for explicitly compatible exercises",
+      "acceptance_cases": [
+        {
+          "scenario": "Run report on the seed data",
+          "expected": [
+            [
+              1,
+              "Ada",
+              30
+            ],
+            [
+              2,
+              "Bo",
+              0
+            ]
+          ],
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "Delete all sessions in a disposable transaction, rerun",
+          "expected": [
+            [
+              1,
+              "Ada",
+              0
+            ],
+            [
+              2,
+              "Bo",
+              0
+            ]
+          ],
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "sql_fixture_v1",
+        "invocation": "Load a fresh disposable database per case, execute the learner query/transaction, and compare declared row/state results.",
+        "runtime": "PostgreSQL 16+; SQLite only for explicitly compatible exercises",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "sql-portfolio-atomic-transfer",
+      "title": "Atomic transfer ledger",
+      "brief": "PostgreSQL: accounts(id text PRIMARY KEY,balance_cents integer NOT NULL CHECK(balance_cents>=0)); seed A=500,B=100. Write a transaction transferring 100 A to B. Show rollback if the credit step fails or the transfer would overdraw.",
+      "language_focus": "Constraints and transactions protect invariants; a failed multi-step operation must not leave partial state.",
+      "toolchain_target": "PostgreSQL 16+; SQLite only for explicitly compatible exercises",
+      "acceptance_cases": [
+        {
+          "scenario": "Commit valid transfer100",
+          "expected": [
+            [
+              "A",
+              400
+            ],
+            [
+              "B",
+              200
+            ]
+          ],
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "From fresh seed try transfer1000; roll back",
+          "expected": [
+            [
+              "A",
+              500
+            ],
+            [
+              "B",
+              100
+            ]
+          ],
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "sql_fixture_v1",
+        "invocation": "Load a fresh disposable database per case, execute the learner query/transaction, and compare declared row/state results.",
+        "runtime": "PostgreSQL 16+; SQLite only for explicitly compatible exercises",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "sql-portfolio-null-summary",
+      "title": "Missing-data audit",
+      "brief": "PostgreSQL: readings(id PRIMARY KEY,topic text,minutes integer NULL); seed (1,python,20),(2,python,10),(3,sql,NULL). Query topic,row_count,known_minutes,missing_count ordered by topic. Known minutes use COALESCE; missing_count remains distinct.",
+      "language_focus": "Constraints and transactions protect invariants; a failed multi-step operation must not leave partial state.",
+      "toolchain_target": "PostgreSQL 16+; SQLite only for explicitly compatible exercises",
+      "acceptance_cases": [
+        {
+          "scenario": "Run summary on seed",
+          "expected": [
+            [
+              "python",
+              2,
+              30,
+              0
+            ],
+            [
+              "sql",
+              1,
+              0,
+              1
+            ]
+          ],
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "Use empty relation",
+          "expected": [],
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "sql_fixture_v1",
+        "invocation": "Load a fresh disposable database per case, execute the learner query/transaction, and compare declared row/state results.",
+        "runtime": "PostgreSQL 16+; SQLite only for explicitly compatible exercises",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    }
+  ],
+  "completion_policy": {
+    "required_lessons": "all",
+    "retrieval_min_percent": 80,
+    "practice_cases": "all required cases pass",
+    "project_min_score": 80,
+    "critical_constraints": "all pass",
+    "grader_status": "checker_core_requires_sandbox_adapter",
+    "retry_policy": "unlimited; fresh variant after remediation"
+  },
+  "original_foundation": null,
+  "competency_map": [
+    {
+      "id": "sql-competency-01",
+      "milestone_id": "sql-m01",
+      "skills": [
+        "Tables and rows",
+        "SELECT and expressions",
+        "Filtering and explicit ordering"
+      ],
+      "syntax_or_domain_note": "A table is a relation-like collection, not a preordered spreadsheet. Select only needed columns; use ORDER BY for presentation order and IS NULL for missing data.",
+      "required_evidence": [
+        "sql-m01-l01",
+        "sql-m01-l02",
+        "sql-m01-l03",
+        "sql-m01-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "sql-competency-02",
+      "milestone_id": "sql-m02",
+      "skills": [
+        "GROUP BY",
+        "Aggregates and HAVING",
+        "NULL and duplicate handling"
+      ],
+      "syntax_or_domain_note": "WHERE filters rows before grouping; HAVING filters groups. COUNT(*) counts rows while COUNT(column) skips NULL values. Specify what missing data means.",
+      "required_evidence": [
+        "sql-m02-l01",
+        "sql-m02-l02",
+        "sql-m02-l03",
+        "sql-m02-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "sql-competency-03",
+      "milestone_id": "sql-m03",
+      "skills": [
+        "Primary/foreign key relationships",
+        "Inner versus left joins",
+        "Subqueries and CTEs"
+      ],
+      "syntax_or_domain_note": "An inner join drops unmatched rows; a left join retains left-side rows. Multiple matches multiply output rows, so totals must be checked against the intended cardinality.",
+      "required_evidence": [
+        "sql-m03-l01",
+        "sql-m03-l02",
+        "sql-m03-l03",
+        "sql-m03-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "sql-competency-04",
+      "milestone_id": "sql-m04",
+      "skills": [
+        "CREATE TABLE and constraints",
+        "INSERT/UPDATE/DELETE",
+        "Transactions and rollback"
+      ],
+      "syntax_or_domain_note": "Keys identify rows; foreign keys constrain relationships. A transaction groups related changes so failed operations can roll back rather than persist half an update.",
+      "required_evidence": [
+        "sql-m04-l01",
+        "sql-m04-l02",
+        "sql-m04-l03",
+        "sql-m04-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "sql-competency-05",
+      "milestone_id": "sql-m05",
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "syntax_or_domain_note": "Constraints and transactions protect invariants; a failed multi-step operation must not leave partial state.",
+      "required_evidence": [
+        "sql-m05-l01",
+        "sql-m05-l02",
+        "sql-m05-l03",
+        "sql-m05-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "sql-competency-06",
+      "milestone_id": "sql-m06",
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "syntax_or_domain_note": "Use only a disposable local database with supplied rows; do not modify production or personal data.",
+      "required_evidence": [
+        "sql-m06-l01",
+        "sql-m06-l02",
+        "sql-m06-l03",
+        "sql-m06-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "sql-competency-07",
+      "milestone_id": "sql-m07",
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "required_evidence": [
+        "sql-m07-l01",
+        "sql-m07-l02",
+        "sql-m07-l03",
+        "sql-m07-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "sql-competency-08",
+      "milestone_id": "sql-m08",
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "required_evidence": [
+        "sql-m08-l01",
+        "sql-m08-l02",
+        "sql-m08-l03",
+        "sql-m08-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    }
+  ]
+}

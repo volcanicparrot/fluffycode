@@ -1,0 +1,2208 @@
+{
+  "schema_version": "1.0.0",
+  "id": "beta-assembly",
+  "title": "Assembly (MIT Beta / UASM)",
+  "language_kind": "assembly",
+  "toolchain_target": "MIT BSim educational Beta ISA and UASM assembler",
+  "preparation": "Binary arithmetic and architecture bridge",
+  "caution": "This is MIT Beta educational assembly, not x86/ARM/RISC-V. BSim/lab execution remains unverified.",
+  "source_ids": [
+    "mit-assembly-beta-6004-s2017"
+  ],
+  "coverage_tier": "substantial_written_anchor",
+  "release_readiness": "editorial_and_runtime_review_required",
+  "source_limitations": [
+    "Educational Beta ISA with UASM syntax; do not advertise as x86, ARM or RISC-V instruction training.",
+    "BSim simulator functionality and lab execution not tested; original runnable projects require separate validation.",
+    "Some examples are images supported by surrounding text; image/source extraction remains future work.",
+    "Architecture-specific assembly must be separate from general-purpose language catalog."
+  ],
+  "source_coverage_note": "Substantive written course/handbook anchors verified. Modern extensions and exact lesson-to-reading mapping still need editorial review; this is not a provider-authored certification.",
+  "first_example": null,
+  "code_fence": "beta-assembly",
+  "content_status": "organized_material; linked_readings; original_activity_specs",
+  "runtime_verified": false,
+  "milestones": [
+    {
+      "id": "beta-assembly-m01",
+      "order": 1,
+      "title": "Machine words and registers",
+      "prerequisite_milestone_ids": [],
+      "skills": [
+        "Instruction fields",
+        "Registers and zero",
+        "Tracing arithmetic"
+      ],
+      "teaching_note": "The Beta ISA names registers and encodes instructions in words. UASM assembles symbolic notation; BSim runs the resulting educational machine.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "beta-assembly-m01-l01",
+          "order": 1,
+          "title": "Instruction fields",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for instruction fields in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Assembly (MIT Beta / UASM) syntax example for instruction fields from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-assembly-beta-6004-s2017",
+              "source_url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "32-bit instructions and 32 registers",
+                "ALU/load-store/branch instructions",
+                "two-pass assembly",
+                "beta.uasm instruction macros"
+              ],
+              "selector": "32-bit instructions and 32 registers; ALU/load-store/branch instructions; two-pass assembly; beta.uasm instruction macros",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Final result10; zero register remains0; every register value and instruction step explained."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Assembly (MIT Beta / UASM) construct for instruction fields, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "beta-assembly-m01-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Final result10; zero register remains0; every register value and instruction step explained.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "beta-assembly-m01-l02",
+          "order": 2,
+          "title": "Registers and zero",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement registers and zero in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to registers and zero in Assembly (MIT Beta / UASM); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Trace loading integers2 and3, adding to5 and doubling to10 using named registers. Record each machine state.",
+            "cases": [
+              {
+                "id": "beta-assembly-m01-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Final result10; zero register remains0; every register value and instruction step explained.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "beta-assembly-m01-l03",
+          "order": 3,
+          "title": "Tracing arithmetic",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair tracing arithmetic in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "beta-assembly-m01-l03-case-01",
+                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+                "expected": "Three word-aligned loads produce sum 12.",
+                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "word-stride",
+            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
+            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+            "expected": "Three word-aligned loads produce sum 12.",
+            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "beta-assembly-m01-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Final result10; zero register remains0; every register value and instruction step explained.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m01-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Final result10; zero register remains0; every register value and instruction step explained.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m01-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m01-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
+          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m01-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "beta-assembly-m01-project",
+        "title": "Register arithmetic trace",
+        "brief": "Trace loading integers2 and3, adding to5 and doubling to10 using named registers. Record each machine state.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Final result10; zero register remains0; every register value and instruction step explained.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "beta-assembly-m02",
+      "order": 2,
+      "title": "Labels and bounded branches",
+      "prerequisite_milestone_ids": [
+        "beta-assembly-m01"
+      ],
+      "skills": [
+        "Symbols and labels",
+        "Branch offsets",
+        "Loop termination"
+      ],
+      "teaching_note": "Labels are assembly-time locations. A branch changes control flow, and a bounded loop must update its counter until its stopping condition is met.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "beta-assembly-m02-l01",
+          "order": 1,
+          "title": "Symbols and labels",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for symbols and labels in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Assembly (MIT Beta / UASM) syntax example for symbols and labels from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-assembly-beta-6004-s2017",
+              "source_url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "ALU/load-store/branch instructions",
+                "UASM symbols and labels",
+                "branch offsets"
+              ],
+              "selector": "ALU/load-store/branch instructions; UASM symbols and labels; branch offsets",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Sum10 for four terms; sum0 for zero terms; loop terminates without executing an unintended extra body."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Assembly (MIT Beta / UASM) construct for symbols and labels, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "beta-assembly-m02-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Sum10 for four terms; sum0 for zero terms; loop terminates without executing an unintended extra body.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "beta-assembly-m02-l02",
+          "order": 2,
+          "title": "Branch offsets",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement branch offsets in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to branch offsets in Assembly (MIT Beta / UASM); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Trace a loop summing integers1 through4, using a counter that reaches a stopping value. Include the zero-iteration case.",
+            "cases": [
+              {
+                "id": "beta-assembly-m02-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Sum10 for four terms; sum0 for zero terms; loop terminates without executing an unintended extra body.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "beta-assembly-m02-l03",
+          "order": 3,
+          "title": "Loop termination",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair loop termination in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "beta-assembly-m02-l03-case-01",
+                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+                "expected": "Three word-aligned loads produce sum 12.",
+                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "word-stride",
+            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
+            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+            "expected": "Three word-aligned loads produce sum 12.",
+            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "beta-assembly-m02-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Sum10 for four terms; sum0 for zero terms; loop terminates without executing an unintended extra body.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m02-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Sum10 for four terms; sum0 for zero terms; loop terminates without executing an unintended extra body.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m02-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m02-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
+          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m02-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "beta-assembly-m02-project",
+        "title": "Counted sum loop",
+        "brief": "Trace a loop summing integers1 through4, using a counter that reaches a stopping value. Include the zero-iteration case.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Sum10 for four terms; sum0 for zero terms; loop terminates without executing an unintended extra body.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "beta-assembly-m03",
+      "order": 3,
+      "title": "Memory and data layout",
+      "prerequisite_milestone_ids": [
+        "beta-assembly-m02"
+      ],
+      "skills": [
+        "Word values versus addresses",
+        "Loads and stores",
+        "Array bounds"
+      ],
+      "teaching_note": "A word contains data while an address selects its location. Byte address increments must match the Beta word width; lengths are separate from memory contents.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "beta-assembly-m03-l01",
+          "order": 1,
+          "title": "Word values versus addresses",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for word values versus addresses in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Assembly (MIT Beta / UASM) syntax example for word values versus addresses from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-assembly-beta-6004-s2017",
+              "source_url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "ALU/load-store/branch instructions",
+                "raw data and layout"
+              ],
+              "selector": "ALU/load-store/branch instructions; raw data and layout",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Sum12; three loads only; empty length performs no element load; sentinel unchanged."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Assembly (MIT Beta / UASM) construct for word values versus addresses, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "beta-assembly-m03-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Sum12; three loads only; empty length performs no element load; sentinel unchanged.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "beta-assembly-m03-l02",
+          "order": 2,
+          "title": "Loads and stores",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement loads and stores in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to loads and stores in Assembly (MIT Beta / UASM); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Place words2,4,6 at consecutive word-aligned addresses. Sum exactly3 words; do not load the sentinel word after them.",
+            "cases": [
+              {
+                "id": "beta-assembly-m03-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Sum12; three loads only; empty length performs no element load; sentinel unchanged.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "beta-assembly-m03-l03",
+          "order": 3,
+          "title": "Array bounds",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair array bounds in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "beta-assembly-m03-l03-case-01",
+                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+                "expected": "Three word-aligned loads produce sum 12.",
+                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "word-stride",
+            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
+            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+            "expected": "Three word-aligned loads produce sum 12.",
+            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "beta-assembly-m03-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Sum12; three loads only; empty length performs no element load; sentinel unchanged.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m03-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Sum12; three loads only; empty length performs no element load; sentinel unchanged.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m03-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m03-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
+          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m03-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "beta-assembly-m03-project",
+        "title": "Bounded word-array sum",
+        "brief": "Place words2,4,6 at consecutive word-aligned addresses. Sum exactly3 words; do not load the sentinel word after them.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Sum12; three loads only; empty length performs no element load; sentinel unchanged.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "beta-assembly-m04",
+      "order": 4,
+      "title": "Procedures and stack state",
+      "prerequisite_milestone_ids": [
+        "beta-assembly-m03"
+      ],
+      "skills": [
+        "Call and return",
+        "Return-address preservation",
+        "Explicit register/stack convention"
+      ],
+      "teaching_note": "A procedure convention describes where arguments/results go and what state is preserved. A correct arithmetic result does not excuse corrupting the caller state.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "beta-assembly-m04-l01",
+          "order": 1,
+          "title": "Call and return",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for call and return in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Assembly (MIT Beta / UASM) syntax example for call and return from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Results12 and0 for three-element/empty inputs; return reaches caller correctly; preserved registers and stack state unchanged."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Assembly (MIT Beta / UASM) construct for call and return, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "beta-assembly-m04-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Results12 and0 for three-element/empty inputs; return reaches caller correctly; preserved registers and stack state unchanged.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "beta-assembly-m04-l02",
+          "order": 2,
+          "title": "Return-address preservation",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement return-address preservation in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to return-address preservation in Assembly (MIT Beta / UASM); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Call a sum procedure twice with separate arrays, preserving its documented caller state and balancing stack movement.",
+            "cases": [
+              {
+                "id": "beta-assembly-m04-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Results12 and0 for three-element/empty inputs; return reaches caller correctly; preserved registers and stack state unchanged.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "beta-assembly-m04-l03",
+          "order": 3,
+          "title": "Explicit register/stack convention",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair explicit register/stack convention in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "beta-assembly-m04-l03-case-01",
+                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+                "expected": "Three word-aligned loads produce sum 12.",
+                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "word-stride",
+            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
+            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+            "expected": "Three word-aligned loads produce sum 12.",
+            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "beta-assembly-m04-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Results12 and0 for three-element/empty inputs; return reaches caller correctly; preserved registers and stack state unchanged.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m04-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Results12 and0 for three-element/empty inputs; return reaches caller correctly; preserved registers and stack state unchanged.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m04-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m04-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
+          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m04-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "beta-assembly-m04-project",
+        "title": "Two-call procedure trace",
+        "brief": "Call a sum procedure twice with separate arrays, preserving its documented caller state and balancing stack movement.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Results12 and0 for three-element/empty inputs; return reaches caller correctly; preserved registers and stack state unchanged.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "beta-assembly-m05",
+      "order": 5,
+      "title": "Language-specific abstraction",
+      "prerequisite_milestone_ids": [
+        "beta-assembly-m04"
+      ],
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "teaching_note": "UASM macros expand assembly source; a pseudoinstruction may expand into several machine instructions.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "beta-assembly-m05-l01",
+          "order": 1,
+          "title": "Domain model",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for domain model in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Before coding UASM macro and bounded array routine, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "mit-assembly-beta-6004-s2017",
+              "source_url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "32-bit instructions and 32 registers",
+                "macro expansion",
+                "beta.uasm instruction macros",
+                "raw data and layout"
+              ],
+              "selector": "32-bit instructions and 32 registers; macro expansion; beta.uasm instruction macros; raw data and layout",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding UASM macro and bounded array routine, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "beta-assembly-m05-l01-case-01",
+                "scenario": "Trace bounded word array[2,4,6], length3",
+                "expected": "sum12,count3; no sentinel load or write",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "beta-assembly-m05-l02",
+          "order": 2,
+          "title": "Valid state and invariants",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement valid state and invariants in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to valid state and invariants in Assembly (MIT Beta / UASM); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for UASM macro and bounded array routine; then implement the rejected-input behavior before adding the remaining features. Required project contract: expand a macro manually; track registers and byte addresses; sum bounded words.",
+            "cases": [
+              {
+                "id": "beta-assembly-m05-l02-case-01",
+                "scenario": "Trace bounded word array[2,4,6], length3",
+                "expected": "sum12,count3; no sentinel load or write",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "beta-assembly-m05-l02-case-02",
+                "scenario": "Trace length0",
+                "expected": "sum0,count0; no element load",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "beta-assembly-m05-l03",
+          "order": 3,
+          "title": "Representation and API boundaries",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair representation and api boundaries in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "beta-assembly-m05-l03-case-01",
+                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+                "expected": "Three word-aligned loads produce sum 12.",
+                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "word-stride",
+            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
+            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+            "expected": "Three word-aligned loads produce sum 12.",
+            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "beta-assembly-m05-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m05-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "sum12,count3; no sentinel load or write",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m05-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "sum0,count0; no element load",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m05-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
+          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m05-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "beta-assembly-m05-project",
+        "title": "UASM macro and bounded array routine",
+        "brief": "expand a macro manually; track registers and byte addresses; sum bounded words. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Trace bounded word array[2,4,6], length3",
+            "expected": "sum12,count3; no sentinel load or write",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Trace length0",
+            "expected": "sum0,count0; no element load",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Call through declared Beta procedure convention",
+            "expected": "Documented preserved registers/return address/stack restored; execution trace proves loop terminates",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "beta-assembly-m06",
+      "order": 6,
+      "title": "Inputs, outputs and boundaries",
+      "prerequisite_milestone_ids": [
+        "beta-assembly-m05"
+      ],
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "teaching_note": "Use simulator traces and bounded local memory fixtures; no real operating-system syscall ABI is implied.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "beta-assembly-m06-l01",
+          "order": 1,
+          "title": "Fixture parsing or domain inputs",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for fixture parsing or domain inputs in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Before coding BSim procedure trace, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding BSim procedure trace, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "beta-assembly-m06-l01-case-01",
+                "scenario": "Trace bounded word array[2,4,6], length3",
+                "expected": "sum12,count3; no sentinel load or write",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "beta-assembly-m06-l02",
+          "order": 2,
+          "title": "Validation and failure outcomes",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement validation and failure outcomes in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to validation and failure outcomes in Assembly (MIT Beta / UASM); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for BSim procedure trace; then implement the rejected-input behavior before adding the remaining features. Required project contract: explicit call/return convention; register/stack preservation; bounded memory and simulator trace.",
+            "cases": [
+              {
+                "id": "beta-assembly-m06-l02-case-01",
+                "scenario": "Trace bounded word array[2,4,6], length3",
+                "expected": "sum12,count3; no sentinel load or write",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "beta-assembly-m06-l02-case-02",
+                "scenario": "Trace length0",
+                "expected": "sum0,count0; no element load",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "beta-assembly-m06-l03",
+          "order": 3,
+          "title": "Safe local I/O or domain integration",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair safe local i/o or domain integration in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "beta-assembly-m06-l03-case-01",
+                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+                "expected": "Three word-aligned loads produce sum 12.",
+                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "word-stride",
+            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
+            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+            "expected": "Three word-aligned loads produce sum 12.",
+            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "beta-assembly-m06-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m06-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "sum12,count3; no sentinel load or write",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m06-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "sum0,count0; no element load",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m06-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
+          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m06-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "beta-assembly-m06-project",
+        "title": "BSim procedure trace",
+        "brief": "explicit call/return convention; register/stack preservation; bounded memory and simulator trace. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Trace bounded word array[2,4,6], length3",
+            "expected": "sum12,count3; no sentinel load or write",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Trace length0",
+            "expected": "sum0,count0; no element load",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Call through declared Beta procedure convention",
+            "expected": "Documented preserved registers/return address/stack restored; execution trace proves loop terminates",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "beta-assembly-m07",
+      "order": 7,
+      "title": "Testing, debugging and reliability",
+      "prerequisite_milestone_ids": [
+        "beta-assembly-m06"
+      ],
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "beta-assembly-m07-l01",
+          "order": 1,
+          "title": "Example-based checks",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for example-based checks in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "mit-assembly-beta-6004-s2017",
+              "source_url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "two-pass assembly"
+              ],
+              "selector": "two-pass assembly",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "beta-assembly-m07-l01-case-01",
+                "scenario": "Trace bounded word array[2,4,6], length3",
+                "expected": "sum12,count3; no sentinel load or write",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "beta-assembly-m07-l02",
+          "order": 2,
+          "title": "Boundary/failure regression",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement boundary/failure regression in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to boundary/failure regression in Assembly (MIT Beta / UASM); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Regression and repair lab; then implement the rejected-input behavior before adding the remaining features. Required project contract: Revisit UASM macro and bounded array routine and BSim procedure trace. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited..",
+            "cases": [
+              {
+                "id": "beta-assembly-m07-l02-case-01",
+                "scenario": "Trace bounded word array[2,4,6], length3",
+                "expected": "sum12,count3; no sentinel load or write",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "beta-assembly-m07-l02-case-02",
+                "scenario": "Trace length0",
+                "expected": "sum0,count0; no element load",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "beta-assembly-m07-l03",
+          "order": 3,
+          "title": "Reproducibility and explanatory review",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair reproducibility and explanatory review in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "beta-assembly-m07-l03-case-01",
+                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+                "expected": "Three word-aligned loads produce sum 12.",
+                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "word-stride",
+            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
+            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+            "expected": "Three word-aligned loads produce sum 12.",
+            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "beta-assembly-m07-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m07-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "sum12,count3; no sentinel load or write",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m07-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "sum0,count0; no element load",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m07-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
+          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m07-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "beta-assembly-m07-project",
+        "title": "Regression and repair lab",
+        "brief": "Revisit UASM macro and bounded array routine and BSim procedure trace. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited.. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Trace bounded word array[2,4,6], length3",
+            "expected": "sum12,count3; no sentinel load or write",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Trace length0",
+            "expected": "sum0,count0; no element load",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Call through declared Beta procedure convention",
+            "expected": "Documented preserved registers/return address/stack restored; execution trace proves loop terminates",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Trace bounded word array[2,4,6], length3",
+            "expected": "sum12,count3; no sentinel load or write",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Trace length0",
+            "expected": "sum0,count0; no element load",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Call through declared Beta procedure convention",
+            "expected": "Documented preserved registers/return address/stack restored; execution trace proves loop terminates",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Introduce and repair a deliberate defect",
+            "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "beta-assembly-m08",
+      "order": 8,
+      "title": "Independent capstone",
+      "prerequisite_milestone_ids": [
+        "beta-assembly-m07"
+      ],
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "beta-assembly-m08-l01",
+          "order": 1,
+          "title": "Plan and decompose",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for plan and decompose in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Before coding Beta array summary program, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Beta array summary program, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "beta-assembly-m08-l01-case-01",
+                "scenario": "Trace five words[2,4,6,8,10],length5 with following sentinel",
+                "expected": "sum30,count5; sentinel not loaded or written",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "beta-assembly-m08-l02",
+          "order": 2,
+          "title": "Build and verify",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement build and verify in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Assembly (MIT Beta / UASM). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to build and verify in Assembly (MIT Beta / UASM); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Beta array summary program; then implement the rejected-input behavior before adding the remaining features. Required project contract: sum/count five fixture words; explicit loop termination; procedure convention; annotated simulator traces and no OS dependency.",
+            "cases": [
+              {
+                "id": "beta-assembly-m08-l02-case-01",
+                "scenario": "Trace five words[2,4,6,8,10],length5 with following sentinel",
+                "expected": "sum30,count5; sentinel not loaded or written",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "beta-assembly-m08-l02-case-02",
+                "scenario": "Trace length0",
+                "expected": "sum0,count0; no element load",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "beta-assembly-m08-l03",
+          "order": 3,
+          "title": "Explain and deliver",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair explain and deliver in Assembly (MIT Beta / UASM) using a distinct practice task.",
+          "instruction": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Advance a 32-bit word-array pointer by one byte instead of four. Witness: Trace loads of the words [2,4,6] from word-aligned addresses. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "beta-assembly-m08-l03-case-01",
+                "scenario": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+                "expected": "Three word-aligned loads produce sum 12.",
+                "mutant_result": "The second address is misaligned and violates the memory contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "word-stride",
+            "mutation": "Advance a 32-bit word-array pointer by one byte instead of four.",
+            "witness": "Trace loads of the words [2,4,6] from word-aligned addresses.",
+            "expected": "Three word-aligned loads produce sum 12.",
+            "mutant_result": "The second address is misaligned and violates the memory contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "beta-assembly-m08-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m08-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "sum30,count5; sentinel not loaded or written",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m08-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "sum0,count0; no element load",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m08-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Advance a 32-bit word-array pointer by one byte instead of four. Explain what the witness demonstrates: Trace loads of the words [2,4,6] from word-aligned addresses.",
+          "answer": "Correct: Three word-aligned loads produce sum 12. Mutant: The second address is misaligned and violates the memory contract.",
+          "points": 20
+        },
+        {
+          "id": "beta-assembly-m08-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "beta-assembly-m08-project",
+        "title": "Beta array summary program",
+        "brief": "sum/count five fixture words; explicit loop termination; procedure convention; annotated simulator traces and no OS dependency. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Trace five words[2,4,6,8,10],length5 with following sentinel",
+            "expected": "sum30,count5; sentinel not loaded or written",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Trace length0",
+            "expected": "sum0,count0; no element load",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Call through declared Beta procedure convention",
+            "expected": "Preserved registers/return address/stack restored; loop terminates",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    }
+  ],
+  "portfolio_projects": [
+    {
+      "id": "beta-assembly-portfolio-array-min",
+      "title": "Bounded word minimum",
+      "brief": "Use the course's named ISA and procedure convention. Read exactly length 32-bit signed words from a word-aligned base; return a has_value flag and minimum. Empty length must not load memory. Preserve callee-owned state; document byte addresses.",
+      "language_focus": "UASM macros expand assembly source; a pseudoinstruction may expand into several machine instructions.",
+      "toolchain_target": "MIT BSim educational Beta ISA and UASM assembler",
+      "acceptance_cases": [
+        {
+          "scenario": "words[7,-2,4], length3 followed by sentinel",
+          "expected": {
+            "has_value": true,
+            "minimum": -2
+          },
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "length0",
+          "expected": {
+            "has_value": false
+          },
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "beta_simulator_v1",
+        "invocation": "Assemble and run in the named educational Beta simulator; compare register/memory trace without host OS access.",
+        "runtime": "MIT BSim educational Beta ISA and UASM assembler",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "beta-assembly-portfolio-array-count",
+      "title": "Bounded positive count",
+      "brief": "Use aligned 32-bit signed words and explicit length. Count strictly positive values using a terminating bounded loop. Preserve sentinel, callee-saved registers, and stack state.",
+      "language_focus": "UASM macros expand assembly source; a pseudoinstruction may expand into several machine instructions.",
+      "toolchain_target": "MIT BSim educational Beta ISA and UASM assembler",
+      "acceptance_cases": [
+        {
+          "scenario": "words[-1,0,2,3],length4",
+          "expected": 2,
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "length0",
+          "expected": 0,
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "beta_simulator_v1",
+        "invocation": "Assemble and run in the named educational Beta simulator; compare register/memory trace without host OS access.",
+        "runtime": "MIT BSim educational Beta ISA and UASM assembler",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "beta-assembly-portfolio-two-calls",
+      "title": "Procedure isolation lab",
+      "brief": "Call the course's array-sum procedure twice on independent aligned word arrays. Record argument/result locations, return address, preserved registers, stack balance and exact load addresses.",
+      "language_focus": "UASM macros expand assembly source; a pseudoinstruction may expand into several machine instructions.",
+      "toolchain_target": "MIT BSim educational Beta ISA and UASM assembler",
+      "acceptance_cases": [
+        {
+          "scenario": "first[2,4,6], then[]",
+          "expected": [
+            12,
+            0
+          ],
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "first[], then[5]",
+          "expected": [
+            0,
+            5
+          ],
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "beta_simulator_v1",
+        "invocation": "Assemble and run in the named educational Beta simulator; compare register/memory trace without host OS access.",
+        "runtime": "MIT BSim educational Beta ISA and UASM assembler",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    }
+  ],
+  "completion_policy": {
+    "required_lessons": "all",
+    "retrieval_min_percent": 80,
+    "practice_cases": "all required cases pass",
+    "project_min_score": 80,
+    "critical_constraints": "all pass",
+    "grader_status": "checker_core_requires_sandbox_adapter",
+    "retry_policy": "unlimited; fresh variant after remediation"
+  },
+  "original_foundation": null,
+  "competency_map": [
+    {
+      "id": "beta-assembly-competency-01",
+      "milestone_id": "beta-assembly-m01",
+      "skills": [
+        "Instruction fields",
+        "Registers and zero",
+        "Tracing arithmetic"
+      ],
+      "syntax_or_domain_note": "The Beta ISA names registers and encodes instructions in words. UASM assembles symbolic notation; BSim runs the resulting educational machine.",
+      "required_evidence": [
+        "beta-assembly-m01-l01",
+        "beta-assembly-m01-l02",
+        "beta-assembly-m01-l03",
+        "beta-assembly-m01-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "beta-assembly-competency-02",
+      "milestone_id": "beta-assembly-m02",
+      "skills": [
+        "Symbols and labels",
+        "Branch offsets",
+        "Loop termination"
+      ],
+      "syntax_or_domain_note": "Labels are assembly-time locations. A branch changes control flow, and a bounded loop must update its counter until its stopping condition is met.",
+      "required_evidence": [
+        "beta-assembly-m02-l01",
+        "beta-assembly-m02-l02",
+        "beta-assembly-m02-l03",
+        "beta-assembly-m02-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "beta-assembly-competency-03",
+      "milestone_id": "beta-assembly-m03",
+      "skills": [
+        "Word values versus addresses",
+        "Loads and stores",
+        "Array bounds"
+      ],
+      "syntax_or_domain_note": "A word contains data while an address selects its location. Byte address increments must match the Beta word width; lengths are separate from memory contents.",
+      "required_evidence": [
+        "beta-assembly-m03-l01",
+        "beta-assembly-m03-l02",
+        "beta-assembly-m03-l03",
+        "beta-assembly-m03-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "beta-assembly-competency-04",
+      "milestone_id": "beta-assembly-m04",
+      "skills": [
+        "Call and return",
+        "Return-address preservation",
+        "Explicit register/stack convention"
+      ],
+      "syntax_or_domain_note": "A procedure convention describes where arguments/results go and what state is preserved. A correct arithmetic result does not excuse corrupting the caller state.",
+      "required_evidence": [
+        "beta-assembly-m04-l01",
+        "beta-assembly-m04-l02",
+        "beta-assembly-m04-l03",
+        "beta-assembly-m04-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "beta-assembly-competency-05",
+      "milestone_id": "beta-assembly-m05",
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "syntax_or_domain_note": "UASM macros expand assembly source; a pseudoinstruction may expand into several machine instructions.",
+      "required_evidence": [
+        "beta-assembly-m05-l01",
+        "beta-assembly-m05-l02",
+        "beta-assembly-m05-l03",
+        "beta-assembly-m05-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "beta-assembly-competency-06",
+      "milestone_id": "beta-assembly-m06",
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "syntax_or_domain_note": "Use simulator traces and bounded local memory fixtures; no real operating-system syscall ABI is implied.",
+      "required_evidence": [
+        "beta-assembly-m06-l01",
+        "beta-assembly-m06-l02",
+        "beta-assembly-m06-l03",
+        "beta-assembly-m06-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "beta-assembly-competency-07",
+      "milestone_id": "beta-assembly-m07",
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "required_evidence": [
+        "beta-assembly-m07-l01",
+        "beta-assembly-m07-l02",
+        "beta-assembly-m07-l03",
+        "beta-assembly-m07-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "beta-assembly-competency-08",
+      "milestone_id": "beta-assembly-m08",
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "required_evidence": [
+        "beta-assembly-m08-l01",
+        "beta-assembly-m08-l02",
+        "beta-assembly-m08-l03",
+        "beta-assembly-m08-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    }
+  ]
+}

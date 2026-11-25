@@ -1,0 +1,2930 @@
+{
+  "schema_version": "1.0.0",
+  "id": "mathematica",
+  "title": "Wolfram Language (Mathematica)",
+  "language_kind": "programming",
+  "toolchain_target": "Mathematica/Wolfram Language runtime",
+  "preparation": "Algebra; symbolic/numerical bridge",
+  "caution": "MIT calls this Mathematica; it is not an open-source runtime and Wolfram licensing/access must be checked.",
+  "source_ids": [
+    "mit-fortran-12010-f2011",
+    "mit-wolfram-12010-f2011"
+  ],
+  "coverage_tier": "substantial_written_anchor",
+  "release_readiness": "editorial_and_runtime_review_required",
+  "source_limitations": [
+    "Not a dedicated complete modern Fortran course.",
+    "Fortran 77/90 emphasis and obsolete Athena/f77 environment; modern free-form/modules/allocatable-array supplement needed.",
+    "Athena unavailable to OCW users.",
+    "Python section refers to Python 2.7; do not use as primary modern Python curriculum.",
+    "MATLAB and Mathematica runtimes are proprietary.",
+    "Individual code/PDF downloads and runtime compatibility not tested.",
+    "Proprietary Mathematica software; do not claim free open-source runtime.",
+    "NB resource descriptions verified, notebook bodies not parsed or executed.",
+    "Only a multi-language course section, not a complete modern Wolfram Language syllabus."
+  ],
+  "source_coverage_note": "Substantive written course/handbook anchors verified. Modern extensions and exact lesson-to-reading mapping still need editorial review; this is not a provider-authored certification.",
+  "first_example": null,
+  "code_fence": "mathematica",
+  "content_status": "organized_material; linked_readings; original_activity_specs",
+  "runtime_verified": false,
+  "milestones": [
+    {
+      "id": "mathematica-m01",
+      "order": 1,
+      "title": "Expressions and exact values",
+      "prerequisite_milestone_ids": [],
+      "skills": [
+        "Expression heads",
+        "Symbols and definitions",
+        "Exact versus machine arithmetic"
+      ],
+      "teaching_note": "Wolfram Language manipulates expressions. Exact fractions can remain symbolic rather than becoming floating-point approximations; clear definitions before a reproducible run.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "mathematica-m01-l01",
+          "order": 1,
+          "title": "Expression heads",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for expression heads in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Wolfram Language (Mathematica) syntax example for expression heads from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-fortran-12010-f2011",
+              "source_url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "compilation/linking",
+                "variables and parameters",
+                "runtime errors"
+              ],
+              "selector": "compilation/linking; variables and parameters; runtime errors",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Receipt total=2250; exact 1/3 retained before approximation; rerun after clearing symbols has same result."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Wolfram Language (Mathematica) construct for expression heads, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "mathematica-m01-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Receipt total=2250; exact 1/3 retained before approximation; rerun after clearing symbols has same result.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "mathematica-m01-l02",
+          "order": 2,
+          "title": "Symbols and definitions",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement symbols and definitions in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Wolfram Language (Mathematica). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to symbols and definitions in Wolfram Language (Mathematica); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Use named exact integer values 750 and 3 to compute 2250; compare exact 1/3 with its numerical approximation.",
+            "cases": [
+              {
+                "id": "mathematica-m01-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Receipt total=2250; exact 1/3 retained before approximation; rerun after clearing symbols has same result.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "mathematica-m01-l03",
+          "order": 3,
+          "title": "Exact versus machine arithmetic",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair exact versus machine arithmetic in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Remove one named boundary or rejection check from the implementation. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Remove one named boundary or rejection check from the implementation. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "mathematica-m01-l03-case-01",
+                "scenario": "Check the full milestone deliverable",
+                "expected": "Receipt total=2250; exact 1/3 retained before approximation; rerun after clearing symbols has same result.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "manual",
+            "mutation": "Remove one named boundary or rejection check from the implementation.",
+            "witness_case_index": null,
+            "expected": "The relevant contract requirement is restored after repair.",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "mathematica-m01-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Receipt total=2250; exact 1/3 retained before approximation; rerun after clearing symbols has same result.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m01-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Receipt total=2250; exact 1/3 retained before approximation; rerun after clearing symbols has same result.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m01-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m01-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Remove one named boundary or rejection check from the implementation. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: The relevant contract requirement is restored after repair.; mutant result: None. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m01-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "mathematica-m01-project",
+        "title": "Exact receipt worksheet",
+        "brief": "Use named exact integer values 750 and 3 to compute 2250; compare exact 1/3 with its numerical approximation.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Receipt total=2250; exact 1/3 retained before approximation; rerun after clearing symbols has same result.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "mathematica-m01-predict-01",
+          "title": "Reassignment",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "price = 120; count = 3; total = price * count; count = 4; report total",
+          "expected": 360,
+          "explanation": "total stores the earlier calculation; changing count does not recalculate total.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m01-predict-02",
+          "title": "Operator precedence",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "report 2 + 3 * 4",
+          "expected": 14,
+          "explanation": "Multiplication is evaluated before addition.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m01-predict-03",
+          "title": "Exact cents",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "subtotal = 199 * 4; fee = 100; report subtotal + fee",
+          "expected": 896,
+          "explanation": "Use integer cents and add the fee once.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "receipt",
+        "duration"
+      ]
+    },
+    {
+      "id": "mathematica-m02",
+      "order": 2,
+      "title": "Rules and conditional calculation",
+      "prerequisite_milestone_ids": [
+        "mathematica-m01"
+      ],
+      "skills": [
+        "Comparisons",
+        "Piecewise or conditional rules",
+        "Table-based repetition"
+      ],
+      "teaching_note": "A conditional calculation must cover every allowed case. Table can generate a finite sequence; it is not unbounded notebook reexecution.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "mathematica-m02-l01",
+          "order": 1,
+          "title": "Comparisons",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for comparisons in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Wolfram Language (Mathematica) syntax example for comparisons from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-fortran-12010-f2011",
+              "source_url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "control flow"
+              ],
+              "selector": "control flow",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Boundary fares and empty total correct; invalid age rejected explicitly."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Wolfram Language (Mathematica) construct for comparisons, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "mathematica-m02-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Boundary fares and empty total correct; invalid age rejected explicitly.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "mathematica-m02-l02",
+          "order": 2,
+          "title": "Piecewise or conditional rules",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement piecewise or conditional rules in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Wolfram Language (Mathematica). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to piecewise or conditional rules in Wolfram Language (Mathematica); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Compute fares for ages 11,12,65 as 200,500,300; reject ages outside integer 0–120; total fares for an empty list is0.",
+            "cases": [
+              {
+                "id": "mathematica-m02-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Boundary fares and empty total correct; invalid age rejected explicitly.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "mathematica-m02-l03",
+          "order": 3,
+          "title": "Table-based repetition",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair table-based repetition in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Remove one named boundary or rejection check from the implementation. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Remove one named boundary or rejection check from the implementation. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "mathematica-m02-l03-case-01",
+                "scenario": "Check the full milestone deliverable",
+                "expected": "Boundary fares and empty total correct; invalid age rejected explicitly.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "manual",
+            "mutation": "Remove one named boundary or rejection check from the implementation.",
+            "witness_case_index": null,
+            "expected": "The relevant contract requirement is restored after repair.",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "mathematica-m02-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Boundary fares and empty total correct; invalid age rejected explicitly.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m02-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Boundary fares and empty total correct; invalid age rejected explicitly.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m02-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m02-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Remove one named boundary or rejection check from the implementation. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: The relevant contract requirement is restored after repair.; mutant result: None. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m02-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "mathematica-m02-project",
+        "title": "Fare rule table",
+        "brief": "Compute fares for ages 11,12,65 as 200,500,300; reject ages outside integer 0–120; total fares for an empty list is0.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Boundary fares and empty total correct; invalid age rejected explicitly.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "mathematica-m02-predict-01",
+          "title": "Boundary branch",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "age = 12; if age < 12 return 200; else if age < 65 return 500; else return 300",
+          "expected": 500,
+          "explanation": "The first comparison is false at exactly 12.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m02-predict-02",
+          "title": "Empty repetition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "total = 0; for each item in [] add item to total; report total",
+          "expected": 0,
+          "explanation": "An empty sequence executes the loop body zero times.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m02-predict-03",
+          "title": "Loop trace",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "n = 4; total = 0; while n > 0: total = total + n; n = n - 1; report total",
+          "expected": 10,
+          "explanation": "The body adds 4, 3, 2, and 1 exactly once.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "fare",
+        "running-total"
+      ]
+    },
+    {
+      "id": "mathematica-m03",
+      "order": 3,
+      "title": "Functions and evaluation",
+      "prerequisite_milestone_ids": [
+        "mathematica-m02"
+      ],
+      "skills": [
+        "Patterns and delayed definitions",
+        "Module-local scope",
+        "Returned expressions"
+      ],
+      "teaching_note": "A delayed definition evaluates its right side when used. Module localizes helper symbols so function calls do not corrupt unrelated notebook state.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "mathematica-m03-l01",
+          "order": 1,
+          "title": "Patterns and delayed definitions",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for patterns and delayed definitions in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Wolfram Language (Mathematica) syntax example for patterns and delayed definitions from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-fortran-12010-f2011",
+              "source_url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "variables and parameters",
+                "subroutines/functions"
+              ],
+              "selector": "variables and parameters; subroutines/functions",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "All conversions correct and a17.5C roundtrip differs by less than0.000001; outside helper symbol unchanged."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Wolfram Language (Mathematica) construct for patterns and delayed definitions, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "mathematica-m03-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "All conversions correct and a17.5C roundtrip differs by less than0.000001; outside helper symbol unchanged.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "mathematica-m03-l02",
+          "order": 2,
+          "title": "Module-local scope",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement module-local scope in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Wolfram Language (Mathematica). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to module-local scope in Wolfram Language (Mathematica); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Define c_to_f and f_to_c with local helper symbols; 0C->32F,100C->212F,-40C->-40F.",
+            "cases": [
+              {
+                "id": "mathematica-m03-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "All conversions correct and a17.5C roundtrip differs by less than0.000001; outside helper symbol unchanged.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "mathematica-m03-l03",
+          "order": 3,
+          "title": "Returned expressions",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair returned expressions in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Remove one named boundary or rejection check from the implementation. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Remove one named boundary or rejection check from the implementation. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "mathematica-m03-l03-case-01",
+                "scenario": "Check the full milestone deliverable",
+                "expected": "All conversions correct and a17.5C roundtrip differs by less than0.000001; outside helper symbol unchanged.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "manual",
+            "mutation": "Remove one named boundary or rejection check from the implementation.",
+            "witness_case_index": null,
+            "expected": "The relevant contract requirement is restored after repair.",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "mathematica-m03-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "All conversions correct and a17.5C roundtrip differs by less than0.000001; outside helper symbol unchanged.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m03-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "All conversions correct and a17.5C roundtrip differs by less than0.000001; outside helper symbol unchanged.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m03-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m03-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Remove one named boundary or rejection check from the implementation. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: The relevant contract requirement is restored after repair.; mutant result: None. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m03-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "mathematica-m03-project",
+        "title": "Local temperature functions",
+        "brief": "Define c_to_f and f_to_c with local helper symbols; 0C->32F,100C->212F,-40C->-40F.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "All conversions correct and a17.5C roundtrip differs by less than0.000001; outside helper symbol unchanged.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "mathematica-m03-predict-01",
+          "title": "Return and caller",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "define double(x): return x * 2; a = 5; result = double(a); report [a, result]",
+          "expected": [
+            5,
+            10
+          ],
+          "explanation": "The returned number is separate from the caller's original number.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m03-predict-02",
+          "title": "Composition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "define increment(x): return x + 1; report increment(increment(3))",
+          "expected": 5,
+          "explanation": "Evaluate the inner call before passing its value to the outer call.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m03-predict-03",
+          "title": "Local scope",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "x = 8; define local(): x = 2; return x; report [local(), x] (local binding is independent)",
+          "expected": [
+            2,
+            8
+          ],
+          "explanation": "A local binding does not rebind the declared outer binding.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "temperature",
+        "clamp"
+      ]
+    },
+    {
+      "id": "mathematica-m04",
+      "order": 4,
+      "title": "Lists and symbolic transformation",
+      "prerequisite_milestone_ids": [
+        "mathematica-m03"
+      ],
+      "skills": [
+        "Lists and Part indexing",
+        "Map and reductions",
+        "Symbolic rules and assumptions"
+      ],
+      "teaching_note": "Nested lists can represent matrices; Part indexing starts at1. Transformation rules need explicit domains/assumptions so symbolic simplification is not mistaken for numerical evidence.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "mathematica-m04-l01",
+          "order": 1,
+          "title": "Lists and Part indexing",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for lists and part indexing in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Wolfram Language (Mathematica) syntax example for lists and part indexing from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-wolfram-12010-f2011",
+              "source_url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "lists/vectors/matrices"
+              ],
+              "selector": "lists/vectors/matrices",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Roots are{-2,2}; substitutions satisfy equation; empty measurements produce no-data rather than mean0."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Wolfram Language (Mathematica) construct for lists and part indexing, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "mathematica-m04-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Roots are{-2,2}; substitutions satisfy equation; empty measurements produce no-data rather than mean0.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "mathematica-m04-l02",
+          "order": 2,
+          "title": "Map and reductions",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement map and reductions in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Wolfram Language (Mathematica). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to map and reductions in Wolfram Language (Mathematica); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "For {2,4,6} calculate length3,total12,mean4; solve x^2==4 exactly and substitute both roots to verify.",
+            "cases": [
+              {
+                "id": "mathematica-m04-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Roots are{-2,2}; substitutions satisfy equation; empty measurements produce no-data rather than mean0.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "mathematica-m04-l03",
+          "order": 3,
+          "title": "Symbolic rules and assumptions",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair symbolic rules and assumptions in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Remove one named boundary or rejection check from the implementation. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Remove one named boundary or rejection check from the implementation. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "mathematica-m04-l03-case-01",
+                "scenario": "Check the full milestone deliverable",
+                "expected": "Roots are{-2,2}; substitutions satisfy equation; empty measurements produce no-data rather than mean0.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "manual",
+            "mutation": "Remove one named boundary or rejection check from the implementation.",
+            "witness_case_index": null,
+            "expected": "The relevant contract requirement is restored after repair.",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "mathematica-m04-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Roots are{-2,2}; substitutions satisfy equation; empty measurements produce no-data rather than mean0.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m04-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Roots are{-2,2}; substitutions satisfy equation; empty measurements produce no-data rather than mean0.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m04-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m04-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Remove one named boundary or rejection check from the implementation. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: The relevant contract requirement is restored after repair.; mutant result: None. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m04-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "mathematica-m04-project",
+        "title": "Measurement expression report",
+        "brief": "For {2,4,6} calculate length3,total12,mean4; solve x^2==4 exactly and substitute both roots to verify.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Roots are{-2,2}; substitutions satisfy equation; empty measurements produce no-data rather than mean0.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "mathematica-m04-predict-01",
+          "title": "Duplicate counting",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "count each token in [a, b, a, a]; report sorted [token,count] records",
+          "expected": [
+            [
+              "a",
+              3
+            ],
+            [
+              "b",
+              1
+            ]
+          ],
+          "explanation": "Every occurrence increments its token's count.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m04-predict-02",
+          "title": "Search termination",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Find the first index of x in [a, x, x]; indices start at 0; report the index",
+          "expected": 1,
+          "explanation": "The first match terminates this search.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m04-predict-03",
+          "title": "No aliasing assumption",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "a = [1,2]; b = an independent copy of a; append 3 to b; report [a,b]",
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "explanation": "The stated copy contract makes b independent; language copying APIs differ.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "tokens",
+        "stable-unique"
+      ]
+    },
+    {
+      "id": "mathematica-m05",
+      "order": 5,
+      "title": "Language-specific abstraction",
+      "prerequisite_milestone_ids": [
+        "mathematica-m04"
+      ],
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "teaching_note": "Rules and symbolic transformations require explicit assumptions and careful evaluation order.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "mathematica-m05-l01",
+          "order": 1,
+          "title": "Domain model",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for domain model in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Before coding Scoped symbolic model, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "mit-wolfram-12010-f2011",
+              "source_url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "Mathematica structure"
+              ],
+              "selector": "Mathematica structure",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Scoped symbolic model, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "mathematica-m05-l01-case-01",
+                "scenario": "Call scoped model with exact1/3 then inspect its expression",
+                "expected": "Exact rational retained unless N explicitly requested",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "mathematica-m05-l02",
+          "order": 2,
+          "title": "Valid state and invariants",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement valid state and invariants in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Wolfram Language (Mathematica). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to valid state and invariants in Wolfram Language (Mathematica); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Scoped symbolic model; then implement the rejected-input behavior before adding the remaining features. Required project contract: Module-local symbols; exact values first; explicit transformation assumptions.",
+            "cases": [
+              {
+                "id": "mathematica-m05-l02-case-01",
+                "scenario": "Call scoped model with exact1/3 then inspect its expression",
+                "expected": "Exact rational retained unless N explicitly requested",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m05-l02-case-02",
+                "scenario": "Define outside helper=99 then call Module-local computation",
+                "expected": "Outside helper remains99",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "mathematica-m05-l03",
+          "order": 3,
+          "title": "Representation and API boundaries",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair representation and api boundaries in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "mathematica-m05-l03-case-01",
+                "scenario": "Call scoped model with exact1/3 then inspect its expression",
+                "expected": "Exact rational retained unless N explicitly requested",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m05-l03-case-02",
+                "scenario": "Define outside helper=99 then call Module-local computation",
+                "expected": "Outside helper remains99",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m05-l03-case-03",
+                "scenario": "Repeat after clearing source symbols",
+                "expected": "Same exact result from same input",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Define outside helper=99 then call Module-local computation",
+            "expected": "Outside helper remains99",
+            "mutant_result": "Exact rational retained unless N explicitly requested",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "mathematica-m05-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m05-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Exact rational retained unless N explicitly requested",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m05-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Outside helper remains99",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m05-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: Outside helper remains99; mutant result: Exact rational retained unless N explicitly requested. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m05-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "mathematica-m05-project",
+        "title": "Scoped symbolic model",
+        "brief": "Module-local symbols; exact values first; explicit transformation assumptions. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Call scoped model with exact1/3 then inspect its expression",
+            "expected": "Exact rational retained unless N explicitly requested",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Define outside helper=99 then call Module-local computation",
+            "expected": "Outside helper remains99",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Repeat after clearing source symbols",
+            "expected": "Same exact result from same input",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "mathematica-m05-predict-01",
+          "title": "Rejected transition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "state = available; borrow changes available to borrowed; a second borrow rejects unchanged; report state",
+          "expected": "borrowed",
+          "explanation": "Rejection preserves the accepted state.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m05-predict-02",
+          "title": "Unique identity",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted IDs = [A]; attempt to add A rejects; then add B; report accepted IDs",
+          "expected": [
+            "A",
+            "B"
+          ],
+          "explanation": "Rejecting a duplicate does not remove the original.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m05-predict-03",
+          "title": "Validation order",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "balance = 500; withdraw 600 only if balance >= 600; reject otherwise; report balance",
+          "expected": 500,
+          "explanation": "Validate before mutation, or roll back the entire operation.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "mathematica-m06",
+      "order": 6,
+      "title": "Inputs, outputs and boundaries",
+      "prerequisite_milestone_ids": [
+        "mathematica-m05"
+      ],
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "teaching_note": "Import/export only local fixtures; record exact versus approximate numeric computation and notebook state.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "mathematica-m06-l01",
+          "order": 1,
+          "title": "Fixture parsing or domain inputs",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for fixture parsing or domain inputs in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Before coding Local measurement notebook, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "mit-fortran-12010-f2011",
+              "source_url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "formatted I/O",
+                "runtime errors",
+                "MATLAB M-files"
+              ],
+              "selector": "formatted I/O; runtime errors; MATLAB M-files",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "mit-wolfram-12010-f2011",
+              "source_url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "import/export"
+              ],
+              "selector": "import/export",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Local measurement notebook, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "mathematica-m06-l01-case-01",
+                "scenario": "Solve x^2==4 and substitute roots",
+                "expected": "Exactly roots -2 and2 satisfy equation",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "mathematica-m06-l02",
+          "order": 2,
+          "title": "Validation and failure outcomes",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement validation and failure outcomes in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Wolfram Language (Mathematica). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to validation and failure outcomes in Wolfram Language (Mathematica); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Local measurement notebook; then implement the rejected-input behavior before adding the remaining features. Required project contract: import supplied numeric list; validate shape; distinguish exact from approximate result.",
+            "cases": [
+              {
+                "id": "mathematica-m06-l02-case-01",
+                "scenario": "Solve x^2==4 and substitute roots",
+                "expected": "Exactly roots -2 and2 satisfy equation",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m06-l02-case-02",
+                "scenario": "Import numeric list{2,4,6}",
+                "expected": "count3,sum12,mean4",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "mathematica-m06-l03",
+          "order": 3,
+          "title": "Safe local I/O or domain integration",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair safe local i/o or domain integration in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "mathematica-m06-l03-case-01",
+                "scenario": "Solve x^2==4 and substitute roots",
+                "expected": "Exactly roots -2 and2 satisfy equation",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m06-l03-case-02",
+                "scenario": "Import numeric list{2,4,6}",
+                "expected": "count3,sum12,mean4",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m06-l03-case-03",
+                "scenario": "Approximate exact result and rerun",
+                "expected": "Absolute error <=0.000001; recorded assumptions and cleared state reproduce result",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Import numeric list{2,4,6}",
+            "expected": "count3,sum12,mean4",
+            "mutant_result": "Exactly roots -2 and2 satisfy equation",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "mathematica-m06-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m06-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Exactly roots -2 and2 satisfy equation",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m06-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "count3,sum12,mean4",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m06-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: count3,sum12,mean4; mutant result: Exactly roots -2 and2 satisfy equation. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m06-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "mathematica-m06-project",
+        "title": "Local measurement notebook",
+        "brief": "import supplied numeric list; validate shape; distinguish exact from approximate result. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Solve x^2==4 and substitute roots",
+            "expected": "Exactly roots -2 and2 satisfy equation",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Import numeric list{2,4,6}",
+            "expected": "count3,sum12,mean4",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Approximate exact result and rerun",
+            "expected": "Absolute error <=0.000001; recorded assumptions and cleared state reproduce result",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "mathematica-m06-predict-01",
+          "title": "Parsing is not coercion",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "An integer parser accepts optional '-' followed by one or more ASCII digits; classify ['12','12x','-3',''] as valid booleans",
+          "expected": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "explanation": "Partial numbers and empty strings do not satisfy the complete grammar.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m06-predict-02",
+          "title": "Atomic input",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted = [A]; import batch [B, invalid C] with all-or-nothing policy; report accepted",
+          "expected": [
+            "A"
+          ],
+          "explanation": "The declared atomic policy rejects the whole batch.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m06-predict-03",
+          "title": "Partial input",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted = [A]; import batch [B, invalid C] with per-record policy; report accepted",
+          "expected": [
+            "A",
+            "B"
+          ],
+          "explanation": "Per-record acceptance is distinct from atomic batches.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "parse-integers"
+      ]
+    },
+    {
+      "id": "mathematica-m07",
+      "order": 7,
+      "title": "Testing, debugging and reliability",
+      "prerequisite_milestone_ids": [
+        "mathematica-m06"
+      ],
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "mathematica-m07-l01",
+          "order": 1,
+          "title": "Example-based checks",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for example-based checks in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "mit-fortran-12010-f2011",
+              "source_url": "https://ocw.mit.edu/courses/12-010-computational-methods-of-scientific-programming-fall-2011/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "scientific problem formulation/verification",
+                "runtime errors"
+              ],
+              "selector": "scientific problem formulation/verification; runtime errors",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "mathematica-m07-l01-case-01",
+                "scenario": "Call scoped model with exact1/3 then inspect its expression",
+                "expected": "Exact rational retained unless N explicitly requested",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "mathematica-m07-l02",
+          "order": 2,
+          "title": "Boundary/failure regression",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement boundary/failure regression in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Wolfram Language (Mathematica). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to boundary/failure regression in Wolfram Language (Mathematica); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Regression and repair lab; then implement the rejected-input behavior before adding the remaining features. Required project contract: Revisit Scoped symbolic model and Local measurement notebook. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited..",
+            "cases": [
+              {
+                "id": "mathematica-m07-l02-case-01",
+                "scenario": "Call scoped model with exact1/3 then inspect its expression",
+                "expected": "Exact rational retained unless N explicitly requested",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m07-l02-case-02",
+                "scenario": "Define outside helper=99 then call Module-local computation",
+                "expected": "Outside helper remains99",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "mathematica-m07-l03",
+          "order": 3,
+          "title": "Reproducibility and explanatory review",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair reproducibility and explanatory review in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "mathematica-m07-l03-case-01",
+                "scenario": "Call scoped model with exact1/3 then inspect its expression",
+                "expected": "Exact rational retained unless N explicitly requested",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m07-l03-case-02",
+                "scenario": "Define outside helper=99 then call Module-local computation",
+                "expected": "Outside helper remains99",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m07-l03-case-03",
+                "scenario": "Repeat after clearing source symbols",
+                "expected": "Same exact result from same input",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m07-l03-case-04",
+                "scenario": "Solve x^2==4 and substitute roots",
+                "expected": "Exactly roots -2 and2 satisfy equation",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m07-l03-case-05",
+                "scenario": "Import numeric list{2,4,6}",
+                "expected": "count3,sum12,mean4",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m07-l03-case-06",
+                "scenario": "Approximate exact result and rerun",
+                "expected": "Absolute error <=0.000001; recorded assumptions and cleared state reproduce result",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m07-l03-case-07",
+                "scenario": "Introduce and repair a deliberate defect",
+                "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Define outside helper=99 then call Module-local computation",
+            "expected": "Outside helper remains99",
+            "mutant_result": "Exact rational retained unless N explicitly requested",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "mathematica-m07-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m07-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Exact rational retained unless N explicitly requested",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m07-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Outside helper remains99",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m07-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: Outside helper remains99; mutant result: Exact rational retained unless N explicitly requested. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m07-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "mathematica-m07-project",
+        "title": "Regression and repair lab",
+        "brief": "Revisit Scoped symbolic model and Local measurement notebook. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited.. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Call scoped model with exact1/3 then inspect its expression",
+            "expected": "Exact rational retained unless N explicitly requested",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Define outside helper=99 then call Module-local computation",
+            "expected": "Outside helper remains99",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Repeat after clearing source symbols",
+            "expected": "Same exact result from same input",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Solve x^2==4 and substitute roots",
+            "expected": "Exactly roots -2 and2 satisfy equation",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Import numeric list{2,4,6}",
+            "expected": "count3,sum12,mean4",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Approximate exact result and rerun",
+            "expected": "Absolute error <=0.000001; recorded assumptions and cleared state reproduce result",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Introduce and repair a deliberate defect",
+            "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "mathematica-m07-predict-01",
+          "title": "Find a counterexample",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Spec: age < 12 gets 200; mutant: age <= 12 gets 200. Choose the smallest counterexample from [11,12,13]",
+          "expected": 12,
+          "explanation": "Only 12 distinguishes < from <= at this boundary.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m07-predict-02",
+          "title": "Regression witness",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Spec: sum([])=0; mutant initializes total=1. Predict mutant outputs for [] and [2,3]",
+          "expected": [
+            1,
+            6
+          ],
+          "explanation": "A wrong initial value shifts every sum, including the empty case.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m07-predict-03",
+          "title": "Property reasoning",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "A pure token counter sees [a,b,a]. Append b; report [new total, new unique count]",
+          "expected": [
+            4,
+            2
+          ],
+          "explanation": "Adding a previously seen token increases total but not unique count.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "intervals"
+      ]
+    },
+    {
+      "id": "mathematica-m08",
+      "order": 8,
+      "title": "Independent capstone",
+      "prerequisite_milestone_ids": [
+        "mathematica-m07"
+      ],
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "mathematica-m08-l01",
+          "order": 1,
+          "title": "Plan and decompose",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for plan and decompose in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Before coding Symbolic and numerical experiment, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "What must remain true when this operation rejects invalid input?",
+            "expected_answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Symbolic and numerical experiment, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "mathematica-m08-l01-case-01",
+                "scenario": "Solve x^2==4 and substitute roots",
+                "expected": "Exactly roots -2 and2 satisfy equation",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "mathematica-m08-l02",
+          "order": 2,
+          "title": "Build and verify",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement build and verify in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Wolfram Language (Mathematica). Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to build and verify in Wolfram Language (Mathematica); the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Symbolic and numerical experiment; then implement the rejected-input behavior before adding the remaining features. Required project contract: solve x^2=4 symbolically; verify roots -2 and 2; approximate with declared tolerance; reproducible cleared state.",
+            "cases": [
+              {
+                "id": "mathematica-m08-l02-case-01",
+                "scenario": "Solve x^2==4 and substitute roots",
+                "expected": "Exactly roots -2 and2 satisfy equation",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m08-l02-case-02",
+                "scenario": "Import numeric list{2,4,6}",
+                "expected": "count3,sum12,mean4",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "mathematica-m08-l03",
+          "order": 3,
+          "title": "Explain and deliver",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair explain and deliver in Wolfram Language (Mathematica) using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "mathematica-m08-l03-case-01",
+                "scenario": "Solve x^2==4 and substitute roots",
+                "expected": "Exactly roots -2 and2 satisfy equation",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m08-l03-case-02",
+                "scenario": "Import numeric list{2,4,6}",
+                "expected": "count3,sum12,mean4",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "mathematica-m08-l03-case-03",
+                "scenario": "Approximate exact result and rerun",
+                "expected": "Absolute error <=0.000001; recorded assumptions and cleared state reproduce result",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Import numeric list{2,4,6}",
+            "expected": "count3,sum12,mean4",
+            "mutant_result": "Exactly roots -2 and2 satisfy equation",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "mathematica-m08-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m08-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Exactly roots -2 and2 satisfy equation",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m08-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "count3,sum12,mean4",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m08-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: count3,sum12,mean4; mutant result: Exactly roots -2 and2 satisfy equation. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "mathematica-m08-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "mathematica-m08-project",
+        "title": "Symbolic and numerical experiment",
+        "brief": "solve x^2=4 symbolically; verify roots -2 and 2; approximate with declared tolerance; reproducible cleared state. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Solve x^2==4 and substitute roots",
+            "expected": "Exactly roots -2 and2 satisfy equation",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Import numeric list{2,4,6}",
+            "expected": "count3,sum12,mean4",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Approximate exact result and rerun",
+            "expected": "Absolute error <=0.000001; recorded assumptions and cleared state reproduce result",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "mathematica-m08-predict-01",
+          "title": "Decompose an unseen rule",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Booking A=[540,600), B=[600,660), C=[570,630). Report which pairs overlap: [AB,AC,BC]",
+          "expected": [
+            false,
+            true,
+            true
+          ],
+          "explanation": "Half-open overlap is a.start < b.end and b.start < a.end.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m08-predict-02",
+          "title": "Deterministic tie",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Sort records [(B,2),(A,2),(C,3)] by descending score then ascending ID; report IDs",
+          "expected": [
+            "C",
+            "A",
+            "B"
+          ],
+          "explanation": "The explicit secondary key resolves equal scores.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "mathematica-m08-predict-03",
+          "title": "Conservation",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "A=500, B=100; atomically move 100 from A to B; report [A,B,A+B]",
+          "expected": [
+            400,
+            200,
+            600
+          ],
+          "explanation": "A transfer changes distribution while preserving the total.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "search"
+      ]
+    }
+  ],
+  "portfolio_projects": [
+    {
+      "id": "mathematica-portfolio-study-planner",
+      "title": "Study planner",
+      "brief": "Build a planner that accepts appointments in input order. Each appointment has a unique non-empty id and integer start/end minutes in 0..1440. Intervals are half-open [start,end): adjacent appointments are allowed. Reject duplicate IDs, invalid intervals, and appointments that overlap already accepted appointments. Rejections must not alter accepted appointments. Return accepted IDs and rejection records in input order; overlap conflict IDs use accepted input order.",
+      "language_focus": "Use the course's language-specific data abstraction and error/result conventions.",
+      "toolchain_target": "Mathematica/Wolfram Language runtime",
+      "acceptance_cases": [
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 540,
+                "end": 600
+              },
+              {
+                "id": "B",
+                "start": 600,
+                "end": 660
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B"
+            ],
+            "rejected": []
+          },
+          "tags": [
+            "normal",
+            "adjacent-boundary"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 540,
+                "end": 600
+              },
+              {
+                "id": "B",
+                "start": 600,
+                "end": 660
+              },
+              {
+                "id": "C",
+                "start": 570,
+                "end": 630
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B"
+            ],
+            "rejected": [
+              {
+                "id": "C",
+                "reason": "overlap",
+                "conflicts_with": [
+                  "A",
+                  "B"
+                ]
+              }
+            ]
+          },
+          "tags": [
+            "overlap",
+            "state-preservation"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 700,
+                "end": 650
+              },
+              {
+                "id": "B",
+                "start": 1380,
+                "end": 1440
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "B"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "invalid_interval",
+                "conflicts_with": []
+              }
+            ]
+          },
+          "tags": [
+            "invalid",
+            "day-boundary"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "Mathematica/Wolfram Language runtime",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: Rules and symbolic transformations require explicit assumptions and careful evaluation order."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    },
+    {
+      "id": "mathematica-portfolio-expense-ledger",
+      "title": "Offline expense ledger",
+      "brief": "Validate a supplied list of expense records. Each record needs a non-empty unique id, non-empty category, and nonnegative integer amount_cents. Reject each invalid record without losing other valid records. Return accepted/rejected IDs in input order and category totals sorted by category; use integer cents throughout.",
+      "language_focus": "Use the course's language-specific file/data boundary and validation features; keep parsing separate from totals.",
+      "toolchain_target": "Mathematica/Wolfram Language runtime",
+      "acceptance_cases": [
+        {
+          "input": {
+            "entries": [
+              {
+                "id": "A",
+                "category": "food",
+                "amount_cents": 200
+              },
+              {
+                "id": "B",
+                "category": "food",
+                "amount_cents": 300
+              },
+              {
+                "id": "C",
+                "category": "books",
+                "amount_cents": 125
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "rejected": [],
+            "category_totals": [
+              [
+                "books",
+                125
+              ],
+              [
+                "food",
+                500
+              ]
+            ],
+            "total_cents": 625
+          },
+          "tags": [
+            "normal",
+            "aggregation",
+            "stable-order"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": []
+          },
+          "expected": {
+            "accepted_ids": [],
+            "rejected": [],
+            "category_totals": [],
+            "total_cents": 0
+          },
+          "tags": [
+            "empty"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": [
+              {
+                "id": "A",
+                "category": "food",
+                "amount_cents": 200
+              },
+              {
+                "id": "A",
+                "category": "travel",
+                "amount_cents": 50
+              },
+              {
+                "id": "B",
+                "category": "food",
+                "amount_cents": -1
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "duplicate_id"
+              },
+              {
+                "id": "B",
+                "reason": "invalid_amount"
+              }
+            ],
+            "category_totals": [
+              [
+                "food",
+                200
+              ]
+            ],
+            "total_cents": 200
+          },
+          "tags": [
+            "duplicate",
+            "invalid",
+            "partial-acceptance"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "Mathematica/Wolfram Language runtime",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: Rules and symbolic transformations require explicit assumptions and careful evaluation order."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    },
+    {
+      "id": "mathematica-portfolio-text-search-index",
+      "title": "Text search index",
+      "brief": "Index already-tokenized lowercase ASCII terms in documents with unique non-empty IDs. For a query term, return matching documents ordered by descending frequency, then ascending document ID. Include total occurrences and matching-document count. Do not mutate the supplied documents; do not tokenize unrestricted prose.",
+      "language_focus": "Use the course's language-specific collection, ordering, and pure-transformation features.",
+      "toolchain_target": "Mathematica/Wolfram Language runtime",
+      "acceptance_cases": [
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "A",
+                "tokens": [
+                  "code",
+                  "learn",
+                  "code"
+                ]
+              },
+              {
+                "id": "B",
+                "tokens": [
+                  "learn",
+                  "code"
+                ]
+              },
+              {
+                "id": "C",
+                "tokens": []
+              }
+            ],
+            "query": "code"
+          },
+          "expected": {
+            "matches": [
+              {
+                "id": "A",
+                "count": 2
+              },
+              {
+                "id": "B",
+                "count": 1
+              }
+            ],
+            "total_occurrences": 3,
+            "documents_matched": 2
+          },
+          "tags": [
+            "normal",
+            "frequency-order"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "A",
+                "tokens": [
+                  "code"
+                ]
+              },
+              {
+                "id": "B",
+                "tokens": [
+                  "code"
+                ]
+              }
+            ],
+            "query": "missing"
+          },
+          "expected": {
+            "matches": [],
+            "total_occurrences": 0,
+            "documents_matched": 0
+          },
+          "tags": [
+            "no-match"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "B",
+                "tokens": [
+                  "learn"
+                ]
+              },
+              {
+                "id": "A",
+                "tokens": [
+                  "learn"
+                ]
+              }
+            ],
+            "query": "learn"
+          },
+          "expected": {
+            "matches": [
+              {
+                "id": "A",
+                "count": 1
+              },
+              {
+                "id": "B",
+                "count": 1
+              }
+            ],
+            "total_occurrences": 2,
+            "documents_matched": 2
+          },
+          "tags": [
+            "tie-break",
+            "input-order-independence"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "Mathematica/Wolfram Language runtime",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: Rules and symbolic transformations require explicit assumptions and careful evaluation order."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    }
+  ],
+  "completion_policy": {
+    "required_lessons": "all",
+    "retrieval_min_percent": 80,
+    "practice_cases": "all required cases pass",
+    "project_min_score": 80,
+    "critical_constraints": "all pass",
+    "grader_status": "checker_core_requires_sandbox_adapter",
+    "retry_policy": "unlimited; fresh variant after remediation"
+  },
+  "original_foundation": null,
+  "competency_map": [
+    {
+      "id": "mathematica-competency-01",
+      "milestone_id": "mathematica-m01",
+      "skills": [
+        "Expression heads",
+        "Symbols and definitions",
+        "Exact versus machine arithmetic"
+      ],
+      "syntax_or_domain_note": "Wolfram Language manipulates expressions. Exact fractions can remain symbolic rather than becoming floating-point approximations; clear definitions before a reproducible run.",
+      "required_evidence": [
+        "mathematica-m01-l01",
+        "mathematica-m01-l02",
+        "mathematica-m01-l03",
+        "mathematica-m01-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "mathematica-competency-02",
+      "milestone_id": "mathematica-m02",
+      "skills": [
+        "Comparisons",
+        "Piecewise or conditional rules",
+        "Table-based repetition"
+      ],
+      "syntax_or_domain_note": "A conditional calculation must cover every allowed case. Table can generate a finite sequence; it is not unbounded notebook reexecution.",
+      "required_evidence": [
+        "mathematica-m02-l01",
+        "mathematica-m02-l02",
+        "mathematica-m02-l03",
+        "mathematica-m02-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "mathematica-competency-03",
+      "milestone_id": "mathematica-m03",
+      "skills": [
+        "Patterns and delayed definitions",
+        "Module-local scope",
+        "Returned expressions"
+      ],
+      "syntax_or_domain_note": "A delayed definition evaluates its right side when used. Module localizes helper symbols so function calls do not corrupt unrelated notebook state.",
+      "required_evidence": [
+        "mathematica-m03-l01",
+        "mathematica-m03-l02",
+        "mathematica-m03-l03",
+        "mathematica-m03-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "mathematica-competency-04",
+      "milestone_id": "mathematica-m04",
+      "skills": [
+        "Lists and Part indexing",
+        "Map and reductions",
+        "Symbolic rules and assumptions"
+      ],
+      "syntax_or_domain_note": "Nested lists can represent matrices; Part indexing starts at1. Transformation rules need explicit domains/assumptions so symbolic simplification is not mistaken for numerical evidence.",
+      "required_evidence": [
+        "mathematica-m04-l01",
+        "mathematica-m04-l02",
+        "mathematica-m04-l03",
+        "mathematica-m04-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "mathematica-competency-05",
+      "milestone_id": "mathematica-m05",
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "syntax_or_domain_note": "Rules and symbolic transformations require explicit assumptions and careful evaluation order.",
+      "required_evidence": [
+        "mathematica-m05-l01",
+        "mathematica-m05-l02",
+        "mathematica-m05-l03",
+        "mathematica-m05-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "mathematica-competency-06",
+      "milestone_id": "mathematica-m06",
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "syntax_or_domain_note": "Import/export only local fixtures; record exact versus approximate numeric computation and notebook state.",
+      "required_evidence": [
+        "mathematica-m06-l01",
+        "mathematica-m06-l02",
+        "mathematica-m06-l03",
+        "mathematica-m06-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "mathematica-competency-07",
+      "milestone_id": "mathematica-m07",
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "required_evidence": [
+        "mathematica-m07-l01",
+        "mathematica-m07-l02",
+        "mathematica-m07-l03",
+        "mathematica-m07-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "mathematica-competency-08",
+      "milestone_id": "mathematica-m08",
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "required_evidence": [
+        "mathematica-m08-l01",
+        "mathematica-m08-l02",
+        "mathematica-m08-l03",
+        "mathematica-m08-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    }
+  ]
+}

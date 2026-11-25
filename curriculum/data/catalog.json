@@ -1,0 +1,758 @@
+{
+  "schema_version": "1.0.0",
+  "selection_model": "independent_language_courses",
+  "media_policy": "no_video_audio_transcripts",
+  "source_reuse_mode": "link_only",
+  "content_status": "organized_learning_material_not_app",
+  "coverage": "All eligible verified languages in the included discovery records that have an authored profile; not every language ever mentioned by either publisher.",
+  "courses": [
+    {
+      "id": "python",
+      "title": "Python",
+      "language_kind": "programming",
+      "toolchain_target": "Python 3.12+",
+      "preparation": "None",
+      "source_ids": [
+        "mit-python-60001-f2016",
+        "mit-fortran-12010-f2011",
+        "fcc-python-the-python-handbook"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/python.md",
+      "data_path": "data/courses/python.json"
+    },
+    {
+      "id": "javascript",
+      "title": "JavaScript",
+      "language_kind": "programming",
+      "toolchain_target": "Modern browser; Node.js 22+ for file projects",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-javascript-the-complete-javascript-handbook-f26b2c71719c",
+        "fcc-javascript-interactive"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/javascript.md",
+      "data_path": "data/courses/javascript.json"
+    },
+    {
+      "id": "typescript",
+      "title": "TypeScript",
+      "language_kind": "programming",
+      "toolchain_target": "TypeScript 5.x strict mode and Node.js 22+",
+      "preparation": "JavaScript fundamentals or bridge",
+      "source_ids": [
+        "fcc-typescript-learn-typescript-beginners-guide"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/typescript.md",
+      "data_path": "data/courses/typescript.json"
+    },
+    {
+      "id": "c",
+      "title": "C",
+      "language_kind": "programming",
+      "toolchain_target": "C17 compiler (GCC/Clang), warnings enabled",
+      "preparation": "None; extra patience with tooling",
+      "source_ids": [
+        "mit-c-6087-iap2010",
+        "mit-fortran-12010-f2011",
+        "fcc-c-the-c-beginners-handbook"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/c.md",
+      "data_path": "data/courses/c.json"
+    },
+    {
+      "id": "cpp",
+      "title": "C++",
+      "language_kind": "programming",
+      "toolchain_target": "C++20 compiler; standard-library-only foundations",
+      "preparation": "None; C is not required",
+      "source_ids": [
+        "mit-cpp-6096-iap2011",
+        "mit-fortran-12010-f2011",
+        "fcc-cpp-the-c-plus-plus-programming-language"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/cpp.md",
+      "data_path": "data/courses/cpp.json"
+    },
+    {
+      "id": "java",
+      "title": "Java",
+      "language_kind": "programming",
+      "toolchain_target": "JDK 21; console-first, no framework required",
+      "preparation": "None",
+      "source_ids": [
+        "mit-java-6092-iap2010",
+        "fcc-java-the-java-handbook"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/java.md",
+      "data_path": "data/courses/java.json"
+    },
+    {
+      "id": "csharp",
+      "title": "C#",
+      "language_kind": "programming",
+      "toolchain_target": ".NET 8+ SDK, console-first",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-csharp-learn-csharp-book",
+        "fcc-csharp-classes-in-c-sharp-handbook-with-examples"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/csharp.md",
+      "data_path": "data/courses/csharp.json"
+    },
+    {
+      "id": "go",
+      "title": "Go",
+      "language_kind": "programming",
+      "toolchain_target": "Go 1.22+",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-go-go-beginners-handbook",
+        "fcc-go-learn-golang-handbook"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/go.md",
+      "data_path": "data/courses/go.json"
+    },
+    {
+      "id": "rust",
+      "title": "Rust",
+      "language_kind": "programming",
+      "toolchain_target": "Stable Rust 2021 edition; Cargo",
+      "preparation": "None; basic programming bridge recommended",
+      "source_ids": [
+        "fcc-rust-local-first-cli-financial-tracker"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "supplemental_only",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": {
+        "path": "foundations/rust.md",
+        "authorship": "original_fluffycode_teaching",
+        "sha256": "67d9af340503b1a9c5e3eec80822a979f978b921ca9b8b2c742f15f1e2ed6458",
+        "chapter_count": 8,
+        "content_status": "written_explanations_examples_exercises",
+        "runtime_verified": false
+      },
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/rust.md",
+      "data_path": "data/courses/rust.json"
+    },
+    {
+      "id": "php",
+      "title": "PHP",
+      "language_kind": "programming",
+      "toolchain_target": "PHP 8.2+ CLI; local server only in extension",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-php-the-php-handbook"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/php.md",
+      "data_path": "data/courses/php.json"
+    },
+    {
+      "id": "ruby",
+      "title": "Ruby",
+      "language_kind": "programming",
+      "toolchain_target": "Ruby 3.x",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-ruby-object-oriented-programming-introduction"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "supplemental_only",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": {
+        "path": "foundations/ruby.md",
+        "authorship": "original_fluffycode_teaching",
+        "sha256": "faa836b665b807d2f1b2adaa3415352ce6b70e951fd169292ae584b6bd9fd3d3",
+        "chapter_count": 8,
+        "content_status": "written_explanations_examples_exercises",
+        "runtime_verified": false
+      },
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/ruby.md",
+      "data_path": "data/courses/ruby.json"
+    },
+    {
+      "id": "kotlin",
+      "title": "Kotlin",
+      "language_kind": "programming",
+      "toolchain_target": "Kotlin/JVM 1.9+ and JDK 21",
+      "preparation": "None; Android is optional",
+      "source_ids": [
+        "fcc-kotlin-kotlin-programming-basics-for-beginners"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "supplemental_only",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": {
+        "path": "foundations/kotlin.md",
+        "authorship": "original_fluffycode_teaching",
+        "sha256": "fce2142bf376b4b79d0ef55db72f4a3060dd982743e1b8baa090761df5ae7fa5",
+        "chapter_count": 8,
+        "content_status": "written_explanations_examples_exercises",
+        "runtime_verified": false
+      },
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/kotlin.md",
+      "data_path": "data/courses/kotlin.json"
+    },
+    {
+      "id": "swift",
+      "title": "Swift",
+      "language_kind": "programming",
+      "toolchain_target": "Swift 5.9+ command-line toolchain",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-swift-the-swift-handbook"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/swift.md",
+      "data_path": "data/courses/swift.json"
+    },
+    {
+      "id": "dart",
+      "title": "Dart",
+      "language_kind": "programming",
+      "toolchain_target": "Dart 3 SDK",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-dart-learn-command-line-interface-cli-development-with-dart-from-zero-to-a-fully-published-developer-tool"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "supplemental_only",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": {
+        "path": "foundations/dart.md",
+        "authorship": "original_fluffycode_teaching",
+        "sha256": "706f35714d6b29c13afeceaceca805f47471ebdf0ba284a97c6ae71e88fba006",
+        "chapter_count": 8,
+        "content_status": "written_explanations_examples_exercises",
+        "runtime_verified": false
+      },
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/dart.md",
+      "data_path": "data/courses/dart.json"
+    },
+    {
+      "id": "scala",
+      "title": "Scala",
+      "language_kind": "programming",
+      "toolchain_target": "Scala 3; JVM toolchain",
+      "preparation": "Programming basics bridge",
+      "source_ids": [
+        "fcc-scala-an-introduction-to-law-testing-in-scala-4243d72272f9"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "supplemental_only",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": {
+        "path": "foundations/scala.md",
+        "authorship": "original_fluffycode_teaching",
+        "sha256": "b483cca231b7065b4516172372e8175857b7ba904c52915f919a29534f92b002",
+        "chapter_count": 8,
+        "content_status": "written_explanations_examples_exercises",
+        "runtime_verified": false
+      },
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/scala.md",
+      "data_path": "data/courses/scala.json"
+    },
+    {
+      "id": "elixir",
+      "title": "Elixir",
+      "language_kind": "programming",
+      "toolchain_target": "Elixir 1.16+ and compatible Erlang/OTP",
+      "preparation": "Programming basics bridge",
+      "source_ids": [
+        "fcc-erlang-overview-with-elixir-ets-examples"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "supplemental_only",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": {
+        "path": "foundations/elixir.md",
+        "authorship": "original_fluffycode_teaching",
+        "sha256": "e5bebcf4b19e64d5d47d2da993468a114e7b636b321bdf5eb0464d69ce411230",
+        "chapter_count": 8,
+        "content_status": "written_explanations_examples_exercises",
+        "runtime_verified": false
+      },
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/elixir.md",
+      "data_path": "data/courses/elixir.json"
+    },
+    {
+      "id": "erlang",
+      "title": "Erlang",
+      "language_kind": "programming",
+      "toolchain_target": "Erlang/OTP 26+",
+      "preparation": "Programming basics bridge",
+      "source_ids": [
+        "fcc-erlang-overview-with-elixir-ets-examples"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "supplemental_only",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": {
+        "path": "foundations/erlang.md",
+        "authorship": "original_fluffycode_teaching",
+        "sha256": "3e436429b0ae8fd5d5fe1ffde4e55c9d38a7b09221334e8e576c2fb49d429cfd",
+        "chapter_count": 8,
+        "content_status": "written_explanations_examples_exercises",
+        "runtime_verified": false
+      },
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/erlang.md",
+      "data_path": "data/courses/erlang.json"
+    },
+    {
+      "id": "solidity",
+      "title": "Solidity",
+      "language_kind": "programming",
+      "toolchain_target": "Solidity 0.8.x; local test VM only",
+      "preparation": "Programming basics and integer arithmetic bridge",
+      "source_ids": [
+        "fcc-solidity-learn-solidity-handbook"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/solidity.md",
+      "data_path": "data/courses/solidity.json"
+    },
+    {
+      "id": "bash",
+      "title": "Bash",
+      "language_kind": "shell",
+      "toolchain_target": "Bash 5.x in an existing Unix environment",
+      "preparation": "Basic terminal literacy bridge",
+      "source_ids": [
+        "fcc-bash-bash-scripting-tutorial-linux-shell-script-and-command-line-for-beginners",
+        "fcc-bash-interactive"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/bash.md",
+      "data_path": "data/courses/bash.json"
+    },
+    {
+      "id": "r",
+      "title": "R",
+      "language_kind": "programming",
+      "toolchain_target": "R 4.x",
+      "preparation": "Basic algebra; statistics preparation disclosed",
+      "source_ids": [
+        "mit-r-1805-s2022"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/r.md",
+      "data_path": "data/courses/r.json"
+    },
+    {
+      "id": "matlab",
+      "title": "MATLAB",
+      "language_kind": "programming",
+      "toolchain_target": "MATLAB; GNU Octave only where independently checked",
+      "preparation": "Algebra; matrices bridge",
+      "source_ids": [
+        "mit-matlab-18s997-f2011",
+        "mit-fortran-12010-f2011"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/matlab.md",
+      "data_path": "data/courses/matlab.json"
+    },
+    {
+      "id": "julia",
+      "title": "Julia",
+      "language_kind": "programming",
+      "toolchain_target": "Julia 1.10+; Pluto optional",
+      "preparation": "Algebra; matrices bridge",
+      "source_ids": [
+        "mit-julia-18s191-f2022"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/julia.md",
+      "data_path": "data/courses/julia.json"
+    },
+    {
+      "id": "fortran",
+      "title": "Fortran",
+      "language_kind": "programming",
+      "toolchain_target": "Fortran 2008+ compiler (gfortran)",
+      "preparation": "Algebra; arrays bridge",
+      "source_ids": [
+        "mit-fortran-12010-f2011"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/fortran.md",
+      "data_path": "data/courses/fortran.json"
+    },
+    {
+      "id": "scheme",
+      "title": "Scheme",
+      "language_kind": "programming",
+      "toolchain_target": "MIT/GNU Scheme for MIT exercises",
+      "preparation": "Programming basics bridge recommended",
+      "source_ids": [
+        "mit-scheme-6001-s2005"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/scheme.md",
+      "data_path": "data/courses/scheme.json"
+    },
+    {
+      "id": "haskell",
+      "title": "Haskell",
+      "language_kind": "programming",
+      "toolchain_target": "GHC 9.x",
+      "preparation": "Programming basics bridge recommended",
+      "source_ids": [
+        "fcc-haskell-haskell-programming-language-introduction"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "supplemental_only",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": {
+        "path": "foundations/haskell.md",
+        "authorship": "original_fluffycode_teaching",
+        "sha256": "56285187f9ccda1e2d4d33f61bcbf3a084bb244350a22534ba301e7c82156db6",
+        "chapter_count": 8,
+        "content_status": "written_explanations_examples_exercises",
+        "runtime_verified": false
+      },
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/haskell.md",
+      "data_path": "data/courses/haskell.json"
+    },
+    {
+      "id": "html",
+      "title": "HTML",
+      "language_kind": "markup",
+      "toolchain_target": "Current browser and plain text editor",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-html-the-html-handbook",
+        "fcc-html-interactive"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/html.md",
+      "data_path": "data/courses/html.json"
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "language_kind": "style",
+      "toolchain_target": "Current browser",
+      "preparation": "HTML fundamentals or bridge",
+      "source_ids": [
+        "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+        "fcc-css-interactive"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/css.md",
+      "data_path": "data/courses/css.json"
+    },
+    {
+      "id": "sql",
+      "title": "SQL",
+      "language_kind": "query",
+      "toolchain_target": "PostgreSQL 16+; SQLite only for explicitly compatible exercises",
+      "preparation": "None",
+      "source_ids": [
+        "fcc-sql-interactive"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/sql.md",
+      "data_path": "data/courses/sql.json"
+    },
+    {
+      "id": "beta-assembly",
+      "title": "Assembly (MIT Beta / UASM)",
+      "language_kind": "assembly",
+      "toolchain_target": "MIT BSim educational Beta ISA and UASM assembler",
+      "preparation": "Binary arithmetic and architecture bridge",
+      "source_ids": [
+        "mit-assembly-beta-6004-s2017"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/beta-assembly.md",
+      "data_path": "data/courses/beta-assembly.json"
+    },
+    {
+      "id": "mathematica",
+      "title": "Wolfram Language (Mathematica)",
+      "language_kind": "programming",
+      "toolchain_target": "Mathematica/Wolfram Language runtime",
+      "preparation": "Algebra; symbolic/numerical bridge",
+      "source_ids": [
+        "mit-fortran-12010-f2011",
+        "mit-wolfram-12010-f2011"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/mathematica.md",
+      "data_path": "data/courses/mathematica.json"
+    },
+    {
+      "id": "verilog",
+      "title": "Verilog",
+      "language_kind": "hardware-description",
+      "toolchain_target": "Verilog-2001 compatible simulator (for example Icarus Verilog)",
+      "preparation": "Digital logic bridge",
+      "source_ids": [
+        "mit-verilog-6111-s2006"
+      ],
+      "content_status": "organized_material; linked_readings; original_activity_specs",
+      "runtime_verified": false,
+      "coverage_tier": "substantial_written_anchor",
+      "release_readiness": "editorial_and_runtime_review_required",
+      "original_foundation": null,
+      "milestone_count": 8,
+      "lesson_count": 24,
+      "project_count": 8,
+      "portfolio_project_count": 3,
+      "guide_path": "courses/verilog.md",
+      "data_path": "data/courses/verilog.json"
+    }
+  ],
+  "expansion_backlog": [
+    {
+      "language_id": "lua",
+      "display_name": "Lua",
+      "reason": "No eligible substantive non-video source in completed discovery; original profile not promoted to selectable course.",
+      "next_action": "Verify an official written resource and topic coverage, then review this original profile before publishing."
+    },
+    {
+      "language_id": "perl",
+      "display_name": "Perl",
+      "reason": "No eligible substantive non-video source in completed discovery; original profile not promoted to selectable course.",
+      "next_action": "Verify an official written resource and topic coverage, then review this original profile before publishing."
+    },
+    {
+      "language_id": "ocaml",
+      "display_name": "OCaml",
+      "reason": "No eligible substantive non-video source in completed discovery; original profile not promoted to selectable course.",
+      "next_action": "Verify an official written resource and topic coverage, then review this original profile before publishing."
+    },
+    {
+      "language_id": "assembly",
+      "display_name": "Assembly (x86-64)",
+      "reason": "No eligible substantive non-video source in completed discovery; original profile not promoted to selectable course.",
+      "next_action": "Verify an official written resource and topic coverage, then review this original profile before publishing."
+    }
+  ]
+}

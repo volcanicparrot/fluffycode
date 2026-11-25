@@ -1,0 +1,49 @@
+{
+  "unmapped_verified_languages": [],
+  "unverified_candidate_languages": [
+    {
+      "language_id": "lua",
+      "display_name": "Lua",
+      "reason": "No eligible substantive non-video source in completed discovery; original profile not promoted to selectable course.",
+      "next_action": "Verify an official written resource and topic coverage, then review this original profile before publishing."
+    },
+    {
+      "language_id": "perl",
+      "display_name": "Perl",
+      "reason": "No eligible substantive non-video source in completed discovery; original profile not promoted to selectable course.",
+      "next_action": "Verify an official written resource and topic coverage, then review this original profile before publishing."
+    },
+    {
+      "language_id": "ocaml",
+      "display_name": "OCaml",
+      "reason": "No eligible substantive non-video source in completed discovery; original profile not promoted to selectable course.",
+      "next_action": "Verify an official written resource and topic coverage, then review this original profile before publishing."
+    },
+    {
+      "language_id": "assembly",
+      "display_name": "Assembly (x86-64)",
+      "reason": "No eligible substantive non-video source in completed discovery; original profile not promoted to selectable course.",
+      "next_action": "Verify an official written resource and topic coverage, then review this original profile before publishing."
+    }
+  ],
+  "foundation_material_missing": [],
+  "original_foundations_written": [
+    "rust",
+    "ruby",
+    "kotlin",
+    "dart",
+    "scala",
+    "elixir",
+    "erlang",
+    "haskell"
+  ],
+  "global_inventory_exhaustive": false,
+  "global_inventory_reason": "Search service unavailable (HTTP 402); bounded direct-resource discovery cannot exhaust both publishers historical catalogs.",
+  "remaining_release_work": [
+    "Complete historical language inventory if every available language is required",
+    "Review exact source selectors and linked binary/notebook assets",
+    "Implement starters, reference solutions and executable graders",
+    "Validate all declared toolchains and examples",
+    "Review licensing for future hosting/monetization"
+  ]
+}

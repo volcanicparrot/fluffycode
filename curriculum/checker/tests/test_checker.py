@@ -1,0 +1,67 @@
+import unittest
+from unittest.mock import patch
+
+from curriculum.checker.adapters import check_source
+from curriculum.checker.comparators import matches
+from curriculum.checker.model import Status
+from curriculum.checker.pipeline import evaluate_submission
+from curriculum.checker.plans import project_plan
+
+
+class CheckerTests(unittest.TestCase):
+    def test_python_syntax_passes_without_execution(self):
+        self.assertEqual(check_source("python", "print('not executed')").status, Status.PASS)
+
+    def test_python_syntax_failure_has_location(self):
+        result = check_source("python", "if True print('broken')")
+        self.assertEqual(result.status, Status.FAIL)
+        self.assertEqual(result.diagnostics[0].line, 1)
+
+    def test_missing_language_tool_is_unavailable(self):
+        with patch("curriculum.checker.adapters.shutil.which", return_value=None):
+            result = check_source("typescript", "const answer: number = 42;")
+        self.assertEqual(result.status, Status.UNAVAILABLE)
+
+    def test_exact_comparison_does_not_coerce_boolean_to_integer(self):
+        self.assertFalse(matches(1, True))
+
+    def test_tolerance_only_applies_when_explicit(self):
+        self.assertFalse(matches(1.0, 1.0001))
+        self.assertTrue(matches(1.0, 1.0001, absolute_tolerance=0.001))
+
+    def test_project_plan_keeps_prose_cases_manual(self):
+        plan = project_plan("python", "python-m01")
+        self.assertTrue(plan["automated_cases"])
+        self.assertIsInstance(plan["manual_cases"], list)
+        self.assertEqual(plan["execution_status"], "runner_contract_required")
+
+    def test_ai_handoff_is_blocked_when_runner_is_unavailable(self):
+        plan = {
+            "runner_contract": {"protocol": "test"},
+            "automated_cases": [{"id": "case-1", "expected": 2, "comparator": {"kind": "json_exact"}}],
+            "manual_cases": [],
+        }
+        result = evaluate_submission("python", "result = 2", plan)
+        self.assertEqual(result.tests[0].status, Status.UNAVAILABLE)
+        self.assertEqual(result.handoff.state, "blocked")
+        self.assertFalse(result.handoff.may_change_grade)
+
+    def test_ai_stays_blocked_after_a_completed_failure(self):
+        class CompletedSandbox:
+            def execute(self, plan, source):
+                return {"case-1": {"status": "completed", "actual": 3}}
+
+        plan = {
+            "runner_contract": {"protocol": "test"},
+            "automated_cases": [{"id": "case-1", "expected": 2, "comparator": {"kind": "json_exact"}}],
+            "manual_cases": [],
+        }
+        result = evaluate_submission("python", "result = 3", plan, CompletedSandbox())
+        self.assertEqual(result.tests[0].status, Status.FAIL)
+        self.assertEqual(result.handoff.state, "blocked")
+        self.assertFalse(result.handoff.may_review_with_ai)
+        self.assertFalse(result.handoff.may_change_grade)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,591 @@
+{
+  "schema_version": "1.0.0",
+  "root": "curriculum",
+  "entries": [
+    {
+      "path": "authoring/assessment_specs.py",
+      "bytes": 10094,
+      "sha256": "fa266e3b12325c0a1461d2fc4e7f411b300b3527e6e036df7933d86276071b0b"
+    },
+    {
+      "path": "authoring/build_curriculum.py",
+      "bytes": 63409,
+      "sha256": "590641c888676e2a734eebac2c278aede31d1387ca26ccde74376961d9652a1d"
+    },
+    {
+      "path": "authoring/course_specs.py",
+      "bytes": 40041,
+      "sha256": "3241bb4476256cb2fb1c08c4884db6032f53d2d4a7b344594f2fa8c78a180d2b"
+    },
+    {
+      "path": "authoring/enrich_content.py",
+      "bytes": 6382,
+      "sha256": "705db0468cfb936d79e5b15699f982600a15cea02e9d573aef94bab8903c5893"
+    },
+    {
+      "path": "authoring/interactive_specs.py",
+      "bytes": 8507,
+      "sha256": "28ea1f0540277870a13a89747749b4d3aa61543ef74a46c2414f8a1169d0c847"
+    },
+    {
+      "path": "authoring/portfolio_specs.py",
+      "bytes": 16029,
+      "sha256": "cae70cec73e0687d8acc06a27dc47640121ae7b6caaffee5c6620500fd8c721c"
+    },
+    {
+      "path": "authoring/validate_curriculum.py",
+      "bytes": 16026,
+      "sha256": "07d5aeab0d375fcd2a5c757379288142e02a65a04a1d2aae58f363a3f3188e22"
+    },
+    {
+      "path": "authoring/verify_fixture_oracles.py",
+      "bytes": 5094,
+      "sha256": "fc20ebbfdfb96df5d0b2a4da1da4fc5349d01bdfb3074f7cb27b56a873251ca6"
+    },
+    {
+      "path": "BRIDGES.md",
+      "bytes": 7827,
+      "sha256": "3436b4b7379cbda4cb522c4e2f3b922e060499bc68ea5989276c00801dc7f030"
+    },
+    {
+      "path": "checker/__init__.py",
+      "bytes": 148,
+      "sha256": "557fab311f1096176ae7d0d4929db3dfda1d7adb402298a46722b17518d0a444"
+    },
+    {
+      "path": "checker/adapters.py",
+      "bytes": 4568,
+      "sha256": "c3c5de99d25f4f03b1512eff010b20401255a671bedd5be148c332f9f88395f5"
+    },
+    {
+      "path": "checker/cli.py",
+      "bytes": 2206,
+      "sha256": "df409be64719763ff73bd33e1b4c71bf05fac1fd2b1e1598d4e4c83d87d617fd"
+    },
+    {
+      "path": "checker/comparators.py",
+      "bytes": 1408,
+      "sha256": "605eada887579febee741841f7091807fb4ce22bff63bd3b66f2fa50abaa5f82"
+    },
+    {
+      "path": "checker/docker_runner.py",
+      "bytes": 5269,
+      "sha256": "85d3613375e0ed54e01b4c5a052e4d523dbac1ab7255a34b3b4efbe7181be44e"
+    },
+    {
+      "path": "checker/harnesses/harness.mjs",
+      "bytes": 681,
+      "sha256": "a12568cf65a55ed7a233bc19c837516184dd1f665f71ee0df376b1235e956203"
+    },
+    {
+      "path": "checker/harnesses/harness.py",
+      "bytes": 868,
+      "sha256": "9a32c8a47a891d295cfea529ee024bd8c3a71b96d9cefc3d1625f0cfc82c3d3c"
+    },
+    {
+      "path": "checker/model.py",
+      "bytes": 1048,
+      "sha256": "04cc3b755485e0a49c0a393fc2e398c69c15235c05a86d479c55c0869e63b3b1"
+    },
+    {
+      "path": "checker/oracles.py",
+      "bytes": 2749,
+      "sha256": "5826c759fe763d92495514fc2a056f5f074b7bd23a1e245df34a2617f7fd9dc6"
+    },
+    {
+      "path": "checker/pipeline.py",
+      "bytes": 4117,
+      "sha256": "ba0b4cb95ddeb42d376455854cb66cd4716f8df4c939a86df7a3404c3b37d6d4"
+    },
+    {
+      "path": "checker/plans.py",
+      "bytes": 3290,
+      "sha256": "e18e7abb44026b6464c19ee815356382c9eece19d74449e614ad225c1477e0d0"
+    },
+    {
+      "path": "checker/README.md",
+      "bytes": 2066,
+      "sha256": "e3f1387376c2d31fa3d6f78fe576091456e05817c89e35f19329bceac51af317"
+    },
+    {
+      "path": "checker/service.py",
+      "bytes": 4811,
+      "sha256": "b267dc42411bf9cbb17a449b061566df82387bf96f15661a92ab3480faae5d2d"
+    },
+    {
+      "path": "checker/tests/test_checker.py",
+      "bytes": 2944,
+      "sha256": "b777a2c479a0a1219e0e7ef18ede56495f736b78f8c30f098569ddc84657149a"
+    },
+    {
+      "path": "checker/tests/test_docker.py",
+      "bytes": 3321,
+      "sha256": "1a24ce0f75bbf8ccee6fb32f81bc438ab04174b978858302ab28e800f1a51ad6"
+    },
+    {
+      "path": "checker/tests/test_tasks.py",
+      "bytes": 2182,
+      "sha256": "b0254c92d7c72f3a2b58ee91fecb34a2f90d2cc6dd9fa900b3756e94a33e8d42"
+    },
+    {
+      "path": "COMPLETION-CHECKLIST.md",
+      "bytes": 3826,
+      "sha256": "4c9fbea52ff6a0d97dce020defa13093eb11a04284d2f3e9ddb439005e9826e2"
+    },
+    {
+      "path": "CONTENT-MODEL.md",
+      "bytes": 6362,
+      "sha256": "131078a977f0080bffa857b73be8fce63db3b12b2b6a9c7908f76e4a12707e19"
+    },
+    {
+      "path": "courses/bash.md",
+      "bytes": 77664,
+      "sha256": "bf2ce2c5a77b0cabd2a246f3d2b8207cdaec9cb00cf4677043939638ca2b79b6"
+    },
+    {
+      "path": "courses/beta-assembly.md",
+      "bytes": 63178,
+      "sha256": "0fb1245a1161b697d12e983b9dba9ac8cfb294f0fdd185abfa917b9525f97c0c"
+    },
+    {
+      "path": "courses/c.md",
+      "bytes": 85460,
+      "sha256": "3394ebe457026f33aeb939cafbcfa0599b0994c807777fa4bb9aa5ced52b2c81"
+    },
+    {
+      "path": "courses/cpp.md",
+      "bytes": 81650,
+      "sha256": "19fbc67afb1b7ead8472d1d104ce30a8378d4d8dd20352459818548a0482680f"
+    },
+    {
+      "path": "courses/csharp.md",
+      "bytes": 79894,
+      "sha256": "f825c099280b2fb2a5f7c156bed4f753830e141bcec9f4dfccd43d7d47b49f8f"
+    },
+    {
+      "path": "courses/css.md",
+      "bytes": 62907,
+      "sha256": "1ee1d90902c5c998c3ddcacde068461b83af4248563006e507e275586db76f13"
+    },
+    {
+      "path": "courses/dart.md",
+      "bytes": 78506,
+      "sha256": "12a8edec00f68b536839e1528662a9406f50eea6f2fd26c01e119143fb08713a"
+    },
+    {
+      "path": "courses/elixir.md",
+      "bytes": 76126,
+      "sha256": "f859df0fc44dca21194872dc58f2cc6e8a6efde3887f07efa5e5273cb034b364"
+    },
+    {
+      "path": "courses/erlang.md",
+      "bytes": 76107,
+      "sha256": "5b0a53c1e5f0eb15bbcd06d30e5b7f3f7e1ffcd791d6e848b87c26357d48a53f"
+    },
+    {
+      "path": "courses/fortran.md",
+      "bytes": 75922,
+      "sha256": "960fd662a58beebda14bf397e5eb84565a645e76d26b119afd987ba72f0378e0"
+    },
+    {
+      "path": "courses/go.md",
+      "bytes": 79768,
+      "sha256": "e3ef9dcd0bad1d410de18df1a4cf6c61b82d44c2c51bd5a3ebd240aedfcc131b"
+    },
+    {
+      "path": "courses/haskell.md",
+      "bytes": 78774,
+      "sha256": "ee6c56c343ed6f226f516ef61db9dc14dd5c88675febb0c7982b542bf33dd9c5"
+    },
+    {
+      "path": "courses/html.md",
+      "bytes": 63037,
+      "sha256": "4a3242cba941003b03a8efa9064be1a34e36814f4f1f02bb757ce04b90c20e65"
+    },
+    {
+      "path": "courses/java.md",
+      "bytes": 82125,
+      "sha256": "6aa6117b5c1d45cddfcaae36ade42ce08ea23f15d6130ca3877c0542e7babeab"
+    },
+    {
+      "path": "courses/javascript.md",
+      "bytes": 78856,
+      "sha256": "4db12d6cd7be622fe71b62bdeccff64a20fe53535114d1c1d98f1a3d859fb349"
+    },
+    {
+      "path": "courses/julia.md",
+      "bytes": 74624,
+      "sha256": "319e479c0ebc58e9a48e83e55f862146e0f75a1e5a682c34370d96e913a06c37"
+    },
+    {
+      "path": "courses/kotlin.md",
+      "bytes": 77418,
+      "sha256": "52a1d1661d3aae5a607c3ab36c04a34501d98aefca8bd1d9b675b2b6f20e65c9"
+    },
+    {
+      "path": "courses/mathematica.md",
+      "bytes": 77103,
+      "sha256": "7df58e8b7f0f02989c1325ed2cfd47aa2566c085635d3f34388f257e3be703c3"
+    },
+    {
+      "path": "courses/matlab.md",
+      "bytes": 78439,
+      "sha256": "e071a8b135ca6d503a571ec74d7d34ff81dc092890b645be95e4e35898a63f73"
+    },
+    {
+      "path": "courses/php.md",
+      "bytes": 79001,
+      "sha256": "d61a902e4971828977bc8854b8005e2ed797843eacd75e3493c68225311e94ed"
+    },
+    {
+      "path": "courses/python.md",
+      "bytes": 85365,
+      "sha256": "98fc6440f36cef9161d48a5284f565aaa42df112b727fec9e9303d379300bad9"
+    },
+    {
+      "path": "courses/r.md",
+      "bytes": 74336,
+      "sha256": "130903dab337c5b1bbc741268f98893c089f627b5a40a401b4d80139a5cb80a5"
+    },
+    {
+      "path": "courses/ruby.md",
+      "bytes": 78140,
+      "sha256": "fe5e742e127c98faa6eaa83e0e41a3d54a4ca065819cf80bed4b7e2dfd797fb2"
+    },
+    {
+      "path": "courses/rust.md",
+      "bytes": 80630,
+      "sha256": "02118a1f77391f1c1199419fab85456a5e1cae25b5720cd19b1e9a0ecb57078e"
+    },
+    {
+      "path": "courses/scala.md",
+      "bytes": 77733,
+      "sha256": "fdb84ba2e8a3fe30d3e4e32f02a3e3b86d883a02b4462f1c1a27f83d1b41bf0b"
+    },
+    {
+      "path": "courses/scheme.md",
+      "bytes": 75222,
+      "sha256": "845990e26851e82f893704b299487c5a6efac3a9d2ed25aad41793585c096813"
+    },
+    {
+      "path": "courses/solidity.md",
+      "bytes": 77768,
+      "sha256": "6fb295295e2c28a52e4de45929167e56dd4df442526025f68cb96bdc23709e54"
+    },
+    {
+      "path": "courses/sql.md",
+      "bytes": 63369,
+      "sha256": "eb60bb3233224019e52c4b43102611b2cf2c5afd2af9c479fe46036001c68531"
+    },
+    {
+      "path": "courses/swift.md",
+      "bytes": 77574,
+      "sha256": "faf163caa12f617e6228a192cf8732f7462199ede2ec76f122745237e7f481a0"
+    },
+    {
+      "path": "courses/typescript.md",
+      "bytes": 76727,
+      "sha256": "030a6ca1e0a763720b720a95589c4bd720ce0b810dc55dadc05dcbfadbcda159"
+    },
+    {
+      "path": "courses/verilog.md",
+      "bytes": 62132,
+      "sha256": "4c6640c7f9add801e2eaf73a582e51cc5b6fa9e1df3d9c186f9a9610881b5652"
+    },
+    {
+      "path": "data/catalog.json",
+      "bytes": 29313,
+      "sha256": "afda55497558f8b7129687aa3932bc22f7ca90d748755235b35b2c860692da5e"
+    },
+    {
+      "path": "data/course.schema.json",
+      "bytes": 3799,
+      "sha256": "34b69ac13304bd00a0e81ee7b518dbfaa4e61c9edd2956774c4640f85388560b"
+    },
+    {
+      "path": "data/courses/bash.json",
+      "bytes": 141019,
+      "sha256": "222c652529a0e2c789f472cf25e453052d23622f7db18d4eef4a6b6413ff9728"
+    },
+    {
+      "path": "data/courses/beta-assembly.json",
+      "bytes": 112807,
+      "sha256": "3cd0f810d882bc29511631028253784f44b7cbce712cf1481baf7c6ccde01578"
+    },
+    {
+      "path": "data/courses/c.json",
+      "bytes": 151723,
+      "sha256": "20518d0659b2904887649ac7356c603a52bf2f2f7a4613fdd7261cf0ace8d532"
+    },
+    {
+      "path": "data/courses/cpp.json",
+      "bytes": 145806,
+      "sha256": "7212b47c3d7b390cb9a45ae649453bdcc5e9f1d54be29759b8b17518be34bbb9"
+    },
+    {
+      "path": "data/courses/csharp.json",
+      "bytes": 146352,
+      "sha256": "faa78fd169941b1735b92b94e21d7a6ec9ed35070df6617654937ff8ee6a1494"
+    },
+    {
+      "path": "data/courses/css.json",
+      "bytes": 110848,
+      "sha256": "275b101864cefd9214d4850e5d7e32b41a12e3858ace9fba495ce3d6524e9754"
+    },
+    {
+      "path": "data/courses/dart.json",
+      "bytes": 147935,
+      "sha256": "a130bbdefc6d43be30d0d5ddd0c4b24adf5f2da7fe0c25028547c382e292b7f9"
+    },
+    {
+      "path": "data/courses/elixir.json",
+      "bytes": 144284,
+      "sha256": "e56a79dd5ca4f7a22f349dc864fe9c03f5341c326c7b657d3310f42edb911dd0"
+    },
+    {
+      "path": "data/courses/erlang.json",
+      "bytes": 144209,
+      "sha256": "3d8ad3adfc2254103f09a7b55fa6317b8efc37052cce36432900e60e76f89fd8"
+    },
+    {
+      "path": "data/courses/fortran.json",
+      "bytes": 138721,
+      "sha256": "7a3dd38fcc3f630b48138c1a43b2da906db80c7addfe4707fbb96fd77c7c9171"
+    },
+    {
+      "path": "data/courses/go.json",
+      "bytes": 145343,
+      "sha256": "32195dd016df9154a74a30f711384bb06a5ef1a18fbf7fb71df0e8bf8d3b48bc"
+    },
+    {
+      "path": "data/courses/haskell.json",
+      "bytes": 147994,
+      "sha256": "92b6f4ce08bf23e251d35bc9bb2c58771842c7b9f4794f49a183f4b0e20715e1"
+    },
+    {
+      "path": "data/courses/html.json",
+      "bytes": 111600,
+      "sha256": "c7d5a0ed216fc5f6d1866e303460cd737437a83727365654dde7974b6ebab394"
+    },
+    {
+      "path": "data/courses/java.json",
+      "bytes": 148650,
+      "sha256": "cde3b707782ea727203cf1759fe2b87cfb6600c33a4f2e679dfcdd8bc41e68b0"
+    },
+    {
+      "path": "data/courses/javascript.json",
+      "bytes": 145452,
+      "sha256": "bf53b5bc701f1fb752956d6cab61f381ed39b7f159594b817b34593466a504f7"
+    },
+    {
+      "path": "data/courses/julia.json",
+      "bytes": 136622,
+      "sha256": "a613a3ab4d9ab2977e791423c5e4d26be8a2db5b13187b9228e6395e610eb826"
+    },
+    {
+      "path": "data/courses/kotlin.json",
+      "bytes": 146935,
+      "sha256": "dee1a7b46644153e799d68414ba0b6ce13e3329417c4640d9ecf2347fb9bd1c9"
+    },
+    {
+      "path": "data/courses/mathematica.json",
+      "bytes": 137585,
+      "sha256": "4de51a6aa62bc81b9dd9d401613fb8ccebc3264f9494fafc3f27390f91752dbf"
+    },
+    {
+      "path": "data/courses/matlab.json",
+      "bytes": 141935,
+      "sha256": "2cc56df8fc855cf1bef8ee18f843c4464696b740ed058a9bc73da9d033613dea"
+    },
+    {
+      "path": "data/courses/php.json",
+      "bytes": 145175,
+      "sha256": "d48346eaf5cc13be7f26f02e76b4886c73d1ed072164188646387f30d1bb6684"
+    },
+    {
+      "path": "data/courses/python.json",
+      "bytes": 152479,
+      "sha256": "6cebbde40edb1e5118e8afca42000b99ec893b50d3c976486a771249c44fba5a"
+    },
+    {
+      "path": "data/courses/r.json",
+      "bytes": 135285,
+      "sha256": "5420d74eac0e221eeb07b1a71b2bea1aac11bcab1dff2110f862b058f0cce94c"
+    },
+    {
+      "path": "data/courses/ruby.json",
+      "bytes": 147504,
+      "sha256": "be71b589fa40810b203e62aa65b8982c94563affaca1887c2451c4202ba2d725"
+    },
+    {
+      "path": "data/courses/rust.json",
+      "bytes": 151287,
+      "sha256": "4a69c8254b7a6eab48217d98ed4f7f16d9604e6e3b62a6a40988a992b9fbf38b"
+    },
+    {
+      "path": "data/courses/scala.json",
+      "bytes": 147242,
+      "sha256": "5ed5ba77806756d8c65e11925f6cf5c66bf88802ab3ea5d36447287115085b13"
+    },
+    {
+      "path": "data/courses/scheme.json",
+      "bytes": 137200,
+      "sha256": "1c56aa99c0ab54a04f88222dce83bf5ffdee2aa1e8e877d0a1f29eb407288e2a"
+    },
+    {
+      "path": "data/courses/solidity.json",
+      "bytes": 141946,
+      "sha256": "416eceb0b012d182304d11f1a64efb59fc654995e7823fb1c73fdabc4ddaa96a"
+    },
+    {
+      "path": "data/courses/sql.json",
+      "bytes": 111172,
+      "sha256": "75ea9c3be2d5ffa2645a4ab0d4bd50a16c6b49b2e07cd1b335c5c9ad18ef65ac"
+    },
+    {
+      "path": "data/courses/swift.json",
+      "bytes": 142620,
+      "sha256": "91b050c1c351be62969be0aaa0e7403dbe622da6deaae0ae9e7cc47582e395a0"
+    },
+    {
+      "path": "data/courses/typescript.json",
+      "bytes": 141280,
+      "sha256": "11aad473dc8ab5be4ea862519c59e9d133992509da4b4f2c279394326b18f15f"
+    },
+    {
+      "path": "data/courses/verilog.json",
+      "bytes": 110389,
+      "sha256": "a9dbfe3c7c84f539fdf3ae4c2720b24a359bed7cad3a1069352bc38d152c3ddd"
+    },
+    {
+      "path": "data/interactive-tasks.json",
+      "bytes": 23663,
+      "sha256": "17ae7924fb4fc61c4f01f86f3b0f82d66188bea76a8e05a38dfb4f07aa883587"
+    },
+    {
+      "path": "data/inventory-gaps.json",
+      "bytes": 2258,
+      "sha256": "cfc1cc5076ca7b951e5da8884fb5319e017a92366da029d91d1cf94e1fb9d4d6"
+    },
+    {
+      "path": "data/sources.json",
+      "bytes": 112623,
+      "sha256": "5f76106f9465fadbc141c6bc1bd9bf7c1f764ba55c4c2e61ec5fb3ca8025ba29"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 7388,
+      "sha256": "ec1137feb0e8852f389c83db1e8c29d4a4ad7149cfc4636b65b2bf5f476a389f"
+    },
+    {
+      "path": "foundations/dart.md",
+      "bytes": 16312,
+      "sha256": "706f35714d6b29c13afeceaceca805f47471ebdf0ba284a97c6ae71e88fba006"
+    },
+    {
+      "path": "foundations/elixir.md",
+      "bytes": 19441,
+      "sha256": "e5bebcf4b19e64d5d47d2da993468a114e7b636b321bdf5eb0464d69ce411230"
+    },
+    {
+      "path": "foundations/erlang.md",
+      "bytes": 19249,
+      "sha256": "3e436429b0ae8fd5d5fe1ffde4e55c9d38a7b09221334e8e576c2fb49d429cfd"
+    },
+    {
+      "path": "foundations/haskell.md",
+      "bytes": 19702,
+      "sha256": "56285187f9ccda1e2d4d33f61bcbf3a084bb244350a22534ba301e7c82156db6"
+    },
+    {
+      "path": "foundations/kotlin.md",
+      "bytes": 15956,
+      "sha256": "fce2142bf376b4b79d0ef55db72f4a3060dd982743e1b8baa090761df5ae7fa5"
+    },
+    {
+      "path": "foundations/ruby.md",
+      "bytes": 16504,
+      "sha256": "faa836b665b807d2f1b2adaa3415352ce6b70e951fd169292ae584b6bd9fd3d3"
+    },
+    {
+      "path": "foundations/rust.md",
+      "bytes": 17766,
+      "sha256": "67d9af340503b1a9c5e3eec80822a979f978b921ca9b8b2c742f15f1e2ed6458"
+    },
+    {
+      "path": "foundations/scala.md",
+      "bytes": 19537,
+      "sha256": "b483cca231b7065b4516172372e8175857b7ba904c52915f919a29534f92b002"
+    },
+    {
+      "path": "LANGUAGE-CATALOG.md",
+      "bytes": 5455,
+      "sha256": "99dff0d57b4bf928d349f064978c5935aec3f790ae99ce653ef3cce9252890eb"
+    },
+    {
+      "path": "PROJECT-FIXTURES.md",
+      "bytes": 10336,
+      "sha256": "ab0fe84bc9f9c37fe22b52cdc9679fa257773312ed8a4ff3d2a3eabc97a94415"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6567,
+      "sha256": "8c50d9874d702a3442013863d5b351f35bd3bfb7b93821a79cd45096e4f78447"
+    },
+    {
+      "path": "research/discover-fcc.py",
+      "bytes": 3107,
+      "sha256": "4b5dcfd2f046c809ba5eec840a658c15fbb87286e15a95dba92ed498f2847597"
+    },
+    {
+      "path": "research/fcc-additional-discovery.json",
+      "bytes": 16380,
+      "sha256": "16819b31ed41886093991a90767c8b904bb6c8e5223d5ca8f66d363cc919facc"
+    },
+    {
+      "path": "research/fcc-discovery.json",
+      "bytes": 58488,
+      "sha256": "c6f0cf45104fd2747a8028b0025d4a67184286b2bf1f6900c8ac3e5edc157783"
+    },
+    {
+      "path": "research/finalize-fcc.py",
+      "bytes": 6169,
+      "sha256": "6bf950ce79ab1b89d526034f9b5e3e06fef410f1a17d5b362fe133e4dab8440f"
+    },
+    {
+      "path": "research/find-fcc-routes.py",
+      "bytes": 431,
+      "sha256": "836f28334cf855ea5f80b5e58fd61df009d84e187c343fb07110b61a0c21ed29"
+    },
+    {
+      "path": "research/mit-discovery.json",
+      "bytes": 26856,
+      "sha256": "6a62eb665d9edff48808398b940d4f78de94726aefcd79f9af9e4bc7910a80ea"
+    },
+    {
+      "path": "SOURCE-REGISTER.md",
+      "bytes": 63257,
+      "sha256": "7874e6faf2dedccc4740cb76ab7825858d8d523717b0e4fe8713942ccdbc6d34"
+    },
+    {
+      "path": "SOURCES-AND-RIGHTS.md",
+      "bytes": 3679,
+      "sha256": "3bf83ea26001e8f5df43ef0002622acad555163163af56cbbd94530bd4a283c1"
+    },
+    {
+      "path": "validation/fixture-oracles.json",
+      "bytes": 287,
+      "sha256": "143d0c1c1cddb30f07d6d547eec0c221931f044a1cf5b8eee236927fcf42eeb1"
+    },
+    {
+      "path": "validation/report.json",
+      "bytes": 1548,
+      "sha256": "da698040abba610b27a9e701c8c58b31659f71521f0cb4338684638d70f9a8c6"
+    }
+  ],
+  "excluded": [
+    "__pycache__",
+    "manifest self-hash",
+    "external source content and videos"
+  ]
+}

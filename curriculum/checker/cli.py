@@ -1,0 +1,41 @@
+import argparse
+import json
+from pathlib import Path
+
+from .adapters import check_source
+from .plans import project_plan, task_plan
+from .pipeline import evaluate_submission
+from .docker_runner import DockerSandbox
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run deterministic, non-executing FluffyCode source diagnostics.")
+    commands = parser.add_subparsers(dest="command", required=True)
+    source_command = commands.add_parser("check-source", help="Parse/type-check source with an installed language adapter; never execute it.")
+    source_command.add_argument("--language", required=True)
+    source_command.add_argument("--source", required=True, type=Path)
+    plan_command = commands.add_parser("plan", help="Inspect the machine-checkable cases for a course milestone.")
+    plan_command.add_argument("--course", required=True)
+    plan_command.add_argument("--milestone", required=True)
+    grade = commands.add_parser("grade", help="Check an interactive exercise using an isolated Docker runtime.")
+    grade.add_argument("--task", required=True)
+    grade.add_argument("--language", required=True, choices=["python", "javascript"])
+    grade.add_argument("--source", required=True, type=Path)
+    args = parser.parse_args()
+
+    if args.command == "check-source":
+        result = check_source(args.language, args.source.read_text(encoding="utf-8"))
+        print(json.dumps({"check_id": result.check_id, "status": result.status, "detail": result.detail, "diagnostics": [item.__dict__ for item in result.diagnostics]}, indent=2))
+        raise SystemExit(0 if result.status.value == "pass" else 1 if result.status.value == "fail" else 2)
+
+    if args.command == "grade":
+        plan = task_plan(args.task, args.language)
+        result = evaluate_submission(args.language, args.source.read_text(encoding="utf-8"), plan, DockerSandbox(args.language))
+        print(json.dumps(result.to_dict(), ensure_ascii=False, indent=2, allow_nan=False))
+        raise SystemExit(0 if result.handoff.state == "review" else 1)
+    plan = project_plan(args.course, args.milestone)
+    print(json.dumps(plan, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

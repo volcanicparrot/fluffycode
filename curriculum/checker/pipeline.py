@@ -1,0 +1,66 @@
+from typing import Any, Protocol
+
+from .adapters import check_source
+from .comparators import matches
+from .model import Evaluation, Handoff, Status, TestResult
+
+
+class SandboxExecutor(Protocol):
+    """Production implementations must isolate source, network, files, CPU, memory, and time."""
+
+    def execute(self, plan: dict[str, Any], source: str) -> dict[str, Any]:
+        """Return case IDs mapped to {status: completed|unavailable, actual: JSON value}."""
+        ...
+
+
+def evaluate_submission(
+    language: str,
+    source: str,
+    plan: dict[str, Any],
+    sandbox: SandboxExecutor | None = None,
+) -> Evaluation:
+    syntax = check_source(language, source)
+    machine_cases = plan.get("automated_cases", [])
+    manual_case_ids = tuple(case["id"] for case in plan.get("manual_cases", []))
+    results: list[TestResult] = []
+
+    if syntax.status != Status.PASS:
+        results.extend(TestResult(case["id"], Status.SKIPPED, detail="Source must pass deterministic diagnostics before behavior runs.") for case in machine_cases)
+    elif not machine_cases:
+        results.append(TestResult("behavior-suite", Status.UNAVAILABLE, detail="No structured behavior cases are available for this project."))
+    elif not plan.get("runner_contract"):
+        results.extend(TestResult(case["id"], Status.UNAVAILABLE, case.get("expected"), detail="This project needs an explicit input/entrypoint/output contract before a sandbox can run it.") for case in machine_cases)
+    elif sandbox is None:
+        results.extend(TestResult(case["id"], Status.UNAVAILABLE, case.get("expected"), detail="No isolated execution provider is configured; learner code was not run.") for case in machine_cases)
+    else:
+        try:
+            observations = sandbox.execute(plan, source)
+        except Exception as error:
+            observations = {}
+            runner_error = f"Sandbox provider failed: {type(error).__name__}. No learner failure was inferred."
+        else:
+            runner_error = ""
+        for case in machine_cases:
+            observation = observations.get(case["id"])
+            if runner_error:
+                results.append(TestResult(case["id"], Status.UNAVAILABLE, case.get("expected"), detail=runner_error))
+            elif observation and observation.get("status") == "runtime_error":
+                results.append(TestResult(case["id"], Status.FAIL, case.get("expected"), detail=observation.get("detail", "A reproducible runtime error occurred on this valid case.")))
+            elif not observation or observation.get("status") != "completed" or "actual" not in observation:
+                detail = (observation or {}).get("detail", "The sandbox did not return a completed observation for this case.")
+                results.append(TestResult(case["id"], Status.UNAVAILABLE, case.get("expected"), detail=detail))
+            else:
+                actual = observation["actual"]
+                tolerance = case.get("comparator", {}).get("absolute_tolerance")
+                passed = matches(case.get("expected"), actual, absolute_tolerance=tolerance)
+                results.append(TestResult(case["id"], Status.PASS if passed else Status.FAIL, case.get("expected"), actual, "Output matched the contract." if passed else "Completed output differed from the published contract."))
+
+    statuses = [syntax.status, *(result.status for result in results)]
+    if any(status in (Status.UNAVAILABLE, Status.SKIPPED) for status in statuses):
+        handoff = Handoff("blocked", "AI review waits until every deterministic stage has a result.", may_review_with_ai=False)
+    elif any(status == Status.FAIL for status in statuses):
+        handoff = Handoff("blocked", "Repair deterministic failures before AI review. Compiler messages and failing examples provide immediate feedback.", may_review_with_ai=False)
+    else:
+        handoff = Handoff("review", "All deterministic checks passed; AI may review reasoning and explainability.", may_review_with_ai=True)
+
+    return Evaluation(language=language, syntax=syntax, tests=tuple(results), manual_case_ids=manual_case_ids, handoff=handoff)
