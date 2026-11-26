@@ -641,26 +641,26 @@ Implement the stated behavior from a blank file in SQL. Use the language constru
 
 ### 3. Constraint and transaction evidence — debug-and-explain
 
-Track regression exercise: After debiting accountA, force the credit step to fail and commit instead of rolling back. Witness: Begin with A500,B100 and attempt transfer100. Predict the wrong result, then repair the declared defect.
+Track regression exercise: Inside one transaction, debit A by100, then credit missing account C with an UPDATE that succeeds but affects zero rows. Ignore the affected-row count and COMMIT. No SQL statement raises an ERROR. Witness: Seed only A500,B100; attempt A-to-C transfer100 and inspect the credit UPDATE row count0. Predict the wrong result, then repair the declared defect.
 
-**Exercise:** Track regression exercise: After debiting accountA, force the credit step to fail and commit instead of rolling back. Witness: Begin with A500,B100 and attempt transfer100. Predict the wrong result, then repair the declared defect.
+**Exercise:** Track regression exercise: Inside one transaction, debit A by100, then credit missing account C with an UPDATE that succeeds but affects zero rows. Ignore the affected-row count and COMMIT. No SQL statement raises an ERROR. Witness: Seed only A500,B100; attempt A-to-C transfer100 and inspect the credit UPDATE row count0. Predict the wrong result, then repair the declared defect.
 
 **Named debugging witness:**
 
 ```json
 {
   "kind": "missing-rollback",
-  "mutation": "After debiting accountA, force the credit step to fail and commit instead of rolling back.",
-  "witness": "Begin with A500,B100 and attempt transfer100.",
-  "expected": "Rollback restores A500,B100.",
-  "mutant_result": "A debit can survive without its credit.",
+  "mutation": "Inside one transaction, debit A by100, then credit missing account C with an UPDATE that succeeds but affects zero rows. Ignore the affected-row count and COMMIT. No SQL statement raises an ERROR.",
+  "witness": "Seed only A500,B100; attempt A-to-C transfer100 and inspect the credit UPDATE row count0.",
+  "expected": "Detect the zero-row credit and explicitly ROLLBACK; balances remain A500,B100. A PostgreSQL statement ERROR instead aborts the transaction, so COMMIT cannot preserve that debit.",
+  "mutant_result": "The unchecked zero-row UPDATE leaves the transaction valid; COMMIT persists A400,B100, losing100 from the total.",
   "evaluation": "manual_track_exercise; requires appropriate fixture"
 }
 ```
 
 **Retrieval:** Why does the named missing-rollback defect violate its contract?
 
-**Answer check:** Expected: Rollback restores A500,B100. Seeded faulty behavior: A debit can survive without its credit.
+**Answer check:** Expected: Detect the zero-row credit and explicitly ROLLBACK; balances remain A500,B100. A PostgreSQL statement ERROR instead aborts the transaction, so COMMIT cannot preserve that debit. Seeded faulty behavior: The unchecked zero-row UPDATE leaves the transaction valid; COMMIT persists A400,B100, losing100 from the total.
 
 ### Mastery checkpoint (five questions, 20 points each)
 
@@ -670,7 +670,7 @@ Track regression exercise: After debiting accountA, force the credit step to fai
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: CHECK rejects overdraft; A=500,B=100 in fresh fixture; neither partial debit nor credit persists
 
-- **diagnose:** Seed this fault: After debiting accountA, force the credit step to fail and commit instead of rolling back. Explain what the witness demonstrates: Begin with A500,B100 and attempt transfer100. Answer criterion: Correct: Rollback restores A500,B100. Mutant: A debit can survive without its credit.
+- **diagnose:** Seed this fault: Inside one transaction, debit A by100, then credit missing account C with an UPDATE that succeeds but affects zero rows. Ignore the affected-row count and COMMIT. No SQL statement raises an ERROR. Explain what the witness demonstrates: Seed only A500,B100; attempt A-to-C transfer100 and inspect the credit UPDATE row count0. Answer criterion: Correct: Detect the zero-row credit and explicitly ROLLBACK; balances remain A500,B100. A PostgreSQL statement ERROR instead aborts the transaction, so COMMIT cannot preserve that debit. Mutant: The unchecked zero-row UPDATE leaves the transaction valid; COMMIT persists A400,B100, losing100 from the total.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 

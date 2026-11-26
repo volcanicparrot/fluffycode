@@ -122,6 +122,13 @@ check(gaps['global_inventory_exhaustive'] is False,'Historical inventory incompl
 sql=load(ROOT/'data/courses/sql.json')
 check('transfer' in sql['milestones'][5]['project']['title'].lower(),'SQL transaction project is transfer, not unsupported overlap claim')
 check('total600' in json.dumps(sql['milestones'][5]['project']['acceptance_cases']),'SQL transfer oracle checks conservation')
+sql_fault=sql['milestones'][5]['lessons'][2]['debug_fault']
+check('zero rows' in sql_fault['mutation'] and 'No SQL statement raises an ERROR' in sql_fault['mutation'],'SQL rollback mutant distinguishes zero-row update from statement ERROR')
+solidity=load(ROOT/'data/courses/solidity.json')
+solidity_functions=solidity['milestones'][2]
+check(solidity_functions['project']['title']=='Signed fixed-point temperature toolkit','Solidity required functions project uses a native fixed-point contract')
+check('hundredths' in solidity_functions['lessons'][1]['practice']['prompt'] or 'scaled-integer' in solidity_functions['lessons'][1]['practice']['prompt'],'Solidity implementation practice explains units')
+check(all('absolute_tolerance' not in case for case in solidity_functions['project']['acceptance_cases']),'Solidity fixtures use exact integer results')
 beta=load(ROOT/'data/courses/beta-assembly.json')
 check('sum30,count5' in json.dumps(beta['milestones'][7]['project']['acceptance_cases']),'Beta five-word capstone has five-word oracle')
 verilog=load(ROOT/'data/courses/verilog.json')

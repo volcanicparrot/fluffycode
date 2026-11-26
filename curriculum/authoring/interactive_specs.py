@@ -100,7 +100,7 @@ LATER_FAULTS = {
     'query': [
         ('missing-check','Remove CHECK(minutes>0) from the session schema.','Insert a row with minutes=-1.','The write is rejected; accepted rows are unchanged.','The invalid row is stored.'),
         ('missing-unique','Remove the unique constraint on the declared identifier.','Insert the same identifier twice.','The second write is rejected.','Two accepted rows share the supposedly unique identifier.'),
-        ('missing-rollback','After debiting accountA, force the credit step to fail and commit instead of rolling back.','Begin with A500,B100 and attempt transfer100.','Rollback restores A500,B100.','A debit can survive without its credit.'),
+        ('missing-rollback','Inside one transaction, debit A by100, then credit missing account C with an UPDATE that succeeds but affects zero rows. Ignore the affected-row count and COMMIT. No SQL statement raises an ERROR.','Seed only A500,B100; attempt A-to-C transfer100 and inspect the credit UPDATE row count0.','Detect the zero-row credit and explicitly ROLLBACK; balances remain A500,B100. A PostgreSQL statement ERROR instead aborts the transaction, so COMMIT cannot preserve that debit.','The unchecked zero-row UPDATE leaves the transaction valid; COMMIT persists A400,B100, losing100 from the total.'),
         ('weakened-regression','Change an expected rejected-write test to accept the invalid row.','Run the known invalid-quantity fixture.','The regression still requires rejection and unchanged state.','The weakened test hides a bad write.'),
         ('report-join','Use INNER JOIN where the final report must include available books with no borrower.','Seed available bookA and borrowed bookB.','Both books appear in the report.','BookA is omitted.'),
     ],

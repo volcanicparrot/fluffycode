@@ -41,6 +41,16 @@ for item in catalog['courses']:
                 elif 'roundtrip_celsius' in value:
                     c=value['roundtrip_celsius']
                     check(abs(((c*9/5+32)-32)*5/9-expected)<=case.get('absolute_tolerance',0.000001),label)
+            elif unit['project']['title']=='Signed fixed-point temperature toolkit' and isinstance(value,dict):
+                # Independent exact-rational calculation, rounded toward zero.
+                forward=lambda n: int(Fraction(n*9,5))+3200
+                inverse=lambda n: int(Fraction((n-3200)*5,9))
+                if value['operation']=='roundtrip':
+                    actual=inverse(forward(value['value_hundredths']))
+                else:
+                    convert=forward if value['operation']=='c_to_f' else inverse
+                    actual=[convert(n) for n in value['values_hundredths']]
+                check(actual==expected and 'absolute_tolerance' not in case,label)
             elif unit['project']['title']=='Token frequency report' and isinstance(value,list):
                 counts={token:value.count(token) for token in set(value)}
                 report={'counts':[[k,counts[k]] for k in sorted(counts)],'total_tokens':len(value),'unique_tokens':len(counts)}

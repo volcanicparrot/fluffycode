@@ -9,6 +9,8 @@
 5. A completed wrong result or a reported learner exception fails its case. Missing tools, a container startup error, timeout, resource exhaustion or ambiguous output is unavailable and earns no pass or penalty.
 6. Only after **all required deterministic checks pass** may the application receive an AI-review packet. The packet treats source as untrusted data. AI assesses explanation, decomposition and a fresh change; it cannot override deterministic results or independently unlock progress.
 
+The development Docker runner allows 15 seconds of wall time per case, including daemon/container startup, and a three-second CPU limit per process, alongside the existing memory/process/output limits. Startup delay is infrastructure uncertainty: exhausting either budget returns `unavailable`, blocks AI handoff and never records an incorrect answer. The application should offer a retry and distinguish this outcome from a completed failing example.
+
 ## Runtime coverage
 
 The runnable `json_function_v1` adapter currently supports Python 3.12 and Node 22 JavaScript ES modules. Python exports `def solve(input): ...`; JavaScript exports `function solve(input)`. Early lessons provide the function scaffold so transport syntax is not an untaught mastery requirement. The language-native task code itself is the learner's work.

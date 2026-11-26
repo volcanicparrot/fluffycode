@@ -9,8 +9,8 @@
     },
     {
       "path": "authoring/build_curriculum.py",
-      "bytes": 64866,
-      "sha256": "095df17697ac46497a1e12e497f2dfaeaa50b2815a20b7b282709f84d4e14d57"
+      "bytes": 67171,
+      "sha256": "e1ce8c2ef4b22aa271a0d4fe9e2710194766ade7521cdefbbd3e24c419a117b6"
     },
     {
       "path": "authoring/course_specs.py",
@@ -24,8 +24,8 @@
     },
     {
       "path": "authoring/interactive_specs.py",
-      "bytes": 18857,
-      "sha256": "0047e9449595ce760b09349694df9b9a46c4982f42c90245555748b62517405a"
+      "bytes": 19229,
+      "sha256": "5c0c7f831dec984cef831ce2b2c69a615c370bf26ba7c7d2e8f77c3309af4caa"
     },
     {
       "path": "authoring/portfolio_specs.py",
@@ -39,13 +39,13 @@
     },
     {
       "path": "authoring/validate_curriculum.py",
-      "bytes": 17637,
-      "sha256": "8a383dd0eb0d77c951b8eb8d9aeaa3bafc562ee6a1ff3e76b0e5394d9184cb7e"
+      "bytes": 18499,
+      "sha256": "a030dad9414bfef929affc2c985817540d8c9897a6439b4e6fd7896994007135"
     },
     {
       "path": "authoring/verify_fixture_oracles.py",
-      "bytes": 5094,
-      "sha256": "fc20ebbfdfb96df5d0b2a4da1da4fc5349d01bdfb3074f7cb27b56a873251ca6"
+      "bytes": 5792,
+      "sha256": "7deae17b730936abc1d848a452925e8e4569d0e2a99fb59477d9c7f9d49f5049"
     },
     {
       "path": "BRIDGES.md",
@@ -64,8 +64,8 @@
     },
     {
       "path": "checker/ARCHITECTURE.md",
-      "bytes": 3835,
-      "sha256": "4958ed0880c9a612f6f6f3bd02b9e78d09aa5ba4151ea259900e3a7c9a7a74b4"
+      "bytes": 4288,
+      "sha256": "69ad0a4a6a78f8b9db08445eac0bee6408292d417d115d49edb6982fc5352dd8"
     },
     {
       "path": "checker/cli.py",
@@ -79,8 +79,8 @@
     },
     {
       "path": "checker/docker_runner.py",
-      "bytes": 6637,
-      "sha256": "a868508ba482135265ee5528e70d4c37eafdf3c0bd9fa438f5db7c1b7253b515"
+      "bytes": 6871,
+      "sha256": "5d2953c1b5c83cbb7b8c3d40b8c05f35fd9add27ae7a8bae5b92e7bac1d5a06e"
     },
     {
       "path": "checker/generated_cases.py",
@@ -299,13 +299,13 @@
     },
     {
       "path": "courses/solidity.md",
-      "bytes": 83722,
-      "sha256": "581088476a28a04d577a74cb1371a2e33c719223e790fade5f1292735c84f403"
+      "bytes": 85071,
+      "sha256": "d2c40487c3ccf829021c4d0140f48145ab922ae2d1f21bc1b20afa0b0442517d"
     },
     {
       "path": "courses/sql.md",
-      "bytes": 63669,
-      "sha256": "4d0fee09b6f6b2cd98e2fcdfda4a6237afcef0352a24babbecb7197efcbcf416"
+      "bytes": 64935,
+      "sha256": "50ac2ad46675c664da9122f9ccdf9530f5fb0f9b0ac1eefe02a88cd73b7f98d8"
     },
     {
       "path": "courses/swift.md",
@@ -464,13 +464,13 @@
     },
     {
       "path": "data/courses/solidity.json",
-      "bytes": 148287,
-      "sha256": "a4729dcc9c253e67792da339f359b2c74a050fb86e0ff5a82bf942becc6145d6"
+      "bytes": 151238,
+      "sha256": "d8e79ce04bcd951c8bffe6bda3d0f94c7b282ce0a18bc62c136585c9e2e59cc6"
     },
     {
       "path": "data/courses/sql.json",
-      "bytes": 111783,
-      "sha256": "849b106f106b288298357945f8e293912b9b7a924eccc3aa569931d83ce6a2d4"
+      "bytes": 113315,
+      "sha256": "9697a38c27561bf8428454a8d9dd6ba717cdccc19e28211cabf3ed0f0b59efb0"
     },
     {
       "path": "data/courses/swift.json",
@@ -610,12 +610,12 @@
     {
       "path": "validation/fixture-oracles.json",
       "bytes": 287,
-      "sha256": "143d0c1c1cddb30f07d6d547eec0c221931f044a1cf5b8eee236927fcf42eeb1"
+      "sha256": "806de47d013ef5e78fcf3a968e28f6c4ae0e50ac87dd4c83ae54b76fcccfcddd"
     },
     {
       "path": "validation/report.json",
       "bytes": 1671,
-      "sha256": "597ba7e3c2920e612b9f5d3496c5720fb8f20096097d4a0bc117df2eaaec601e"
+      "sha256": "8d497a70beb24206060fb52072ff74da6ba3c64d78629555f1bd459c9d3b12ad"
     }
   ],
   "excluded": [

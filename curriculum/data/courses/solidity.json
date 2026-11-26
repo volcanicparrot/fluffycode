@@ -656,7 +656,7 @@
         "Return values and local scope",
         "Decomposition and repeatable checks"
       ],
-      "teaching_note": "Function visibility and mutability are explicit; require checks preconditions and revert rolls back a failing transaction.",
+      "teaching_note": "Use int256 parameters and return values with an explicit hundredths-of-a-degree scale. Pure functions cannot read or update storage. Multiply before signed division, which truncates toward zero; there is no floating-point runtime arithmetic in this exercise.",
       "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
       "lessons": [
         {
@@ -666,7 +666,7 @@
           "mode": "read-and-retrieve",
           "estimated_minutes": 20,
           "objective": "Predict and write syntax for parameters versus arguments in Solidity using a distinct practice task.",
-          "instruction": "Read the assigned text/code. Write a minimal Solidity syntax example for parameters versus arguments from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: What is the difference between printing a result and returning it?",
+          "instruction": "Read the assigned text/code. Write a minimal Solidity syntax example for parameters versus arguments from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Why does a signed fixed-point conversion need explicit units and a rounding rule?",
           "reading_assignments": [
             {
               "source_id": "fcc-solidity-learn-solidity-handbook",
@@ -685,8 +685,8 @@
             }
           ],
           "retrieval": {
-            "question": "What is the difference between printing a result and returning it?",
-            "expected_answer": "Printing is an output side effect; returning supplies a value that the caller can compose, check or display independently."
+            "question": "Why does a signed fixed-point conversion need explicit units and a rounding rule?",
+            "expected_answer": "The integer 1750 represents 17.50 degrees, not 1750 degrees. Signed integer division truncates toward zero, so inverse conversion may lose a hundredth; tests assert the stated integer result exactly."
           },
           "practice": {
             "kind": "syntax_prediction",
@@ -694,8 +694,11 @@
             "cases": [
               {
                 "id": "solidity-m03-l01-case-01",
-                "input": 0,
-                "expected": 32
+                "input": {
+                  "operation": "c_to_f",
+                  "value_hundredths": -1
+                },
+                "expected": 3199
               }
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
@@ -717,22 +720,23 @@
           },
           "practice": {
             "kind": "implementation",
-            "prompt": "Implement c_to_f(c) = c * 9 / 5 + 32. Choose numeric types that do not accidentally perform integer-only division. Call the function on a local test VM only.",
+            "prompt": "Implement the two signed, scaled-integer pure functions. Predict cToF(-1)=3199 and fToC(3199)=0 before running, then explain why truncation toward zero is not floor division. Call the function on a local test VM only.",
             "cases": [
               {
                 "id": "solidity-m03-l02-case-01",
-                "input": 0,
-                "expected": 32
+                "input": {
+                  "operation": "c_to_f",
+                  "value_hundredths": -1
+                },
+                "expected": 3199
               },
               {
                 "id": "solidity-m03-l02-case-02",
-                "input": 100,
-                "expected": 212
-              },
-              {
-                "id": "solidity-m03-l02-case-03",
-                "input": -40,
-                "expected": -40
+                "input": {
+                  "operation": "f_to_c",
+                  "value_hundredths": 3199
+                },
+                "expected": 0
               }
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
@@ -759,36 +763,68 @@
               {
                 "id": "solidity-m03-l03-case-01",
                 "input": {
-                  "celsius": [
+                  "operation": "c_to_f",
+                  "values_hundredths": [
+                    -4000,
                     0,
-                    100,
-                    -40
+                    10000,
+                    1750,
+                    -1,
+                    1
                   ]
                 },
-                "expected": {
-                  "fahrenheit": [
-                    32,
-                    212,
-                    -40
-                  ]
-                }
+                "expected": [
+                  -4000,
+                  3200,
+                  21200,
+                  6350,
+                  3199,
+                  3201
+                ]
               },
               {
                 "id": "solidity-m03-l03-case-02",
                 "input": {
-                  "fahrenheit": 32
+                  "operation": "f_to_c",
+                  "values_hundredths": [
+                    -4000,
+                    3200,
+                    21200,
+                    6350,
+                    3199,
+                    3201
+                  ]
                 },
-                "expected": {
-                  "celsius": 0
-                }
+                "expected": [
+                  -4000,
+                  0,
+                  10000,
+                  1750,
+                  0,
+                  0
+                ]
               },
               {
                 "id": "solidity-m03-l03-case-03",
                 "input": {
-                  "roundtrip_celsius": 17.5
+                  "operation": "roundtrip",
+                  "value_hundredths": 1751
                 },
-                "expected": 17.5,
-                "absolute_tolerance": 1e-06
+                "expected": 1750
+              },
+              {
+                "id": "solidity-m03-l03-case-04",
+                "input": {
+                  "operation": "c_to_f",
+                  "values_hundredths": [
+                    -1000000,
+                    1000000
+                  ]
+                },
+                "expected": [
+                  -1796800,
+                  1803200
+                ]
               }
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
@@ -800,18 +836,32 @@
             "seed_case_index": 0,
             "witness_case_index": 1,
             "witness_input": {
-              "fahrenheit": 32
-            },
-            "expected": {
-              "celsius": 0
-            },
-            "mutant_result": {
-              "fahrenheit": [
-                32,
-                212,
-                -40
+              "operation": "f_to_c",
+              "values_hundredths": [
+                -4000,
+                3200,
+                21200,
+                6350,
+                3199,
+                3201
               ]
             },
+            "expected": [
+              -4000,
+              0,
+              10000,
+              1750,
+              0,
+              0
+            ],
+            "mutant_result": [
+              -4000,
+              3200,
+              21200,
+              6350,
+              3199,
+              3201
+            ],
             "evaluation": "automated_if_project_runner_is_available"
           }
         }
@@ -820,31 +870,36 @@
         {
           "id": "solidity-m03-q1",
           "kind": "explain",
-          "question": "What is the difference between printing a result and returning it?",
-          "answer": "Printing is an output side effect; returning supplies a value that the caller can compose, check or display independently.",
+          "question": "Why does a signed fixed-point conversion need explicit units and a rounding rule?",
+          "answer": "The integer 1750 represents 17.50 degrees, not 1750 degrees. Signed integer division truncates toward zero, so inverse conversion may lose a hundredth; tests assert the stated integer result exactly.",
           "points": 20
         },
         {
           "id": "solidity-m03-q2",
           "kind": "predict",
           "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
-          "answer": 32,
+          "answer": 3199,
           "points": 20
         },
         {
           "id": "solidity-m03-q3",
           "kind": "boundary",
           "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
-          "answer": {
-            "celsius": 0
-          },
+          "answer": [
+            -4000,
+            0,
+            10000,
+            1750,
+            0,
+            0
+          ],
           "points": 20
         },
         {
           "id": "solidity-m03-q4",
           "kind": "diagnose",
           "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
-          "answer": "Witness expected: {'celsius': 0}; mutant result: {'fahrenheit': [32, 212, -40]}. Restore the stated rule and rerun regression cases.",
+          "answer": "Witness expected: [-4000, 0, 10000, 1750, 0, 0]; mutant result: [-4000, 3200, 21200, 6350, 3199, 3201]. Restore the stated rule and rerun regression cases.",
           "points": 20
         },
         {
@@ -857,40 +912,71 @@
       ],
       "project": {
         "id": "solidity-m03-project",
-        "title": "Temperature toolkit",
-        "brief": "Create c_to_f and f_to_c operations that return numbers without printing. Add a separate presentation layer for a list of Celsius readings. Numeric input is supplied as literals; parsing comes later. Compare floating-point results with absolute tolerance 0.000001. Express operations as pure/view functions in a local test contract; no ordinary console stdin or file access is assumed.",
+        "title": "Signed fixed-point temperature toolkit",
+        "brief": "Implement external pure cToF(int256 c100) and fToC(int256 f100), returning int256 values in hundredths of a degree. Inputs are signed integers from -1000000 through 1000000. Use cToF(c100) = (c100 * 9) / 5 + 3200 and fToC(f100) = ((f100 - 3200) * 5) / 9. Solidity integer division truncates toward zero; multiply before dividing. Do not use floating-point variables or a tolerance. Test each function independently on a local VM; rounding can lose one hundredth on a roundtrip. Express operations as pure/view functions in a local test contract; no ordinary console stdin or file access is assumed.",
         "fixture_contract_path": "PROJECT-FIXTURES.md",
         "acceptance_cases": [
           {
             "input": {
-              "celsius": [
+              "operation": "c_to_f",
+              "values_hundredths": [
+                -4000,
                 0,
-                100,
-                -40
+                10000,
+                1750,
+                -1,
+                1
               ]
             },
-            "expected": {
-              "fahrenheit": [
-                32,
-                212,
-                -40
-              ]
-            }
+            "expected": [
+              -4000,
+              3200,
+              21200,
+              6350,
+              3199,
+              3201
+            ]
           },
           {
             "input": {
-              "fahrenheit": 32
+              "operation": "f_to_c",
+              "values_hundredths": [
+                -4000,
+                3200,
+                21200,
+                6350,
+                3199,
+                3201
+              ]
             },
-            "expected": {
-              "celsius": 0
-            }
+            "expected": [
+              -4000,
+              0,
+              10000,
+              1750,
+              0,
+              0
+            ]
           },
           {
             "input": {
-              "roundtrip_celsius": 17.5
+              "operation": "roundtrip",
+              "value_hundredths": 1751
             },
-            "expected": 17.5,
-            "absolute_tolerance": 1e-06
+            "expected": 1750
+          },
+          {
+            "input": {
+              "operation": "c_to_f",
+              "values_hundredths": [
+                -1000000,
+                1000000
+              ]
+            },
+            "expected": [
+              -1796800,
+              1803200
+            ]
           }
         ],
         "runner_contract": null,
@@ -3272,7 +3358,7 @@
         "Return values and local scope",
         "Decomposition and repeatable checks"
       ],
-      "syntax_or_domain_note": "Function visibility and mutability are explicit; require checks preconditions and revert rolls back a failing transaction.",
+      "syntax_or_domain_note": "Use int256 parameters and return values with an explicit hundredths-of-a-degree scale. Pure functions cannot read or update storage. Multiply before signed division, which truncates toward zero; there is no floating-point runtime arithmetic in this exercise.",
       "required_evidence": [
         "solidity-m03-l01",
         "solidity-m03-l02",

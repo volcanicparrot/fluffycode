@@ -366,6 +366,22 @@ def main():
             elif lid in ('r','matlab','julia','fortran') and i==3:
                 d.update(title='Vectors, shapes and numerical summaries',skills=['Vector/array indexing','Shape-aware transformation','Empty and missing data'],reading='vectors, matrices, arrays, indexing and functions',project='Measurement summary',brief='For numeric vectors [2,4,6] and [5], return count, sum and mean. Empty data returns an explicit no-data result, not a fake mean of zero. Preserve input and compare numbers within absolute tolerance 0.000001.',drill='Compute count, sum and mean for [2,4,6]. Then handle an empty vector without division by zero.',cases=[{'input':[2,4,6],'expected':{'count':3,'sum':12,'mean':4}},{'input':[],'expected':'no data'}],project_cases=[{'input':[2,4,6],'expected':{'count':3,'sum':12,'mean':4}},{'input':[5],'expected':{'count':1,'sum':5,'mean':5}},{'input':[],'expected':'no data'}],q='Why keep an empty dataset distinct from a mean of zero?',answer='No measurements cannot establish a numerical mean; zero is a meaningful observed value.')
             elif lid=='solidity':
+                if i == 2:
+                    d.update(
+                        project='Signed fixed-point temperature toolkit',
+                        brief='Implement external pure cToF(int256 c100) and fToC(int256 f100), returning int256 values in hundredths of a degree. Inputs are signed integers from -1000000 through 1000000. Use cToF(c100) = (c100 * 9) / 5 + 3200 and fToC(f100) = ((f100 - 3200) * 5) / 9. Solidity integer division truncates toward zero; multiply before dividing. Do not use floating-point variables or a tolerance. Test each function independently on a local VM; rounding can lose one hundredth on a roundtrip.',
+                        drill='Implement the two signed, scaled-integer pure functions. Predict cToF(-1)=3199 and fToC(3199)=0 before running, then explain why truncation toward zero is not floor division.',
+                        cases=[{'input':{'operation':'c_to_f','value_hundredths':-1},'expected':3199},{'input':{'operation':'f_to_c','value_hundredths':3199},'expected':0}],
+                        project_cases=[
+                            {'input':{'operation':'c_to_f','values_hundredths':[-4000,0,10000,1750,-1,1]},'expected':[-4000,3200,21200,6350,3199,3201]},
+                            {'input':{'operation':'f_to_c','values_hundredths':[-4000,3200,21200,6350,3199,3201]},'expected':[-4000,0,10000,1750,0,0]},
+                            {'input':{'operation':'roundtrip','value_hundredths':1751},'expected':1750},
+                            {'input':{'operation':'c_to_f','values_hundredths':[-1000000,1000000]},'expected':[-1796800,1803200]},
+                        ],
+                        q='Why does a signed fixed-point conversion need explicit units and a rounding rule?',
+                        answer='The integer 1750 represents 17.50 degrees, not 1750 degrees. Signed integer division truncates toward zero, so inverse conversion may lose a hundredth; tests assert the stated integer result exactly.',
+                    )
+                    notes[i]='Use int256 parameters and return values with an explicit hundredths-of-a-degree scale. Pure functions cannot read or update storage. Multiply before signed division, which truncates toward zero; there is no floating-point runtime arithmetic in this exercise.'
                 d['brief'] += ' Express operations as pure/view functions in a local test contract; no ordinary console stdin or file access is assumed.'
                 d['drill'] += ' Call the function on a local test VM only.'
             elif lid=='assembly':

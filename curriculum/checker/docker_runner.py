@@ -12,6 +12,7 @@ from .comparators import matches
 
 
 IMAGES = {"python": "python:3.12-slim", "javascript": "node:22-slim"}
+WALL_TIMEOUT_SECONDS = 15  # Includes Docker daemon and cold-container startup.
 ROOT = Path(__file__).resolve().parent
 
 
@@ -62,6 +63,7 @@ class DockerSandbox:
                 "--security-opt=no-new-privileges", "--pids-limit=32",
                 "--memory=128m", "--memory-swap=128m", "--cpus=0.5",
                 "--user=65534:65534", "--ulimit", "nofile=64:64",
+                "--ulimit", "cpu=3:3",
                 "--log-driver=none", "--tmpfs=/tmp:rw,noexec,nosuid,size=16m",
                 "--mount", f"type=bind,src={work.resolve()},dst=/work,readonly",
                 self.image, *command,
@@ -70,11 +72,11 @@ class DockerSandbox:
             with (work / "stdout.log").open("wb") as output, (work / "stderr.log").open("wb") as errors:
                 process = subprocess.Popen(args, stdout=output, stderr=errors, shell=False)
                 import time
-                deadline = time.monotonic() + 5
+                deadline = time.monotonic() + WALL_TIMEOUT_SECONDS
                 interrupted = None
                 while process.poll() is None:
                     if time.monotonic() > deadline:
-                        interrupted = "The isolated run exceeded its wall-clock limit. Reduce the input or inspect loop termination."
+                        interrupted = "The isolated run exceeded its wall-clock budget, including container startup. This is unavailable, not evidence of an incorrect answer; retry or inspect runtime health and loop termination."
                         break
                     if output.tell() + errors.tell() > 65536:
                         interrupted = "The isolated run exceeded its output limit."
