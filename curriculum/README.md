@@ -22,6 +22,7 @@ The updated courses have distinct syntax/design prediction, implementation, and 
 - Original written foundations: [Kotlin](<foundations/kotlin.md>), [Dart](<foundations/dart.md>), [Haskell](<foundations/haskell.md>), [Scala](<foundations/scala.md>), [Rust](<foundations/rust.md>), [Ruby](<foundations/ruby.md>), [Elixir](<foundations/elixir.md>) and [Erlang](<foundations/erlang.md>).
 - [Completion and handoff checklist](<COMPLETION-CHECKLIST.md>) — content-phase evidence versus future app requirements.
 - [Validation report](<validation/report.json>) — generated after the structural/content consistency checks.
+- [Independent review record](<validation/quality-review.md>) — three reviewer passes, scoped ratings, CI evidence and the unfinished automation requirements.
 
 ## What's organized
 

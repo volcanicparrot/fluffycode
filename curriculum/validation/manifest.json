@@ -574,8 +574,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7941,
-      "sha256": "c74e1cf45e4b6569d22151b281aa4aca86bb2c5f17e987f9e3b2f6e4ea08e67e"
+      "bytes": 8103,
+      "sha256": "785d8076c18b48305dcb2a586d6ae3b0a272dda5dd26609b788e57939312e8d9"
     },
     {
       "path": "research/discover-fcc.py",
@@ -623,9 +623,14 @@
       "sha256": "48db6b2708f5d42a6fd3aad2a0c3a3ddff55b7c2f62ee54f3007c541cff7971c"
     },
     {
+      "path": "validation/quality-review.md",
+      "bytes": 5289,
+      "sha256": "02436a51fa625d7b054f374616e749755004994c0762cc5de1c086fb86599c7a"
+    },
+    {
       "path": "validation/report.json",
       "bytes": 1671,
-      "sha256": "bc9ff832d797174b9dab6f43d798e023035d76bd52e4f1422c0d26e0ede027d0"
+      "sha256": "69c835a1e58a05a7ba02f5bdcd682fa2da9bf8a721124bda186f5fcb10c9af5e"
     }
   ],
   "excluded": [
