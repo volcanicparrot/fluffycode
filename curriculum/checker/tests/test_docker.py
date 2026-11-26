@@ -8,7 +8,6 @@ import http.client
 import threading
 
 from curriculum.checker.docker_runner import DockerSandbox
-from curriculum.checker.oracles import reference
 from curriculum.checker.pipeline import evaluate_submission
 from curriculum.checker.plans import task_plan
 from curriculum.checker.service import CheckerServer
@@ -17,11 +16,9 @@ from curriculum.checker.service import CheckerServer
 @unittest.skipUnless(os.environ.get("FLUFFYCODE_DOCKER_TESTS") == "1", "Docker execution is opt-in; core tests do not claim sandbox verification.")
 class DockerIntegrationTests(unittest.TestCase):
     def test_correct_python_solutions_for_every_task(self):
-        prefix = "import re\nfrom collections import Counter\n" + inspect.getsource(reference)
-        tasks = ["receipt","duration","fare","running-total","temperature","clamp","tokens","stable-unique","inventory","parse-integers","intervals","search"]
-        for task_id in tasks:
+        solutions=json.loads((Path(__file__).parent / "python_solutions.json").read_text(encoding="utf-8"))
+        for task_id,source in solutions.items():
             with self.subTest(task=task_id):
-                source = prefix + f"\ndef solve(value):\n    return reference({task_id!r}, value)\n"
                 result = evaluate_submission("python",source,task_plan(task_id,"python"),DockerSandbox("python"))
                 self.assertEqual(result.handoff.state,"review",result.to_dict())
 
@@ -47,6 +44,20 @@ class DockerIntegrationTests(unittest.TestCase):
         plan={"runner_contract":{"protocol":"json_function_v1","language":"javascript"},"automated_cases":[{"id":"malformed","input":None,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
         result=evaluate_submission("javascript",source,plan,DockerSandbox("javascript"))
         self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
+
+    def test_student_cannot_forge_javascript_result_before_solve(self):
+        source="process.stdout.write(JSON.stringify({kind:'result',value:1})); process.exit(0); export function solve(value) { return value; }"
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"javascript"},"automated_cases":[{"id":"forged-js","input":1,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        result=evaluate_submission("javascript",source,plan,DockerSandbox("javascript"))
+        self.assertEqual(result.tests[0].status,"fail",result.to_dict())
+        self.assertFalse(result.handoff.may_review_with_ai)
+
+    def test_student_cannot_forge_python_result_or_exit_before_solve(self):
+        source="import sys,os\nsys.__stdout__.write('{\"kind\":\"result\",\"value\":1}')\nos._exit(0)\ndef solve(value): return value\n"
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"python"},"automated_cases":[{"id":"forged-py","input":1,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        result=evaluate_submission("python",source,plan,DockerSandbox("python"))
+        self.assertEqual(result.tests[0].status,"fail",result.to_dict())
+        self.assertFalse(result.handoff.may_review_with_ai)
 
     def test_actual_api_to_docker_and_ai_gating(self):
         token="docker-api-regression-"+"0"*24

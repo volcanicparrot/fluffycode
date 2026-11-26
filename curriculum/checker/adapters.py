@@ -44,6 +44,13 @@ def _run_tool(command: list[str], *, cwd: str, code: str) -> CheckResult:
 
     output = "\n".join(part for part in (result.stdout, result.stderr) if part).strip()
     if result.returncode:
+        normalized = output.casefold()
+        infrastructure_markers = (
+            "internal error", "internal compiler error", "compiler panic",
+            "out of memory", "heap out of memory", "fatal error",
+        )
+        if result.returncode < 0 or any(marker in normalized for marker in infrastructure_markers):
+            return CheckResult(code, Status.UNAVAILABLE, "The local checker process crashed or reported an internal/resource error; no learner failure was inferred.")
         return CheckResult(code, Status.FAIL, "The source did not pass the deterministic syntax/type check.", _output_diagnostic(output, code))
     warnings = ()
     if output:

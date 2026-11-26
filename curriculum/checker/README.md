@@ -10,11 +10,15 @@ Statuses are `pass`, `fail`, `unavailable`, and `skipped`. Only a completed outp
 
 AI handoff runs only after every required deterministic check passes. Deterministic failures provide compiler messages and failing examples directly. AI cannot alter check results or unlock mastery. Failed, unavailable, or skipped stages block handoff.
 
+The project selector now exposes only the deterministic subset of a trusted course contract. For Python and JavaScript milestones 1–4, the builder publishes a versioned `json_function_v1` behavior runner; standalone printing, named-function/presentation requirements, predictions and transfer explanations remain required manual evidence. Python/JavaScript JSON portfolio contracts use the same isolated runner when their contract explicitly says so. File, browser, SQL, HDL, assembly and shell protocols remain unavailable until their native providers are implemented.
+
 Commands from the repository root:
 
 ```text
 python -m curriculum.checker.cli check-source --language python --source submission.py
 python -m curriculum.checker.cli plan --course python --milestone python-m01
+python -m curriculum.checker.cli grade-project --course python --milestone python-m01 --language python --source submission.py
+python -m curriculum.checker.cli grade-project --course python --portfolio python-portfolio-study-planner --language python --source submission.py
 ```
 
 Prepare the runtime images deliberately, then grade a task:

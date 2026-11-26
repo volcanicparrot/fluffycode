@@ -21,6 +21,8 @@ The current twelve-task bank has explicit domains, exact output shapes and indep
 
 ## Local API
 
+`POST /check` accepts exactly one trusted selector: `task_id`, or `course_id` plus `milestone_id`, or `course_id` plus `portfolio_id`. Expected values are always loaded from repository data; caller-supplied expected answers are ignored/rejected. Project responses include `execution_status`, source/contract hashes, `project_complete_after_behavior` and manual requirements. A partial behavior pass never claims project completion and does not expose an AI packet while manual project requirements remain.
+
 Set a random `FLUFFYCODE_CHECKER_TOKEN` of at least 24 characters, prepare the documented images intentionally, then run:
 
 ```text

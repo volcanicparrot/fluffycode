@@ -71,6 +71,18 @@ class ServiceTests(unittest.TestCase):
                 self.assertEqual(len(body["source_sha256"]),64)
                 self.assertEqual(len(body["contract_sha256"]),64)
 
+    def test_project_selector_uses_trusted_contract_and_keeps_manual_gate(self):
+        source="def solve(value):\n    return {'subtotal_cents':value['price_cents']*value['quantity'],'total_cents':value['price_cents']*value['quantity']+100}\n"
+        status,body=self.post({"course_id":"python","milestone_id":"python-m01","language":"python","source":source},self.token)
+        self.assertEqual(status,200,body)
+        self.assertEqual(body["project_completion_status"],"behavior_and_manual_review_required")
+        self.assertIsNone(body["ai_review_packet"])
+        self.assertEqual(body["execution_status"],"partial_behavior_only")
+
+    def test_project_selector_rejects_caller_oracle_and_ambiguous_ids(self):
+        status,_=self.post({"course_id":"python","milestone_id":"python-m01","task_id":"receipt","language":"python","source":"x=1","expected":True},self.token)
+        self.assertEqual(status,400)
+
 
 if __name__ == "__main__":
     unittest.main()

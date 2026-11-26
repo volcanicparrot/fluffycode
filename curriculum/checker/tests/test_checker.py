@@ -17,6 +17,18 @@ class CheckerTests(unittest.TestCase):
         self.assertEqual(result.status, Status.FAIL)
         self.assertEqual(result.diagnostics[0].line, 1)
 
+    def test_checker_process_signal_is_unavailable_not_learner_failure(self):
+        import subprocess
+        with patch("curriculum.checker.adapters.shutil.which", return_value="/fake/node"), patch("curriculum.checker.adapters.subprocess.run", return_value=subprocess.CompletedProcess([], -9, "", "")):
+            result=check_source("javascript","export const answer = 42;")
+        self.assertEqual(result.status,Status.UNAVAILABLE)
+
+    def test_checker_internal_compiler_error_is_unavailable(self):
+        import subprocess
+        with patch("curriculum.checker.adapters.shutil.which", return_value="/fake/node"), patch("curriculum.checker.adapters.subprocess.run", return_value=subprocess.CompletedProcess([], 2, "", "Internal compiler error")):
+            result=check_source("javascript","export const answer = 42;")
+        self.assertEqual(result.status,Status.UNAVAILABLE)
+
     def test_missing_language_tool_is_unavailable(self):
         with patch("curriculum.checker.adapters.shutil.which", return_value=None):
             result = check_source("typescript", "const answer: number = 42;")
@@ -49,7 +61,8 @@ class CheckerTests(unittest.TestCase):
         plan = project_plan("python", "python-m01")
         self.assertTrue(plan["automated_cases"])
         self.assertIsInstance(plan["manual_cases"], list)
-        self.assertEqual(plan["execution_status"], "runner_contract_required")
+        self.assertEqual(plan["execution_status"], "partial_behavior_only")
+        self.assertFalse(plan["project_complete_after_behavior"])
 
     def test_ai_handoff_is_blocked_when_runner_is_unavailable(self):
         plan = {

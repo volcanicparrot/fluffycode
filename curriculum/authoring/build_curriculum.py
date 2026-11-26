@@ -69,6 +69,14 @@ BASE = [
 # Literal arithmetic comes before input validation or branches.
 BASE[0]['brief'] = 'Build a receipt from named price_cents and quantity values using nonnegative integer literal fixtures. Print a labeled subtotal and a total with a fixed 100-cent fee. Input parsing and invalid-input rejection are introduced in later milestones.'
 BASE[0]['project_cases'] = BASE[0]['project_cases'][:2]
+BASE[0]['project_cases'].append({'input':{'price_cents':1000,'quantity':3},'expected':{'subtotal_cents':3000,'total_cents':3100}})
+BASE[1]['project_cases'] = [
+    {'input':[0,11,12,64,65,120],'expected':{'fares':[200,200,500,500,300,300],'total_cents':2000}},
+    {'input':[],'expected':{'fares':[],'total_cents':0}},
+    {'input':[-1],'expected':'invalid age'},
+    {'input':[121],'expected':'invalid age'},
+]
+BASE[3]['project_cases'].append({'input':['z','a','z','a','b'],'expected':{'counts':[['a',2],['b',1],['z',2]],'total_tokens':5,'unique_tokens':3}})
 
 # These courses use different fundamental concepts; no inappropriate loops/functions template.
 OVERRIDES = {
@@ -334,6 +342,8 @@ def render_course(c, byid):
             lines += [f"- **{q['kind']}:** {q['question']} Answer criterion: {q['answer']}\n"]
         lines += ['Answer from memory before consulting these criteria; at least80/100 plus all project cases are needed to advance.\n','Project data and domain rules are in the [fixture contract](<../PROJECT-FIXTURES.md>).\n']
         lines += [f"### Milestone project: {p['title']}\n",p['brief']+'\n','**Acceptance cases:** structured inputs/outputs are eligible for deterministic comparison; prose-only cases remain human-reviewed until normalized.\n','```json\n'+json.dumps(p['acceptance_cases'],indent=2,ensure_ascii=False)+'\n```\n','**Submit:** learner source, fixtures/observations, reproducible run instructions and a short explanation.\n','**Critical constraints:** '+ ' '.join(p['critical_constraints'])+'\n','**Unlock:** all required lessons, retrieval ≥80%, all required behavior cases, project ≥80/100 and every critical constraint. Rubric: behavior 40; boundary/errors 20; constructs/decomposition 15; reproducible checks 15; explanation/setup 10. Unlimited retries.\n']
+        if p.get('runner_contract'):
+            lines += ['**Deterministic behavior contract:** the local checker calls the course scaffold `solve(input)` with these fixtures in an isolated Python/JavaScript runtime. This covers the structured behavior shown above, not every standalone output/presentation or explanation requirement. Complete those separately before project mastery.\n']
     lines += ['## Optional portfolio projects\n','These three projects are cross-language transfer challenges. Each course gets its own implementation task and stable case IDs; they are not required to unlock course completion. Structured case plans use the checker protocol, but behavioral execution still requires the isolated runner.\n']
     for project in c.get('portfolio_projects',[]):
         lines += [f"### {project['title']}\n",project['brief']+'\n',f"**Language focus:** {project['language_focus']}\n",f"**Runner contract:** `{project['runner_contract']['protocol']}` — {project['runner_contract']['invocation']}\n",'**Cases:**\n','```json\n'+json.dumps(project['acceptance_cases'],indent=2,ensure_ascii=False)+'\n```\n']
@@ -403,6 +413,17 @@ def main():
                 d['q']='Why record units, shapes, tolerances and the input fixture alongside a numerical result?'; d['answer']='They make the computation interpretable and reproducible; a plausible number without those assumptions cannot be independently checked.'
             course['milestones'].append(build_unit(lid,name,n,d,note,sids if n in (5,6,7) else [],'original extension / capstone; consult linked source only where it actually covers the topic'))
         course=refine_course(enrich(course,byid))
+        if lid in ('python','javascript'):
+            for unit in course['milestones'][:4]:
+                unit['project']['runner_contract']={'protocol':'json_function_v1','language':lid,'entrypoint':'solve(input)','version':'1.0','coverage':'structured_behavior_only'}
+                unit['project']['manual_review_requirements']=[
+                    'Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.',
+                    'Explain the specified language construct and demonstrate one fresh input without a generated solution.',
+                ]
+                unit['project']['evaluation_status']='partial_behavior_adapter; standalone_presentation_and_transfer_require_review'
+            for portfolio in course['portfolio_projects']:
+                if portfolio['runner_contract']['protocol']=='json_function_v1':
+                    portfolio['evaluation_status']='docker_behavior_adapter_enabled; explanation_and_transfer_require_review'
         course['syntax_reference'] = syntax_reference(lid)
         course['checker_support'] = {'syntax':'available_native_adapter' if lid in ('python','javascript','typescript') else 'adapter_required','behavior':'docker_adapter_implemented_and_ci_tested' if lid in ('python','javascript') else 'adapter_required','full_course_automated':False}
         for unit in course['milestones']:

@@ -190,6 +190,17 @@
                   "subtotal_cents": 0,
                   "total_cents": 100
                 }
+              },
+              {
+                "id": "python-m01-l03-case-03",
+                "input": {
+                  "price_cents": 1000,
+                  "quantity": 3
+                },
+                "expected": {
+                  "subtotal_cents": 3000,
+                  "total_cents": 3100
+                }
               }
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
@@ -281,9 +292,25 @@
               "subtotal_cents": 0,
               "total_cents": 100
             }
+          },
+          {
+            "input": {
+              "price_cents": 1000,
+              "quantity": 3
+            },
+            "expected": {
+              "subtotal_cents": 3000,
+              "total_cents": 3100
+            }
           }
         ],
-        "runner_contract": null,
+        "runner_contract": {
+          "protocol": "json_function_v1",
+          "language": "python",
+          "entrypoint": "solve(input)",
+          "version": "1.0",
+          "coverage": "structured_behavior_only"
+        },
         "deliverables": [
           "Source/query/document written by learner",
           "Fixture inputs and observed outputs",
@@ -316,7 +343,11 @@
             "points": 10
           }
         ],
-        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+        "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "manual_review_requirements": [
+          "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
+          "Explain the specified language construct and demonstrate one fresh input without a generated solution."
+        ]
       },
       "mastery_gate": {
         "required_lessons": "all",
@@ -508,17 +539,23 @@
               {
                 "id": "python-m02-l03-case-01",
                 "input": [
+                  0,
                   11,
                   12,
-                  65
+                  64,
+                  65,
+                  120
                 ],
                 "expected": {
                   "fares": [
                     200,
+                    200,
                     500,
+                    500,
+                    300,
                     300
                   ],
-                  "total_cents": 1000
+                  "total_cents": 2000
                 }
               },
               {
@@ -531,6 +568,13 @@
               },
               {
                 "id": "python-m02-l03-case-03",
+                "input": [
+                  -1
+                ],
+                "expected": "invalid age"
+              },
+              {
+                "id": "python-m02-l03-case-04",
                 "input": [
                   121
                 ],
@@ -553,10 +597,13 @@
             "mutant_result": {
               "fares": [
                 200,
+                200,
                 500,
+                500,
+                300,
                 300
               ],
-              "total_cents": 1000
+              "total_cents": 2000
             },
             "evaluation": "automated_if_project_runner_is_available"
           }
@@ -591,7 +638,7 @@
           "id": "python-m02-q4",
           "kind": "diagnose",
           "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
-          "answer": "Witness expected: {'fares': [], 'total_cents': 0}; mutant result: {'fares': [200, 500, 300], 'total_cents': 1000}. Restore the stated rule and rerun regression cases.",
+          "answer": "Witness expected: {'fares': [], 'total_cents': 0}; mutant result: {'fares': [200, 200, 500, 500, 300, 300], 'total_cents': 2000}. Restore the stated rule and rerun regression cases.",
           "points": 20
         },
         {
@@ -610,17 +657,23 @@
         "acceptance_cases": [
           {
             "input": [
+              0,
               11,
               12,
-              65
+              64,
+              65,
+              120
             ],
             "expected": {
               "fares": [
                 200,
+                200,
                 500,
+                500,
+                300,
                 300
               ],
-              "total_cents": 1000
+              "total_cents": 2000
             }
           },
           {
@@ -632,12 +685,24 @@
           },
           {
             "input": [
+              -1
+            ],
+            "expected": "invalid age"
+          },
+          {
+            "input": [
               121
             ],
             "expected": "invalid age"
           }
         ],
-        "runner_contract": null,
+        "runner_contract": {
+          "protocol": "json_function_v1",
+          "language": "python",
+          "entrypoint": "solve(input)",
+          "version": "1.0",
+          "coverage": "structured_behavior_only"
+        },
         "deliverables": [
           "Source/query/document written by learner",
           "Fixture inputs and observed outputs",
@@ -670,7 +735,11 @@
             "points": 10
           }
         ],
-        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+        "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "manual_review_requirements": [
+          "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
+          "Explain the specified language construct and demonstrate one fresh input without a generated solution."
+        ]
       },
       "mastery_gate": {
         "required_lessons": "all",
@@ -988,7 +1057,13 @@
             "absolute_tolerance": 1e-06
           }
         ],
-        "runner_contract": null,
+        "runner_contract": {
+          "protocol": "json_function_v1",
+          "language": "python",
+          "entrypoint": "solve(input)",
+          "version": "1.0",
+          "coverage": "structured_behavior_only"
+        },
         "deliverables": [
           "Source/query/document written by learner",
           "Fixture inputs and observed outputs",
@@ -1021,7 +1096,11 @@
             "points": 10
           }
         ],
-        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+        "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "manual_review_requirements": [
+          "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
+          "Explain the specified language construct and demonstrate one fresh input without a generated solution."
+        ]
       },
       "mastery_gate": {
         "required_lessons": "all",
@@ -1248,6 +1327,34 @@
                   "total_tokens": 0,
                   "unique_tokens": 0
                 }
+              },
+              {
+                "id": "python-m04-l03-case-03",
+                "input": [
+                  "z",
+                  "a",
+                  "z",
+                  "a",
+                  "b"
+                ],
+                "expected": {
+                  "counts": [
+                    [
+                      "a",
+                      2
+                    ],
+                    [
+                      "b",
+                      1
+                    ],
+                    [
+                      "z",
+                      2
+                    ]
+                  ],
+                  "total_tokens": 5,
+                  "unique_tokens": 3
+                }
               }
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
@@ -1360,9 +1467,42 @@
               "total_tokens": 0,
               "unique_tokens": 0
             }
+          },
+          {
+            "input": [
+              "z",
+              "a",
+              "z",
+              "a",
+              "b"
+            ],
+            "expected": {
+              "counts": [
+                [
+                  "a",
+                  2
+                ],
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "z",
+                  2
+                ]
+              ],
+              "total_tokens": 5,
+              "unique_tokens": 3
+            }
           }
         ],
-        "runner_contract": null,
+        "runner_contract": {
+          "protocol": "json_function_v1",
+          "language": "python",
+          "entrypoint": "solve(input)",
+          "version": "1.0",
+          "coverage": "structured_behavior_only"
+        },
         "deliverables": [
           "Source/query/document written by learner",
           "Fixture inputs and observed outputs",
@@ -1395,7 +1535,11 @@
             "points": 10
           }
         ],
-        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+        "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "manual_review_requirements": [
+          "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
+          "Explain the specified language construct and demonstrate one fresh input without a generated solution."
+        ]
       },
       "mastery_gate": {
         "required_lessons": "all",
@@ -2981,7 +3125,7 @@
           "points": 10
         }
       ],
-      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+      "evaluation_status": "docker_behavior_adapter_enabled; explanation_and_transfer_require_review"
     },
     {
       "id": "python-portfolio-expense-ledger",
@@ -3231,7 +3375,7 @@
           "points": 10
         }
       ],
-      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+      "evaluation_status": "docker_behavior_adapter_enabled; explanation_and_transfer_require_review"
     },
     {
       "id": "python-portfolio-text-search-index",
@@ -3398,7 +3542,7 @@
           "points": 10
         }
       ],
-      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+      "evaluation_status": "docker_behavior_adapter_enabled; explanation_and_transfer_require_review"
     }
   ],
   "completion_policy": {

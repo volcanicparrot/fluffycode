@@ -140,7 +140,12 @@ check('sum30,count5' in json.dumps(beta['milestones'][7]['project']['acceptance_
 verilog=load(ROOT/'data/courses/verilog.json')
 check('RED,GREEN,GREEN,YELLOW,RED,RED' in json.dumps(verilog['milestones'][7]['project']['acceptance_cases']),'Verilog timing oracle matches fixture contract')
 python=load(ROOT/'data/courses/python.json')
-check(len(python['milestones'][0]['project']['acceptance_cases'])==2,'First arithmetic milestone does not require untaught input rejection')
+check(len(python['milestones'][0]['project']['acceptance_cases'])==3,'First arithmetic milestone covers the three nonnegative literal fixtures')
+for language in ('python','javascript'):
+    course=load(ROOT/f'data/courses/{language}.json')
+    for unit in course['milestones'][:4]:
+        check(unit['project'].get('runner_contract',{}).get('protocol')=='json_function_v1',f'{language} {unit["id"]}: partial behavior runner is explicitly versioned')
+        check(unit['project'].get('evaluation_status')=='partial_behavior_adapter; standalone_presentation_and_transfer_require_review',f'{language} {unit["id"]}: behavior does not silently award full project mastery')
 # Materialize the known generated report destination before first-run link checks.
 dump(ROOT/'validation/report.json',{'status':'running','scope':'Content checks in progress; final result written below.'})
 

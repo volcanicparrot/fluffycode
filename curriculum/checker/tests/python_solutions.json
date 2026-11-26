@@ -1,0 +1,14 @@
+{
+  "receipt": "def solve(v):\n    subtotal = v['price_cents'] * v['quantity']\n    return {'subtotal_cents': subtotal, 'total_cents': subtotal + 100}\n",
+  "duration": "def solve(v):\n    remaining = v['seconds']\n    hours, remaining = divmod(remaining, 3600)\n    minutes, seconds = divmod(remaining, 60)\n    return {'hours': hours, 'minutes': minutes, 'seconds': seconds}\n",
+  "fare": "def solve(ages):\n    if any(type(age) is not int or age < 0 or age > 120 for age in ages):\n        return {'error': 'invalid_age'}\n    fares = []\n    for age in ages:\n        fares.append(200 if age < 12 else 500 if age < 65 else 300)\n    return {'fares': fares, 'total_cents': sum(fares)}\n",
+  "running-total": "def solve(numbers):\n    prefix = []\n    total = 0\n    for number in numbers:\n        total += number\n        prefix.append(total)\n    return {'prefix': prefix, 'total': total}\n",
+  "temperature": "def solve(v):\n    if v['direction'] == 'c_to_f':\n        return [c * 9 / 5 + 32 for c in v['values']]\n    return [(f - 32) * 5 / 9 for f in v['values']]\n",
+  "clamp": "def solve(v):\n    return [v['minimum'] if x < v['minimum'] else v['maximum'] if x > v['maximum'] else x for x in v['values']]\n",
+  "tokens": "def solve(words):\n    counts = {}\n    for word in words:\n        counts[word] = counts.get(word, 0) + 1\n    return {'counts': [[word, counts[word]] for word in sorted(counts)], 'total_tokens': len(words), 'unique_tokens': len(counts)}\n",
+  "stable-unique": "def solve(words):\n    seen = set()\n    result = []\n    for word in words:\n        if word not in seen:\n            seen.add(word)\n            result.append(word)\n    return result\n",
+  "inventory": "def solve(v):\n    stock = v['initial']\n    rejected = []\n    for index, change in enumerate(v['changes']):\n        if stock + change < 0:\n            rejected.append(index)\n        else:\n            stock += change\n    return {'stock': stock, 'rejected_indices': rejected}\n",
+  "parse-integers": "import re\ndef solve(lines):\n    values, rejected = [], []\n    for index, text in enumerate(lines):\n        if re.fullmatch(r'-?[0-9]+', text) and -1000000 <= int(text) <= 1000000:\n            values.append(int(text))\n        else:\n            rejected.append(index)\n    return {'values': values, 'rejected_indices': rejected}\n",
+  "intervals": "def solve(pairs):\n    return [a[0] < b[1] and b[0] < a[1] for a, b in pairs]\n",
+  "search": "def solve(v):\n    records = []\n    for document in v['documents']:\n        count = sum(word == v['query'] for word in document['tokens'])\n        if count:\n            records.append({'id': document['id'], 'count': count})\n    records.sort(key=lambda record: (-record['count'], record['id']))\n    return {'matches': records, 'total_occurrences': sum(r['count'] for r in records), 'documents_matched': len(records)}\n"
+}

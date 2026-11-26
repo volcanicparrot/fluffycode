@@ -2,12 +2,19 @@
 import contextlib
 import importlib.util
 import json
+import os
 import sys
 
 
 def main():
     output = sys.stdout
+    original_stderr = sys.stderr
     try:
+        # Keep the result writer private. Learner print calls remain visible on
+        # stderr; the ordinary stdout attributes are not the grader channel.
+        sys.stdout = original_stderr
+        sys.__stdout__ = original_stderr
+        os._exit = lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeError('The checker owns this process exit channel.'))
         with contextlib.redirect_stdout(sys.stderr):
             spec = importlib.util.spec_from_file_location("submission", "/work/submission.py")
             module = importlib.util.module_from_spec(spec)

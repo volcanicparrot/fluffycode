@@ -162,6 +162,17 @@
                   "subtotal_cents": 0,
                   "total_cents": 100
                 }
+              },
+              {
+                "id": "rust-m01-l03-case-03",
+                "input": {
+                  "price_cents": 1000,
+                  "quantity": 3
+                },
+                "expected": {
+                  "subtotal_cents": 3000,
+                  "total_cents": 3100
+                }
               }
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
@@ -252,6 +263,16 @@
             "expected": {
               "subtotal_cents": 0,
               "total_cents": 100
+            }
+          },
+          {
+            "input": {
+              "price_cents": 1000,
+              "quantity": 3
+            },
+            "expected": {
+              "subtotal_cents": 3000,
+              "total_cents": 3100
             }
           }
         ],
@@ -458,17 +479,23 @@
               {
                 "id": "rust-m02-l03-case-01",
                 "input": [
+                  0,
                   11,
                   12,
-                  65
+                  64,
+                  65,
+                  120
                 ],
                 "expected": {
                   "fares": [
                     200,
+                    200,
                     500,
+                    500,
+                    300,
                     300
                   ],
-                  "total_cents": 1000
+                  "total_cents": 2000
                 }
               },
               {
@@ -481,6 +508,13 @@
               },
               {
                 "id": "rust-m02-l03-case-03",
+                "input": [
+                  -1
+                ],
+                "expected": "invalid age"
+              },
+              {
+                "id": "rust-m02-l03-case-04",
                 "input": [
                   121
                 ],
@@ -503,10 +537,13 @@
             "mutant_result": {
               "fares": [
                 200,
+                200,
                 500,
+                500,
+                300,
                 300
               ],
-              "total_cents": 1000
+              "total_cents": 2000
             },
             "evaluation": "automated_if_project_runner_is_available"
           }
@@ -541,7 +578,7 @@
           "id": "rust-m02-q4",
           "kind": "diagnose",
           "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
-          "answer": "Witness expected: {'fares': [], 'total_cents': 0}; mutant result: {'fares': [200, 500, 300], 'total_cents': 1000}. Restore the stated rule and rerun regression cases.",
+          "answer": "Witness expected: {'fares': [], 'total_cents': 0}; mutant result: {'fares': [200, 200, 500, 500, 300, 300], 'total_cents': 2000}. Restore the stated rule and rerun regression cases.",
           "points": 20
         },
         {
@@ -560,17 +597,23 @@
         "acceptance_cases": [
           {
             "input": [
+              0,
               11,
               12,
-              65
+              64,
+              65,
+              120
             ],
             "expected": {
               "fares": [
                 200,
+                200,
                 500,
+                500,
+                300,
                 300
               ],
-              "total_cents": 1000
+              "total_cents": 2000
             }
           },
           {
@@ -579,6 +622,12 @@
               "fares": [],
               "total_cents": 0
             }
+          },
+          {
+            "input": [
+              -1
+            ],
+            "expected": "invalid age"
           },
           {
             "input": [
@@ -1200,6 +1249,34 @@
                   "total_tokens": 0,
                   "unique_tokens": 0
                 }
+              },
+              {
+                "id": "rust-m04-l03-case-03",
+                "input": [
+                  "z",
+                  "a",
+                  "z",
+                  "a",
+                  "b"
+                ],
+                "expected": {
+                  "counts": [
+                    [
+                      "a",
+                      2
+                    ],
+                    [
+                      "b",
+                      1
+                    ],
+                    [
+                      "z",
+                      2
+                    ]
+                  ],
+                  "total_tokens": 5,
+                  "unique_tokens": 3
+                }
               }
             ],
             "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
@@ -1311,6 +1388,33 @@
               "counts": [],
               "total_tokens": 0,
               "unique_tokens": 0
+            }
+          },
+          {
+            "input": [
+              "z",
+              "a",
+              "z",
+              "a",
+              "b"
+            ],
+            "expected": {
+              "counts": [
+                [
+                  "a",
+                  2
+                ],
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "z",
+                  2
+                ]
+              ],
+              "total_tokens": 5,
+              "unique_tokens": 3
             }
           }
         ],

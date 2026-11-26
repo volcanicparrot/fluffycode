@@ -216,6 +216,16 @@ Build a receipt from named price_cents and quantity values using nonnegative int
       "subtotal_cents": 0,
       "total_cents": 100
     }
+  },
+  {
+    "input": {
+      "price_cents": 1000,
+      "quantity": 3
+    },
+    "expected": {
+      "subtotal_cents": 3000,
+      "total_cents": 3100
+    }
   }
 ]
 ```
@@ -305,10 +315,13 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
   "mutant_result": {
     "fares": [
       200,
+      200,
       500,
+      500,
+      300,
       300
     ],
-    "total_cents": 1000
+    "total_cents": 2000
   },
   "evaluation": "automated_if_project_runner_is_available"
 }
@@ -338,7 +351,7 @@ Record the JSON value and explanation before checking the answer; the course dat
 
 - **boundary:** State the first project case that differs from the normal case and explain the boundary it tests. Answer criterion: {'fares': [], 'total_cents': 0}
 
-- **diagnose:** Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair? Answer criterion: Witness expected: {'fares': [], 'total_cents': 0}; mutant result: {'fares': [200, 500, 300], 'total_cents': 1000}. Restore the stated rule and rerun regression cases.
+- **diagnose:** Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair? Answer criterion: Witness expected: {'fares': [], 'total_cents': 0}; mutant result: {'fares': [200, 200, 500, 500, 300, 300], 'total_cents': 2000}. Restore the stated rule and rerun regression cases.
 
 - **transfer:** Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule. Answer criterion: Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.
 
@@ -356,17 +369,23 @@ For integer age 0–120, charge 200 cents below 12, 500 cents from 12 through 64
 [
   {
     "input": [
+      0,
       11,
       12,
-      65
+      64,
+      65,
+      120
     ],
     "expected": {
       "fares": [
         200,
+        200,
         500,
+        500,
+        300,
         300
       ],
-      "total_cents": 1000
+      "total_cents": 2000
     }
   },
   {
@@ -375,6 +394,12 @@ For integer age 0–120, charge 200 cents below 12, 500 cents from 12 through 64
       "fares": [],
       "total_cents": 0
     }
+  },
+  {
+    "input": [
+      -1
+    ],
+    "expected": "invalid age"
   },
   {
     "input": [
@@ -729,6 +754,33 @@ Count already-tokenized lowercase ASCII words. Do not introduce a full Unicode t
       "counts": [],
       "total_tokens": 0,
       "unique_tokens": 0
+    }
+  },
+  {
+    "input": [
+      "z",
+      "a",
+      "z",
+      "a",
+      "b"
+    ],
+    "expected": {
+      "counts": [
+        [
+          "a",
+          2
+        ],
+        [
+          "b",
+          1
+        ],
+        [
+          "z",
+          2
+        ]
+      ],
+      "total_tokens": 5,
+      "unique_tokens": 3
     }
   }
 ]

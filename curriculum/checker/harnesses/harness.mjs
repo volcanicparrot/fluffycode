@@ -1,6 +1,13 @@
 // Runs only inside the unprivileged per-case container.
 import fs from 'node:fs';
 const write = process.stdout.write.bind(process.stdout);
+// Keep the one trusted result write private to this module. Learner code gets
+// stderr for ordinary diagnostics; it cannot print a forged envelope or exit
+// before solve(input) is invoked through the normal public stream methods.
+const deny = () => { throw new Error('The checker owns this process output and exit channel.'); };
+process.stdout.write = deny;
+process.exit = deny;
+process.reallyExit = deny;
 console.log = (...values) => process.stderr.write(values.join(' ') + '\n');
 try {
   const submission = await import('/work/submission.mjs');
