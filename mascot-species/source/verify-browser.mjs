@@ -89,7 +89,7 @@ try{
     if(scenario.expectFailure){
       pass=await evaluate("document.querySelector('main').hidden&&document.getElementById('startup-description').textContent.includes('could not start')&&!window.mascotStudio",sessionId);
     }else{
-      pass=await evaluate("document.querySelectorAll('button[data-character]').length===10&&document.querySelector('#stage svg')!==null",sessionId);
+      pass=await evaluate("document.querySelectorAll('button[data-character]').length===11&&document.querySelector('#stage svg')!==null",sessionId);
       if(scenario.query)pass=pass&&await evaluate("location.pathname.endsWith('/customizer.html')&&location.hash==='#preview'&&window.mascotStudio.current.id==='pip'&&document.querySelector('#stage svg').dataset.motion==='wave'",sessionId);
       await evaluate("document.querySelector('button[data-character=dot]').click();document.querySelector('button[data-motion=point]').click()",sessionId);
       pass=pass&&await evaluate("window.mascotStudio.current.id==='dot'&&document.querySelector('#stage svg').dataset.motion==='point'",sessionId);
@@ -140,6 +140,7 @@ try{
       await writeFile(join(root,'review','nubi-point.png'),Buffer.from(point.data,'base64'));
       await evaluate("window.mascotStudio.setMotion('still')",sessionId);
     }
+    await evaluate("window.mascotStudio.selectCharacter('fluffy',false);window.mascotStudio.setMotion('still')",sessionId);
     const metrics=await call('Page.getLayoutMetrics',{},sessionId);
     const fullHeight=Math.ceil(metrics.cssContentSize.height);
     const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:true,clip:{x:0,y:0,width,height:fullHeight,scale:1}},sessionId);
@@ -150,8 +151,15 @@ try{
       await mkdir(frameRoot,{recursive:true});
       await call('Emulation.setDeviceMetricsOverride',{width:480,height:480,deviceScaleFactor:1,mobile:false},sessionId);
       await evaluate(`(()=>{const style=document.createElement('style');style.textContent='header,.roster,.controls,.caption,.backdrop,.preview-title{display:none!important}.studio,.work{display:block!important;padding:0!important;min-height:0!important}.stage{margin:0!important;width:480px!important;height:480px!important;max-width:none!important;border-radius:0!important;background:#F6F5F0!important}';document.head.append(style)})()`,sessionId);
+      // Capture all principal poses together before spending time on clips.
+      for(const [motion,duration]of [['idle',4200],['wave',3200],['point',3600],['cheer',2800],['think',4200],['oops',3400]]){
+        await evaluate(`window.mascotStudio.selectCharacter('fluffy',false);window.mascotStudio.setMotion('${motion}');document.getAnimations().forEach(a=>{a.pause();a.currentTime=${duration*.4}})`,sessionId);
+        const pose=await call('Page.captureScreenshot',{format:'png',clip:{x:0,y:0,width:480,height:480,scale:1}},sessionId);
+        await writeFile(join(root,'review','fluffy-'+motion+'-pose.png'),Buffer.from(pose.data,'base64'));
+      }
+      console.log('Fluffy principal acting poses saved. Rendering continuous 60 FPS clips next.');
       const clips=[];
-      for(const [character,motion,duration]of [['nubi','wave',2400],['pip','point',3000],['dot','cheer',1500]]){
+      for(const [character,motion,duration]of [['fluffy','idle',4200],['fluffy','wave',3200],['fluffy','point',3600],['fluffy','cheer',2800],['fluffy','think',4200],['fluffy','oops',3400],['mimi','wave',3200],['zip','cheer',2800],['dot','cheer',2800]]){
         const title=character+'-'+motion;
         const count=Math.round(duration*60/1000);
         await evaluate(`window.mascotStudio.selectCharacter('${character}',false);window.mascotStudio.setMotion('${motion}');document.getAnimations().forEach(a=>{a.pause();a.currentTime=0})`,sessionId);

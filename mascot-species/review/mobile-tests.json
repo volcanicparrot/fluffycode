@@ -1,13 +1,13 @@
 {
   "pass": true,
-  "checks": 104,
+  "checks": 283,
   "results": [
     {
-      "name": "Ten characters are available",
+      "name": "Fluffy and ten friends are available",
       "pass": true
     },
     {
-      "name": "Ten labelled selection buttons",
+      "name": "Every character has a labelled selection button",
       "pass": true
     },
     {
@@ -15,7 +15,91 @@
       "pass": true
     },
     {
-      "name": "All ten character thumbnails are visible images",
+      "name": "Every character thumbnail is a decoded image",
+      "pass": true
+    },
+    {
+      "name": "Fluffy selection renders correct title",
+      "pass": true
+    },
+    {
+      "name": "Fluffy has its intended head anatomy",
+      "pass": true
+    },
+    {
+      "name": "Fluffy has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Fluffy supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Fluffy idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Fluffy idle exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Fluffy supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Fluffy wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Fluffy wave exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Fluffy supports point action",
+      "pass": true
+    },
+    {
+      "name": "Fluffy point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Fluffy point exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Fluffy supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Fluffy cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Fluffy cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Fluffy supports think action",
+      "pass": true
+    },
+    {
+      "name": "Fluffy think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Fluffy think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Fluffy supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Fluffy oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Fluffy oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -23,7 +107,7 @@
       "pass": true
     },
     {
-      "name": "Nubi has exactly two tentacle groups",
+      "name": "Nubi has its intended head anatomy",
       "pass": true
     },
     {
@@ -31,7 +115,27 @@
       "pass": true
     },
     {
+      "name": "Nubi supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Nubi idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nubi idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Nubi supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Nubi wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nubi wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -39,7 +143,47 @@
       "pass": true
     },
     {
+      "name": "Nubi point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nubi point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Nubi supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Nubi cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nubi cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Nubi supports think action",
+      "pass": true
+    },
+    {
+      "name": "Nubi think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nubi think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Nubi supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Nubi oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nubi oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -47,7 +191,7 @@
       "pass": true
     },
     {
-      "name": "Zip has exactly two tentacle groups",
+      "name": "Zip has its intended head anatomy",
       "pass": true
     },
     {
@@ -55,7 +199,27 @@
       "pass": true
     },
     {
+      "name": "Zip supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Zip idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Zip idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Zip supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Zip wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Zip wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -63,7 +227,47 @@
       "pass": true
     },
     {
+      "name": "Zip point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Zip point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Zip supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Zip cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Zip cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Zip supports think action",
+      "pass": true
+    },
+    {
+      "name": "Zip think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Zip think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Zip supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Zip oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Zip oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -71,7 +275,7 @@
       "pass": true
     },
     {
-      "name": "Mimi has exactly two tentacle groups",
+      "name": "Mimi has its intended head anatomy",
       "pass": true
     },
     {
@@ -79,7 +283,27 @@
       "pass": true
     },
     {
+      "name": "Mimi supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Mimi idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mimi idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Mimi supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Mimi wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mimi wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -87,7 +311,47 @@
       "pass": true
     },
     {
+      "name": "Mimi point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mimi point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Mimi supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Mimi cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mimi cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Mimi supports think action",
+      "pass": true
+    },
+    {
+      "name": "Mimi think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mimi think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Mimi supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Mimi oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mimi oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -95,7 +359,7 @@
       "pass": true
     },
     {
-      "name": "Pip has exactly two tentacle groups",
+      "name": "Pip has its intended head anatomy",
       "pass": true
     },
     {
@@ -103,7 +367,27 @@
       "pass": true
     },
     {
+      "name": "Pip supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Pip idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Pip idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Pip supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Pip wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Pip wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -111,7 +395,47 @@
       "pass": true
     },
     {
+      "name": "Pip point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Pip point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Pip supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Pip cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Pip cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Pip supports think action",
+      "pass": true
+    },
+    {
+      "name": "Pip think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Pip think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Pip supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Pip oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Pip oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -119,7 +443,7 @@
       "pass": true
     },
     {
-      "name": "Bop has exactly two tentacle groups",
+      "name": "Bop has its intended head anatomy",
       "pass": true
     },
     {
@@ -127,7 +451,27 @@
       "pass": true
     },
     {
+      "name": "Bop supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Bop idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Bop idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Bop supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Bop wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Bop wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -135,7 +479,47 @@
       "pass": true
     },
     {
+      "name": "Bop point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Bop point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Bop supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Bop cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Bop cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Bop supports think action",
+      "pass": true
+    },
+    {
+      "name": "Bop think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Bop think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Bop supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Bop oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Bop oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -143,7 +527,7 @@
       "pass": true
     },
     {
-      "name": "Sage has exactly two tentacle groups",
+      "name": "Sage has its intended head anatomy",
       "pass": true
     },
     {
@@ -151,7 +535,27 @@
       "pass": true
     },
     {
+      "name": "Sage supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Sage idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Sage idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Sage supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Sage wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Sage wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -159,7 +563,47 @@
       "pass": true
     },
     {
+      "name": "Sage point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Sage point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Sage supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Sage cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Sage cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Sage supports think action",
+      "pass": true
+    },
+    {
+      "name": "Sage think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Sage think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Sage supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Sage oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Sage oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -167,7 +611,7 @@
       "pass": true
     },
     {
-      "name": "Nova has exactly two tentacle groups",
+      "name": "Nova has its intended head anatomy",
       "pass": true
     },
     {
@@ -175,7 +619,27 @@
       "pass": true
     },
     {
+      "name": "Nova supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Nova idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nova idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Nova supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Nova wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nova wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -183,7 +647,47 @@
       "pass": true
     },
     {
+      "name": "Nova point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nova point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Nova supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Nova cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nova cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Nova supports think action",
+      "pass": true
+    },
+    {
+      "name": "Nova think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nova think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Nova supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Nova oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Nova oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -191,7 +695,7 @@
       "pass": true
     },
     {
-      "name": "Dot has exactly two tentacle groups",
+      "name": "Dot has its intended head anatomy",
       "pass": true
     },
     {
@@ -199,7 +703,27 @@
       "pass": true
     },
     {
+      "name": "Dot supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Dot idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Dot idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Dot supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Dot wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Dot wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -207,7 +731,47 @@
       "pass": true
     },
     {
+      "name": "Dot point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Dot point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Dot supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Dot cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Dot cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Dot supports think action",
+      "pass": true
+    },
+    {
+      "name": "Dot think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Dot think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Dot supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Dot oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Dot oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -215,7 +779,7 @@
       "pass": true
     },
     {
-      "name": "Lux has exactly two tentacle groups",
+      "name": "Lux has its intended head anatomy",
       "pass": true
     },
     {
@@ -223,7 +787,27 @@
       "pass": true
     },
     {
+      "name": "Lux supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Lux idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Lux idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Lux supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Lux wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Lux wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -231,7 +815,47 @@
       "pass": true
     },
     {
+      "name": "Lux point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Lux point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Lux supports cheer action",
+      "pass": true
+    },
+    {
+      "name": "Lux cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Lux cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Lux supports think action",
+      "pass": true
+    },
+    {
+      "name": "Lux think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Lux think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Lux supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Lux oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Lux oops exports valid standalone motion",
       "pass": true
     },
     {
@@ -239,7 +863,7 @@
       "pass": true
     },
     {
-      "name": "Mochi has exactly two tentacle groups",
+      "name": "Mochi has its intended head anatomy",
       "pass": true
     },
     {
@@ -247,7 +871,27 @@
       "pass": true
     },
     {
+      "name": "Mochi supports idle action",
+      "pass": true
+    },
+    {
+      "name": "Mochi idle has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mochi idle exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Mochi supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Mochi wave has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mochi wave exports valid standalone motion",
       "pass": true
     },
     {
@@ -255,11 +899,51 @@
       "pass": true
     },
     {
+      "name": "Mochi point has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mochi point exports valid standalone motion",
+      "pass": true
+    },
+    {
       "name": "Mochi supports cheer action",
       "pass": true
     },
     {
-      "name": "Ten distinct geometry/pose combinations",
+      "name": "Mochi cheer has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mochi cheer exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Mochi supports think action",
+      "pass": true
+    },
+    {
+      "name": "Mochi think has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mochi think exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Mochi supports oops action",
+      "pass": true
+    },
+    {
+      "name": "Mochi oops has a posed body at its acting beat",
+      "pass": true
+    },
+    {
+      "name": "Mochi oops exports valid standalone motion",
+      "pass": true
+    },
+    {
+      "name": "Every character has distinct geometry",
       "pass": true
     },
     {
@@ -351,6 +1035,10 @@
       "pass": true
     },
     {
+      "name": "Fluffy reset restores default palette",
+      "pass": true
+    },
+    {
       "name": "Nubi reset restores default palette",
       "pass": true
     },
@@ -417,6 +1105,34 @@
     {
       "name": "Animated export is standalone with the selected motion",
       "pass": true
+    },
+    {
+      "name": "Fluffy points with a soft connected foreleg and paw",
+      "pass": true
+    },
+    {
+      "name": "Pointing preserves Fluffy's other hand",
+      "pass": true
+    },
+    {
+      "name": "Fluffy celebrates with a different facial drawing",
+      "pass": true
+    },
+    {
+      "name": "Fluffy reacts to mistakes with a surprised mouth",
+      "pass": true
+    },
+    {
+      "name": "Pause control pauses the actor",
+      "pass": true
+    },
+    {
+      "name": "Replay resets the acting timeline",
+      "pass": true
+    },
+    {
+      "name": "Still has no running actor animations",
+      "pass": true
     }
   ],
   "uncaught_errors": [],
@@ -425,5 +1141,5 @@
     390,
     844
   ],
-  "source_sha256": "b1cec27e1556f9c2ae9d834bd18d07d67157bfc170eb798cf23ef09a9ebdc772"
+  "source_sha256": "3d53a70268960e46d409799829fa0185e86c71cb92913514616e326b6c6bb183"
 }

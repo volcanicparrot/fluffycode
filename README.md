@@ -1,15 +1,16 @@
-# FluffyCode mascot collection
+# FluffyCode · Fluffy & friends
 
-Ten approved, original mascot designs with different body plans, soft dimensional lighting, and editable colours.
+Meet **Fluffy**, FluffyCode's main mascot: a mischievous mint cat with whiskers, soft triangular ears, a curled tail, an apricot bandana, and one tiny fang. Ten original friends form the supporting cast, with editable colours and six animated actions each.
 
-![Approved mascot family](mascot-species/new-species-lineup.png)
+![Meet Fluffy](mascot-species/review/meet-fluffy.png)
 
-## Current approved collection
+## Current character collection
 
-The current designs are in [mascot-species](mascot-species/). Nubi is the original welcoming alien; the other nine have independently drawn anatomy rather than sharing Nubi's head-and-hoodie template.
+The current artwork and review previews are in [mascot-species](mascot-species/). Fluffy leads the brand and the character studio. Nubi remains the welcoming alien; the other nine retain their independent anatomy. The new flagship and acting direction are ready for visual review before publication.
 
 | Mascot | Structural identity |
 |---|---|
+| **Fluffy** | **Flagship mint cat; whiskers, triangular ears, bandana and curled tail** |
 | Nubi | Classic oversized-head alien |
 | Zip | Tall, slender sprinter |
 | Mimi | Pear-shaped creature |
@@ -25,21 +26,23 @@ The current designs are in [mascot-species](mascot-species/). Nubi is the origin
 - [SVG artwork](mascot-species/svg/)
 - [1536 × 1536 transparent PNGs](mascot-species/png/)
 - [Silhouette comparison](mascot-species/silhouette-comparison.png)
-- [Complete approved download kit](new-species-mascot-kit.zip)
+- [Complete character kit](new-species-mascot-kit.zip)
+- [Fluffy's expressions](mascot-species/review/fluffy-expressions.png)
+- [Fluffy waving](mascot-species/review/fluffy-wave-60fps.png)
 
 ## Colour studio
 
 Download [the self-contained colour studio](mascot-species/customizer.html) and open the downloaded file in current Chrome or Edge. GitHub displays HTML source; it does not run the studio in the repository viewer.
 
-Choose a mascot and change its skin, body/clothing details, and accent colours. Highlights and shadows adjust automatically. The studio supports per-character palettes, apply-to-all, reset, preview backgrounds, optional floor shadows, and SVG or transparent PNG export.
+Choose a mascot, edit its colours, and try Idle, Wave, Point, Cheer, Think or Oops. Pause and replay the performance. The studio supports per-character palettes, apply-to-all, reset, preview backgrounds, optional floor shadows, SVG and transparent PNG export, and animated SVG export.
 
-It runs locally without a server, account, uploads, or third-party scripts. The editable art uses SVG gradients and filters for a 2.5D illustration finish; these are not 3D meshes or rigged models.
+It runs locally without a server, account, uploads, or third-party scripts. The editable art uses flat vector shapes and restrained cel shadows. Fluffy's vector rig has soft connected limbs, expressive paws, facial acting, and independent ears, bandana and tail.
 
 ## Source and verification
 
-The approved drawing code is [draw_species.py](mascot-species/source/draw_species.py). [lighting.py](mascot-species/source/lighting.py) shares rendering materials, not character anatomy.
+The drawing code is [draw_species.py](mascot-species/source/draw_species.py), with Fluffy's original artwork in [fluffy.py](mascot-species/source/fluffy.py). [lighting.py](mascot-species/source/lighting.py) shares rendering tools, not character anatomy.
 
-PNG dimensions, transparency, SVG references, and source provenance were checked. The colour studio passed 56 functional checks each in desktop and mobile Chrome. Reports and screenshots are included in [the review folder](mascot-species/review/).
+PNG dimensions, transparency, SVG references, and source provenance are checked by the builder. Browser verification covers all eleven characters, six actions, palette controls, exports, pause/replay, reduced motion, and startup from local files on desktop and mobile. Nine review animations are sampled at 60 Hz; live frame rate depends on the browser and device. Reports and screenshots are included in [the review folder](mascot-species/review/).
 
 Rebuilding artwork requires Python with Pillow and a local Chrome installation. The optional real-browser verifier additionally requires Node 22+. The scripts do not install dependencies automatically; see [the collection guide](mascot-species/README.md) for commands and SVG integration notes.
 

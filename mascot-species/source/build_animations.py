@@ -9,7 +9,7 @@ from PIL import Image, ImageDraw
 from lighting import font
 
 ROOT = Path(__file__).resolve().parent.parent
-ACTIONS = {'wave': 2400, 'point': 3000, 'cheer': 1500}
+ACTIONS = {'idle': 4200, 'wave': 3200, 'point': 3600, 'cheer': 2800, 'think': 4200, 'oops': 3400}
 
 
 def animated_vector(source, css, action):
@@ -35,7 +35,7 @@ def build(compare=False):
         'actions': [{'id': action, 'duration_ms': duration, 'loop': True} for action, duration in ACTIONS.items()],
         'characters': [item['id'] for item in characters]
     }, indent=2) + '\n', encoding='utf-8')
-    print('Generated 30 self-contained animated SVGs.')
+    print(f'Generated {len(characters)*len(ACTIONS)} self-contained animated SVGs.')
     if not compare:
         return
     comparison = Image.new('RGB', (1800, 920), '#F6F5F0')

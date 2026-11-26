@@ -6,7 +6,7 @@
         1440,
         960
       ],
-      "checks": 104,
+      "checks": 283,
       "pass": true
     },
     {
@@ -15,7 +15,7 @@
         390,
         844
       ],
-      "checks": 104,
+      "checks": 283,
       "pass": true
     }
   ]
