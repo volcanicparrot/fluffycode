@@ -2833,6 +2833,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": false,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",
@@ -3083,6 +3084,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": false,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",
@@ -3250,6 +3252,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": true,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",

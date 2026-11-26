@@ -4,22 +4,38 @@
   "reduced_motion": "Respects prefers-reduced-motion",
   "actions": [
     {
+      "id": "idle",
+      "duration_ms": 4200,
+      "loop": true
+    },
+    {
       "id": "wave",
-      "duration_ms": 2400,
+      "duration_ms": 3200,
       "loop": true
     },
     {
       "id": "point",
-      "duration_ms": 3000,
+      "duration_ms": 3600,
       "loop": true
     },
     {
       "id": "cheer",
-      "duration_ms": 1500,
+      "duration_ms": 2800,
+      "loop": true
+    },
+    {
+      "id": "think",
+      "duration_ms": 4200,
+      "loop": true
+    },
+    {
+      "id": "oops",
+      "duration_ms": 3400,
       "loop": true
     }
   ],
   "characters": [
+    "fluffy",
     "nubi",
     "zip",
     "mimi",

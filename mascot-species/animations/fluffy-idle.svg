@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1536" viewBox="0 0 640 640" style="--skin:#66C7AD;--skin-hi:#8ED6C2;--skin-light:#7DCFB9;--skin-mid:#63BFA8;--skin-dark:#5DAD9C;--skin-deep:#539689;--outfit:#FFB176;--outfit-hi:#FFC59A;--outfit-light:#FFBD8B;--outfit-mid:#F5AA74;--outfit-dark:#DE9B6E;--outfit-deep:#C18662;--accent:#FFF1D2;--accent-hi:#FFF5DE;--accent-light:#FFF3D9;--accent-mid:#F5E7CB;--accent-dark:#DED0BB;--accent-deep:#C1B5A4;--ground-opacity:1" class="mascot-actor" data-motion="idle" role="img" data-mascot="fluffy" aria-labelledby="fluffy-title fluffy-desc"><title id="fluffy-title">Fluffy, Your small, fearless co-conspirator</title><desc id="fluffy-desc">Fluffy mint cat · Main mascot. Soft triangular cat ears, whiskery cheeks, one tiny fang, round paws, a curled tail, and an apricot bandana. Flat colour, crisp outlines, and gentle cel-shading.</desc><defs><linearGradient id="fluffy-skin" x1="0" y1="0" x2=".22" y2="1"><stop stop-color="#7DCFB9"/><stop offset=".38" stop-color="#66C7AD"/><stop offset=".8" stop-color="#66C7AD"/><stop offset="1" stop-color="#5DAD9C"/></linearGradient><linearGradient id="fluffy-skin-tube" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#7DCFB9"/><stop offset=".5" stop-color="#66C7AD"/><stop offset="1" stop-color="#5DAD9C"/></linearGradient><linearGradient id="fluffy-outfit" x1="0" y1="0" x2=".22" y2="1"><stop stop-color="#FFBD8B"/><stop offset=".38" stop-color="#FFB176"/><stop offset=".8" stop-color="#FFB176"/><stop offset="1" stop-color="#DE9B6E"/></linearGradient><linearGradient id="fluffy-outfit-tube" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#FFBD8B"/><stop offset=".5" stop-color="#FFB176"/><stop offset="1" stop-color="#DE9B6E"/></linearGradient><linearGradient id="fluffy-accent" x1="0" y1="0" x2=".22" y2="1"><stop stop-color="#FFF3D9"/><stop offset=".38" stop-color="#FFF1D2"/><stop offset=".8" stop-color="#FFF1D2"/><stop offset="1" stop-color="#DED0BB"/></linearGradient><linearGradient id="fluffy-accent-tube" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#FFF3D9"/><stop offset=".5" stop-color="#FFF1D2"/><stop offset="1" stop-color="#DED0BB"/></linearGradient><linearGradient id="fluffy-eye-white" x1="0" y1="0" x2=".15" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".8" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F0EAF0"/></linearGradient>
+    <radialGradient id="fluffy-pupil"><stop stop-color="#34283E"/><stop offset="1" stop-color="#21182C"/></radialGradient>
+    <radialGradient id="fluffy-blush"><stop stop-color="#F8B5BF" stop-opacity=".80"/><stop offset=".6" stop-color="#EF98B0" stop-opacity=".4"/><stop offset="1" stop-color="#EB8DA5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fluffy-white-soft"><stop stop-color="#FFFFFF" stop-opacity=".38"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fluffy-ground"><stop stop-color="#38264C" stop-opacity=".16"/><stop offset=".55" stop-color="#38264C" stop-opacity=".06"/><stop offset="1" stop-color="#38264C" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fluffy-mouth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#31233D"/><stop offset="1" stop-color="#75445E"/></linearGradient>
+    <linearGradient id="fluffy-tongue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFD1CE"/><stop offset="1" stop-color="#D9769D"/></linearGradient>
+    <filter id="fluffy-cast" x="-30%" y="-30%" width="160%" height="180%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#352342" flood-opacity=".10"/></filter>
+    <filter id="fluffy-small-shadow" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#37223F" flood-opacity=".12"/></filter>
+    <filter id="fluffy-soft" x="-50%" y="-60%" width="200%" height="220%"><feGaussianBlur stdDeviation="1.5"/></filter>
+    <filter id="fluffy-micro" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation=".8"/></filter></defs><g id="fluffy-ground-shadow" data-ground-shadow="true" style="opacity:1"><ellipse cx="320" cy="557" rx="126" ry="20" fill="url(#fluffy-ground)" /></g><g id="fluffy-anatomy" data-body-plan="fluffy" data-character-body="true"><g data-tail="true" style="transform-origin:412px 488px"><path d="M391 491 C420 510 458 512 481 489 C505 465 490 438 474 416 C454 389 458 355 480 340 C501 325 527 336 536 356 C546 377 534 395 516 397 C499 399 488 388 493 375 C496 367 504 364 511 368 C515 371 513 377 509 379 C521 382 531 371 526 359 C520 343 500 339 485 351 C464 368 469 390 487 416 C510 450 515 481 493 508 C468 538 421 537 390 510Z" fill="#5DAD9C" /><path d="M480 340 C501 325 527 336 536 356 C546 377 534 395 516 397 C499 399 488 388 493 375 C496 367 504 364 511 368 Q518 372 509 379 C521 382 531 371 526 359 C520 343 500 339 485 351Z" fill="#FFF1D2" /></g><g data-arm="left" style="transform-origin:241px 423px"><path d="M251 417 C231 403 207 417 199 434 C185 459 200 468 195 485 L199 512 Q208 522 212 510 C222 482 209 473 213 454 C216 436 234 431 251 435Z" fill="#66C7AD" /><g data-wrist="left" style="transform-origin:189px 503px"><g transform="translate(189 503)"><g class="fluffy-palm"><path d="M-18 -12 C-28 -5 -29 12 -23 20 Q-18 29 -9 25 Q-2 34 7 26 Q21 31 26 17 C33 0 22 -17 8 -18 Q-6 -22 -18 -12Z" fill="#66C7AD" /><path d="M-8 17 Q-4 20 0 17 M5 17 Q9 20 13 16" fill="none" stroke="#5DAD9C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></g></g></g></g><g data-arm="right" style="transform-origin:399px 423px"><path d="M389 417 C409 403 433 417 441 434 C455 459 440 468 445 485 L441 512 Q432 522 428 510 C418 482 431 473 427 454 C424 436 406 431 389 435Z" fill="#66C7AD" /><g data-wrist="right" data-wave-hand="true" style="transform-origin:451px 503px"><g transform="translate(451 503)"><g class="fluffy-palm"><path d="M-18 -12 C-28 -5 -29 12 -23 20 Q-18 29 -9 25 Q-2 34 7 26 Q21 31 26 17 C33 0 22 -17 8 -18 Q-6 -22 -18 -12Z" fill="#66C7AD" /><path d="M-8 17 Q-4 20 0 17 M5 17 Q9 20 13 16" fill="none" stroke="#5DAD9C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></g><g class="point-finger fluffy-point" opacity="0"><path d="M-20 -13 Q-10 -23 2 -16 L20 -12 Q34 -9 30 1 Q27 8 17 5 L12 4 Q23 10 17 17 Q9 24 -4 17 L-16 12 Q-26 4 -20 -13Z" fill="#66C7AD" /></g></g></g></g><g data-foot="left" style="transform-origin:267px 532px"><ellipse cx="265" cy="541" rx="35" ry="21" fill="#539689" /><path d="M233 540 Q247 523 276 529 Q299 533 298 548 Q268 562 236 551Z" fill="#66C7AD" /></g><g data-foot="right" style="transform-origin:366px 532px"><ellipse cx="365" cy="541" rx="35" ry="21" fill="#539689" /><path d="M333 538 Q350 523 375 529 Q402 533 400 548 Q368 562 336 551Z" fill="#66C7AD" /></g><path d="M256 384 C227 397 219 450 227 493 C233 526 270 540 318 541 C371 543 405 528 409 497 C420 454 398 405 371 385Z" fill="#66C7AD" /><path d="M240 516 Q318 546 401 513 C384 539 350 544 318 541 Q265 542 240 516Z" fill="#5DAD9C" /><path d="M286 416 C314 401 346 415 360 442 C379 472 363 508 331 515 C302 526 268 507 266 476 C262 448 270 426 286 416Z" fill="#FFF1D2" /><g data-scarf="true" style="transform-origin:378px 420px"><path d="M369 414 Q399 416 418 435 Q401 442 388 427 Q394 442 384 451 Q373 438 367 423Z" fill="#FFB176" /></g><g data-bandana="true"><path d="M275 405 Q319 418 361 408 Q356 423 339 438 Q329 447 324 449 Q318 446 310 438 Q292 421 275 413Z" fill="#FFB176" /><path d="M359 414 Q347 432 327 446 Q323 448 320 446 Q339 429 345 416Z" fill="#DE9B6E" /><path d="M288 421 Q303 430 317 428" fill="none" stroke="#DE9B6E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/></g><g data-head="true" style="transform-origin:320px 412px"><g data-ear="left" style="transform-origin:231px 238px"><path d="M202 262 C190 234 182 198 190 167 Q192 156 203 164 C233 181 254 203 271 226Z" fill="#66C7AD" /><path d="M205 230 Q197 209 199 187 Q225 200 243 223Z" fill="#FFB176" /></g><g data-ear="right" style="transform-origin:405px 238px"><path d="M371 224 Q404 181 434 164 Q444 157 447 169 C457 199 450 237 436 265Z" fill="#66C7AD" /><path d="M399 224 Q418 200 437 188 Q439 209 430 235Z" fill="#FFB176" /></g><path d="M203 254 C216 227 243 213 276 208 Q271 197 281 190 Q294 187 304 207 Q314 197 323 198 Q335 194 347 207 C390 204 422 224 439 255 Q457 290 450 330 C443 390 392 422 319 423 C248 423 202 396 189 351 C178 310 183 278 203 254Z" fill="#66C7AD" stroke="#5DAD9C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /><path d="M199 366 Q242 405 281 404 Q354 428 421 392 L440 368 L449 379 L429 383 C406 413 365 424 319 424 C270 424 229 411 209 384 L189 378Z" fill="#5DAD9C" /><path d="M235 247 Q254 228 281 225 Q266 237 260 250Z" fill="#7DCFB9" /><g data-face="true"><path d="M216 296 C215 264 246 250 273 267 C298 282 316 292 337 277 C362 257 395 261 412 285 C435 321 420 368 384 385 C345 407 270 403 236 376 C216 360 207 325 216 296Z" fill="#FFF1D2" /><g data-expression="open"><g data-eye="left" style="transform-origin:268px 309px"><path d="M235 317 C232 288 247 266 269 267 C294 267 303 290 300 319 C298 344 280 353 260 349 C241 346 235 335 235 317Z" fill="#FFF5DC" /><g data-pupil="true" style="transform-origin:268px 309px"><ellipse cx="274" cy="313" rx="21" ry="29" fill="#213F40" /><ellipse cx="278" cy="326" rx="12" ry="12" fill="#3A6960" /><ellipse cx="267" cy="301" rx="7.8" ry="10" fill="#FFFFFF" /><ellipse cx="283" cy="321" rx="3.5" ry="4" fill="#FFFFFF" /></g></g><g data-eye="right" style="transform-origin:369px 305px"><path d="M336 313 C333 284 348 262 370 263 C395 263 404 286 401 315 C399 340 381 349 361 345 C342 342 336 331 336 313Z" fill="#FFF5DC" /><g data-pupil="true" style="transform-origin:369px 305px"><ellipse cx="375" cy="309" rx="21" ry="29" fill="#213F40" /><ellipse cx="379" cy="322" rx="12" ry="12" fill="#3A6960" /><ellipse cx="368" cy="297" rx="7.8" ry="10" fill="#FFFFFF" /><ellipse cx="384" cy="317" rx="3.5" ry="4" fill="#FFFFFF" /></g></g></g><g data-expression="happy" opacity="0"><path d="M238 310 Q264 278 291 309 M343 307 Q367 276 393 304" fill="none" stroke="#213F40" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" /></g><g data-expression="worried" opacity="0"><path d="M242 303 Q267 318 291 299 M345 297 Q370 315 392 300" fill="none" stroke="#213F40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></g><g data-brow="left" style="transform-origin:265px 252px"><path d="M241 257 Q258 241 284 246" fill="none" stroke="#213F40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></g><g data-brow="right" style="transform-origin:367px 241px"><path d="M345 245 Q366 228 389 241" fill="none" stroke="#213F40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /></g><ellipse cx="229" cy="348" rx="19" ry="11" fill="#F39785" transform="rotate(12 229 348)"/><ellipse cx="408" cy="340" rx="17" ry="10" fill="#F39785" transform="rotate(-12 408 340)"/><path d="M307 337 Q319 331 331 337 Q332 346 320 351 Q309 347 307 337Z" fill="#213F40" /><path d="M320 349 L320 358 M304 355 Q311 364 320 358 Q330 364 338 353" fill="none" stroke="#213F40" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><g data-mouth="true" style="transform-origin:324px 370px"><g data-mouth-cel="smile"><path d="M290 358 Q324 378 357 349 C355 384 336 398 315 390 Q300 384 290 358Z" fill="#213F40" /><path d="M337 361 L348 357 L342 374Z" fill="#FFFFFF" /><path d="M310 383 Q325 374 340 385 Q325 398 310 383Z" fill="#F29289" /></g><g data-mouth-cel="oh" opacity="0"><ellipse cx="324" cy="373" rx="12" ry="17" fill="#213F40" /></g><g data-mouth-cel="think" opacity="0"><path d="M311 374 Q326 366 340 371" fill="none" stroke="#213F40" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g></g><ellipse cx="215" cy="329" rx="2.3" ry="2.3" fill="#213F40" /><ellipse cx="220" cy="319" rx="2.3" ry="2.3" fill="#213F40" /><g data-whiskers="true"><path d="M232 356 Q207 349 187 352 M230 367 Q207 365 191 371 M397 351 Q420 342 439 346 M398 362 Q424 357 441 362" fill="none" stroke="#213F40" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".65"/></g></g></g><g data-spark="0" opacity="0" style="transform-origin:177px 193px"><g transform="translate(177 193) rotate(-20)"><path d="M0 -13 Q3 -3 12 0 Q3 3 0 14 Q-3 3 -12 0 Q-3 -3 0 -13Z" fill="#FFB176" /></g></g><g data-spark="1" opacity="0" style="transform-origin:479px 231px"><g transform="translate(479 231) rotate(20)"><path d="M0 -13 Q3 -3 12 0 Q3 3 0 14 Q-3 3 -12 0 Q-3 -3 0 -13Z" fill="#FFB176" /></g></g><g data-spark="2" opacity="0" style="transform-origin:431px 121px"><g transform="translate(431 121) rotate(18)"><path d="M0 -13 Q3 -3 12 0 Q3 3 0 14 Q-3 3 -12 0 Q-3 -3 0 -13Z" fill="#FFB176" /></g></g></g><style>/* Every action has preparation, a readable gesture, a hold and recovery.
+   Joint transforms keep Fluffy's limbs connected; facial cels do the acting.
+   Supporting characters have deliberately different energy and performances. */
+.mascot-actor{--beat:3.2s;--lift:24px;--tilt:3deg;--gaze:5px;--ear:9deg}
+.mascot-actor[data-motion=idle],.mascot-actor[data-motion=think]{--beat:4.2s}
+.mascot-actor[data-motion=point]{--beat:3.6s}
+.mascot-actor[data-motion=cheer]{--beat:2.8s}
+.mascot-actor[data-motion=oops]{--beat:3.4s}
+.mascot-actor [data-character-body]{transform-origin:320px 548px;transform-box:view-box}
+.mascot-actor :is([data-arm],[data-wave-hand],[data-eye],[data-pupil],[data-mouth],[data-tentacle],[data-ear],[data-head],[data-tail],[data-forearm],[data-wrist],[data-scarf],[data-foot],[data-brow],[data-spark]){transform-box:view-box}
+.mascot-actor [data-tentacle]{transform-origin:320px 232px}
+.mascot-actor [data-ground-shadow]{transform-origin:320px 557px;transform-box:view-box}
+.mascot-actor .wave-arm,.mascot-actor .point-arm{opacity:0}
+.mascot-actor:not([data-motion=still]) [data-eye]{animation:acting-blink var(--beat) linear infinite}
+.mascot-actor:not([data-motion=still]) [data-tentacle]{animation:feeler-follow var(--beat) cubic-bezier(.33,0,.25,1) infinite}
+.mascot-actor:not([data-motion=still]) [data-tentacle="2"]{animation-delay:-.09s}
+.mascot-actor[data-mascot=zip]{--lift:40px;--tilt:7deg;--ear:15deg;--gaze:4px}
+.mascot-actor[data-mascot=mimi]{--lift:9px;--tilt:1.7deg;--ear:5deg;--gaze:3px}
+.mascot-actor[data-mascot=bop]{--lift:19px;--tilt:5deg;--ear:13deg}
+.mascot-actor[data-mascot=sage]{--lift:5px;--tilt:1deg;--ear:3deg;--gaze:2px}
+.mascot-actor[data-mascot=nova]{--lift:20px;--tilt:3deg;--ear:7deg}
+.mascot-actor[data-mascot=dot]{--lift:13px;--tilt:2deg;--ear:4deg}
+.mascot-actor[data-mascot=lux]{--lift:34px;--tilt:8deg;--ear:13deg}
+.mascot-actor[data-mascot=mochi]{--lift:6px;--tilt:1.5deg;--ear:4deg}
+.mascot-actor[data-motion=idle] [data-character-body]{animation:idle-breathe var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=idle] [data-pupil]{animation:idle-notice var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=wave] [data-character-body]{animation:hello-weight var(--beat) cubic-bezier(.33,0,.25,1) infinite}
+.mascot-actor[data-motion=wave] [data-pupil]{animation:hello-look var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=point] [data-character-body]{animation:show-weight var(--beat) cubic-bezier(.33,0,.25,1) infinite}
+.mascot-actor[data-motion=point] [data-pupil]{animation:look-before-point var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=cheer] [data-character-body]{animation:victory-hop var(--beat) cubic-bezier(.33,0,.25,1) infinite}
+.mascot-actor[data-motion=cheer] [data-ground-shadow]{animation:jump-shadow var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=cheer] [data-mouth]{animation:victory-grin var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=think] [data-character-body]{animation:thinking-weight var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=think] [data-pupil]{animation:thinking-eyes var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=oops] [data-character-body]{animation:mistake-recover var(--beat) ease-in-out infinite}
+.mascot-actor[data-motion=oops] [data-pupil]{animation:mistake-eyes var(--beat) ease-in-out infinite}
+
+/* Family gestures: joints and timing carry personality, rather than speed alone. */
+.mascot-actor:not([data-mascot=fluffy]):is([data-motion=wave],[data-motion=cheer],[data-motion=point]) .rest-arm{opacity:0}
+.mascot-actor:not([data-mascot=fluffy]):is([data-motion=wave],[data-motion=cheer]) .wave-arm,
+.mascot-actor:not([data-mascot=fluffy])[data-motion=point] .point-arm{opacity:1}
+.mascot-actor:not([data-mascot=fluffy])[data-motion=wave] [data-arm=right]{animation:arm-greeting var(--beat) ease-in-out infinite}
+.mascot-actor:not([data-mascot=fluffy])[data-motion=wave] [data-wave-hand]{animation:hand-wave var(--beat) ease-in-out infinite}
+.mascot-actor:not([data-mascot=fluffy])[data-motion=point] [data-arm=right]{animation:arm-indicate var(--beat) cubic-bezier(.33,0,.25,1) infinite}
+.mascot-actor:not([data-mascot=fluffy])[data-motion=cheer] [data-arm=right]{animation:arm-victory var(--beat) ease-in-out infinite}
+.mascot-actor:not([data-mascot=fluffy])[data-motion=cheer] [data-arm=left]{animation:left-victory var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=mimi][data-motion=wave] [data-wave-hand]{animation-name:shy-wave}
+.mascot-actor:is([data-mascot=sage],[data-mascot=mochi])[data-motion=wave] [data-wave-hand]{animation-name:slow-wave}
+.mascot-actor[data-mascot=zip][data-motion=cheer] [data-character-body]{animation-name:zip-victory}
+.mascot-actor[data-mascot=bop][data-motion=cheer] [data-character-body]{animation-name:bop-wobble}
+.mascot-actor[data-mascot=dot][data-motion=cheer] [data-character-body]{animation-name:dot-dance}
+.mascot-actor[data-mascot=dot][data-motion=wave] [data-wave-hand]{animation-name:precise-wave}
+.mascot-actor[data-mascot=nova][data-motion=idle] [data-character-body]{animation-name:nova-drift}
+.mascot-actor[data-mascot=nova] :is([id$=hanging-middle-left],[id$=hanging-middle-right]){transform-origin:320px 410px;transform-box:view-box}
+.mascot-actor[data-mascot=nova]:not([data-motion=still]) :is([id$=hanging-middle-left],[id$=hanging-middle-right]){animation:jelly-follow var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=sage]:not([data-motion=still]) [data-head]{animation:sage-nod var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=mochi]:not([data-motion=still]) [data-tail]{animation:sleepy-tail var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=mochi]:not([data-motion=still]) [data-wing]{transform-box:view-box;animation:sleepy-wing var(--beat) ease-in-out infinite}
+
+/* Fluffy: shoulder → elbow → wrist, articulated head, ears, scarf and tail. */
+.mascot-actor[data-mascot=fluffy][data-motion=wave] [data-arm=right]{animation:fluffy-wave-upper var(--beat) cubic-bezier(.33,0,.25,1) infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=wave] [data-wrist=right]{animation:hand-wave var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=wave] [data-head]{animation:fluffy-hello-head var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=point] [data-arm=right]{animation:fluffy-point-upper var(--beat) cubic-bezier(.33,0,.25,1) infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=point] [data-arm=right] .fluffy-palm{animation:point-palm var(--beat) linear infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=point] .fluffy-point{animation:point-finger var(--beat) linear infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=point] [data-wrist=right]{animation:point-wrist var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=point] [data-head]{animation:fluffy-point-head var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=cheer] [data-arm=right]{animation:fluffy-cheer-right var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=cheer] [data-arm=left]{animation:fluffy-cheer-left var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=cheer] [data-expression=open]{animation:happy-open var(--beat) linear infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=cheer] [data-expression=happy]{animation:happy-eyes var(--beat) linear infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=cheer] [data-spark]{animation:celebration-spark var(--beat) ease-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=think] [data-head]{animation:fluffy-think-head var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=think] [data-brow=right]{animation:question-brow var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=think] [data-arm=left]{animation:fluffy-think-paw var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=think] [data-mouth-cel=smile]{animation:thinking-smile var(--beat) linear infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=think] [data-mouth-cel=think]{animation:thinking-mouth var(--beat) linear infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=oops] [data-mouth-cel=smile]{animation:oops-smile var(--beat) linear infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=oops] [data-mouth-cel=oh]{animation:oops-mouth var(--beat) linear infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=oops] [data-brow]{animation:worried-brow var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy]:not([data-motion=still]) [data-tail]{animation:tail-tell var(--beat) cubic-bezier(.33,0,.25,1) infinite}
+.mascot-actor[data-mascot=fluffy]:not([data-motion=still]) [data-ear=left]{animation:left-ear-follow var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy]:not([data-motion=still]) [data-ear=right]{animation:folded-ear-follow var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy]:not([data-motion=still]) [data-scarf]{animation:scarf-follow var(--beat) ease-in-out infinite}
+.mascot-actor[data-mascot=fluffy][data-motion=point] [data-arm=right] .fluffy-palm{opacity:0}
+.mascot-actor[data-mascot=fluffy][data-motion=point] [data-arm=right] .fluffy-point{opacity:1}
+
+@keyframes acting-blink{0%,8%,13%,70%,75%,100%{transform:scaleY(1)}10.5%,72.5%{transform:scaleY(.06)}}
+@keyframes idle-breathe{0%,100%{transform:translateY(0) scale(1)}43%{transform:translateY(-3px) scale(1.008,1.012)}72%{transform:translateY(0) scale(1)}}
+@keyframes idle-notice{0%,15%,48%,100%{transform:translate(0,0)}22%,38%{transform:translate(var(--gaze),-3px)}65%,77%{transform:translate(-2px,1px)}}
+@keyframes hello-weight{0%,10%,92%,100%{transform:rotate(0)}16%{transform:translateY(3px) rotate(1deg) scale(1.01,.99)}30%,65%{transform:translateY(-3px) rotate(calc(-1 * var(--tilt)))}78%{transform:rotate(1deg)}}
+@keyframes hello-look{0%,12%,84%,100%{transform:translate(0,0)}23%,70%{transform:translate(-2px,-2px)}}
+@keyframes show-weight{0%,12%,92%,100%{transform:rotate(0)}19%{transform:rotate(-1deg)}35%,68%{transform:translateX(4px) rotate(var(--tilt))}79%{transform:rotate(-.5deg)}}
+@keyframes look-before-point{0%,8%,85%,100%{transform:translate(0,0)}18%,68%{transform:translate(var(--gaze),-1px)}73%{transform:translate(1px,0)}}
+@keyframes victory-hop{0%,9%,90%,100%{transform:translateY(0) scale(1)}19%{transform:translateY(5px) scale(1.07,.91)}35%{transform:translateY(calc(-1 * var(--lift))) scale(.96,1.05) rotate(calc(-1 * var(--tilt)))}45%{transform:translateY(calc(-1 * var(--lift))) scale(1) rotate(var(--tilt))}59%{transform:translateY(3px) scale(1.08,.91)}70%{transform:translateY(-5px) scale(.99,1.02)}81%{transform:translateY(0) scale(1)}}
+@keyframes jump-shadow{0%,18%,60%,100%{transform:scaleX(1)}35%,45%{transform:scaleX(.77)}}
+@keyframes victory-grin{0%,18%,79%,100%{transform:scale(1)}32%,60%{transform:scale(1.13,1.12)}}
+@keyframes thinking-weight{0%,10%,91%,100%{transform:rotate(0)}25%,63%{transform:rotate(calc(-1 * var(--tilt)))}75%{transform:rotate(1deg)}}
+@keyframes thinking-eyes{0%,12%,90%,100%{transform:translate(0,0)}24%,43%{transform:translate(-3px,-7px)}53%,65%{transform:translate(4px,-6px)}76%{transform:translate(0,-2px)}}
+@keyframes mistake-recover{0%,10%,90%,100%{transform:translateY(0) scale(1)}20%{transform:translateY(-6px) scale(.97,1.03)}29%{transform:translateY(4px) scale(1.035,.965)}38%{transform:rotate(-2deg)}48%{transform:rotate(2deg)}58%{transform:rotate(-1deg)}72%{transform:rotate(0) translateY(-2px)}}
+@keyframes mistake-eyes{0%,12%,77%,100%{transform:translate(0,0)}23%,39%{transform:translate(0,5px)}48%,61%{transform:translate(-4px,0)}}
+@keyframes feeler-follow{0%,12%,89%,100%{transform:rotate(0)}30%{transform:rotate(calc(-1 * var(--ear)))}43%{transform:rotate(var(--ear))}60%{transform:rotate(calc(-.4 * var(--ear)))}73%{transform:rotate(2deg)}}
+@keyframes arm-greeting{0%,10%,95%,100%{transform:rotate(59deg)}24%{transform:rotate(-7deg)}34%,67%{transform:rotate(0)}78%{transform:rotate(5deg)}}
+@keyframes hand-wave{0%,23%,76%,100%{transform:rotate(0)}31%{transform:rotate(20deg)}39%{transform:rotate(-24deg)}47%{transform:rotate(19deg)}55%{transform:rotate(-19deg)}63%{transform:rotate(12deg)}70%{transform:rotate(-8deg)}}
+@keyframes arm-indicate{0%,13%,93%,100%{transform:rotate(43deg)}29%{transform:translateX(4px) rotate(-3deg)}37%,68%{transform:translateX(4px) rotate(0)}76%{transform:rotate(3deg)}}
+@keyframes arm-victory{0%,13%,95%,100%{transform:rotate(55deg)}29%{transform:rotate(-18deg)}45%{transform:rotate(-9deg)}63%{transform:rotate(-12deg)}76%{transform:rotate(9deg)}}
+@keyframes left-victory{0%,14%,90%,100%{transform:rotate(0)}32%,52%{transform:rotate(81deg)}66%{transform:rotate(52deg)}}
+@keyframes shy-wave{0%,32%,72%,100%{transform:rotate(0)}40%,57%{transform:rotate(10deg)}48%,65%{transform:rotate(-8deg)}}
+@keyframes slow-wave{0%,28%,83%,100%{transform:rotate(0)}42%{transform:rotate(12deg)}64%{transform:rotate(-12deg)}}
+@keyframes precise-wave{0%,25%,75%,100%{transform:rotate(0)}35%,55%{transform:rotate(19deg)}45%,65%{transform:rotate(-19deg)}}
+@keyframes zip-victory{0%,8%,91%,100%{transform:translate(0,0)}17%{transform:translate(-7px,6px) rotate(-5deg) scale(1.05,.92)}32%{transform:translate(12px,-42px) rotate(9deg) scale(.95,1.07)}48%{transform:translate(18px,-6px) rotate(4deg)}58%{transform:translate(9px,5px) rotate(-4deg) scale(1.06,.92)}72%{transform:translate(-3px,-8px) rotate(-2deg)}}
+@keyframes bop-wobble{0%,9%,93%,100%{transform:rotate(0) scale(1)}20%{transform:scale(1.12,.85)}34%{transform:translateY(-18px) rotate(-5deg) scale(.95,1.06)}49%{transform:rotate(5deg) scale(1.1,.9)}63%{transform:rotate(-4deg) scale(1.05,.95)}76%{transform:rotate(2deg)}}
+@keyframes dot-dance{0%,12%,92%,100%{transform:rotate(0)}24%,40%{transform:translateX(-7px) rotate(-5deg)}49%,65%{transform:translateX(7px) rotate(5deg)}75%{transform:translateY(-8px)}84%{transform:translateY(1px) scale(1.03,.97)}}
+@keyframes nova-drift{0%,100%{transform:translate(0,0) rotate(-1deg)}35%{transform:translate(7px,-17px) rotate(2deg)}72%{transform:translate(-5px,-6px) rotate(-2deg)}}
+@keyframes jelly-follow{0%,100%{transform:rotate(0)}37%{transform:rotate(8deg)}72%{transform:rotate(-6deg)}}
+@keyframes sage-nod{0%,16%,92%,100%{transform:rotate(0)}33%,57%{transform:rotate(-5deg)}73%{transform:rotate(2deg)}}
+@keyframes sleepy-tail{0%,20%,95%,100%{transform:rotate(0)}43%{transform:rotate(-6deg)}70%{transform:rotate(3deg)}}
+@keyframes sleepy-wing{0%,28%,90%,100%{transform:rotate(0)}49%{transform:rotate(-14deg)}67%{transform:rotate(4deg)}}
+@keyframes fluffy-wave-upper{0%,10%,93%,100%{transform:rotate(0)}16%{transform:rotate(9deg)}28%{transform:rotate(-110deg)}36%,68%{transform:rotate(-101deg)}77%{transform:rotate(-88deg)}}
+@keyframes fluffy-wave-forearm{0%,12%,94%,100%{transform:rotate(0)}29%{transform:rotate(-41deg)}38%,68%{transform:rotate(-33deg)}79%{transform:rotate(-23deg)}}
+@keyframes fluffy-hello-head{0%,12%,90%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}40%,64%{transform:rotate(-3deg)}76%{transform:rotate(2deg)}}
+@keyframes fluffy-point-upper{0%,17%,92%,100%{transform:rotate(0)}33%{transform:rotate(-47deg)}41%,67%{transform:rotate(-44deg)}77%{transform:rotate(-32deg)}}
+@keyframes fluffy-point-forearm{0%,19%,92%,100%{transform:rotate(0)}34%{transform:rotate(-50deg)}43%,66%{transform:rotate(-44deg)}77%{transform:rotate(-30deg)}}
+@keyframes point-wrist{0%,19%,90%,100%{transform:rotate(0)}36%,68%{transform:rotate(88deg)}}
+@keyframes point-palm{0%,20%,82%,100%{opacity:1}25%,77%{opacity:0}}
+@keyframes point-finger{0%,20%,82%,100%{opacity:0}25%,77%{opacity:1}}
+@keyframes fluffy-point-head{0%,10%,92%,100%{transform:rotate(0)}22%,67%{transform:translateX(3px) rotate(4deg)}76%{transform:rotate(-2deg)}}
+@keyframes fluffy-cheer-right{0%,13%,93%,100%{transform:rotate(0)}33%{transform:rotate(-139deg)}47%{transform:rotate(-121deg)}65%{transform:rotate(-115deg)}78%{transform:rotate(-20deg)}}
+@keyframes fluffy-cheer-left{0%,13%,93%,100%{transform:rotate(0)}33%{transform:rotate(131deg)}47%{transform:rotate(114deg)}65%{transform:rotate(109deg)}78%{transform:rotate(21deg)}}
+@keyframes fluffy-cheer-elbow{0%,16%,88%,100%{transform:rotate(0)}34%,61%{transform:rotate(-22deg)}}
+@keyframes happy-open{0%,24%,72%,100%{opacity:1}27%,68%{opacity:0}}
+@keyframes happy-eyes{0%,24%,72%,100%{opacity:0}27%,68%{opacity:1}}
+@keyframes celebration-spark{0%,26%,73%,100%{opacity:0;transform:scale(.5)}36%,51%{opacity:1;transform:translateY(-5px) scale(1)}66%{opacity:0;transform:translateY(-13px) scale(1.1)}}
+@keyframes fluffy-think-head{0%,12%,92%,100%{transform:rotate(0)}27%,49%{transform:rotate(-8deg)}64%{transform:rotate(4deg)}79%{transform:rotate(-2deg)}}
+@keyframes question-brow{0%,12%,89%,100%{transform:translateY(0)}29%,66%{transform:translateY(-9px) rotate(7deg)}}
+@keyframes fluffy-think-paw{0%,15%,90%,100%{transform:rotate(0)}32%,68%{transform:rotate(150deg)}}
+@keyframes fluffy-think-elbow{0%,17%,90%,100%{transform:rotate(0)}35%,68%{transform:rotate(100deg)}}
+@keyframes thinking-smile{0%,18%,80%,100%{opacity:1}22%,76%{opacity:0}}
+@keyframes thinking-mouth{0%,18%,80%,100%{opacity:0}22%,76%{opacity:1}}
+@keyframes oops-smile{0%,14%,62%,100%{opacity:1}18%,57%{opacity:0}}
+@keyframes oops-mouth{0%,14%,62%,100%{opacity:0}18%,57%{opacity:1}}
+@keyframes worried-brow{0%,14%,69%,100%{transform:rotate(0)}25%,47%{transform:translateY(-4px) rotate(-9deg)}}
+@keyframes tail-tell{0%,9%,95%,100%{transform:rotate(0)}22%{transform:rotate(9deg)}35%{transform:rotate(-12deg)}48%{transform:rotate(8deg)}62%{transform:rotate(-7deg)}76%{transform:rotate(4deg)}86%{transform:rotate(-2deg)}}
+@keyframes left-ear-follow{0%,12%,95%,100%{transform:rotate(0)}27%{transform:rotate(-9deg)}39%{transform:rotate(7deg)}55%{transform:rotate(-4deg)}73%{transform:rotate(2deg)}}
+@keyframes folded-ear-follow{0%,15%,95%,100%{transform:rotate(0)}30%{transform:rotate(12deg)}44%{transform:rotate(-7deg)}60%{transform:rotate(4deg)}79%{transform:rotate(-2deg)}}
+@keyframes scarf-follow{0%,18%,94%,100%{transform:rotate(0)}32%{transform:rotate(-13deg)}48%{transform:rotate(9deg)}63%{transform:rotate(-5deg)}79%{transform:rotate(2deg)}}
+
+.mascot-actor[data-paused=true] *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+ .mascot-actor *{animation:none!important}
+ .mascot-actor[data-mascot=fluffy][data-motion=point] [data-arm=right]{transform:rotate(-44deg)}
+ .mascot-actor[data-mascot=fluffy][data-motion=point] [data-wrist=right]{transform:rotate(88deg)}
+ .mascot-actor[data-mascot=fluffy][data-motion=point] [data-arm=right] .fluffy-palm{opacity:0}
+ .mascot-actor[data-mascot=fluffy][data-motion=point] [data-arm=right] .fluffy-point{opacity:1}
+ .mascot-actor[data-mascot=fluffy][data-motion=wave] [data-arm=right]{transform:rotate(-101deg)}
+}
+</style></svg>

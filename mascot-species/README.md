@@ -1,73 +1,120 @@
-# Fluffy friends: character and motion studio
+# Fluffy & friends
 
-Ten original characters, refined with flat colors, clear facial features, and small cel-shaded edges. Nubi keeps its large head, curled feelers, hoodie, and coding badge. Every creature retains a distinct body plan and two head feelers.
+**Fluffy is FluffyCode's main mascot.** A mischievous mint cat with soft triangular
+ears, whiskers, round paws, a curled tail, an apricot bandana and one tiny fang.
+Enormous feelings. Questionable plans. Always on your side.
 
-## Preview
+The ten earlier characters are the supporting cast. Their original body plans
+remain distinct; their expressions and acting now reflect their personalities.
+The art uses flat colour and restrained cel shadows rather than a glossy 3D look.
 
-- [Before and after](review/style-comparison.png)
-- [Full character lineup](new-species-lineup.png)
-- [Wave, point, and celebration poses](review/action-poses.png)
-- [Local character and motion studio](customizer.html)
-- [Nubi waving at 60 FPS](review/nubi-wave-60fps.png)
-- [Pip pointing at 60 FPS](review/pip-point-60fps.png)
-- [Dot celebrating at 60 FPS](review/dot-cheer-60fps.png)
+## Meet Fluffy
 
-The last three files are looping animated PNGs. A viewer that supports APNG plays them; other viewers show their first frame.
+- [Main character artwork](review/meet-fluffy.png)
+- [Six expressions and action poses](review/fluffy-expressions.png)
+- [Complete cast](new-species-lineup.png)
+- [Character and acting direction](DESIGN.md)
+- [Open the offline character studio](customizer.html)
 
-## Characters
+## Motion previews
 
-| Name | Body plan | Personality |
-|---|---|---|
-| Nubi | Oversized-head alien with a little hoodie | Welcoming |
-| Zip | Tapered teardrop head, narrow torso, long running legs | Restless, daring |
-| Mimi | Pear body, small low-set face, floppy feelers | Gentle, quiet |
-| Pip | Egg-shaped creature with one enormous eye | Inquisitive |
-| Bop | Wide loaf body on four splayed paws | Bouncy, cheeky |
-| Sage | Domed shell, small forward head, low four-legged body | Patient, observant |
-| Nova | Floating bell body, scalloped rim, hanging limbs | Dreamy |
-| Dot | Rounded-square head, block torso, chunky feet | Methodical |
-| Lux | Soft five-lobed star with no separate head | Expressive |
-| Mochi | Long-snouted baby dragon with a curled tail and folded wing | Cosy |
+These PNG files are looping APNGs. A compatible browser plays them; some image
+viewers display only their first frame.
 
-## Actions and colors
+| Fluffy's action | Acting |
+|---|---|
+| [Idle](review/fluffy-idle-60fps.png) | Breathe, notice something, glance back |
+| [Wave](review/fluffy-wave-60fps.png) | Notice the viewer, lean in, raise a paw, wave, settle |
+| [Point](review/fluffy-point-60fps.png) | Look first, lean and indicate with a soft paw |
+| [Cheer](review/fluffy-cheer-60fps.png) | Crouch, leap, happy eyes, arms up, soft landing |
+| [Think](review/fluffy-think-60fps.png) | Head tilt, searching gaze, raised eyebrow, paw to cheek |
+| [Oops](review/fluffy-oops-60fps.png) | Startle, surprised mouth, a wobble, smile and recover |
 
-Open customizer.html in Chrome or Edge. Choose a character, then select **Still**, **Wave**, **Point**, or **Cheer**. Each action has an explicit hand/arm pose, and the motion adds a wrist wave, body sway, reaching gesture, or anticipation and bounce.
+Fluffy has soft connected limbs and paws, an independent head, expressive eyes
+and mouth drawings, and overlapping ear, bandana and tail motion. There is a
+neutral beat and recovery in each loop, rather than a continuous idle bounce.
 
-The complete page is **mascot-species/customizer.html**; it can be opened directly without a server. The HTML under source/ is an authoring template and forwards to the complete page when opened. For a standalone copy, copy customizer.html rather than the source template.
+Supporting performances include [Mimi's hesitant wave](review/mimi-wave-60fps.png),
+[Zip's running victory leap](review/zip-cheer-60fps.png), and
+[Dot's victory dance](review/dot-cheer-60fps.png). Bop wobbles, Nova drifts, Sage
+nods slowly, and Mochi stirs a sleepy tail and wing. [All review poses](review/action-poses.png).
 
-The three base color controls edit skin, clothing/body detail, and accents. Apply a palette to all ten, reset one character, choose a preview background, or hide the ground shadow. Palettes are remembered in local browser storage when it is available.
+## Studio
 
-Exports:
+Open **customizer.html** directly in current Chrome or Edge. No server, package
+installation, account or network connection is needed. Fluffy is the default.
+The HTML under source/ is an authoring template; opening it forwards to the
+working studio and preserves the requested character and action.
 
-- **SVG**: transparent, recolored still vector.
-- **PNG**: 1536 × 1536 transparent still.
-- **Animated SVG**: self-contained looping vector with the selected colors and action. If Still is selected, this exports Wave.
+Choose **Still**, **Idle**, **Wave**, **Point**, **Cheer**, **Think**, or **Oops!**.
+Pause holds a pose, Play resumes it, and Replay restarts the action. The preview
+pauses when offscreen or when its browser tab is hidden. Reduced-motion
+preferences suppress movement and preserve an intentional static pose.
 
-The animations directory includes all **30 character/action combinations** with baked colors. Animation uses CSS transforms and opacity without a JavaScript frame loop. Playback follows the browser and display refresh rate; live 60 FPS cannot be guaranteed on every device. The three APNG review clips are deterministic samples at 60 FPS. Timing and hashes are recorded in [the motion receipt](review/motion-validation.json).
+Change skin, clothing/body detail and accent colours; derived tones follow.
+Apply a palette to the whole cast or reset one character. Optional local storage
+remembers colours. Preview backgrounds are excluded from exports; the ground
+shadow can be included or removed.
 
-All animated SVGs respect the reduced-motion preference and display a static action pose in that mode. Still is available in the studio for an entirely neutral pose.
+- **SVG:** recoloured, editable still vector.
+- **PNG:** transparent 1536 × 1536 still artwork.
+- **Animated SVG:** portable looping vector using the selected colours and action.
+  When Still is selected, the animated export uses Wave.
+
+All **66 character/action combinations** are supplied under animations/ with
+baked colours and embedded CSS. No JavaScript animation runtime is required.
+Live playback follows the display refresh rate; it is not a universal 60 FPS
+performance guarantee. The nine review clips are deterministically sampled at
+60 Hz; [the receipt](review/motion-validation.json) records durations and hashes.
+
+## Cast
+
+| Character | Role |
+|---|---|
+| **Fluffy** | **Main mascot; curious, impulsive, affectionate and resilient** |
+| Nubi | Welcoming friend in a familiar hoodie |
+| Zip | Restless sprinter with an impatient, confident grin |
+| Mimi | Gentle introvert with a shy sideways glance |
+| Pip | Wide-eyed cyclops, perpetually asking one more question |
+| Bop | Goofy four-pawed loaf and enthusiastic troublemaker |
+| Sage | Shelled wanderer with a calm, deliberate nod |
+| Nova | Dreamy floating jelly with trailing limbs |
+| Dot | Precise automaton with rectangular eyes and a tidy little smile |
+| Lux | Exuberant, expressive star creature |
+| Mochi | Sleepy curled dragon with a twitching tail and wing |
 
 ## Integration
 
-Use a generated file such as animations/nubi-wave.svg through an image element, or inline it. Each file includes its CSS and resolved colors; no network requests, packages, or accounts are needed. The studio also runs offline.
+Use animations/fluffy-wave.svg in an image element or inline it. Static vector
+art lives in svg/fluffy.svg; transparent PNG art is in png/fluffy.png. Character
+metadata marks Fluffy with `flagship: true`. The studio accepts links such as
+customizer.html?character=fluffy&motion=cheer.
 
-The static SVG sources expose skin, outfit, accent, and derived color variables. For live inline recoloring, apply all tones from the studio. CSS cannot recolor an SVG inside an image element; use the studio export to bake colors for that case.
+The source SVG exposes skin, outfit, accent and derived tone variables. Use all
+tones from the studio for live inline recolouring. CSS outside an image element
+cannot recolour its SVG; export baked colours in that case. IDs are namespaced
+by character; duplicate inline instances need unique ID prefixes and updated
+fragment/ARIA references. Animated SVGs contain the same CSS as the studio.
 
-IDs are namespaced per character. Give duplicate inline instances their own ID prefixes and update fragment and ARIA references. The shared [motion stylesheet](source/motion.css) is the same one embedded in animated exports.
+## Rebuild
 
-## Rebuild and verification
+Requires Python with Pillow, local Chrome, and Node 22+. Scripts do not install
+dependencies or download assets. Run from the repository root:
 
-Requires Python with Pillow, local Chrome, and Node 22+ for browser checks. The scripts do not install dependencies or download anything.
-
-~~~powershell
+```powershell
 python -B mascot-species/source/draw_species.py
 python -B mascot-species/source/build_animations.py
 python -B mascot-species/source/verify_customizer.py --motion
+python -B mascot-species/source/compose_fluffy_review.py
 python -B mascot-species/source/package_species.py
-~~~
+```
 
-Omit --motion for browser checks and desktop/mobile screenshots without regenerating the APNG clips. Rebuild just one character with draw_species.py --only mochi, then run draw_species.py --sheet-only and build_animations.py.
+The browser verifier checks every character and all six actions, standalone
+exports, file startup, storage failure, palette editing, pause/replay, facial
+acting, reduced motion, and desktop/mobile layouts. --motion additionally
+renders the nine APNG clips and six principal Fluffy poses. The package script
+checks source/output consistency and rebuilds new-species-mascot-kit.zip.
 
-build_animations.py --comparison optionally regenerates the style comparison using the artwork in the current Git HEAD as its before image; it requires the repository history. Ordinary rebuilds work without Git and preserve that design review image.
-
-The builder verifies vector references, two head feelers, transparency, dimensions, and PNG source hashes. Browser checks cover all characters and actions, palette editing, validation, exports, and responsive controls. The package script checks source/output consistency and rebuilds new-species-mascot-kit.zip atomically. Other mascot kits remain historical snapshots.
+To rebuild only Fluffy, use draw_species.py --only fluffy, followed by
+draw_species.py --sheet-only and the remaining commands. Historical mascot kits
+and the older review/style-comparison.png remain earlier design snapshots.

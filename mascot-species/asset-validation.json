@@ -1,10 +1,26 @@
 {
-  "mascots": 10,
-  "independent_body_plans": 10,
+  "mascots": 11,
+  "flagship": "fluffy",
+  "independent_body_plans": 11,
   "nubi_recognizable_features_retained": true,
-  "two_head_tentacles_each": true,
+  "two_head_tentacles_for_alien_family": true,
+  "fluffy_articulated_ears_and_tail": true,
   "articulated_action_arms": true,
   "results": [
+    {
+      "id": "fluffy",
+      "body_plan": "Fluffy mint cat \u00b7 Main mascot",
+      "size": [
+        1536,
+        1536
+      ],
+      "bounds": [
+        389,
+        385,
+        1296,
+        1384
+      ]
+    },
     {
       "id": "nubi",
       "body_plan": "Classic big-headed alien",

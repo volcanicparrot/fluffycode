@@ -10,3 +10,4 @@ mascot-collection/review/*-dom.html
 # Local editor/OS files
 .DS_Store
 Thumbs.db
+editor/review/chrome-profile/

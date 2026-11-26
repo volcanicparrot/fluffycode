@@ -64,14 +64,14 @@ def curve(d,width,role='skin',id='curve',tentacle=None):
 
 def eye(x,y,rx,ry,look=(0,4),closed=False,wink=False):
     if closed or wink:
-        return path(f'M{x-rx+3} {y} Q{x} {y+ry*.65} {x+rx-3} {y}','none','var(--skin-deep)',4,'filter="url(#small-shadow)"')
+        return f'<g data-closed-eye="true" style="transform-origin:{x}px {y}px">'+path(f'M{x-rx+3} {y} Q{x} {y+ry*.65} {x+rx-3} {y}','none','var(--skin-deep)',4)+'</g>'
     px=x+look[0]; py=y+look[1]
-    return ellipse(x,y,rx,ry,'url(#eye-white)','stroke="var(--skin-deep)" stroke-width="2"')+ellipse(px,py,rx*.65,ry*.7,'url(#pupil)')+ellipse(px-rx*.22,py-ry*.25,rx*.22,ry*.20,'#FFFFFF')+ellipse(px+rx*.29,py+ry*.20,rx*.09,rx*.09,'#FFFFFF','opacity=".85"')
+    return f'<g data-eye="true" style="transform-origin:{x}px {y}px">'+ellipse(x,y,rx,ry,'url(#eye-white)','stroke="var(--skin-deep)" stroke-width="2"')+'<g data-pupil="true">'+ellipse(px,py,rx*.65,ry*.7,'url(#pupil)')+ellipse(px-rx*.22,py-ry*.25,rx*.22,ry*.20,'#FFFFFF')+ellipse(px+rx*.29,py+ry*.20,rx*.09,rx*.09,'#FFFFFF','opacity=".85"')+'</g></g>'
 
 
 def grin(x,y,w=36,h=25,id='smile'):
     d=f'M{x-w/2} {y} Q{x} {y+h*.4} {x+w/2} {y-2} Q{x+w*.35} {y+h} {x} {y+h} Q{x-w*.35} {y+h} {x-w/2} {y}Z'
-    return f'<clipPath id="{id}-clip">{path(d,"#fff")}</clipPath>'+path(d,'url(#mouth)','var(--skin-dark)',1)+f'<g clip-path="url(#{id}-clip)">'+ellipse(x+2,y+h,w*.36,h*.35,'url(#tongue)')+'</g>'
+    return f'<g data-mouth="true" style="transform-origin:{x}px {y}px"><clipPath id="{id}-clip">{path(d,"#fff")}</clipPath>'+path(d,'url(#mouth)','var(--skin-dark)',1)+f'<g clip-path="url(#{id}-clip)">'+ellipse(x+2,y+h,w*.36,h*.35,'url(#tongue)')+'</g></g>'
 
 
 def font(size,bold=False):

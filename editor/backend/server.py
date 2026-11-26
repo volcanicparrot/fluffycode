@@ -1,6 +1,7 @@
 """Loopback HTTP shell for local development. Do not expose the Docker socket to a web app."""
 
 import argparse
+import hashlib
 import hmac
 import json
 import mimetypes
@@ -17,6 +18,9 @@ from urllib.parse import unquote, urlsplit
 from .contracts import MAX_REQUEST_BYTES, Submission, result
 from .runner import docker_images, execute
 from .runtimes import RUNTIMES
+from curriculum.checker.docker_runner import DockerSandbox
+from curriculum.checker.pipeline import evaluate_submission
+from curriculum.checker.plans import portfolio_plan, project_plan
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,6 +158,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.guard():
             return
+        if self.path == "/api/check":
+            self.check_project()
+            return
         if self.path != "/api/jobs":
             self.send(404, {"error": "Unknown API route."})
             return
@@ -192,6 +199,64 @@ class Handler(BaseHTTPRequestHandler):
             self.server.jobs[job_id] = {"cancel": threading.Event(), "result": None, "finished": None}
         threading.Thread(target=self.server.work, args=(job_id, submission), daemon=True).start()
         self.send(202, {"id": job_id, "fingerprint": submission.fingerprint})
+
+    def check_project(self):
+        if self.headers.get_content_type() != "application/json":
+            self.send(415, {"error": "Use application/json."})
+            return
+        try:
+            if self.headers.get("Transfer-Encoding"):
+                raise ValueError("Chunked requests are not supported.")
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 300000:
+                self.send(413, {"error": "The grading request exceeds its size limit."})
+                return
+            body = json.loads(self.rfile.read(length))
+            if not isinstance(body, dict):
+                raise ValueError("The grading request must be an object.")
+            language = body.get("language")
+            source = body.get("source")
+            course_id = body.get("course_id")
+            milestone_id = body.get("milestone_id")
+            portfolio_id = body.get("portfolio_id")
+            if language not in ("python", "javascript"):
+                raise ValueError("Project grading currently supports Python and JavaScript.")
+            if not isinstance(source, str) or len(source.encode("utf-8")) > 256000:
+                raise ValueError("Source must be UTF-8 text of at most 256000 bytes.")
+            if not isinstance(course_id, str) or course_id != language:
+                raise ValueError("course_id must match the selected execution language.")
+            if milestone_id is not None and not isinstance(milestone_id, str):
+                raise ValueError("milestone_id must be text.")
+            if portfolio_id is not None and not isinstance(portfolio_id, str):
+                raise ValueError("portfolio_id must be text.")
+            if (milestone_id is None) == (portfolio_id is None):
+                raise ValueError("Provide exactly one milestone_id or portfolio_id.")
+            explanation = body.get("explanation", "")
+            if not isinstance(explanation, str) or len(explanation) > 20000:
+                raise ValueError("explanation must be text of at most 20000 characters.")
+            plan = project_plan(course_id, milestone_id) if milestone_id is not None else portfolio_plan(course_id, portfolio_id)
+        except (ValueError, KeyError, UnicodeError, json.JSONDecodeError) as error:
+            self.send(400, {"error": str(error)[:1000]})
+            return
+        if not self.server.capacity.acquire(blocking=False):
+            self.send(429, {"error": "Two jobs are already active. Stop one or wait for it to finish."})
+            return
+        try:
+            evaluation = evaluate_submission(language, source, plan, DockerSandbox(language))
+            response = evaluation.to_dict()
+            response.update({
+                "source_sha256": hashlib.sha256(source.encode("utf-8")).hexdigest(),
+                "contract_sha256": hashlib.sha256(json.dumps(plan, sort_keys=True).encode("utf-8")).hexdigest(),
+                "execution_status": plan.get("execution_status", "ready"),
+                "project_complete_after_behavior": plan.get("project_complete_after_behavior", False),
+                "project_completion_status": "behavior_and_manual_review_required" if plan.get("manual_cases") else "deterministic_behavior_passed",
+                "manual_review_requirements": plan.get("manual_review_requirements", []),
+                "learner_explanation_received": bool(explanation.strip()),
+                "ai_review_packet": None,
+            })
+            self.send(200, response)
+        finally:
+            self.server.capacity.release()
 
     def do_DELETE(self):
         if not self.guard():

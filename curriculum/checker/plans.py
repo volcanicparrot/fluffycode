@@ -54,6 +54,7 @@ def project_plan(course_id: str, milestone_id: str) -> dict[str, Any]:
         "runner_contract": runner_contract,
         "execution_status": "partial_behavior_only" if runner_contract else "runner_contract_required",
         "project_complete_after_behavior": False if manual else True,
+        "preserves_input": bool(project.get("preserves_input", False)),
         "manual_review_requirements": manual_requirements,
         "automated_cases": automated,
         "manual_cases": manual,
@@ -75,7 +76,7 @@ def portfolio_plan(course_id: str, portfolio_id: str) -> dict[str, Any]:
             manual.append({"id":case_id,"reason":"The native portfolio case still needs its domain-specific adapter and must not be inferred from prose."})
     manual.extend({"id":project["id"]+f"-manual-{index:02d}","requirement":requirement} for index,requirement in enumerate(project.get("deliverables",[]),1) if "explanation" in requirement.lower() or "unseen" in requirement.lower() or "prediction" in requirement.lower())
     runner=project.get("runner_contract") if course_id in ("python","javascript") and project.get("runner_contract",{}).get("protocol")=="json_function_v1" else None
-    return {"schema_version":"1.0.0","course_id":course_id,"project_id":project["id"],"project_title":project["title"],"language_kind":course["language_kind"],"runner_contract":runner,"execution_status":"partial_behavior_only" if runner else "runner_contract_required","project_complete_after_behavior":not manual if runner else False,"manual_review_requirements":manual,"automated_cases":automated,"manual_cases":manual}
+    return {"schema_version":"1.0.0","course_id":course_id,"project_id":project["id"],"project_title":project["title"],"language_kind":course["language_kind"],"runner_contract":runner,"execution_status":"partial_behavior_only" if runner else "runner_contract_required","project_complete_after_behavior":not manual if runner else False,"preserves_input":bool(project.get("preserves_input",False)),"manual_review_requirements":manual,"automated_cases":automated,"manual_cases":manual}
 
 
 def task_plan(task_id: str, language: str) -> dict[str, Any]:

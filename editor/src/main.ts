@@ -13,6 +13,7 @@ const element = <T extends HTMLElement>(id: string): T => {
 };
 const languageSelect = element<HTMLSelectElement>('language');
 const providerSelect = element<HTMLSelectElement>('provider');
+const projectSelect = element<HTMLSelectElement>('project');
 const entrySelect = element<HTMLSelectElement>('entry');
 const output = element<HTMLPreElement>('output');
 const status = element('status');
@@ -27,6 +28,7 @@ let saving: ReturnType<typeof setTimeout> | undefined;
 let activeJob: AbortController | undefined;
 let connected = false;
 let storageWarning = false;
+let projectExplanation = '';
 
 function notify(message: string): void {
     element('notice-text').textContent = message;
@@ -180,7 +182,17 @@ function updateRuntime(): void {
     element<HTMLButtonElement>('run').textContent = preview ? 'Preview' : 'Run';
     element<HTMLButtonElement>('run').disabled = Boolean(activeJob) || (!isBrowser && Boolean(runtime) && !runtime?.run);
     element<HTMLButtonElement>('check').disabled = Boolean(activeJob) || preview || (!isBrowser && Boolean(runtime) && !runtime?.check);
+    element<HTMLButtonElement>('grade').disabled = Boolean(activeJob) || !['python', 'javascript'].includes(id) || !projectSelect.value;
     element<HTMLButtonElement>('stop').disabled = !activeJob;
+}
+
+function updateProjectOptions(): void {
+    const selected = projectSelect.value;
+    projectSelect.replaceChildren(new Option('Playground', ''));
+    if (['python', 'javascript'].includes(workspace.language)) {
+        for (let order = 1; order <= 8; order++) projectSelect.add(new Option(`M${String(order).padStart(2, '0')} · required project`, `${workspace.language}-m${String(order).padStart(2, '0')}`));
+    }
+    projectSelect.value = Array.from(projectSelect.options).some(option => option.value === selected) ? selected : '';
 }
 
 function installWorkspace(next: Workspace): void {
@@ -188,11 +200,13 @@ function installWorkspace(next: Workspace): void {
     activeJob = undefined;
     revision++;
     workspace = next;
+    projectExplanation = '';
     input.value = workspace.stdin;
     languageSelect.value = workspace.language;
     code.setWorkspace(workspace);
     openFile(workspace.active);
     providerSelect.value = ['javascript', 'typescript', 'html', 'css'].includes(workspace.language) ? 'browser' : 'sandbox';
+    updateProjectOptions();
     updateRuntime();
     status.textContent = `${getLanguage(workspace.language).title} · ${getLanguage(workspace.language).intelligence}`;
     status.title = status.textContent;
@@ -283,6 +297,52 @@ async function execute(action: Action): Promise<void> {
     }
 }
 
+function formatGrade(grade: import('./types').ProjectGradeResult): string {
+    const lines = [
+        `${grade.project_completion_status.replaceAll('_', ' ').toUpperCase()} · ${grade.execution_status}`,
+        grade.handoff.reason,
+        `Source ${grade.source_sha256} · contract ${grade.contract_sha256}`,
+        `Deterministic syntax: ${grade.syntax.status} · ${grade.syntax.detail}`,
+        ...grade.tests.map(test => `${test.status.toUpperCase()} · ${test.case_id} · ${test.detail}`),
+    ];
+    if (grade.manual_review_requirements.length) {
+        lines.push('\nManual evidence still required:');
+        lines.push(...grade.manual_review_requirements.map(requirement => `• ${requirement}`));
+    }
+    return lines.join('\n');
+}
+
+async function gradeProject(): Promise<void> {
+    if (activeJob || !projectSelect.value) return;
+    const controller = new AbortController();
+    activeJob = controller;
+    const version = revision;
+    try {
+        const current = validateWorkspace(snapshot());
+        if (!['python', 'javascript'].includes(current.language)) throw new Error('Trusted project grading currently supports Python and JavaScript.');
+        const source = current.files.find(file => file.path === current.entry)?.content ?? '';
+        status.textContent = 'Grading project…';
+        showPanel('output');
+        output.textContent = 'Running trusted deterministic project checks…';
+        const grade = await sandbox.grade({
+            language: current.language, course_id: current.language, milestone_id: projectSelect.value,
+            source, explanation: projectExplanation,
+        }, controller.signal);
+        if (activeJob !== controller) return;
+        output.textContent = formatGrade(grade);
+        status.textContent = grade.project_complete_after_behavior ? 'Behavior passed · review ready' : 'Behavior passed · manual evidence pending';
+        if (grade.syntax.diagnostics?.length) renderProblems(grade.syntax.diagnostics);
+        if (version !== revision) status.textContent = 'Finished · source has changed';
+    } catch (error) {
+        if (activeJob !== controller) return;
+        output.textContent = controller.signal.aborted ? 'Project grading stopped.' : `Could not grade this project.\n${error instanceof Error ? error.message : String(error)}`;
+        status.textContent = controller.signal.aborted ? 'Stopped' : 'Could not complete grading';
+    } finally {
+        if (activeJob === controller) activeJob = undefined;
+        updateRuntime();
+    }
+}
+
 async function connect(): Promise<void> {
     const button = element<HTMLButtonElement>('connect');
     button.disabled = true; button.textContent = 'Connecting…';
@@ -337,8 +397,10 @@ languageSelect.addEventListener('change', () => {
 providerSelect.addEventListener('change', updateRuntime);
 entrySelect.addEventListener('change', () => { workspace.entry = entrySelect.value; changed(); openFile(workspace.active); });
 input.addEventListener('input', changed);
+element<HTMLTextAreaElement>('explanation').addEventListener('input', event => { projectExplanation = (event.target as HTMLTextAreaElement).value; });
 element('run').addEventListener('click', () => { void execute('run'); });
 element('check').addEventListener('click', () => { void execute('check'); });
+element('grade').addEventListener('click', () => { void gradeProject(); });
 element('stop').addEventListener('click', () => activeJob?.abort());
 element('connect').addEventListener('click', () => { void connect(); });
 element('clear').addEventListener('click', () => { output.textContent = 'Output cleared. Run your program to see new output.'; });

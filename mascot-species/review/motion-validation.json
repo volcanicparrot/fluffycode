@@ -1,35 +1,89 @@
 {
   "sample_rate_fps": 60,
-  "source_sha256": "b1cec27e1556f9c2ae9d834bd18d07d67157bfc170eb798cf23ef09a9ebdc772",
-  "motion_css_sha256": "05819fe0252e38cc9f254647e5b3db2451f3731e277aa07d1019481d8647814c",
+  "source_sha256": "3d53a70268960e46d409799829fa0185e86c71cb92913514616e326b6c6bb183",
+  "motion_css_sha256": "1e9d68e56eecd404acf37eed249e29d7f27f49d2d4ddf43ccfbf75f3e4142e3f",
   "note": "Deterministic animation samples; live browser FPS depends on hardware and display. APNG combines identical held frames without losing sampled motion.",
   "clips": [
     {
-      "name": "nubi-wave",
-      "frames": 144,
-      "duration_ms": 2400,
+      "name": "fluffy-idle",
+      "frames": 252,
+      "duration_ms": 4200,
       "fps": 60,
-      "encoded_frames": 144,
-      "encoded_duration_ms": 2400.0,
-      "sha256": "d3b3e84238c098df8c9d5e87c3157731aa613e492ed4f8fa087bffff14c9843c"
+      "encoded_frames": 252,
+      "encoded_duration_ms": 4200.0,
+      "sha256": "36bbc7b5b231acc95830711e1b62e1de0bef112b72dac1530e9806ce9c94a43c"
     },
     {
-      "name": "pip-point",
-      "frames": 180,
-      "duration_ms": 3000,
+      "name": "fluffy-wave",
+      "frames": 192,
+      "duration_ms": 3200,
       "fps": 60,
-      "encoded_frames": 90,
-      "encoded_duration_ms": 3000.0,
-      "sha256": "8d08fc0619926f4ebb53cee3e18c7ab54d526762aadacc66dc536a9e522b9433"
+      "encoded_frames": 169,
+      "encoded_duration_ms": 3200.0,
+      "sha256": "69cb913bd328759ccc42b377b2370d2099f5e0445b6244c05ee0b618a4bdecf5"
+    },
+    {
+      "name": "fluffy-point",
+      "frames": 216,
+      "duration_ms": 3600,
+      "fps": 60,
+      "encoded_frames": 190,
+      "encoded_duration_ms": 3600.0,
+      "sha256": "2bccc3fd80faaac42ac1f57f56c09b53fe2e0011d8c06127be218596a7a45c38"
+    },
+    {
+      "name": "fluffy-cheer",
+      "frames": 168,
+      "duration_ms": 2800,
+      "fps": 60,
+      "encoded_frames": 148,
+      "encoded_duration_ms": 2800.0,
+      "sha256": "201462c0f7fe36896554090aa83d84f224948df590ad76f6643721a063e1e0f4"
+    },
+    {
+      "name": "fluffy-think",
+      "frames": 252,
+      "duration_ms": 4200,
+      "fps": 60,
+      "encoded_frames": 221,
+      "encoded_duration_ms": 4200.0,
+      "sha256": "96af88898565ff2f184e87e8933368a51c23dd316464c753e104922d8c4347a7"
+    },
+    {
+      "name": "fluffy-oops",
+      "frames": 204,
+      "duration_ms": 3400,
+      "fps": 60,
+      "encoded_frames": 179,
+      "encoded_duration_ms": 3400.0,
+      "sha256": "ed070afaca6b34c9ecbd2481039fafa8967ddc5ae6006c5281f72428db52c94b"
+    },
+    {
+      "name": "mimi-wave",
+      "frames": 192,
+      "duration_ms": 3200,
+      "fps": 60,
+      "encoded_frames": 169,
+      "encoded_duration_ms": 3200.0,
+      "sha256": "36ca3eb61c74e2f5cc7efd7ffc9389c0a2ea486618211901564a8373c01c1d16"
+    },
+    {
+      "name": "zip-cheer",
+      "frames": 168,
+      "duration_ms": 2800,
+      "fps": 60,
+      "encoded_frames": 148,
+      "encoded_duration_ms": 2800.0,
+      "sha256": "6e5c128a3e210e70a33e793678aebbef038ffb7fa83f7f177650920d5e883442"
     },
     {
       "name": "dot-cheer",
-      "frames": 90,
-      "duration_ms": 1500,
+      "frames": 168,
+      "duration_ms": 2800,
       "fps": 60,
-      "encoded_frames": 90,
-      "encoded_duration_ms": 1500.0,
-      "sha256": "2cae3274b1be0361af85df3270fe8abe866f104021534e8d21cfca3bc09c303b"
+      "encoded_frames": 148,
+      "encoded_duration_ms": 2800.0,
+      "sha256": "92952f63458980657928fa0ea6bb8c7fa88e37872e72edbf1e866e82377c3fc6"
     }
   ]
 }

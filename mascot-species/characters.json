@@ -1,5 +1,18 @@
 [
   {
+    "id": "fluffy",
+    "name": "Fluffy",
+    "role": "Your small, fearless co-conspirator",
+    "personality": "Enormous feelings. Questionable plans. Always on your side. Fluffy gets things wrong, laughs, and tries again with you.",
+    "species": "Fluffy mint cat \u00b7 Main mascot",
+    "signature": "Soft triangular cat ears, whiskery cheeks, one tiny fang, round paws, a curled tail, and an apricot bandana.",
+    "skin": "#66C7AD",
+    "outfit": "#FFB176",
+    "accent": "#FFF1D2",
+    "flagship": true,
+    "motion_character": "Curious double-take, overenthusiastic hello, tiny victory hop; the tail always gives the game away."
+  },
+  {
     "id": "nubi",
     "name": "Nubi",
     "role": "The welcoming buddy",

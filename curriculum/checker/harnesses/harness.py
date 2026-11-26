@@ -7,8 +7,11 @@ import sys
 
 
 def main():
-    output = sys.stdout
     original_stderr = sys.stderr
+    trusted_fd = os.dup(1)
+    null_fd = os.open(os.devnull, os.O_WRONLY)
+    os.dup2(null_fd, 1)
+    os.close(null_fd)
     try:
         # Keep the result writer private. Learner print calls remain visible on
         # stderr; the ordinary stdout attributes are not the grader channel.
@@ -26,9 +29,15 @@ def main():
         serialized = json.dumps(payload, allow_nan=False)
     except (MemoryError, RecursionError):
         serialized = '{"kind":"resource_unavailable","message":"The Python runtime exceeded its memory or recursion limits; no incorrect answer was inferred."}'
+    except RuntimeError as error:
+        if str(error) == 'The checker owns this process exit channel.':
+            serialized = '{"kind":"resource_unavailable","message":"The submission attempted to use the checker-owned output or exit channel; no learner result was inferred."}'
+        else:
+            serialized = json.dumps({"kind": "student_error", "message": f"RuntimeError: {error}"})
     except BaseException as error:
         serialized = json.dumps({"kind": "student_error", "message": f"{type(error).__name__}: {error}"})
-    output.write(serialized)
+    os.write(trusted_fd, serialized.encode("utf-8"))
+    os.close(trusted_fd)
 
 
 main()

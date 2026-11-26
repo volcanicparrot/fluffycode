@@ -1,3 +1,4 @@
+
 """Real HTTP regressions for the local editor API, without requiring Docker."""
 
 import http.client
@@ -11,6 +12,7 @@ from editor.backend.contracts import Submission
 from editor.backend.runner import execute, parse_diagnostics
 from editor.backend.runtimes import RUNTIMES
 from editor.backend.server import EditorServer
+from curriculum.checker.model import CheckResult, Evaluation, Handoff, Status, TestResult
 
 
 def payload(**changes):
@@ -119,6 +121,36 @@ class ServiceTests(unittest.TestCase):
             time.sleep(0.01)
         self.assertEqual(job["result"]["status"], "unavailable")
         self.assertEqual(self.request("DELETE", route)[0], 202)
+
+    def test_authenticated_project_check_uses_trusted_curriculum_contract(self):
+        evaluation = Evaluation(
+            "python",
+            CheckResult("syntax", Status.PASS, "parsed"),
+            (TestResult("python-m01-project-case-01", Status.PASS),),
+            ("python-m01-project-manual-01",),
+            Handoff("review", "All deterministic checks passed; AI may review reasoning and explainability.", True),
+        )
+        with patch("editor.backend.server.evaluate_submission", return_value=evaluation) as evaluate, patch("editor.backend.server.DockerSandbox"):
+            status, body, _ = self.request("POST", "/api/check", {
+                "course_id": "python", "milestone_id": "python-m01", "language": "python",
+                "source": "def solve(value): return {'subtotal_cents': value['price_cents'] * value['quantity'], 'total_cents': value['price_cents'] * value['quantity'] + 100}\n",
+                "explanation": "I kept cents as integers and checked the empty quantity boundary.",
+            })
+        self.assertEqual(status, 200, body)
+        self.assertEqual(body["execution_status"], "partial_behavior_only")
+        self.assertEqual(body["project_completion_status"], "behavior_and_manual_review_required")
+        self.assertFalse(body["project_complete_after_behavior"])
+        self.assertTrue(body["learner_explanation_received"])
+        self.assertEqual(len(body["source_sha256"]), 64)
+        evaluate.assert_called_once()
+
+    def test_project_check_rejects_untrusted_language_or_selector(self):
+        for value in (
+            {"course_id": "python", "milestone_id": "python-m01", "language": "rust", "source": "fn main() {}"},
+            {"course_id": "python", "language": "python", "source": "x=1"},
+        ):
+            with self.subTest(value=value):
+                self.assertEqual(self.request("POST", "/api/check", value)[0], 400)
 
 
 if __name__ == "__main__":

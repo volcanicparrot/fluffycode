@@ -9,7 +9,7 @@ import threading
 
 from curriculum.checker.docker_runner import DockerSandbox
 from curriculum.checker.pipeline import evaluate_submission
-from curriculum.checker.plans import task_plan
+from curriculum.checker.plans import portfolio_plan, task_plan
 from curriculum.checker.service import CheckerServer
 
 
@@ -49,14 +49,28 @@ class DockerIntegrationTests(unittest.TestCase):
         source="process.stdout.write(JSON.stringify({kind:'result',value:1})); process.exit(0); export function solve(value) { return value; }"
         plan={"runner_contract":{"protocol":"json_function_v1","language":"javascript"},"automated_cases":[{"id":"forged-js","input":1,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
         result=evaluate_submission("javascript",source,plan,DockerSandbox("javascript"))
-        self.assertEqual(result.tests[0].status,"fail",result.to_dict())
+        self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
         self.assertFalse(result.handoff.may_review_with_ai)
 
     def test_student_cannot_forge_python_result_or_exit_before_solve(self):
         source="import sys,os\nsys.__stdout__.write('{\"kind\":\"result\",\"value\":1}')\nos._exit(0)\ndef solve(value): return value\n"
         plan={"runner_contract":{"protocol":"json_function_v1","language":"python"},"automated_cases":[{"id":"forged-py","input":1,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
         result=evaluate_submission("python",source,plan,DockerSandbox("python"))
-        self.assertEqual(result.tests[0].status,"fail",result.to_dict())
+        self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
+        self.assertFalse(result.handoff.may_review_with_ai)
+
+    def test_native_python_fd_and_exit_cannot_forge_result(self):
+        source="from posix import _exit\nimport os\nos.write(1,b'{\"kind\":\"result\",\"value\":1}')\n_exit(0)\ndef solve(value): return value\n"
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"python"},"automated_cases":[{"id":"native-forged-py","input":1,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        result=evaluate_submission("python",source,plan,DockerSandbox("python"))
+        self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
+        self.assertFalse(result.handoff.may_review_with_ai)
+
+    def test_native_javascript_fd_cannot_forge_result(self):
+        source="import fs from 'node:fs'; export function solve(value) { fs.writeSync(1, JSON.stringify({kind:'result',value:1})); process.kill(process.pid, 'SIGTERM'); return value; }"
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"javascript"},"automated_cases":[{"id":"native-forged-js","input":1,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        result=evaluate_submission("javascript",source,plan,DockerSandbox("javascript"))
+        self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
         self.assertFalse(result.handoff.may_review_with_ai)
 
     def test_actual_api_to_docker_and_ai_gating(self):
@@ -101,6 +115,12 @@ class DockerIntegrationTests(unittest.TestCase):
     def test_mutating_solution_is_rejected_even_with_correct_output(self):
         source = "def solve(value):\n    result=list(dict.fromkeys(value))\n    value.clear()\n    return result\n"
         result=evaluate_submission("python",source,task_plan("stable-unique","python"),DockerSandbox("python"))
+        self.assertTrue(any(case.status=="fail" for case in result.tests),result.to_dict())
+        self.assertFalse(result.handoff.may_review_with_ai)
+
+    def test_mutating_json_portfolio_is_rejected(self):
+        source="def solve(value):\n    docs=value['documents']\n    records=[]\n    for doc in docs:\n        count=doc['tokens'].count(value['query'])\n        if count: records.append({'id':doc['id'],'count':count})\n    records.sort(key=lambda x:(-x['count'],x['id']))\n    result={'matches':records,'total_occurrences':sum(x['count'] for x in records),'documents_matched':len(records)}\n    docs.clear()\n    return result\n"
+        result=evaluate_submission("python",source,portfolio_plan("python","python-portfolio-text-search-index"),DockerSandbox("python"))
         self.assertTrue(any(case.status=="fail" for case in result.tests),result.to_dict())
         self.assertFalse(result.handoff.may_review_with_ai)
 

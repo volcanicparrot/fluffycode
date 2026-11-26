@@ -16,6 +16,8 @@
                 <label>Language <select id="language"></select></label>
                 <label>Run in <select id="provider"><option value="browser">Browser</option><option value="sandbox">Sandbox</option></select></label>
                 <button id="check" type="button" title="Check source (Ctrl+Shift+Enter)">Check</button>
+                <label>Project <select id="project"><option value="">Playground</option></select></label>
+                <button id="grade" type="button" title="Grade the selected curriculum project">Grade project</button>
                 <button id="run" type="button" class="primary" title="Run entry file (Ctrl+Enter)">Run</button>
                 <button id="stop" type="button" disabled>Stop</button>
             </div>
@@ -57,7 +59,7 @@
                 </div>
                 <div id="output-panel" class="panel-body" role="tabpanel" aria-labelledby="tab-output"><pre id="output" tabindex="0">Your program output will appear here. Choose a language, edit its starter, then Run.</pre></div>
                 <div id="problems-panel" class="panel-body" role="tabpanel" aria-labelledby="tab-problems" hidden><ul id="problems" class="problems"></ul><p id="problems-empty" class="panel-empty">No diagnostics reported. Not every language has a live checker; use Check for its compiler.</p></div>
-                <div id="input-panel" class="panel-body" role="tabpanel" aria-labelledby="tab-input" hidden><label for="stdin">Input is sent to stdin when the program starts. Put each response on its own line.</label><textarea id="stdin" spellcheck="false" placeholder="For example:&#10;Nubi&#10;42"></textarea><p>Browser JavaScript / TypeScript: use <code>input()</code> or <code>readline()</code>. Sandbox programs use their language’s stdin APIs.</p></div>
+                <div id="input-panel" class="panel-body" role="tabpanel" aria-labelledby="tab-input" hidden><label for="stdin">Input is sent to stdin when the program starts. Put each response on its own line.</label><textarea id="stdin" spellcheck="false" placeholder="For example:&#10;Nubi&#10;42"></textarea><p>Browser JavaScript / TypeScript: use <code>input()</code> or <code>readline()</code>. Sandbox programs use their language’s stdin APIs.</p><label for="explanation">Project explanation (used only with Grade project)</label><textarea id="explanation" spellcheck="false" placeholder="Describe your approach, a boundary case, and one change you can make independently."></textarea><p>Run is playground feedback. Grade project uses the selected trusted curriculum contract and keeps manual evidence pending.</p></div>
                 <div id="preview-panel" class="panel-body preview-panel" role="tabpanel" aria-labelledby="tab-preview" hidden><iframe id="preview" title="Isolated HTML and CSS preview" sandbox="" referrerpolicy="no-referrer"></iframe><p>HTML/CSS only. Scripts, external resources, forms and popups are disabled.</p></div>
             </section>
         </main>
