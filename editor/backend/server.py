@@ -36,9 +36,10 @@ class EditorServer(ThreadingHTTPServer):
         self.jobs_lock = threading.Lock()
         self.capacity = threading.BoundedSemaphore(2)
         self.http_slots = threading.BoundedSemaphore(16)
-        self.hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
-        self.origins = {f"http://{host}:{value}" for host in ("127.0.0.1", "localhost") for value in (port, 5173, 4173)}
         super().__init__(("127.0.0.1", port), Handler)
+        actual_port = self.server_address[1]
+        self.hosts = {f"127.0.0.1:{actual_port}", f"localhost:{actual_port}"}
+        self.origins = {f"http://{host}:{value}" for host in ("127.0.0.1", "localhost") for value in (actual_port, 5173, 4173)}
 
     def process_request(self, request, client_address):
         if not self.http_slots.acquire(blocking=False):
@@ -113,7 +114,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send(403, {"error": "Cross-site requests are not allowed."})
             return False
         expected = "Bearer " + self.server.token
-        if authenticate and not hmac.compare_digest(self.headers.get("Authorization", ""), expected):
+        if authenticate and not hmac.compare_digest(self.headers.get("Authorization", "").encode("utf-8"), expected.encode("utf-8")):
             self.send(401, {"error": "Reconnect the compiler service to refresh its session."})
             return False
         return True
@@ -210,7 +211,7 @@ def main():
     parser.add_argument("--port", type=int, default=8787)
     args = parser.parse_args()
     server = EditorServer(args.port)
-    print(f"FluffyCode editor/compiler: http://127.0.0.1:{args.port}")
+    print(f"FluffyCode editor/compiler: http://127.0.0.1:{server.server_address[1]}")
     print("Loopback development only; no images are downloaded automatically. Ctrl+C stops the service.")
     try:
         server.serve_forever()

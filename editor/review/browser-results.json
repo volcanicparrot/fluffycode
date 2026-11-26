@@ -1,0 +1,25 @@
+{
+  "passed": 17,
+  "build_sha256": "63fa445dbdc623a110219b47e71a80a489f14aedf902319eb8a5af118f98e3be",
+  "expected_provider_cancellations": 1,
+  "uncaught_errors": [],
+  "checks": [
+    "All 31 course languages are selectable",
+    "JavaScript starter runs in the isolated worker",
+    "TypeScript is checked, emitted and executed",
+    "TypeScript errors block execution and show Problems",
+    "JavaScript syntax errors are caught before execution",
+    "Runtime errors preserve their useful message",
+    "Program input is consumed in order",
+    "Saved source and stdin survive a reload",
+    "Browser learner code cannot fetch the app session or access a DOM",
+    "Infinite loops time out without freezing the editor",
+    "Excessive output is bounded",
+    "Stop cancels execution and a subsequent run works",
+    "File creation and confirmed deletion update the workspace",
+    "JavaScript semantic autocomplete supplies console methods",
+    "HTML and CSS produce an isolated preview",
+    "desktop viewport fits and keeps Run reachable",
+    "mobile viewport fits and keeps Run reachable"
+  ]
+}

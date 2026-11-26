@@ -180,11 +180,18 @@ def execute(submission, cancel, container_name):
     try:
         with project_directory(container_name) as directory:
             root = Path(directory)
+            # mkdtemp is mode 0700 on Linux, often owned by a different host UID
+            # than the non-root container. This directory contains only this run.
+            root.chmod(0o755)
             for path, content in {**submission.files, **metadata}.items():
                 target = root.joinpath(*path.split("/"))
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(content, encoding="utf-8", newline="\n")
+                target.chmod(0o644)
             root.joinpath(".fluffycode", "build").mkdir(parents=True, exist_ok=True)
+            for target in root.rglob("*"):
+                if target.is_dir():
+                    target.chmod(0o755)
             argv = ["docker", "run", "--rm", "--detach", "--pull=never", "--name", container_name,
                     "--network=none", "--read-only", "--cap-drop=ALL", "--security-opt=no-new-privileges",
                     "--user=1000:1000", f"--memory={runtime.memory}m", f"--memory-swap={runtime.memory}m",
