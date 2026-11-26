@@ -68,7 +68,7 @@ class CheckerHandler(BaseHTTPRequestHandler):
             self.respond(404, {"error": "not_found"})
             return
         supplied = self.headers.get("Authorization", "")
-        if not hmac.compare_digest(supplied, "Bearer " + self.server.token):
+        if not hmac.compare_digest(supplied.encode("utf-8"), ("Bearer " + self.server.token).encode("utf-8")):
             self.respond(401, {"error": "unauthorized"})
             return
         if self.headers.get_content_type() != "application/json":

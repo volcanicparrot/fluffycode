@@ -105,11 +105,18 @@ class DockerSandbox:
                 envelope = json.loads(raw)
             except (ValueError, UnicodeDecodeError):
                 return {"status": "unavailable", "detail": "The runtime produced no valid structured result."}
+            if not isinstance(envelope, dict):
+                return {"status": "unavailable", "detail": "The runtime result envelope was not an object."}
+            if envelope.get("kind") == "resource_unavailable":
+                return {"status": "unavailable", "detail": envelope.get("message", "The runtime exhausted a resource limit.")[:2000]}
             if envelope.get("kind") == "student_error":
                 return {"status": "runtime_error", "detail": envelope.get("message", "The learner program raised an error.")[:2000]}
             if envelope.get("kind") != "result" or "value" not in envelope:
                 return {"status": "unavailable", "detail": "The runtime result envelope was incomplete."}
-            return {"status": "completed", "actual": envelope["value"], "input_after": envelope.get("input_after")}
+            observation = {"status": "completed", "actual": envelope["value"]}
+            if "input_after" in envelope:
+                observation["input_after"] = envelope["input_after"]
+            return observation
 
     def _remove_container(self, name: str) -> None:
         try:

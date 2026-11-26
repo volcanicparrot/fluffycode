@@ -44,6 +44,13 @@ class ServiceTests(unittest.TestCase):
         self.assertEqual(status,400)
         self.assertEqual(body["error"],"invalid_request")
 
+    def test_non_ascii_authorization_is_unauthorized(self):
+        with patch("curriculum.checker.service.evaluate_submission") as evaluate:
+            status,body=self.post({"source":"x=1"},"\u00e9")
+        self.assertEqual(status,401)
+        self.assertEqual(body["error"],"unauthorized")
+        evaluate.assert_not_called()
+
     def test_unknown_task_cannot_supply_own_expected_answers(self):
         status,_=self.post({"task_id":"invented","language":"python","source":"x=1","expected":True},self.token)
         self.assertEqual(status,400)

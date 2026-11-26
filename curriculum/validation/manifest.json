@@ -79,8 +79,8 @@
     },
     {
       "path": "checker/docker_runner.py",
-      "bytes": 6871,
-      "sha256": "5d2953c1b5c83cbb7b8c3d40b8c05f35fd9add27ae7a8bae5b92e7bac1d5a06e"
+      "bytes": 7329,
+      "sha256": "d4ab6dfc1700d9390b887496cdf44d849c0829a3b2fee78668f10df06ff64cc4"
     },
     {
       "path": "checker/generated_cases.py",
@@ -94,8 +94,8 @@
     },
     {
       "path": "checker/harnesses/harness.py",
-      "bytes": 892,
-      "sha256": "44390792c72652e3b4cda5573c9cff5319273e4c1f29ec89099055abc6025265"
+      "bytes": 1095,
+      "sha256": "99279d556c76c6d43759430ab18a6712328c3f61724611b6d0baab3e75aa0585"
     },
     {
       "path": "checker/model.py",
@@ -124,8 +124,8 @@
     },
     {
       "path": "checker/service.py",
-      "bytes": 5625,
-      "sha256": "75ba633646017a9a5be61ac746243004afe3aac62d08e7776ccc358a758c84e7"
+      "bytes": 5659,
+      "sha256": "28a0b79fb4979cd035f39b1f0e5a36f39e3bc968169936cb3f933dcc3bc00607"
     },
     {
       "path": "checker/tests/javascript_solutions.json",
@@ -139,13 +139,13 @@
     },
     {
       "path": "checker/tests/test_docker.py",
-      "bytes": 7548,
-      "sha256": "a02ee02056db67981b42a3d1563f987efd0369c245727960b3dc0cd9f3afb31f"
+      "bytes": 9062,
+      "sha256": "62f1af38dcd0891e7a6625b97a6d8ffb6715edb2b4ea411c7ce8137c0bfb0574"
     },
     {
       "path": "checker/tests/test_service.py",
-      "bytes": 3063,
-      "sha256": "5cd354ba40aad65450c3523341e1d03874bf0e2650fcd66b774fd7cdaf815cba"
+      "bytes": 3396,
+      "sha256": "42d549e0f41122eb279576c901d7b2fcd58274210aa88ec47d73f8dab77980a4"
     },
     {
       "path": "checker/tests/test_tasks.py",

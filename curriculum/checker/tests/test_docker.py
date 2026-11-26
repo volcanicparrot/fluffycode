@@ -105,6 +105,23 @@ class DockerIntegrationTests(unittest.TestCase):
         result=evaluate_submission("python",source,plan,DockerSandbox("python"))
         self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
 
+    def test_resource_exceptions_are_unavailable_but_name_errors_fail(self):
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"python"},"automated_cases":[{"id":"resource","input":None,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        for exception,status in [("MemoryError","unavailable"),("RecursionError","unavailable"),("NameError","fail")]:
+            with self.subTest(exception=exception):
+                source=f"def solve(value):\n    raise {exception}('test classification')\n"
+                result=evaluate_submission("python",source,plan,DockerSandbox("python"))
+                self.assertEqual(result.tests[0].status,status,result.to_dict())
+                self.assertFalse(result.handoff.may_review_with_ai)
+
+    def test_missing_preservation_evidence_is_unavailable(self):
+        source="export function solve(value) { process.stdout.write(JSON.stringify({kind:'result',value})); process.exit(0); }"
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"javascript"},"preserves_input":True,"automated_cases":[{"id":"missing-snapshot","input":["a"],"expected":["a"],"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        result=evaluate_submission("javascript",source,plan,DockerSandbox("javascript"))
+        self.assertEqual(result.tests[0].status,"unavailable",result.to_dict())
+        self.assertIn("evidence is missing",result.tests[0].detail)
+        self.assertFalse(result.handoff.may_review_with_ai)
+
 
 if __name__ == "__main__":
     unittest.main()
