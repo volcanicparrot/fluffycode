@@ -9,5 +9,6 @@ try {
   if (value === undefined) throw new TypeError('solve(input) returned undefined; return the required JSON value.');
   write(JSON.stringify({kind: 'result', value, input_after: input}));
 } catch (error) {
-  write(JSON.stringify({kind: 'student_error', message: `${error.name}: ${error.message}`}));
+  const stackExhausted = error instanceof RangeError && error.message === 'Maximum call stack size exceeded';
+  write(JSON.stringify({kind: stackExhausted ? 'resource_unavailable' : 'student_error', message: `${error?.name ?? 'Thrown value'}: ${error?.message ?? String(error)}`}));
 }

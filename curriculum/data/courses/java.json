@@ -1375,6 +1375,13 @@
         "retry_policy": "unlimited; fresh variant after remediation"
       },
       "original_reading": null,
+      "algorithm_lab": {
+        "id": "java-m04-search-tradeoff",
+        "contract_id": "search-tradeoff",
+        "required": true,
+        "guide_path": "ALGORITHM-LABS.md",
+        "data_path": "data/algorithm-labs.json"
+      },
       "reasoning_practice": [
         {
           "id": "java-m04-predict-01",
@@ -3421,7 +3428,8 @@
         "java-m04-l01",
         "java-m04-l02",
         "java-m04-l03",
-        "java-m04-project"
+        "java-m04-project",
+        "java-m04-search-tradeoff"
       ],
       "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
       "retention_days": [

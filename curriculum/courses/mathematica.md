@@ -484,6 +484,10 @@ Debug from evidence, not guesswork. Seed this named defect: Remove one named bou
 
 Record the JSON value and explanation before checking the answer; the course data contains the exact expected value for deterministic comparison.
 
+### Required algorithm lab
+
+Complete the [linear/binary search tradeoff lab](<../ALGORITHM-LABS.md>) in this language. Record its boundary cases, mutant repair and strategy explanation under `mathematica-m04-search-tradeoff` before completing this milestone. Its canonical contract is shared across courses; execution remains manual until a dedicated adapter is enabled.
+
 ### Mastery checkpoint (five questions, 20 points each)
 
 - **explain:** Which observable requirement distinguishes a correct solution from one that only looks right? Answer criterion: Roots are{-2,2}; substitutions satisfy equation; empty measurements produce no-data rather than mean0.

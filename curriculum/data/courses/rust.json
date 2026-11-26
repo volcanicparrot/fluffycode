@@ -1369,6 +1369,13 @@
         "section": "milestone-4",
         "media": "text_and_code_only"
       },
+      "algorithm_lab": {
+        "id": "rust-m04-search-tradeoff",
+        "contract_id": "search-tradeoff",
+        "required": true,
+        "guide_path": "ALGORITHM-LABS.md",
+        "data_path": "data/algorithm-labs.json"
+      },
       "reasoning_practice": [
         {
           "id": "rust-m04-predict-01",
@@ -3484,7 +3491,8 @@
         "rust-m04-l01",
         "rust-m04-l02",
         "rust-m04-l03",
-        "rust-m04-project"
+        "rust-m04-project",
+        "rust-m04-search-tradeoff"
       ],
       "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
       "retention_days": [

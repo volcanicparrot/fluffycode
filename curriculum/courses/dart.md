@@ -674,6 +674,10 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 Record the JSON value and explanation before checking the answer; the course data contains the exact expected value for deterministic comparison.
 
+### Required algorithm lab
+
+Complete the [linear/binary search tradeoff lab](<../ALGORITHM-LABS.md>) in this language. Record its boundary cases, mutant repair and strategy explanation under `dart-m04-search-tradeoff` before completing this milestone. Its canonical contract is shared across courses; execution remains manual until a dedicated adapter is enabled.
+
 ### Mastery checkpoint (five questions, 20 points each)
 
 - **explain:** Why explicitly sort keys before producing a report? Answer criterion: A map or hash may not promise the report order. Explicit ordering makes output predictable across runs and implementations.

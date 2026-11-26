@@ -16,6 +16,8 @@ Passing a lesson means producing evidence, not reading a page. The eight-milesto
 | Testing and debugging | Predict first, minimize a failing input, repair a seeded defect, retain a regression test | Mutant fails before repair and complete suite passes afterward |
 | Independent transfer | Plan and implement a fresh feature in the capstone without a generated solution | New requirements, unseen cases, explain a live change |
 
+Programming/shell milestone 4 includes a required search tradeoff lab: a worked linear-versus-binary trace, sorted-input preconditions, six empty/absent/endpoint fixtures, a non-shrinking-loop mutant, and an explanation of sorting cost across one versus repeated queries. Its completion evidence is part of the competency map. Internal probe traces belong to the supplied algorithm exercise; they are not hidden shape requirements on alternative correct solutions.
+
 For HTML/CSS, use document structure, cascade/layout and accessibility evidence instead of pretending they have procedural branches/functions. SQL requires relational/cardinality/NULL/transaction reasoning. Verilog requires widths, clock/reset traces and combinational completeness. Assembly requires bounded addresses, register traces and the named calling convention.
 
 ## The practice sequence

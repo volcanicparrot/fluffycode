@@ -1347,6 +1347,13 @@
         "section": "milestone-4",
         "media": "text_and_code_only"
       },
+      "algorithm_lab": {
+        "id": "ruby-m04-search-tradeoff",
+        "contract_id": "search-tradeoff",
+        "required": true,
+        "guide_path": "ALGORITHM-LABS.md",
+        "data_path": "data/algorithm-labs.json"
+      },
       "reasoning_practice": [
         {
           "id": "ruby-m04-predict-01",
@@ -3427,7 +3434,8 @@
         "ruby-m04-l01",
         "ruby-m04-l02",
         "ruby-m04-l03",
-        "ruby-m04-project"
+        "ruby-m04-project",
+        "ruby-m04-search-tradeoff"
       ],
       "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
       "retention_days": [

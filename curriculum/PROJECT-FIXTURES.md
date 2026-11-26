@@ -16,6 +16,8 @@ Accepted age is an integer from 0 through 120. Price: ages below 12 → 200 cent
 
 `c_to_f(c)=c*9/5+32`; `f_to_c(f)=(f-32)*5/9`. Ensure the expression uses floating-point/rational arithmetic where integer division would otherwise lose precision. Required pairs: `0↔32`, `100↔212`, `-40↔-40`, roundtrip `17.5`. Absolute tolerance is `0.000001`. Functions return values; formatting/printing is separate.
 
+**Solidity exception:** use the [required signed fixed-point toolkit](<courses/solidity.md#milestone-project-signed-fixed-point-temperature-toolkit>), not this floating-point contract. Values are `int256` hundredths: `cToF(c100)=(c100*9)/5+3200`, `fToC(f100)=((f100-3200)*5)/9`, with division truncating toward zero. Input domain is -1000000 through 1000000; assert exact integers. In particular, `cToF(-1)=3199`, `fToC(3199)=0`, and roundtripping `1751` yields `1750`. No floating tolerance applies.
+
 ### Tokens
 
 Inputs are **already-tokenized lowercase ASCII words**, not unrestricted prose: `["code","learn","code"]`, `[]`, `["a","a","b"]`. First expected result: sorted records `[["code",2],["learn",1]]`, total 3, unique 2. Empty result: no records, total 0, unique 0. Do not mutate input. C may implement this small bounded fixture with fixed arrays and linear search; it need not use a hash table or dynamic allocation before those have been taught.

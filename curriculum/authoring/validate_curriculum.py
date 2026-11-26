@@ -24,6 +24,7 @@ catalog=load(ROOT/'data/catalog.json')
 source_doc=load(ROOT/'data/sources.json')
 sources=source_doc['sources']
 byid={s['id']:s for s in sources}
+algorithm_labs={lab['id']:lab for lab in load(ROOT/'data/algorithm-labs.json')['labs']}
 courses=catalog['courses']
 check(len(byid)==len(sources),'Source IDs unique')
 check(len({c['id'] for c in courses})==len(courses),'Course IDs unique')
@@ -71,6 +72,11 @@ for c in courses:
     for n,u in enumerate(d['milestones'],1):
         mcount+=1; pcount+=1
         check(u['order']==n,c['id']+f': milestone{n} order')
+        if n==4 and d['language_kind'] in ('programming','shell'):
+            lab=u.get('algorithm_lab',{})
+            contract=algorithm_labs.get(lab.get('contract_id'),{})
+            check(lab.get('required') is True and len(contract.get('cases',[]))>=6 and (ROOT/lab.get('guide_path','missing')).is_file(),u['id']+': required search tradeoff lab has boundary cases and a readable guide')
+            check(lab.get('id') in d['competency_map'][n-1]['required_evidence'],u['id']+': search lab participates in competency evidence')
         expected=[] if n==1 else [f"{c['id']}-m{n-1:02d}"]
         check(u['prerequisite_milestone_ids']==expected,u['id']+': linear prerequisites valid')
         check(len(u['lessons'])==3,u['id']+': three session modes')

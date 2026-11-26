@@ -21,14 +21,16 @@ This is not a claim that every historical article, incidental language mention o
 
 The [validation report](<validation/report.json>), [source register](<SOURCE-REGISTER.md>), [coverage ledger](<data/inventory-gaps.json>) and [manifest](<validation/manifest.json>) hold the checkable result. A passing structural report is not substituted for compiler/runtime testing.
 
-## Deliberately not implemented in this phase
+## Remaining integration work
 
 - An app interface, language-picker UI, learner accounts, progress storage or scheduling.
 - The remaining runtime fleet and original-project adapters beyond the implemented Python/JavaScript task bank; full starter repositories and production workers.
 - Runtime installation, compiler fleets, physical labkits, production deployment or external account/network writes.
 - A provider certification, MIT credit, brand endorsement or blanket commercial-content permission.
 
-## Next phase, after the app is requested
+## Original interactive-course objective remains open
+
+The current request includes deterministic checking for most curriculum code. That is not yet satisfied: the runnable bank has 12 tasks in Python/JavaScript, while **0 of 248 required milestone projects have an invocation adapter**. A curriculum-quality rating above 8.5 does not complete that integration objective. The remaining items are recorded as unfinished work, not removed from the request by a phase boundary.
 
 Review rights for actual hosting/adaptation/monetization; test the declared runtimes and examples; finish the remaining isolated language-aware adapters; test accessibility and malicious/edge inputs; version progress against content hashes; then build the UI around the content model. Further language discoveries can add a new versioned course without changing an existing learner's completed unrelated language.
 

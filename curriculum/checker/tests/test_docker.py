@@ -122,6 +122,14 @@ class DockerIntegrationTests(unittest.TestCase):
         self.assertIn("evidence is missing",result.tests[0].detail)
         self.assertFalse(result.handoff.may_review_with_ai)
 
+    def test_javascript_stack_exhaustion_does_not_hide_other_range_errors(self):
+        plan={"runner_contract":{"protocol":"json_function_v1","language":"javascript"},"automated_cases":[{"id":"js-resource","input":None,"expected":1,"comparator":{"kind":"json_exact"}}],"manual_cases":[]}
+        for source,status in [("export function solve() { function recurse() { return recurse(); } return recurse(); }","unavailable"),("export function solve() { return new Array(-1); }","fail")]:
+            with self.subTest(status=status):
+                result=evaluate_submission("javascript",source,plan,DockerSandbox("javascript"))
+                self.assertEqual(result.tests[0].status,status,result.to_dict())
+                self.assertFalse(result.handoff.may_review_with_ai)
+
 
 if __name__ == "__main__":
     unittest.main()

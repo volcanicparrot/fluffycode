@@ -1342,6 +1342,13 @@
         "retry_policy": "unlimited; fresh variant after remediation"
       },
       "original_reading": null,
+      "algorithm_lab": {
+        "id": "cpp-m04-search-tradeoff",
+        "contract_id": "search-tradeoff",
+        "required": true,
+        "guide_path": "ALGORITHM-LABS.md",
+        "data_path": "data/algorithm-labs.json"
+      },
       "reasoning_practice": [
         {
           "id": "cpp-m04-predict-01",
@@ -3371,7 +3378,8 @@
         "cpp-m04-l01",
         "cpp-m04-l02",
         "cpp-m04-l03",
-        "cpp-m04-project"
+        "cpp-m04-project",
+        "cpp-m04-search-tradeoff"
       ],
       "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
       "retention_days": [

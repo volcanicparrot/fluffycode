@@ -5,7 +5,7 @@ from pathlib import Path
 from course_specs import PROFILES, SPECIAL
 from enrich_content import enrich, ORIGINAL_FOUNDATIONS
 from portfolio_specs import build_portfolio_projects
-from interactive_specs import refine_course
+from interactive_specs import refine_course, search_tradeoff_lab
 from assessment_specs import build_task_bank, TASKS
 from syntax_specs import syntax_reference
 
@@ -327,6 +327,8 @@ def render_course(c, byid):
             for prediction in u['reasoning_practice']:
                 lines += [f"- **{prediction['title']}** ({prediction['notation']}): {prediction['prompt']}\n"]
             lines += ['Record the JSON value and explanation before checking the answer; the course data contains the exact expected value for deterministic comparison.\n']
+        if u.get('algorithm_lab'):
+            lines += ['### Required algorithm lab\n',f"Complete the [linear/binary search tradeoff lab](<../{u['algorithm_lab']['guide_path']}>) in this language. Record its boundary cases, mutant repair and strategy explanation under `{u['algorithm_lab']['id']}` before completing this milestone. Its canonical contract is shared across courses; execution remains manual until a dedicated adapter is enabled.\n"]
         lines += ['### Mastery checkpoint (five questions, 20 points each)\n']
         for q in u['checkpoint']:
             lines += [f"- **{q['kind']}:** {q['question']} Answer criterion: {q['answer']}\n"]
@@ -409,6 +411,9 @@ def main():
         text(ROOT/'courses'/f'{lid}.md',render_course(course,byid))
         catalog.append({k:course[k] for k in ('id','title','language_kind','toolchain_target','preparation','source_ids','content_status','runtime_verified','coverage_tier','release_readiness','original_foundation') } | {'milestone_count':8,'lesson_count':24,'project_count':8,'portfolio_project_count':len(course['portfolio_projects']),'guide_path':f'courses/{lid}.md','data_path':f'data/courses/{lid}.json'})
     save(ROOT/'data'/'interactive-tasks.json',build_task_bank())
+    lab=search_tradeoff_lab()
+    save(ROOT/'data'/'algorithm-labs.json',{'schema_version':'1.0.0','labs':[lab]})
+    text(ROOT/'ALGORITHM-LABS.md','\n'.join(['# Required algorithm labs\n',f"## {lab['title']}\n",lab['contract']+'\n',lab['explanation']+'\n','**Language-neutral pseudocode:**\n','```text\n'+lab['pseudocode']+'\n```\n','**Worked trace:** '+lab['worked_example']+'\n','**Predict and test:**\n','```json\n'+json.dumps(lab['cases'],indent=2)+'\n```\n','**Debug:** '+lab['debug_task']+'\n','**Completion:** '+lab['completion']+'\n']))
     save(ROOT/'data'/'sources.json',{'schema_version':'1.0.0','checked_on':'2026-11-24','coverage':'bounded verified discovery, not all historical publication','sources':sources})
     save(ROOT/'data'/'catalog.json',{'schema_version':'1.0.0','selection_model':'independent_language_courses','media_policy':'no_video_audio_transcripts','source_reuse_mode':'link_only','content_status':'organized_learning_material_not_app','coverage':'All eligible verified languages in the included discovery records that have an authored profile; not every language ever mentioned by either publisher.','courses':catalog,'expansion_backlog':backlog})
     unmapped=[]

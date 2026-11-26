@@ -650,6 +650,10 @@ Debug from evidence, not guesswork. Seed this named defect: Temporarily return t
 
 Record the JSON value and explanation before checking the answer; the course data contains the exact expected value for deterministic comparison.
 
+### Required algorithm lab
+
+Complete the [linear/binary search tradeoff lab](<../ALGORITHM-LABS.md>) in this language. Record its boundary cases, mutant repair and strategy explanation under `r-m04-search-tradeoff` before completing this milestone. Its canonical contract is shared across courses; execution remains manual until a dedicated adapter is enabled.
+
 ### Mastery checkpoint (five questions, 20 points each)
 
 - **explain:** Why keep an empty dataset distinct from a mean of zero? Answer criterion: No measurements cannot establish a numerical mean; zero is a meaningful observed value.

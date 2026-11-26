@@ -1278,6 +1278,13 @@
         "retry_policy": "unlimited; fresh variant after remediation"
       },
       "original_reading": null,
+      "algorithm_lab": {
+        "id": "fortran-m04-search-tradeoff",
+        "contract_id": "search-tradeoff",
+        "required": true,
+        "guide_path": "ALGORITHM-LABS.md",
+        "data_path": "data/algorithm-labs.json"
+      },
       "reasoning_practice": [
         {
           "id": "fortran-m04-predict-01",
@@ -3268,7 +3275,8 @@
         "fortran-m04-l01",
         "fortran-m04-l02",
         "fortran-m04-l03",
-        "fortran-m04-project"
+        "fortran-m04-project",
+        "fortran-m04-search-tradeoff"
       ],
       "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
       "retention_days": [

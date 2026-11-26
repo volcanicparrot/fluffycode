@@ -121,10 +121,34 @@ LATER_FAULTS = {
 }
 
 
+def search_tradeoff_lab():
+    return {
+        'id': 'search-tradeoff',
+        'title': 'Linear search, sorted search and honest cost accounting',
+        'required': True,
+        'contract': 'Implement linear membership on an arbitrary integer sequence, and binary membership on an ascending, strictly increasing sequence. Return a boolean and preserve the input. Sequences have 0–64 integers in 0–1000000; targets are integers in -1–1000001. Sortedness is a stated precondition of binary search, not a hidden rejection requirement.',
+        'explanation': 'Linear search checks successive elements and needs no ordering. Binary search compares the midpoint and discards the half that cannot contain the target; the interval shrinks each time. Its sorted-input precondition is essential. A single unsorted lookup may favor linear search because sorting has a cost. For many lookups, compare sorting once plus all binary searches with repeated linear scans. Worst-case comparison counts grow as O(n) versus O(log n); comparison sorting usually adds O(n log n). Fast midpoint access requires a random-access representation; linked-list indexing can erase the time advantage. With unsigned indices, handle empty input before subtracting one or use half-open bounds. These growth rates do not promise wall-clock speed on tiny arrays.',
+        'pseudocode': 'low = 0; high = length(values) - 1\nwhile low <= high:\n    middle = floor((low + high) / 2)\n    if values[middle] == target: return true\n    if values[middle] < target: low = middle + 1\n    else: high = middle - 1\nreturn false',
+        'worked_example': 'Find 6 in [8,3,6,1]: linear search inspects 8,3,6. Sort an independent copy to [1,3,6,8]; binary search inspects 3,6 using the lower midpoint. The two binary probes exclude sorting cost. Never binary-search the unsorted original or mutate it to conceal preprocessing.',
+        'cases': [
+            {'input':{'values':[],'target':6},'expected':False,'expected_binary_probes':[]},
+            {'input':{'values':[1,3,6,8],'target':6},'expected':True,'expected_binary_probes':[3,6]},
+            {'input':{'values':[1,3,6,8],'target':2},'expected':False,'expected_binary_probes':[3,1]},
+            {'input':{'values':[1,3,6,8],'target':1},'expected':True,'expected_binary_probes':[3,1]},
+            {'input':{'values':[1,3,6,8],'target':8},'expected':True,'expected_binary_probes':[3,6,8]},
+            {'input':{'values':[1,3,6,8],'target':9},'expected':False,'expected_binary_probes':[3,6,8]},
+        ],
+        'debug_task': 'Replace low=middle+1 with low=middle. Trace values=[1,3], target=3: middle stays0, so the loop fails to shrink. Restore the strict progress step; rerun empty, absent and both endpoint cases. Use a bounded trace or sandbox timeout instead of an uncontrolled infinite loop.',
+        'completion': 'Predict every boolean and midpoint trace, implement both searches, demonstrate the non-shrinking mutant, and justify a strategy for one lookup versus 100 lookups. Probe traces assess this supplied algorithm; accept other correct membership algorithms without requiring identical internal traces. Runtime automation for this lab is not yet enabled.',
+    }
+
+
 def refine_course(course):
     kind = course["language_kind"]
     for unit in course["milestones"]:
         n = unit["order"]
+        if n == 4 and kind in ('programming','shell'):
+            unit['algorithm_lab'] = {'id':unit['id']+'-search-tradeoff','contract_id':'search-tradeoff','required':True,'guide_path':'ALGORITHM-LABS.md','data_path':'data/algorithm-labs.json'}
         unit["reasoning_practice"] = [
             {"id": f"{unit['id']}-predict-{i:02d}", "title": title, "notation": "language-neutral pseudocode; not executable source", "prompt": prompt, "expected": expected, "explanation": explanation, "evaluation": "json_value_exact"}
             for i, (title, prompt, expected, explanation) in enumerate(REASONING[n - 1], 1)
@@ -170,4 +194,7 @@ def refine_course(course):
         {"id": f"{course['id']}-competency-{unit['order']:02d}", "milestone_id": unit["id"], "skills": unit["skills"], "syntax_or_domain_note": unit["teaching_note"], "required_evidence": [unit["lessons"][0]["id"], unit["lessons"][1]["id"], unit["lessons"][2]["id"], unit["project"]["id"]], "transfer_requirement": "Explain and implement an unseen change without a generated solution.", "retention_days": [1, 3, 7, 14, 30]}
         for unit in course["milestones"]
     ]
+    for unit, competency in zip(course['milestones'],course['competency_map']):
+        if unit.get('algorithm_lab'):
+            competency['required_evidence'].append(unit['algorithm_lab']['id'])
     return course

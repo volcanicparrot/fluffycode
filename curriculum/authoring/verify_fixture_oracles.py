@@ -3,6 +3,7 @@ No language runtimes, databases, browsers, worker processes or external code are
 """
 import json
 import math
+from bisect import bisect_left
 from fractions import Fraction
 from pathlib import Path
 
@@ -60,6 +61,18 @@ for item in catalog['courses']:
                 check(expected==actual,label)
 
 # Independent domain checks for explicit shared contracts.
+labs=json.loads((ROOT/'data/algorithm-labs.json').read_text(encoding='utf-8'))['labs']
+for lab in labs:
+    for index,item in enumerate(lab['cases'],1):
+        values=item['input']['values']; target=item['input']['target']
+        position=bisect_left(values,target)
+        actual=position<len(values) and values[position]==target
+        def probe_trace(items):
+            if not items: return []
+            middle=(len(items)-1)//2
+            value=items[middle]
+            return [value] if value==target else [value]+probe_trace(items[middle+1:] if value<target else items[:middle])
+        check(actual==item['expected'] and probe_trace(values)==item['expected_binary_probes'],f"{lab['id']}: search fixture{index}")
 for age,result in [(0,200),(11,200),(12,500),(64,500),(65,300),(120,300),(-1,None),(121,None)]:
     check(fare(age)==result,f'Fare boundary{age}')
 A=(540,600); B=(600,660); C=(570,630)
