@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "node scripts/build-workers.mjs && vite --host 127.0.0.1",
     "build": "tsc --noEmit && node scripts/build-workers.mjs && vite build",
-    "preview": "vite preview --host 127.0.0.1"
+    "preview": "vite preview --host 127.0.0.1",
+    "verify:browser": "node scripts/verify-browser.mjs"
   },
   "dependencies": { "monaco-editor": "0.52.2" },
   "devDependencies": {

@@ -32,6 +32,20 @@ for (const defaults of [monaco.languages.typescript.javascriptDefaults, monaco.l
 monaco.languages.json.jsonDefaults.setDiagnosticsOptions({ validate: true, allowComments: false, enableSchemaRequest: false });
 monaco.languages.css.cssDefaults.setOptions({ validate: true });
 
+async function scriptWorker(language: string) {
+    const accessor = language === 'typescript' ? monaco.languages.typescript.getTypeScriptWorker : monaco.languages.typescript.getJavaScriptWorker;
+    const deadline = performance.now() + 5000;
+    for (;;) {
+        try { return await accessor(); }
+        catch (error) {
+            // Language services activate asynchronously after the first model is created.
+            // A Run click must await that activation, rather than fail during the first load.
+            if (!String(error).includes('not registered') || performance.now() >= deadline) throw error;
+            await new Promise(resolve => setTimeout(resolve, 25));
+        }
+    }
+}
+
 const keywords: Record<string, string[]> = {
     'beta-uasm': ['ADD', 'ADDC', 'SUB', 'SUBC', 'MUL', 'DIV', 'CMOVE', 'MOVE', 'LD', 'ST', 'BEQ', 'BNE', 'BR', 'JMP', 'HALT', 'R0', 'R1', 'R2', 'R3', 'LP', 'SP', 'BP'],
     wolfram: ['Print', 'Table', 'Range', 'Map', 'Module', 'If', 'Which', 'Do', 'While', 'Function', 'List', 'Set', 'SetDelayed', 'Plot', 'True', 'False'],
@@ -94,7 +108,8 @@ export class FluffyEditor {
     private readonly models = new Map<string, monaco.editor.ITextModel>();
     private readonly views = new Map<string, monaco.editor.ICodeEditorViewState>();
     private readonly subscriptions: monaco.IDisposable[] = [];
-    private readonly prefix = `file:///fluffycode/${crypto.randomUUID()}/`;
+    private prefix = `file:///fluffycode/${crypto.randomUUID()}/`;
+    private readonly usedPaths = new Set<string>();
     private active = '';
     private replacing = false;
 
@@ -117,12 +132,20 @@ export class FluffyEditor {
         this.subscriptions.push(monaco.editor.onDidChangeMarkers(() => callbacks.onProblemsChanged?.(this.getDiagnostics())));
     }
 
-    setWorkspace(workspace: Workspace): void {
+    setWorkspace(workspace: Workspace, preserveViews = false): void {
+        const currentView = preserveViews ? this.editor.saveViewState() : null;
+        if (currentView && this.active) this.views.set(this.active, currentView);
+        const views = preserveViews ? new Map(this.views) : new Map<string, monaco.editor.ICodeEditorViewState>();
         this.replacing = true;
         this.editor.setModel(null);
         for (const model of this.models.values()) model.dispose();
         this.models.clear();
+        // TypeScript caches documents by URI and model version. A recreated model
+        // starts at version 1; reusing its old URI can otherwise execute stale output.
+        this.prefix = `file:///fluffycode/${crypto.randomUUID()}/`;
+        this.usedPaths.clear();
         this.views.clear();
+        for (const [path, view] of views) this.views.set(path, view);
         this.active = '';
         for (const file of workspace.files) this.addFile(file, workspace.language);
         this.open(workspace.active);
@@ -132,8 +155,14 @@ export class FluffyEditor {
 
     addFile(file: SourceFile, language: string): void {
         if (this.models.has(file.path)) throw new Error('That file already exists.');
+        if (this.usedPaths.has(file.path)) {
+            const active = this.models.has(this.active) ? this.active : file.path;
+            this.setWorkspace({ version: 1, language, active, entry: active, stdin: '', files: [...this.getFiles(), file] }, true);
+            return;
+        }
         const model = monaco.editor.createModel(file.content, fileLanguage(file.path, language), monaco.Uri.parse(this.prefix + file.path));
         this.models.set(file.path, model);
+        this.usedPaths.add(file.path);
     }
 
     removeFile(path: string): void {
@@ -190,7 +219,7 @@ export class FluffyEditor {
         const model = this.models.get(path);
         if (!model) throw new Error('The selected file no longer exists.');
         if (model.getLanguageId() !== 'typescript') return model.getValue();
-        const getWorker = await monaco.languages.typescript.getTypeScriptWorker();
+        const getWorker = await scriptWorker('typescript');
         const worker = await getWorker(model.uri);
         const [syntax, semantic, output] = await Promise.all([
             worker.getSyntacticDiagnostics(model.uri.toString()), worker.getSemanticDiagnostics(model.uri.toString()), worker.getEmitOutput(model.uri.toString()),
@@ -206,7 +235,7 @@ export class FluffyEditor {
         for (const [path, model] of this.models) {
             const language = model.getLanguageId();
             if (!['javascript', 'typescript'].includes(language)) continue;
-            const factory = await (language === 'typescript' ? monaco.languages.typescript.getTypeScriptWorker() : monaco.languages.typescript.getJavaScriptWorker());
+            const factory = await scriptWorker(language);
             const worker = await factory(model.uri);
             const syntax = await worker.getSyntacticDiagnostics(model.uri.toString());
             const semantic = await worker.getSemanticDiagnostics(model.uri.toString());

@@ -180,7 +180,24 @@ Before public use, provision dedicated compilation workers with stronger tenant 
 
 ## Build status and upstream references
 
-`npm run build` performs TypeScript checking and emits the frontend. The lockfile pins the installed dependency graph; workers and editor assets are bundled locally rather than loaded from a CDN. No automated test suite is included in this scaffold. Docker image/runtime validation remains required on a Docker-capable machine.
+`npm run build` performs TypeScript checking and emits the frontend. The lockfile pins the installed dependency graph; workers and editor assets are bundled locally rather than loaded from a CDN.
+
+Run the HTTP, submission and process-limit regressions from the repository root:
+
+```powershell
+python -B -m unittest discover -s editor/backend/tests -v
+```
+
+After building, run `npm run verify:browser` inside `editor/`. It uses Node's built-in Chrome DevTools client against an installed Chrome browser, starts its own local compiler service, and checks actual execution, pre-execution errors, input, persistence, Stop, timeout/output limits, HTML/CSS preview and desktop/mobile layout. Set `CHROME_PATH` if Chrome is installed elsewhere. It downloads nothing, uses a separate temporary browser profile, and never attaches to your normal browser. Generated screenshots and `review/browser-results.json` record the checked build; temporary profiles are retained in the OS temp folder for diagnosis.
+
+`.github/workflows/editor.yml` runs those checks on GitHub and separately builds the `python`, `node`, `gcc` and `native` images for real Docker regressions across Python, JavaScript, TypeScript, C, C++, Bash, Fortran, MIT Scheme and Verilog. To run that compiler subset locally after deliberately building those images:
+
+```powershell
+$env:FLUFFYCODE_EDITOR_DOCKER_TESTS = '1'
+python -B -m unittest discover -s editor/backend/tests -p test_sandbox.py -v
+```
+
+Other runtime recipes still need their own execution validation. A passing editor build or browser check does not certify every compiler adapter.
 
 - [Monaco ESM/Vite worker integration](https://github.com/microsoft/monaco-editor/blob/main/docs/integrate-esm.md)
 - [Monaco API](https://microsoft.github.io/monaco-editor/docs.html)
