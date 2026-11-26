@@ -14,6 +14,12 @@
       document.querySelector('[data-character="'+character.id+'"]').click();
       check(character.name+' selection renders correct title',document.getElementById('character-name').textContent===character.name&&selectedSVG().querySelector('title').textContent.startsWith(character.name+','));
       check(character.name+' has exactly two tentacle groups',selectedSVG().querySelectorAll('g[data-tentacle]').length===2);
+      check(character.name+' has an articulated right arm',selectedSVG().querySelector('[data-arm="right"]')!==null&&selectedSVG().querySelector('.point-finger')!==null);
+      for(const action of ['wave','point','cheer']){
+        app.setMotion(action);
+        check(character.name+' supports '+action+' action',selectedSVG().dataset.motion===action&&getComputedStyle(selectedSVG().querySelector(action==='point'?'.point-arm':'.wave-arm')).opacity==='1');
+      }
+      app.setMotion('still');
       geometry.push([...selectedSVG().querySelectorAll('path')].map(path=>path.getAttribute('d')).join('|'));
     }
     check('Ten distinct geometry/pose combinations',new Set(geometry).size===10);
@@ -57,6 +63,11 @@
     app.selectCharacter('nubi',false);document.getElementById('shadow').checked=true;fire('shadow','change');document.getElementById('backdrop').value='light';fire('backdrop','change');
     check('No document horizontal overflow',document.documentElement.scrollWidth<=window.innerWidth);
     check('Main controls have touch-size targets',document.getElementById('export-svg').getBoundingClientRect().height>=44&&document.getElementById('export-png').getBoundingClientRect().height>=44);
+    app.setMotion('wave');check('Wave action starts a smooth hand animation',document.getElementById('stage').dataset.motion==='wave'&&getComputedStyle(selectedSVG().querySelector('[data-wave-hand]')).animationName==='hand-wave');
+    app.setMotion('point');check('Point action reveals the pointing hand',getComputedStyle(selectedSVG().querySelector('.point-finger')).opacity==='1');
+    app.setMotion('cheer');check('Cheer action animates the character body',getComputedStyle(selectedSVG().querySelector('[data-character-body], [data-body-plan], [id$="-head"]')).animationName==='cheer-bounce');
+    app.setMotion('still');check('Still action stops the character animations',getComputedStyle(selectedSVG().querySelector('[data-arm="right"]')).animationName==='none');
+    const animation=app.animatedSVG('nubi','wave');check('Animated export is standalone with the selected motion',animation.includes('data-motion="wave"')&&animation.includes('@keyframes hand-wave')&&!animation.includes('var(--skin'));
     document.getElementById('status').textContent='Functional checks passed.';
     const output=document.createElement('pre');output.id='test-results';output.hidden=true;output.textContent=JSON.stringify({pass:true,checks:results.length,results});document.body.append(output);
   }catch(error){const output=document.createElement('pre');output.id='test-results';output.textContent=JSON.stringify({pass:false,error:error.message,checks:results.length,results});document.body.append(output);}

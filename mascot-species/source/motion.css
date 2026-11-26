@@ -1,0 +1,28 @@
+/* Shared by the studio and self-contained animated SVG exports.
+   Only transform and opacity animate. Timing follows display refresh;
+   the review APNGs are sampled at exactly 60 frames per second. */
+.mascot-actor .wave-arm,.mascot-actor .point-arm{opacity:0}
+.mascot-actor [data-character-body]{transform-origin:320px 550px;transform-box:view-box}
+.mascot-actor [data-arm],.mascot-actor [data-wave-hand]{transform-box:view-box}
+.mascot-actor[data-motion=wave] .rest-arm,
+.mascot-actor[data-motion=point] .rest-arm,
+.mascot-actor[data-motion=cheer] .rest-arm{opacity:0}
+.mascot-actor[data-motion=wave] .wave-arm,
+.mascot-actor[data-motion=cheer] .wave-arm,
+.mascot-actor[data-motion=point] .point-arm{opacity:1}
+.mascot-actor[data-motion=wave] [data-wave-hand]{animation:hand-wave 2.4s ease-in-out infinite}
+.mascot-actor[data-motion=wave] [data-arm=right]{animation:wave-lift 2.4s ease-in-out infinite}
+.mascot-actor[data-motion=wave] [data-character-body]{animation:friendly-sway 2.4s ease-in-out infinite}
+.mascot-actor[data-motion=point] [data-arm=right]{animation:point-reach 3s cubic-bezier(.22,1,.36,1) infinite}
+.mascot-actor[data-motion=point] [data-character-body]{animation:point-lean 3s ease-in-out infinite}
+.mascot-actor[data-motion=cheer] [data-character-body]{animation:cheer-bounce 1.5s cubic-bezier(.34,1.36,.64,1) infinite}
+.mascot-actor[data-motion=cheer] [data-arm=left]{animation:cheer-left 1.5s ease-in-out infinite}
+.mascot-actor[data-motion=cheer] [data-wave-hand]{animation:hand-wave 1.5s ease-in-out infinite}
+@keyframes hand-wave{0%,100%{transform:rotate(0)}18%,42%,66%{transform:rotate(18deg)}30%,54%,78%{transform:rotate(-20deg)}}
+@keyframes wave-lift{0%,100%{transform:rotate(8deg)}20%,80%{transform:rotate(-4deg)}}
+@keyframes friendly-sway{0%,100%{transform:rotate(0)}35%{transform:rotate(-1deg)}70%{transform:rotate(1deg)}}
+@keyframes point-reach{0%,100%{transform:translateX(-7px) rotate(4deg)}20%,75%{transform:translateX(0) rotate(0)}}
+@keyframes point-lean{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(1deg)}}
+@keyframes cheer-bounce{0%,100%{transform:translateY(0) scale(1)}15%{transform:translateY(3px) scale(1.015,.98)}42%{transform:translateY(-18px) scale(.99,1.02)}62%{transform:translateY(-2px) scale(1.02,.985)}78%{transform:translateY(0) scale(1)}}
+@keyframes cheer-left{0%,100%{transform:rotate(0)}25%,65%{transform:rotate(32deg)}}
+@media(prefers-reduced-motion:reduce){.mascot-actor *{animation:none!important}}

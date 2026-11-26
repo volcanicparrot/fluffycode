@@ -1,0 +1,35 @@
+{
+  "sample_rate_fps": 60,
+  "source_sha256": "8568436c13ffe3aa10e7ef28e08a8f59bc9d9e1d657708c36509bdef610bee77",
+  "motion_css_sha256": "05819fe0252e38cc9f254647e5b3db2451f3731e277aa07d1019481d8647814c",
+  "note": "Deterministic animation samples; live browser FPS depends on hardware and display. APNG combines identical held frames without losing sampled motion.",
+  "clips": [
+    {
+      "name": "nubi-wave",
+      "frames": 144,
+      "duration_ms": 2400,
+      "fps": 60,
+      "encoded_frames": 144,
+      "encoded_duration_ms": 2400.0,
+      "sha256": "d3b3e84238c098df8c9d5e87c3157731aa613e492ed4f8fa087bffff14c9843c"
+    },
+    {
+      "name": "pip-point",
+      "frames": 180,
+      "duration_ms": 3000,
+      "fps": 60,
+      "encoded_frames": 90,
+      "encoded_duration_ms": 3000.0,
+      "sha256": "8d08fc0619926f4ebb53cee3e18c7ab54d526762aadacc66dc536a9e522b9433"
+    },
+    {
+      "name": "dot-cheer",
+      "frames": 90,
+      "duration_ms": 1500,
+      "fps": 60,
+      "encoded_frames": 90,
+      "encoded_duration_ms": 1500.0,
+      "sha256": "603ce758ed582b52baa47cb0a4a1efcf52939b54191f28869423badc9def66af"
+    }
+  ]
+}
