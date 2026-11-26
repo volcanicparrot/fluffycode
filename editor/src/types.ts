@@ -63,3 +63,26 @@ export interface RuntimeCapability {
 export interface RuntimeProvider {
     execute(submission: Submission, signal: AbortSignal): Promise<RunResult>;
 }
+
+export interface ProjectGradeRequest {
+    language: string;
+    course_id: string;
+    milestone_id?: string;
+    portfolio_id?: string;
+    source: string;
+    explanation: string;
+}
+
+export interface ProjectGradeResult {
+    syntax: { status: string; detail: string; diagnostics: Diagnostic[] };
+    tests: Array<{ case_id: string; status: string; expected?: unknown; actual?: unknown; detail: string }>;
+    handoff: { state: string; reason: string; may_review_with_ai: boolean };
+    source_sha256: string;
+    contract_sha256: string;
+    execution_status: string;
+    project_completion_status: string;
+    project_complete_after_behavior: boolean;
+    manual_review_requirements: string[];
+    learner_explanation_received: boolean;
+    ai_review_packet: null;
+}

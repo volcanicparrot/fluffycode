@@ -1,4 +1,4 @@
-import type { RunResult, RuntimeCapability, RuntimeProvider, Submission } from './types';
+import type { ProjectGradeRequest, ProjectGradeResult, RunResult, RuntimeCapability, RuntimeProvider, Submission } from './types';
 
 export class SandboxProvider implements RuntimeProvider {
     private token: string | null = null;
@@ -47,5 +47,12 @@ export class SandboxProvider implements RuntimeProvider {
         } finally {
             signal.removeEventListener('abort', cancel);
         }
+    }
+
+    async grade(request: ProjectGradeRequest, signal?: AbortSignal): Promise<ProjectGradeResult> {
+        if (!this.token) await this.connect();
+        return this.request<ProjectGradeResult>('/check', {
+            method: 'POST', body: JSON.stringify(request), signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(20000)]) : AbortSignal.timeout(20000),
+        });
     }
 }

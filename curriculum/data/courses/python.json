@@ -344,6 +344,7 @@
           }
         ],
         "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "preserves_input": false,
         "manual_review_requirements": [
           "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
           "Explain the specified language construct and demonstrate one fresh input without a generated solution."
@@ -736,6 +737,7 @@
           }
         ],
         "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "preserves_input": false,
         "manual_review_requirements": [
           "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
           "Explain the specified language construct and demonstrate one fresh input without a generated solution."
@@ -1097,6 +1099,7 @@
           }
         ],
         "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "preserves_input": false,
         "manual_review_requirements": [
           "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
           "Explain the specified language construct and demonstrate one fresh input without a generated solution."
@@ -1536,6 +1539,7 @@
           }
         ],
         "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "preserves_input": true,
         "manual_review_requirements": [
           "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
           "Explain the specified language construct and demonstrate one fresh input without a generated solution."
@@ -1814,27 +1818,98 @@
         "fixture_contract_path": "PROJECT-FIXTURES.md",
         "acceptance_cases": [
           {
-            "scenario": "Demonstrate Inventory model requirement: dataclasses with positive quantities",
-            "expected": "dataclasses with positive quantities is observable in a normal case and explained",
-            "method": "manual reproducible check"
+            "input": {
+              "records": [
+                {
+                  "sku": "bell",
+                  "quantity": 1
+                },
+                {
+                  "sku": "moon",
+                  "quantity": 3
+                }
+              ],
+              "operations": [
+                {
+                  "op": "add",
+                  "sku": "comet",
+                  "quantity": 2
+                },
+                {
+                  "op": "remove",
+                  "sku": "moon",
+                  "quantity": 1
+                },
+                {
+                  "op": "remove",
+                  "sku": "bell",
+                  "quantity": 2
+                },
+                {
+                  "op": "add",
+                  "sku": "moon",
+                  "quantity": 0
+                }
+              ]
+            },
+            "expected": {
+              "records": [
+                {
+                  "sku": "bell",
+                  "quantity": 1
+                },
+                {
+                  "sku": "comet",
+                  "quantity": 2
+                },
+                {
+                  "sku": "moon",
+                  "quantity": 2
+                }
+              ],
+              "errors": [
+                {
+                  "index": 2,
+                  "code": "insufficient_quantity"
+                },
+                {
+                  "index": 3,
+                  "code": "quantity_must_be_positive"
+                }
+              ]
+            },
+            "oracle_kind": "json_value"
           },
           {
-            "scenario": "Demonstrate Inventory model requirement: pure add/remove operations",
-            "expected": "pure add/remove operations is observable in a normal case and explained",
-            "method": "manual reproducible check"
-          },
-          {
-            "scenario": "Demonstrate Inventory model requirement: no mutation of rejected requests",
-            "expected": "no mutation of rejected requests is observable in a normal case and explained",
-            "method": "manual reproducible check"
-          },
-          {
-            "scenario": "Malformed input or prohibited transition",
-            "expected": "Rejected without corrupting previously accepted state",
-            "method": "manual reproducible check"
+            "input": {
+              "records": [],
+              "operations": [
+                {
+                  "op": "add",
+                  "sku": "moon",
+                  "quantity": 4
+                },
+                {
+                  "op": "remove",
+                  "sku": "moon",
+                  "quantity": 4
+                }
+              ]
+            },
+            "expected": {
+              "records": [],
+              "errors": []
+            },
+            "oracle_kind": "json_value"
           }
         ],
-        "runner_contract": null,
+        "runner_contract": {
+          "protocol": "json_function_v1",
+          "language": "python",
+          "entrypoint": "solve(input)",
+          "version": "1.0",
+          "coverage": "structured_behavior_only"
+        },
         "deliverables": [
           "Source/query/document written by learner",
           "Fixture inputs and observed outputs",
@@ -1867,7 +1942,12 @@
             "points": 10
           }
         ],
-        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+        "evaluation_status": "partial_behavior_adapter; dataclass_and_transfer_require_review",
+        "manual_review_requirements": [
+          "Run the standalone dataclass implementation and show its declared positive-quantity invariant.",
+          "Demonstrate that a rejected add/remove leaves previously accepted inventory state unchanged.",
+          "Explain the model and demonstrate one unseen operation without a generated solution."
+        ]
       },
       "mastery_gate": {
         "required_lessons": "all",
@@ -2124,22 +2204,131 @@
         "fixture_contract_path": "PROJECT-FIXTURES.md",
         "acceptance_cases": [
           {
-            "scenario": "Read two valid fixture records matching learner-documented schema",
-            "expected": "Both imported with same IDs/values and deterministic order",
-            "method": "manual reproducible check"
+            "input": {
+              "header": [
+                "id",
+                "category",
+                "amount_cents"
+              ],
+              "rows": [
+                [
+                  "a1",
+                  "food",
+                  "1250"
+                ],
+                [
+                  "a2",
+                  "travel",
+                  "300"
+                ],
+                [
+                  "a3",
+                  "food",
+                  "oops"
+                ],
+                [
+                  "",
+                  "misc",
+                  "4"
+                ],
+                [
+                  "a4",
+                  "food",
+                  ""
+                ]
+              ]
+            },
+            "expected": {
+              "records": [
+                {
+                  "id": "a1",
+                  "category": "food",
+                  "amount_cents": 1250
+                },
+                {
+                  "id": "a2",
+                  "category": "travel",
+                  "amount_cents": 300
+                }
+              ],
+              "errors": [
+                {
+                  "row": 3,
+                  "code": "amount_not_integer"
+                },
+                {
+                  "row": 4,
+                  "code": "id_required"
+                },
+                {
+                  "row": 5,
+                  "code": "amount_required"
+                }
+              ],
+              "totals": [
+                [
+                  "food",
+                  1250
+                ],
+                [
+                  "travel",
+                  300
+                ]
+              ]
+            },
+            "oracle_kind": "json_value"
           },
           {
-            "scenario": "Malformed third record or missing required field",
-            "expected": "Record/line-specific diagnostic; no silent type coercion",
-            "method": "manual reproducible check"
-          },
-          {
-            "scenario": "Missing/unreadable file",
-            "expected": "Useful I/O failure; resources cleaned up and no success mislabeled",
-            "method": "manual reproducible check"
+            "input": {
+              "header": [
+                "id",
+                "category",
+                "amount_cents"
+              ],
+              "rows": [
+                [
+                  "z1",
+                  "food",
+                  "0"
+                ],
+                [
+                  "z2",
+                  "food",
+                  "-5"
+                ]
+              ]
+            },
+            "expected": {
+              "records": [
+                {
+                  "id": "z1",
+                  "category": "food",
+                  "amount_cents": 0
+                }
+              ],
+              "errors": [
+                {
+                  "row": 2,
+                  "code": "amount_must_be_nonnegative"
+                }
+              ],
+              "totals": [
+                [
+                  "food",
+                  0
+                ]
+              ]
+            },
+            "oracle_kind": "json_value"
           }
         ],
-        "runner_contract": null,
+        "runner_contract": {
+          "protocol": "json_function_v1",
+          "language": "python",
+          "entrypoint": "solve(input)",
+          "version": "1.0",
+          "coverage": "structured_behavior_only"
+        },
         "deliverables": [
           "Source/query/document written by learner",
           "Fixture inputs and observed outputs",
@@ -2172,7 +2361,12 @@
             "points": 10
           }
         ],
-        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+        "evaluation_status": "partial_behavior_adapter; local_file_io_and_transfer_require_review",
+        "manual_review_requirements": [
+          "Run the importer against a real local CSV file in a fresh disposable directory and show the exact header/field grammar.",
+          "Preserve malformed rows with line-specific diagnostics and distinguish a missing file from an empty valid file.",
+          "Explain the validation policy and demonstrate one unseen malformed row without a generated solution."
+        ]
       },
       "mastery_gate": {
         "required_lessons": "all",
@@ -3092,6 +3286,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": false,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",
@@ -3342,6 +3537,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": false,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",
@@ -3509,6 +3705,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": true,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",

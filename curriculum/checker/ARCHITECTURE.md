@@ -9,6 +9,8 @@
 5. A completed wrong result or a reported learner exception fails its case. Missing tools, a container startup error, timeout, resource exhaustion or ambiguous output is unavailable and earns no pass or penalty.
 6. Only after **all required deterministic checks pass** may the application receive an AI-review packet. The packet treats source as untrusted data. AI assesses explanation, decomposition and a fresh change; it cannot override deterministic results or independently unlock progress.
 
+The development harness redirects ordinary learner output and exit calls away from the result stream and writes the final envelope after the entry point returns. Learner code still runs in the harness process, so this is not a hostile-code boundary: native descriptor introspection or runtime-specific escape APIs may be able to interfere with the in-process channel. The runner must therefore treat this as an educational deterministic checker, not an anti-cheat or multi-tenant security boundary. A production hostile-code provider must execute learner code in a separate process or VM with an authenticated parent-owned result channel before making security or completion-integrity claims.
+
 The development Docker runner allows 15 seconds of wall time per case, including daemon/container startup, and a three-second CPU limit per process, alongside the existing memory/process/output limits. Startup delay is infrastructure uncertainty: exhausting either budget returns `unavailable`, blocks AI handoff and never records an incorrect answer. The application should offer a retry and distinguish this outcome from a completed failing example.
 
 ## Runtime coverage

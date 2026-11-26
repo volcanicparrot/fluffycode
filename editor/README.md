@@ -142,7 +142,7 @@ The callback functions above belong to the host app; the example is an integrati
 
 `RuntimeProvider.execute(submission, signal)` is the provider contract for replacing Docker with a managed compilation worker. It must return the typed `RunResult`; an unavailable toolchain is never a fake success. The local `SandboxProvider` implements job polling and cancellation. A run uses the selected entry and a snapshot of all files/input, not whichever tab happens to be visible.
 
-The existing `curriculum/checker` remains the authority for deterministic lesson checks and mastery gating. This editor service runs playground programs; a zero exit code must **not** unlock course progress. Integrate the authored task IDs/contracts with that checker through a server-side adapter when the app is ready. Do not expose the checker's credential to arbitrary learner code or use client-provided expected answers.
+The existing `curriculum/checker` remains the authority for deterministic lesson checks and mastery gating. The editor keeps **Run** as playground feedback and adds **Grade project** for Python/JavaScript milestones: the server selects the trusted course contract, returns source/contract hashes and manual requirements, and never treats a playground exit code as mastery. The browser cannot supply expected answers or checker credentials. Manual evidence remains pending until the published completion gate is satisfied.
 
 ## Local API
 
@@ -155,6 +155,7 @@ The API is loopback-only and is intended for local development. It rejects unexp
 | POST | `/api/jobs` | Accept an immutable submission; return job ID/fingerprint |
 | GET | `/api/jobs/{id}` | Poll running state or final result |
 | DELETE | `/api/jobs/{id}` | Request cancellation |
+| POST | `/api/check` | Grade a trusted Python/JavaScript milestone or portfolio behavior slice; return deterministic results, hashes and manual completion requirements |
 
 All routes except session bootstrap require `Authorization: Bearer <token>`. A POST body:
 
@@ -169,6 +170,8 @@ All routes except session bootstrap require `Authorization: Bearer <token>`. A P
 ```
 
 `action` is `check` or `run`. Result statuses are `success`, `compile_error`, `runtime_error`, `unavailable`, `timeout`, `cancelled`, `output_limit`, and `resource_limit`. Compiler output and runtime output stay separate. Where a compiler's location format is recognized, results include clickable diagnostics; otherwise the full bounded compiler output remains visible. Successful parsing/compilation does not prove that a program is correct.
+
+`/api/check` accepts `course_id`, `language`, exactly one authored `milestone_id` or `portfolio_id`, the source text and an optional explanation. The server loads expected cases from repository data and returns `project_completion_status`, `project_complete_after_behavior`, `execution_status`, `source_sha256`, `contract_sha256`, deterministic test results and manual requirements. It does not call an AI provider or unlock progress itself.
 
 ## Execution boundary
 

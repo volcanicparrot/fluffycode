@@ -319,6 +319,7 @@
           }
         ],
         "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "preserves_input": false,
         "manual_review_requirements": [
           "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
           "Explain the specified language construct and demonstrate one fresh input without a generated solution."
@@ -694,6 +695,7 @@
           }
         ],
         "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "preserves_input": false,
         "manual_review_requirements": [
           "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
           "Explain the specified language construct and demonstrate one fresh input without a generated solution."
@@ -1031,6 +1033,7 @@
           }
         ],
         "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "preserves_input": false,
         "manual_review_requirements": [
           "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
           "Explain the specified language construct and demonstrate one fresh input without a generated solution."
@@ -1458,6 +1461,7 @@
           }
         ],
         "evaluation_status": "partial_behavior_adapter; standalone_presentation_and_transfer_require_review",
+        "preserves_input": true,
         "manual_review_requirements": [
           "Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.",
           "Explain the specified language construct and demonstrate one fresh input without a generated solution."
@@ -2955,6 +2959,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": false,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",
@@ -3205,6 +3210,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": false,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",
@@ -3372,6 +3378,7 @@
           "output_bytes": 65536
         }
       },
+      "preserves_input": true,
       "deliverables": [
         "Source written from a blank file",
         "A short explanation of one design decision",

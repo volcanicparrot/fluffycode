@@ -45,7 +45,12 @@ def main() -> None:
         result=evaluate_submission(args.language,args.source.read_text(encoding="utf-8"),plan,DockerSandbox(args.language))
         value=result.to_dict()|{"execution_status":plan["execution_status"],"project_complete_after_behavior":plan["project_complete_after_behavior"],"manual_review_requirements":plan["manual_review_requirements"]}
         print(json.dumps(value,ensure_ascii=False,indent=2,allow_nan=False))
-        raise SystemExit(0 if result.handoff.may_review_with_ai else 1 if result.syntax.status.value=="fail" or any(test.status.value=="fail" for test in result.tests) else 2)
+        deterministic_failure = result.syntax.status.value == "fail" or any(test.status.value == "fail" for test in result.tests)
+        if deterministic_failure:
+            raise SystemExit(1)
+        if not plan["project_complete_after_behavior"] or not result.handoff.may_review_with_ai:
+            raise SystemExit(2)
+        raise SystemExit(0)
     plan = project_plan(args.course, args.milestone)
     print(json.dumps(plan, ensure_ascii=False, indent=2))
 

@@ -168,6 +168,7 @@ def build_portfolio_projects(language_id: str, language_kind: str, toolchain_tar
             "toolchain_target": toolchain_target,
             "acceptance_cases": [{**case, "oracle_kind": "json_value"} for case in template["cases"]],
             "runner_contract": runner_contract(language_kind, language_id, toolchain_target),
+            "preserves_input": template["key"] == "text-search-index",
             "deliverables": ["Source written from a blank file", "A short explanation of one design decision", "A prediction for every published case", "One new learner-authored case and its expected result"],
             "critical_constraints": ["Use no network, credentials, paid services, or production data.", "Preserve accepted state when an operation rejects input.", f"Apply the language-specific focus: {profile[8]}"],
             "rubric": [

@@ -936,24 +936,89 @@ dataclasses with positive quantities; pure add/remove operations; no mutation of
 ```json
 [
   {
-    "scenario": "Demonstrate Inventory model requirement: dataclasses with positive quantities",
-    "expected": "dataclasses with positive quantities is observable in a normal case and explained",
-    "method": "manual reproducible check"
+    "input": {
+      "records": [
+        {
+          "sku": "bell",
+          "quantity": 1
+        },
+        {
+          "sku": "moon",
+          "quantity": 3
+        }
+      ],
+      "operations": [
+        {
+          "op": "add",
+          "sku": "comet",
+          "quantity": 2
+        },
+        {
+          "op": "remove",
+          "sku": "moon",
+          "quantity": 1
+        },
+        {
+          "op": "remove",
+          "sku": "bell",
+          "quantity": 2
+        },
+        {
+          "op": "add",
+          "sku": "moon",
+          "quantity": 0
+        }
+      ]
+    },
+    "expected": {
+      "records": [
+        {
+          "sku": "bell",
+          "quantity": 1
+        },
+        {
+          "sku": "comet",
+          "quantity": 2
+        },
+        {
+          "sku": "moon",
+          "quantity": 2
+        }
+      ],
+      "errors": [
+        {
+          "index": 2,
+          "code": "insufficient_quantity"
+        },
+        {
+          "index": 3,
+          "code": "quantity_must_be_positive"
+        }
+      ]
+    },
+    "oracle_kind": "json_value"
   },
   {
-    "scenario": "Demonstrate Inventory model requirement: pure add/remove operations",
-    "expected": "pure add/remove operations is observable in a normal case and explained",
-    "method": "manual reproducible check"
-  },
-  {
-    "scenario": "Demonstrate Inventory model requirement: no mutation of rejected requests",
-    "expected": "no mutation of rejected requests is observable in a normal case and explained",
-    "method": "manual reproducible check"
-  },
-  {
-    "scenario": "Malformed input or prohibited transition",
-    "expected": "Rejected without corrupting previously accepted state",
-    "method": "manual reproducible check"
+    "input": {
+      "records": [],
+      "operations": [
+        {
+          "op": "add",
+          "sku": "moon",
+          "quantity": 4
+        },
+        {
+          "op": "remove",
+          "sku": "moon",
+          "quantity": 4
+        }
+      ]
+    },
+    "expected": {
+      "records": [],
+      "errors": []
+    },
+    "oracle_kind": "json_value"
   }
 ]
 ```
@@ -963,6 +1028,8 @@ dataclasses with positive quantities; pure add/remove operations; no mutation of
 **Critical constraints:** Use only fixtures and local disposable workspaces; no credentials or paid services. Do not copy upstream solutions; implement from the stated contract.
 
 **Unlock:** all required lessons, retrieval ≥80%, all required behavior cases, project ≥80/100 and every critical constraint. Rubric: behavior 40; boundary/errors 20; constructs/decomposition 15; reproducible checks 15; explanation/setup 10. Unlimited retries.
+
+**Deterministic behavior contract:** the local checker calls the course scaffold `solve(input)` with these fixtures in an isolated Python/JavaScript runtime. This covers the structured behavior shown above, not every standalone output/presentation or explanation requirement. Complete those separately before project mastery.
 
 ## 6. Inputs, outputs and boundaries
 
@@ -1079,19 +1146,122 @@ validate amount/category columns; preserve malformed rows in an error report; ex
 ```json
 [
   {
-    "scenario": "Read two valid fixture records matching learner-documented schema",
-    "expected": "Both imported with same IDs/values and deterministic order",
-    "method": "manual reproducible check"
+    "input": {
+      "header": [
+        "id",
+        "category",
+        "amount_cents"
+      ],
+      "rows": [
+        [
+          "a1",
+          "food",
+          "1250"
+        ],
+        [
+          "a2",
+          "travel",
+          "300"
+        ],
+        [
+          "a3",
+          "food",
+          "oops"
+        ],
+        [
+          "",
+          "misc",
+          "4"
+        ],
+        [
+          "a4",
+          "food",
+          ""
+        ]
+      ]
+    },
+    "expected": {
+      "records": [
+        {
+          "id": "a1",
+          "category": "food",
+          "amount_cents": 1250
+        },
+        {
+          "id": "a2",
+          "category": "travel",
+          "amount_cents": 300
+        }
+      ],
+      "errors": [
+        {
+          "row": 3,
+          "code": "amount_not_integer"
+        },
+        {
+          "row": 4,
+          "code": "id_required"
+        },
+        {
+          "row": 5,
+          "code": "amount_required"
+        }
+      ],
+      "totals": [
+        [
+          "food",
+          1250
+        ],
+        [
+          "travel",
+          300
+        ]
+      ]
+    },
+    "oracle_kind": "json_value"
   },
   {
-    "scenario": "Malformed third record or missing required field",
-    "expected": "Record/line-specific diagnostic; no silent type coercion",
-    "method": "manual reproducible check"
-  },
-  {
-    "scenario": "Missing/unreadable file",
-    "expected": "Useful I/O failure; resources cleaned up and no success mislabeled",
-    "method": "manual reproducible check"
+    "input": {
+      "header": [
+        "id",
+        "category",
+        "amount_cents"
+      ],
+      "rows": [
+        [
+          "z1",
+          "food",
+          "0"
+        ],
+        [
+          "z2",
+          "food",
+          "-5"
+        ]
+      ]
+    },
+    "expected": {
+      "records": [
+        {
+          "id": "z1",
+          "category": "food",
+          "amount_cents": 0
+        }
+      ],
+      "errors": [
+        {
+          "row": 2,
+          "code": "amount_must_be_nonnegative"
+        }
+      ],
+      "totals": [
+        [
+          "food",
+          0
+        ]
+      ]
+    },
+    "oracle_kind": "json_value"
   }
 ]
 ```
@@ -1101,6 +1271,8 @@ validate amount/category columns; preserve malformed rows in an error report; ex
 **Critical constraints:** Use only fixtures and local disposable workspaces; no credentials or paid services. Do not copy upstream solutions; implement from the stated contract.
 
 **Unlock:** all required lessons, retrieval ≥80%, all required behavior cases, project ≥80/100 and every critical constraint. Rubric: behavior 40; boundary/errors 20; constructs/decomposition 15; reproducible checks 15; explanation/setup 10. Unlimited retries.
+
+**Deterministic behavior contract:** the local checker calls the course scaffold `solve(input)` with these fixtures in an isolated Python/JavaScript runtime. This covers the structured behavior shown above, not every standalone output/presentation or explanation requirement. Complete those separately before project mastery.
 
 ## 7. Testing, debugging and reliability
 

@@ -416,11 +416,41 @@ def main():
         if lid in ('python','javascript'):
             for unit in course['milestones'][:4]:
                 unit['project']['runner_contract']={'protocol':'json_function_v1','language':lid,'entrypoint':'solve(input)','version':'1.0','coverage':'structured_behavior_only'}
+                unit['project']['preserves_input'] = unit['order'] == 4
                 unit['project']['manual_review_requirements']=[
                     'Run the standalone deliverable and demonstrate the project’s required printing or presentation behavior.',
                     'Explain the specified language construct and demonstrate one fresh input without a generated solution.',
                 ]
                 unit['project']['evaluation_status']='partial_behavior_adapter; standalone_presentation_and_transfer_require_review'
+            if lid == 'python':
+                # M05/M06 keep their native dataclass and file-I/O deliverables,
+                # while exposing a deterministic pure-function slice for fast
+                # feedback. The manual gate remains authoritative for the
+                # language-specific implementation and real local files.
+                inventory = course['milestones'][4]['project']
+                inventory['runner_contract']={'protocol':'json_function_v1','language':'python','entrypoint':'solve(input)','version':'1.0','coverage':'structured_behavior_only'}
+                inventory['acceptance_cases'] = [
+                    {'input': {'records':[{'sku':'bell','quantity':1},{'sku':'moon','quantity':3}], 'operations':[{'op':'add','sku':'comet','quantity':2},{'op':'remove','sku':'moon','quantity':1},{'op':'remove','sku':'bell','quantity':2},{'op':'add','sku':'moon','quantity':0}]}, 'expected': {'records':[{'sku':'bell','quantity':1},{'sku':'comet','quantity':2},{'sku':'moon','quantity':2}], 'errors':[{'index':2,'code':'insufficient_quantity'},{'index':3,'code':'quantity_must_be_positive'}]}, 'oracle_kind':'json_value'},
+                    {'input': {'records':[], 'operations':[{'op':'add','sku':'moon','quantity':4},{'op':'remove','sku':'moon','quantity':4}]}, 'expected': {'records':[], 'errors':[]}, 'oracle_kind':'json_value'},
+                ]
+                inventory['manual_review_requirements'] = [
+                    'Run the standalone dataclass implementation and show its declared positive-quantity invariant.',
+                    'Demonstrate that a rejected add/remove leaves previously accepted inventory state unchanged.',
+                    'Explain the model and demonstrate one unseen operation without a generated solution.',
+                ]
+                inventory['evaluation_status']='partial_behavior_adapter; dataclass_and_transfer_require_review'
+                importer = course['milestones'][5]['project']
+                importer['runner_contract']={'protocol':'json_function_v1','language':'python','entrypoint':'solve(input)','version':'1.0','coverage':'structured_behavior_only'}
+                importer['acceptance_cases'] = [
+                    {'input': {'header':['id','category','amount_cents'], 'rows':[['a1','food','1250'],['a2','travel','300'],['a3','food','oops'],['','misc','4'],['a4','food','']]}, 'expected': {'records':[{'id':'a1','category':'food','amount_cents':1250},{'id':'a2','category':'travel','amount_cents':300}], 'errors':[{'row':3,'code':'amount_not_integer'},{'row':4,'code':'id_required'},{'row':5,'code':'amount_required'}], 'totals':[['food',1250],['travel',300]]}, 'oracle_kind':'json_value'},
+                    {'input': {'header':['id','category','amount_cents'], 'rows':[['z1','food','0'],['z2','food','-5']]}, 'expected': {'records':[{'id':'z1','category':'food','amount_cents':0}], 'errors':[{'row':2,'code':'amount_must_be_nonnegative'}], 'totals':[['food',0]]}, 'oracle_kind':'json_value'},
+                ]
+                importer['manual_review_requirements'] = [
+                    'Run the importer against a real local CSV file in a fresh disposable directory and show the exact header/field grammar.',
+                    'Preserve malformed rows with line-specific diagnostics and distinguish a missing file from an empty valid file.',
+                    'Explain the validation policy and demonstrate one unseen malformed row without a generated solution.',
+                ]
+                importer['evaluation_status']='partial_behavior_adapter; local_file_io_and_transfer_require_review'
             for portfolio in course['portfolio_projects']:
                 if portfolio['runner_contract']['protocol']=='json_function_v1':
                     portfolio['evaluation_status']='docker_behavior_adapter_enabled; explanation_and_transfer_require_review'

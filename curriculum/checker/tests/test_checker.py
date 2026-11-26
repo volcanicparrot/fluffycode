@@ -5,7 +5,7 @@ from curriculum.checker.adapters import check_source
 from curriculum.checker.comparators import matches
 from curriculum.checker.model import Status
 from curriculum.checker.pipeline import evaluate_submission
-from curriculum.checker.plans import project_plan
+from curriculum.checker.plans import portfolio_plan, project_plan
 
 
 class CheckerTests(unittest.TestCase):
@@ -63,6 +63,21 @@ class CheckerTests(unittest.TestCase):
         self.assertIsInstance(plan["manual_cases"], list)
         self.assertEqual(plan["execution_status"], "partial_behavior_only")
         self.assertFalse(plan["project_complete_after_behavior"])
+
+    def test_project_plans_preserve_explicit_input_invariants(self):
+        milestone=project_plan("python","python-m04")
+        portfolio=portfolio_plan("python","python-portfolio-text-search-index")
+        self.assertTrue(milestone["preserves_input"])
+        self.assertTrue(portfolio["preserves_input"])
+
+    def test_python_inventory_and_csv_projects_have_partial_behavior_contracts(self):
+        for milestone_id in ("python-m05", "python-m06"):
+            with self.subTest(milestone_id=milestone_id):
+                plan = project_plan("python", milestone_id)
+                self.assertEqual(plan["runner_contract"]["protocol"], "json_function_v1")
+                self.assertGreaterEqual(len(plan["automated_cases"]), 2)
+                self.assertTrue(plan["manual_cases"])
+                self.assertFalse(plan["project_complete_after_behavior"])
 
     def test_ai_handoff_is_blocked_when_runner_is_unavailable(self):
         plan = {
