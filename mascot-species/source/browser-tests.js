@@ -9,6 +9,9 @@
   try{
     check('Ten characters are available',app.characters.length===10);
     check('Ten labelled selection buttons',document.querySelectorAll('[data-character]').length===10);
+    check('Generated studio starts without a template or startup error',document.documentElement.dataset.studioTemplate==='false'&&document.getElementById('startup-notice').hidden);
+    await Promise.all([...document.querySelectorAll('#characters img')].map(image=>image.decode()));
+    check('All ten character thumbnails are visible images',[...document.querySelectorAll('#characters img')].every(image=>image.naturalWidth>0&&image.naturalHeight>0));
     const geometry=[];
     for(const character of app.characters){
       document.querySelector('[data-character="'+character.id+'"]').click();
@@ -16,7 +19,7 @@
       check(character.name+' has exactly two tentacle groups',selectedSVG().querySelectorAll('g[data-tentacle]').length===2);
       check(character.name+' has an articulated right arm',selectedSVG().querySelector('[data-arm="right"]')!==null&&selectedSVG().querySelector('.point-finger')!==null);
       for(const action of ['wave','point','cheer']){
-        app.setMotion(action);
+        document.querySelector('button[data-motion="'+action+'"]').click();
         check(character.name+' supports '+action+' action',selectedSVG().dataset.motion===action&&getComputedStyle(selectedSVG().querySelector(action==='point'?'.point-arm':'.wave-arm')).opacity==='1');
       }
       app.setMotion('still');
@@ -58,6 +61,9 @@
     HTMLAnchorElement.prototype.click=function(){downloads.push({name:this.download,url:this.href});};
     document.getElementById('export-svg').click();
     check('SVG download button produces a named Blob download',downloads.some(d=>d.name==='nubi-custom.svg'&&d.url.startsWith('blob:')));
+    document.querySelector('button[data-motion="wave"]').click();
+    document.getElementById('export-animation').click();
+    check('Animation button exports the chosen motion',downloads.some(d=>d.name==='nubi-wave.svg'&&d.url.startsWith('blob:')));
     HTMLAnchorElement.prototype.click=originalClick;
     for(const character of app.characters){app.selectCharacter(character.id,false);document.getElementById('reset').click();check(character.name+' reset restores default palette',app.palettes[character.id].skin===character.skin&&app.palettes[character.id].outfit===character.outfit&&app.palettes[character.id].accent===character.accent);}
     app.selectCharacter('nubi',false);document.getElementById('shadow').checked=true;fire('shadow','change');document.getElementById('backdrop').value='light';fire('backdrop','change');

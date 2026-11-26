@@ -33,6 +33,8 @@ The last three files are looping animated PNGs. A viewer that supports APNG play
 
 Open customizer.html in Chrome or Edge. Choose a character, then select **Still**, **Wave**, **Point**, or **Cheer**. Each action has an explicit hand/arm pose, and the motion adds a wrist wave, body sway, reaching gesture, or anticipation and bounce.
 
+The complete page is **mascot-species/customizer.html**; it can be opened directly without a server. The HTML under source/ is an authoring template and forwards to the complete page when opened. For a standalone copy, copy customizer.html rather than the source template.
+
 The three base color controls edit skin, clothing/body detail, and accents. Apply a palette to all ten, reset one character, choose a preview background, or hide the ground shadow. Palettes are remembered in local browser storage when it is available.
 
 Exports:

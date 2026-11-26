@@ -7,11 +7,12 @@
     1536,
     1536
   ],
-  "browser_checks_per_viewport": 101,
+  "browser_checks_per_viewport": 104,
+  "startup_scenarios": 3,
   "files": [
     {
       "path": "README.md",
-      "sha256": "fe883e27ac4a355dd140ff4d9bed13a352562ee54367963b6a69a749a376a35b"
+      "sha256": "75a275eeb52652779c3be74b6a113b596446aae4705f7a57c359d8ed0a299e27"
     },
     {
       "path": "characters.json",
@@ -19,7 +20,7 @@
     },
     {
       "path": "customizer.html",
-      "sha256": "8568436c13ffe3aa10e7ef28e08a8f59bc9d9e1d657708c36509bdef610bee77"
+      "sha256": "b1cec27e1556f9c2ae9d834bd18d07d67157bfc170eb798cf23ef09a9ebdc772"
     },
     {
       "path": "new-species-lineup.png",
@@ -35,7 +36,7 @@
     },
     {
       "path": "browser-validation.json",
-      "sha256": "38dfeae75904889d9b483d31ab8233c9951892ff52dee0392333defce48de4b2"
+      "sha256": "18a639f65938fc3687e3d4799af215831edbb33198583d907bd3abefb91d8a19"
     },
     {
       "path": "svg/nubi.svg",
@@ -119,7 +120,7 @@
     },
     {
       "path": "source/draw_species.py",
-      "sha256": "ab5353d18cd98e4dac613424cffc3df2595df19020591420f0ed4c4b02133024"
+      "sha256": "cc425974b8e8dd90cda7ec87c111163d873588124bd9c3e89c326565cfca9ec7"
     },
     {
       "path": "source/lighting.py",
@@ -127,15 +128,15 @@
     },
     {
       "path": "source/customizer-template.html",
-      "sha256": "5984b76da04ef4e597977bd427205cce18697194543ab7d6fe5a52622955b067"
+      "sha256": "409bb02cbe149206cd505f6f3f085b81b1d23881d368206f851a85a1a0d2ec85"
     },
     {
       "path": "source/browser-tests.js",
-      "sha256": "93c5f59e40eea889df44addc7a0107a364926bb98751a1492f8a4aff35c8a1d9"
+      "sha256": "3adbb09c5608018243f5b5e0acaa959a34f2fe2622c8f3f8e1b70311decc4e3e"
     },
     {
       "path": "source/verify-browser.mjs",
-      "sha256": "906a54b3b1a3d9f99fc5b1a08a09570fb2763509e1f435d17210e57504c9ba9b"
+      "sha256": "11bb219e23483b63fbecc313ba7d84a47df27f7cff124ab5287faf105656baf4"
     },
     {
       "path": "source/verify_customizer.py",
@@ -143,7 +144,7 @@
     },
     {
       "path": "source/package_species.py",
-      "sha256": "c33baef0c7cbe3e6be64c29957645e567221ab86692269fa2132055e967aa12b"
+      "sha256": "1542f607c374330bbc00a2260f36d1b2d700910bc2a5e602768dcb8019e17058"
     },
     {
       "path": "review/desktop.png",
@@ -155,15 +156,15 @@
     },
     {
       "path": "review/desktop-tests.json",
-      "sha256": "419e24262d00c898bf8630f5ee51d63bde34321dbfccb4f54219aeb11dea50bb"
+      "sha256": "56986e8d65f60fd5330250e14ed1015429f6734f1cc4bc0403552528f963183f"
     },
     {
       "path": "review/mobile-tests.json",
-      "sha256": "6b3604d201f30a49d1bdfa47edcf769cd3d5caf8016188e394a0013c466e0805"
+      "sha256": "c89423f08cb9c5d80453b371e071bdf4bf74b2e2fa4a00024d90dd43acbb33eb"
     },
     {
       "path": "review/nubi-wave.png",
-      "sha256": "37699a2be2d1f147ffaf6c83ce634267277b41267aaca52f513a37370c48e7e4"
+      "sha256": "ea108aa042cfa782007104150ef2f0c4ec12dede9492e5cd0f37244f8935f68c"
     },
     {
       "path": "review/nubi-point.png",
@@ -315,7 +316,7 @@
     },
     {
       "path": "review/motion-validation.json",
-      "sha256": "7b64e27f7b0befb2564ee9b0cfb29b9b4fea41c3a2f4cc2f35ff5c2eba88c89f"
+      "sha256": "ebc633f1dcfcf970a1e3c9ba699966ba64bdf1a6e1a9c502583cada2ba29073e"
     },
     {
       "path": "review/nubi-wave-60fps.png",
@@ -327,7 +328,11 @@
     },
     {
       "path": "review/dot-cheer-60fps.png",
-      "sha256": "603ce758ed582b52baa47cb0a4a1efcf52939b54191f28869423badc9def66af"
+      "sha256": "2cae3274b1be0361af85df3270fe8abe866f104021534e8d21cfca3bc09c303b"
+    },
+    {
+      "path": "review/startup-tests.json",
+      "sha256": "13be9e8d7fc1c5ecbea4a5852beb0f98efc533c0f4e7f09a279f4bbaa7adfaa3"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "pass": true,
-  "checks": 101,
+  "checks": 104,
   "results": [
     {
       "name": "Ten characters are available",
@@ -8,6 +8,14 @@
     },
     {
       "name": "Ten labelled selection buttons",
+      "pass": true
+    },
+    {
+      "name": "Generated studio starts without a template or startup error",
+      "pass": true
+    },
+    {
+      "name": "All ten character thumbnails are visible images",
       "pass": true
     },
     {
@@ -339,6 +347,10 @@
       "pass": true
     },
     {
+      "name": "Animation button exports the chosen motion",
+      "pass": true
+    },
+    {
       "name": "Nubi reset restores default palette",
       "pass": true
     },
@@ -407,10 +419,11 @@
       "pass": true
     }
   ],
+  "uncaught_errors": [],
   "reduced_motion_pass": true,
   "viewport": [
     390,
     844
   ],
-  "source_sha256": "8568436c13ffe3aa10e7ef28e08a8f59bc9d9e1d657708c36509bdef610bee77"
+  "source_sha256": "b1cec27e1556f9c2ae9d834bd18d07d67157bfc170eb798cf23ef09a9ebdc772"
 }

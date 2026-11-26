@@ -15,6 +15,7 @@ let browser;
 let socket;
 let nextId=1;
 const pending=new Map();
+const runtimeErrors=new Map();
 function call(method,params={},sessionId){
   const id=nextId++;
   return new Promise((resolve,reject)=>{
@@ -46,7 +47,13 @@ try{
   socket=new WebSocket('ws://127.0.0.1:'+portInfo[0]+portInfo[1]);
   await new Promise((resolve,reject)=>{socket.addEventListener('open',resolve,{once:true});socket.addEventListener('error',reject,{once:true});});
   socket.addEventListener('message',event=>{
-    const message=JSON.parse(event.data);if(!message.id)return;
+    const message=JSON.parse(event.data);
+    if(message.method==='Runtime.exceptionThrown'){
+      const list=runtimeErrors.get(message.sessionId)||[];
+      list.push(message.params.exceptionDetails.exception?.description||message.params.exceptionDetails.text);
+      runtimeErrors.set(message.sessionId,list);
+    }
+    if(!message.id)return;
     const item=pending.get(message.id);if(!item)return;
     pending.delete(message.id);clearTimeout(item.timer);
     message.error?item.reject(new Error(JSON.stringify(message.error))):item.resolve(message.result);
@@ -54,6 +61,47 @@ try{
   const tests=await readFile(join(root,'source','browser-tests.js'),'utf8');
   const source=await readFile(join(root,'customizer.html'));
   const digest=createHash('sha256').update(source).digest('hex');
+  const startup=[];
+  const offlineFolder=join(profile,'Standalone copy with spaces');
+  await mkdir(offlineFolder,{recursive:true});
+  const standalone=join(offlineFolder,'customizer.html');
+  const damaged=join(offlineFolder,'incomplete-customizer.html');
+  await writeFile(standalone,source);
+  await writeFile(damaged,source.toString('utf8').replace(/(<script type="application\/json" id="mascot-data">)[\s\S]*?(<\/script>)/,'$1incomplete artwork$2'));
+  for(const scenario of [
+    {name:'Source template forwards to the complete studio with its character and action',file:join(root,'source','customizer-template.html'),query:'?character=pip&motion=wave#preview'},
+    {name:'Standalone HTML works without sibling assets or local storage',file:standalone,blockedStorage:true},
+    {name:'Missing artwork shows a useful message instead of dead controls',file:damaged,expectFailure:true},
+  ]){
+    const target=await call('Target.createTarget',{url:'about:blank'});
+    const {sessionId}=await call('Target.attachToTarget',{targetId:target.targetId,flatten:true});
+    await call('Page.enable',{},sessionId);await call('Runtime.enable',{},sessionId);
+    if(scenario.blockedStorage)await call('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(window,'localStorage',{get(){throw new DOMException('Storage is unavailable','SecurityError')}})"},sessionId);
+    await call('Page.navigate',{url:pathToFileURL(scenario.file).href+(scenario.query||'')},sessionId);
+    let ready=false;
+    for(let attempt=0;attempt<150;attempt++){
+      ready=await evaluate(scenario.expectFailure?"Boolean(document.getElementById('startup-notice')&&!document.getElementById('startup-notice').hidden)":"Boolean(window.mascotStudio)",sessionId);
+      if(ready)break;
+      await delay(50);
+    }
+    if(!ready)throw new Error(scenario.name+': startup timed out.');
+    let pass;
+    if(scenario.expectFailure){
+      pass=await evaluate("document.querySelector('main').hidden&&document.getElementById('startup-description').textContent.includes('could not start')&&!window.mascotStudio",sessionId);
+    }else{
+      pass=await evaluate("document.querySelectorAll('button[data-character]').length===10&&document.querySelector('#stage svg')!==null",sessionId);
+      if(scenario.query)pass=pass&&await evaluate("location.pathname.endsWith('/customizer.html')&&location.hash==='#preview'&&window.mascotStudio.current.id==='pip'&&document.querySelector('#stage svg').dataset.motion==='wave'",sessionId);
+      await evaluate("document.querySelector('button[data-character=dot]').click();document.querySelector('button[data-motion=point]').click()",sessionId);
+      pass=pass&&await evaluate("window.mascotStudio.current.id==='dot'&&document.querySelector('#stage svg').dataset.motion==='point'",sessionId);
+    }
+    const errors=runtimeErrors.get(sessionId)||[];
+    const result={name:scenario.name,pass:Boolean(pass)&&errors.length===0,uncaught_errors:errors};
+    startup.push(result);
+    if(!result.pass)throw new Error(JSON.stringify(result));
+    await call('Target.closeTarget',{targetId:target.targetId});
+  }
+  await writeFile(join(root,'review','startup-tests.json'),JSON.stringify({pass:true,source_sha256:digest,template_sha256:createHash('sha256').update(await readFile(join(root,'source','customizer-template.html'))).digest('hex'),scenarios:startup},null,2)+'\n');
+  console.log('Direct-file startup, source forwarding, and standalone fallback checks passed.');
   const reports=[];
   for(const [name,width,height]of [['desktop',1440,960],['mobile',390,844]]){
     const target=await call('Target.createTarget',{url:'about:blank'});
@@ -71,6 +119,8 @@ try{
     }
     await evaluate(tests,sessionId);
     const report=await evaluate("JSON.parse(document.getElementById('test-results').textContent)",sessionId);
+    report.uncaught_errors=runtimeErrors.get(sessionId)||[];
+    if(report.uncaught_errors.length)throw new Error(name+': '+report.uncaught_errors.join('\n'));
     await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]},sessionId);
     report.reduced_motion_pass=await evaluate("window.mascotStudio.setMotion('wave');getComputedStyle(document.querySelector('#stage [data-wave-hand]')).animationName==='none'",sessionId);
     await call('Emulation.setEmulatedMedia',{features:[]},sessionId);

@@ -306,6 +306,9 @@ def build_studio():
     included=ROOT/'source'/'customizer-template.html'
     source=included if included.is_file() else PRIOR/'source'/'customizer-template.html'
     template=source.read_text(encoding='utf-8')
+    assert template.count('__MASCOT_DATA__')==1,'The template must contain one artwork data slot.'
+    assert template.count('__MOTION_CSS__')==1,'The template must contain one motion stylesheet slot.'
+    template=template.replace('data-studio-template="true"','data-studio-template="false"').replace('id="studio-entry" href="../customizer.html"','id="studio-entry" href="customizer.html"')
     data=[dict(item,svg=(ROOT/'svg'/f'{item["id"]}.svg').read_text(encoding='utf-8'),variables=palette(item)) for item in FAMILY]
     motion=(ROOT/'source'/'motion.css').read_text(encoding='utf-8')
     (ROOT/'customizer.html').write_text(template.replace('__MASCOT_DATA__',json.dumps(data).replace('<','\\u003c')).replace('__MOTION_CSS__',motion),encoding='utf-8')

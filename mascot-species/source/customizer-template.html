@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-studio-template="true">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -7,7 +7,8 @@
 <title>Fluffy Friends • Different creatures colour studio</title>
 <style>
 :root{--paper:#f2f4f3;--surface:#fff;--ink:#263f37;--muted:#57675f;--line:#d7dfda;--action:#28735a;--focus:#13563e;--error:#a33131;font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);color-scheme:light}
-*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.55;cursor:wait}button,input,select{accent-color:var(--action)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}::selection{background:#c7e8d9;color:#153c2d}body{scrollbar-color:#91a69a var(--paper)}input{caret-color:var(--action)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.55;cursor:wait}button,input,select{accent-color:var(--action)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}::selection{background:#c7e8d9;color:#153c2d}body{scrollbar-color:#91a69a var(--paper)}input{caret-color:var(--action)}
+.startup-notice{max-width:660px;margin:32px auto;padding:24px;border:1px solid var(--line);border-radius:14px;background:var(--surface);line-height:1.6}.startup-notice h2{font-size:21px;margin:0 0 10px}.startup-notice a{color:var(--action);font-weight:650}
 header{padding:24px 32px 21px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line)}h1{font-size:25px;letter-spacing:-.025em;line-height:1.15;margin:0 0 5px;font-weight:750}header p{font-size:14px;color:var(--muted);margin:0;line-height:1.45}header>span{font-size:14px;color:var(--muted)}
 .studio{display:grid;grid-template-columns:210px minmax(0,1fr) 302px;min-height:calc(100dvh - 106px);max-width:1720px;margin:auto}.roster{padding:24px 16px;border-right:1px solid var(--line)}.roster h2,.controls h2{font-size:16px;margin:0 0 16px;font-weight:650}.characters{display:grid;gap:6px}.character{padding:5px 8px;display:flex;align-items:center;gap:8px;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;min-height:61px;width:100%;transition:background-color 140ms ease}.character:hover{background:#e3eae5}.character[aria-pressed=true]{background:#dcebe3;border-color:#89ab99}.character img{width:50px;height:50px;object-fit:contain}.character strong{font-size:14px;font-weight:650;display:block}.character small{display:block;color:var(--muted);font-size:11px;line-height:1.4}.roster-note{margin:22px 6px 0;font-size:12px;line-height:1.6;color:var(--muted)}
 .work{padding:26px 30px 25px;min-width:0;display:flex;flex-direction:column;align-items:center}.preview-title{align-self:stretch;display:flex;justify-content:space-between;align-items:center;gap:12px}.preview-title h2{font-size:22px;letter-spacing:-.025em;margin:0}.preview-title p{font-size:13px;color:var(--muted);margin:0}.stage{width:100%;max-width:660px;aspect-ratio:1;border-radius:28px;background:#e8edea;display:grid;place-items:center;margin:16px 0 18px;position:relative;overflow:hidden}.stage[data-backdrop=dark]{background:#293a35}.stage[data-backdrop=white]{background:#fff}.stage[data-backdrop=transparent]{background:repeating-conic-gradient(#e4e8e5 0% 25%,#fafbf9 0% 50%) 0 0/24px 24px}.stage svg{display:block;width:100%;height:100%;overflow:visible}.caption{align-self:stretch;max-width:660px;width:100%}.caption h3{font-size:17px;margin:0 0 7px}.caption p{font-size:14px;line-height:1.6;color:var(--muted);max-width:58ch;margin:0}.caption .signature{margin-top:8px;font-size:13px}.backdrop{margin-top:23px;display:flex;align-items:center;gap:10px;align-self:stretch;flex-wrap:wrap;font-size:13px;color:var(--muted)}.backdrop select{border:1px solid #bbcbbf;border-radius:8px;padding:9px 30px 9px 10px;color:var(--ink);background:#fff;min-height:40px}
@@ -21,6 +22,8 @@ header{padding:24px 32px 21px;display:flex;justify-content:space-between;align-i
 </head>
 <body>
 <header><div><h1>Fluffy friends.</h1><p>Mascot colour studio</p></div><span>10 original characters · Made to be yours</span></header>
+<section id="startup-notice" class="startup-notice" role="status" hidden><h2>Open the character studio</h2><p id="startup-description"></p><a id="studio-entry" href="../customizer.html">Open the working customizer</a></section>
+<noscript><p class="startup-notice">The character studio needs JavaScript to show characters and play animations. Enable JavaScript in your browser, then reopen this file.</p></noscript>
 <main class="studio">
 <nav class="roster" aria-label="Choose a mascot"><h2>Your characters</h2><div id="characters" class="characters"></div><p class="roster-note">Ten body plans, one friendlier style.</p></nav>
 <section class="work" aria-label="Mascot preview">
@@ -49,7 +52,20 @@ header{padding:24px 32px 21px;display:flex;justify-content:space-between;align-i
 <script type="application/json" id="mascot-data">__MASCOT_DATA__</script>
 <script>
 'use strict';
+(()=>{
+const notice=document.getElementById('startup-notice');
+function showStartup(message){document.getElementById('startup-description').textContent=message;notice.hidden=false;document.querySelector('main').hidden=true;}
+if(document.documentElement.dataset.studioTemplate==='true'){
+  showStartup('This is the drawing source template. Opening the complete character and animation studio…');
+  const entry=new URL(document.getElementById('studio-entry').getAttribute('href'),location.href);
+  entry.search=location.search;entry.hash=location.hash;
+  document.getElementById('studio-entry').href=entry.href;
+  try{location.replace(entry.href);}catch{}
+  return;
+}
+try{
 const characters=JSON.parse(document.getElementById('mascot-data').textContent);
+if(!Array.isArray(characters)||characters.length===0)throw new Error('The character artwork is missing. Reopen the complete customizer.html file.');
 const roles=['skin','outfit','accent'];
 const $=id=>document.getElementById(id);
 const storageKey='fluffy-species-palettes-v1';
@@ -84,6 +100,8 @@ $('export-animation').addEventListener('click',()=>{const mode=['wave','point','
 $('export-png').addEventListener('click',async()=>{if(exporting)return;exporting=true;const selected=current;const vector=standaloneSVG();const button=$('export-png');button.disabled=true;button.textContent='Creating PNG…';setStatus('Rendering a transparent PNG…');try{const blob=await rasterBlob(vector);download(blob,selected.id+'-custom.png');setStatus(selected.name+' transparent PNG downloaded.');}catch(error){setStatus(error.message,true);}finally{exporting=false;button.disabled=false;button.textContent='Download PNG';}});
 const preview=new URLSearchParams(location.search);selectCharacter(preview.get('character')||'nubi',false);setMotion(preview.get('motion')||'still');
 window.mascotStudio={characters,palettes,selectCharacter,standaloneSVG,animatedSVG,rasterBlob,tones,mix,setMotion,get current(){return current;},get shadow(){return shadow;}};
+}catch(error){showStartup('The character studio could not start. '+error.message);}
+})();
 </script>
 </body>
 </html>
