@@ -1,0 +1,7 @@
+{
+  "status": "pass",
+  "checks": 352,
+  "passed": 352,
+  "failures": [],
+  "scope": "Expected fixture arithmetic/data consistency independently recomputed in Python. This does NOT execute or verify learner language code, SQL/HDL/assembly runtimes, UI or concurrency behavior."
+}

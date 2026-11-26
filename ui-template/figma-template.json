@@ -1,0 +1,31 @@
+{
+  "name": "FluffyCode · Dark learning UI",
+  "revision": 4,
+  "figma_applied_revision": 2,
+  "figma_sync_status": "Dark and UX revisions remain pending after Figma Starter MCP quota rejection; latest scripts prepared locally",
+  "file_key": "c2FYr61URRa2df0LPnPI77",
+  "url": "https://www.figma.com/design/c2FYr61URRa2df0LPnPI77",
+  "page_id": "0:1",
+  "screens": [
+    {"id": "4:132", "name": "Desktop learning dashboard", "width": 1440, "height": 1000, "preview": "review/dark/desktop-dashboard.png"},
+    {"id": "4:354", "name": "Mobile learning path", "width": 390, "height": 844, "preview": "review/dark/mobile-learn.png"},
+    {"id": "4:436", "name": "Mobile Python lesson", "width": 390, "height": 844, "preview": "review/dark/mobile-lesson.png"},
+    {"id": "4:492", "name": "Mobile lesson complete", "width": 390, "height": 844, "preview": "review/dark/mobile-complete.png"}
+  ],
+  "fonts": ["DM Sans", "Roboto Mono"],
+  "mascot_source": "assets/nubi.png",
+  "mascot_component_id": "3:15",
+  "color_collection": "FluffyCode / Dark (pending Figma authoring)",
+  "shared_effect": null,
+  "native_effect": null,
+  "direction": "Black background; mascot violet, teal and peach; named lessons and weighted controls",
+  "authoring_revision": "source/figma-dark/",
+  "local_prototype": "dark/index.html",
+  "prototype": "Learning path → three challenges with explanations and retry → skill completion → unlocked practice; saved progress supports return visits",
+  "interaction_source": "dark/prototype.js",
+  "interaction_styles": "dark/ux.css",
+  "storage_key": "fluffycode-learning-loop-v4",
+  "preview_states": ["review/dark/mobile-feedback.png", "review/dark/mobile-fill.png", "review/dark/mobile-retry.png", "review/dark/mobile-resume.png", "review/dark/desktop-lesson.png"],
+  "review_status": "Local desktop and mobile images visually reviewed; awaiting user design review; Figma revision pending",
+  "github_push_authorized": false
+}

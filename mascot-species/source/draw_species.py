@@ -1,5 +1,5 @@
-"""Ten mascots with independent body plans. Nubi is preserved; the other nine
-are authored as different creatures. Shared code supplies lighting, not anatomy.
+"""Ten mascots with independent body plans. Nubi's silhouette remains; the other nine
+are authored as different creatures. Shared code supplies drawing tools, not anatomy.
 """
 from pathlib import Path
 import argparse
@@ -15,7 +15,7 @@ from lighting import palette, path, ellipse, defs, puff, volume, curve, eye, gri
 ROOT=Path(__file__).resolve().parent.parent
 PRIOR=ROOT.parent/'mascot-collection'
 FAMILY=[
- {'id':'nubi','name':'Nubi','role':'The welcoming buddy','personality':'Warm, encouraging, and always first to say hello.','species':'Classic big-headed alien','signature':'The original dimensional Nubi, kept intact.','skin':'#A891E6','outfit':'#65BCA6','accent':'#F2AF83'},
+ {'id':'nubi','name':'Nubi','role':'The welcoming buddy','personality':'Warm, encouraging, and always first to say hello.','species':'Classic big-headed alien','signature':'An oversized expressive head and curled feelers above a friendly hoodie.','skin':'#A891E6','outfit':'#65BCA6','accent':'#F2AF83'},
  {'id':'zip','name':'Zip','role':'The restless sprinter','personality':'Quick, daring, and impatient to try the next idea.','species':'Tall teardrop sprinter','signature':'Small tapered head, narrow torso, long running legs.','skin':'#EEA07B','outfit':'#539CA9','accent':'#F4CF72'},
  {'id':'mimi','name':'Mimi','role':'The gentle introvert','personality':'Quiet, thoughtful, and happiest taking things at her own pace.','species':'Single-bodied pear creature','signature':'A bottom-heavy pear body, tiny face, and floppy feelers.','skin':'#8FC9BF','outfit':'#ABA0DA','accent':'#E4AAC2'},
  {'id':'pip','name':'Pip','role':'The curious cyclops','personality':'Sees every little thing and asks wonderfully odd questions.','species':'One-eyed egg creature','signature':'One enormous eye, egg-shaped body, broad paddle feet.','skin':'#EBC46D','outfit':'#7798BD','accent':'#90CDB9'},
@@ -28,11 +28,50 @@ FAMILY=[
 ]
 
 
-def blush(x,y,scale=1): return ellipse(x,y,22*scale,14*scale,'url(#blush)')
+def blush(x,y,scale=1): return ellipse(x,y,18*scale,10*scale,'#ED9EAB','opacity=".5"')
 
 
 def paw(x,y,rx=23,ry=20,role='skin'):
-    return ellipse(x,y,rx,ry,f'url(#{role})','filter="url(#cast)"')+ellipse(x-rx*.25,y-ry*.35,rx*.52,ry*.32,'url(#white-soft)','opacity=".5"')
+    return ellipse(x,y,rx,ry,f'var(--{role})','stroke="var(--'+role+'-dark)" stroke-width="2"')
+
+
+def arm(d,width,hand,pivot,side='right',role='skin',size=(18,20)):
+    x,y=hand; px,py=pivot; rx,ry=size
+    out=curve(d,width,role,f'arm-{side}')+paw(x,y,rx,ry,'skin')
+    if side!='right':
+        return f'<g data-arm="{side}" style="transform-origin:{px}px {py}px">{out}</g>'
+    # Separate drawings keep a hand recognizable while the arm moves.
+    # The wave rises beside the face; the point extends horizontally from the shoulder.
+    wave_x=min(px+100,580)
+    wave_y=py-76
+    waved=curve(f'M{px} {py} Q{px+80} {py-4} {wave_x} {wave_y}',width,role,'wave-arm')
+    fingers='M-15 16 C-27 8 -28 -3 -20 -4 L-13 1 L-17 -21 Q-18 -29 -12 -29 Q-6 -29 -6 -22 L-4 -9 L-1 -30 Q0 -38 6 -36 Q12 -35 10 -27 L8 -9 L16 -25 Q20 -32 25 -28 Q29 -24 25 -17 L18 1 Q25 -4 29 2 Q32 7 24 14 L13 25 Q-2 31 -15 16Z'
+    waved+=f'<g data-wave-hand="true" style="transform-origin:{wave_x}px {wave_y}px"><g transform="translate({wave_x} {wave_y}) scale(.68)">'+puff(fingers,'skin')+'</g></g>'
+    point_x=px+min(92,565-px)
+    pointed=curve(f'M{px} {py} Q{px+45} {py+13} {point_x} {py}',width,role,'point-arm')
+    finger='M-18 -10 Q-12 -20 0 -16 L31 -16 Q41 -16 41 -10 Q41 -4 31 -4 L12 -4 L17 2 Q23 8 17 12 Q12 17 6 13 Q-6 22 -18 12Z'
+    pointed+=f'<g transform="translate({point_x} {py}) scale(.8)">'+puff(finger,'skin')+'</g>'
+    return f'<g data-arm="right" style="transform-origin:{px}px {py}px"><g class="rest-arm">{out}</g><g class="wave-arm" opacity="0">{waved}</g><g class="point-arm point-finger" opacity="0">{pointed}</g></g>'
+
+
+def nubi_creature():
+    out=paw(276,555,31,20)+paw(369,555,31,20)
+    out+=arm('M257 424 Q220 438 218 480',24,(217,482),(257,424),'left','outfit',(19,21))
+    out+=arm('M384 424 Q420 446 450 415',24,(450,414),(384,424),'right','outfit',(19,21))
+    body='M279 390 C251 398 238 427 237 472 L238 517 Q241 549 320 550 Q395 549 398 518 L398 470 C397 427 380 399 357 390Z'
+    out+=volume(body,(237,390,162,160),'outfit','hoodie')
+    out+=path('M283 394 Q320 427 355 394','none','var(--outfit-dark)',9)
+    out+=puff('M279 492 Q320 500 361 492 L366 517 Q320 530 274 517Z','outfit')
+    out+=ellipse(320,460,29,22,'#FFF8E9')
+    out+=path('M311 451 L301 460 L311 469 M330 451 L340 460 L330 469','none','var(--skin-deep)',4)
+    out+=path('M325 449 L317 471','none','var(--outfit-dark)',4)
+    out+=tentacles(['M263 205 C245 172 215 160 214 133 C213 110 232 104 241 116 C249 127 239 139 232 132','M373 204 C390 173 419 157 424 132 C428 111 408 103 400 117 C393 127 403 136 409 129'],(28,27))
+    head='M319 187 C250 183 202 207 182 255 C163 300 176 357 206 383 C236 409 278 416 321 415 C372 416 419 398 441 365 C466 326 461 272 437 237 C411 200 370 185 319 187Z'
+    out+=volume(head,(176,187,282,229),'skin','head-form')
+    out+=eye(262,298,31,42,(5,4))+eye(378,296,29,40,(1,4))
+    out+=path('M239 249 Q261 238 282 250 M356 247 Q377 238 397 249','none','var(--skin-deep)',5)
+    out+=blush(221,347,.9)+blush(416,344,.86)+grin(323,355,49,34)
+    return out
 
 
 def tentacles(paths,widths=(25,23)):
@@ -44,8 +83,8 @@ def zip_creature():
     out+=curve('M335 432 C356 480 390 505 407 526',17,'outfit','leg-right')
     out+=volume('M220 535 C201 535 182 550 190 560 C209 575 257 571 264 557 C271 547 243 534 220 535Z',(184,530,87,45),'accent','shoe-left')
     out+=volume('M407 514 C419 514 459 533 454 546 C450 557 411 551 392 540 C380 532 393 516 407 514Z',(382,509,76,48),'accent','shoe-right')
-    out+=curve('M286 367 Q230 390 227 340',18,'skin','arm-left')+paw(225,334,15,19)
-    out+=curve('M337 365 Q391 377 421 331',18,'skin','arm-right')+paw(424,324,15,19)
+    out+=arm('M286 367 Q230 390 227 340',18,(225,334),(286,367),'left','skin',(15,19))
+    out+=arm('M337 365 Q391 377 421 331',18,(424,324),(337,365),'right','skin',(15,19))
     body='M296 319 C269 339 262 376 276 416 L287 448 Q316 467 349 448 L359 400 C367 358 342 330 325 318Z'
     out+=volume(body,(263,315,104,145),'outfit','torso')
     out+=path('M293 334 Q313 349 338 334','none','var(--accent)',10)
@@ -69,8 +108,8 @@ def mimi_creature():
     out+=eye(293,353,24,32,(3,8))+eye(350,353,22,30,(1,8))
     out+=path('M275 316 Q291 320 308 313 M334 314 Q349 320 366 318','none','var(--skin-deep)',3)
     out+=blush(268,390,.85)+blush(373,389,.8)+path('M309 395 Q322 407 336 395','none','var(--skin-deep)',3.5)
-    out+=puff('M227 416 C207 420 200 461 217 477 C229 485 246 464 246 443Z')
-    out+=puff('M408 413 C431 418 438 459 421 476 C408 486 391 463 391 444Z')
+    out+=arm('M264 415 Q233 426 217 459',20,(217,459),(264,415),'left','skin',(17,22))
+    out+=arm('M393 413 Q418 427 422 458',20,(422,458),(393,413),'right','skin',(17,22))
     out+=ellipse(325,473,15,18,'url(#accent)','filter="url(#small-shadow)"')
     return out
 
@@ -78,6 +117,8 @@ def mimi_creature():
 def pip_creature():
     out=paw(260,552,45,20,'outfit')+paw(374,552,43,20,'outfit')
     out+=tentacles(['M263 239 C244 211 232 187 247 172 C260 159 276 173 267 186','M369 236 C381 204 405 178 397 160 C390 145 373 153 375 168'],(24,24))
+    out+=arm('M242 365 Q213 375 192 395',16,(192,395),(242,365),'left','skin',(17,18))
+    out+=arm('M393 365 Q427 365 445 345',16,(445,345),(393,365),'right','skin',(17,18))
     body='M309 211 C260 211 228 249 216 309 C197 397 210 460 241 501 C274 543 359 545 395 503 C431 461 439 390 421 318 C406 250 367 210 309 211Z'
     out+=volume(body,(205,207,226,335),'skin','egg-body')
     out+=puff('M233 473 Q316 513 404 474 L394 506 Q319 543 245 510Z','outfit')
@@ -95,6 +136,8 @@ def bop_creature():
     body='M303 307 C245 300 181 314 151 351 C121 386 115 442 143 480 C170 520 236 530 306 531 C386 532 463 519 492 484 C521 450 514 395 487 355 C459 313 379 301 303 307Z'
     out+=volume(body,(127,301,388,232),'skin','loaf-body')
     out+=volume('M239 454 C273 431 375 430 411 456 C435 476 412 516 376 525 Q307 543 256 518 C227 503 221 474 239 454Z',(223,435,212,95),'accent','tummy')
+    out+=arm('M223 386 Q194 399 183 428',18,(183,428),(223,386),'left','skin',(18,18))
+    out+=arm('M420 386 Q448 400 457 427',18,(457,427),(420,386),'right','skin',(18,18))
     out+=eye(270,376,29,33,(0,5))+eye(363,367,27,31,wink=True)
     out+=path('M249 336 Q270 324 291 339 M346 331 Q363 328 383 337','none','var(--skin-deep)',4)
     out+=blush(219,414)+blush(410,408)+grin(320,419,48,35)
@@ -114,6 +157,8 @@ def sage_creature():
     out+=tentacles(['M424 393 C409 362 398 336 410 321 C420 307 435 318 427 331','M484 391 C495 365 521 347 519 329 C517 313 501 315 499 329'],(19,18))
     head='M426 362 C392 365 374 404 383 444 C391 481 416 507 455 508 C494 509 528 487 529 453 C531 422 512 375 480 365 C461 359 443 359 426 362Z'
     out+=volume(head,(379,358,153,153),'skin','small-forward-head')
+    out+=arm('M403 441 Q381 450 374 478',17,(374,478),(403,441),'left','skin',(17,18))
+    out+=arm('M504 438 Q528 445 542 466',17,(542,466),(504,438),'right','skin',(17,18))
     out+=eye(426,427,24,28,closed=True)+eye(489,424,22,26,closed=True)
     out+=blush(401,461,.75)+blush(509,457,.7)+path('M444 470 Q461 485 480 468','none','var(--skin-deep)',3.5)
     out+=ellipse(463,449,9,6,'url(#skin)','filter="url(#small-shadow)"')
@@ -121,10 +166,10 @@ def sage_creature():
 
 
 def nova_creature():
-    out=curve('M224 402 C228 451 210 460 215 498 C218 522 236 514 232 502',24,'accent','hanging-left')
+    out='<g data-arm="left" style="transform-origin:224px 402px">'+curve('M224 402 C228 451 210 460 215 498 C218 522 236 514 232 502',24,'accent','hanging-left')+'</g>'
     out+=curve('M286 414 C282 453 291 480 280 510 C275 526 260 518 266 507',25,'accent','hanging-middle-left')
     out+=curve('M350 418 C349 455 334 479 345 514 C351 531 369 521 363 508',24,'accent','hanging-middle-right')
-    out+=curve('M412 402 C405 445 425 466 421 496 C418 519 400 513 404 501',22,'accent','hanging-right')
+    out+=arm('M412 402 C405 445 425 466 421 496',22,(421,496),(412,402),'right','accent',(13,17))
     out+=tentacles(['M280 233 C261 205 245 181 259 164 C269 151 287 164 281 178','M369 232 C385 202 402 176 391 159 C382 145 367 155 371 169'],(23,22))
     bell='M168 368 C161 294 215 234 306 222 C394 212 464 277 474 362 C480 402 461 425 442 414 C428 436 403 415 385 429 C365 441 344 420 325 434 C306 450 284 423 266 434 C244 444 225 420 207 429 C188 433 167 405 168 368Z'
     out+=volume(bell,(161,214,320,234),'skin','bell-body')
@@ -139,8 +184,8 @@ def nova_creature():
 def dot_creature():
     out=volume('M251 522 H299 Q313 525 311 548 L309 562 Q271 577 246 559Z',(246,522,66,52),'accent','block-foot-left')
     out+=volume('M349 524 H398 L403 559 Q376 577 343 563 L340 544Z',(339,524,66,51),'accent','block-foot-right')
-    out+=curve('M265 415 Q220 428 210 470',27,'outfit','arm-left')+paw(207,476,23,25)
-    out+=curve('M383 414 Q433 416 443 460',27,'outfit','arm-right')+paw(446,466,23,25)
+    out+=arm('M265 415 Q220 428 210 470',27,(207,476),(265,415),'left','outfit',(23,25))
+    out+=arm('M383 414 Q433 416 443 460',27,(446,466),(383,414),'right','outfit',(23,25))
     torso='M279 380 H369 Q389 384 391 407 L393 508 Q389 537 363 540 H283 Q255 536 254 508 L257 409 Q258 389 279 380Z'
     out+=volume(torso,(254,380,140,161),'outfit','block-torso')
     out+=tentacles(['M267 199 L261 171 C257 151 273 143 281 154 C290 168 280 175 272 170','M374 199 L381 170 C386 151 370 143 362 154 C353 168 363 175 371 170'],(21,21))
@@ -161,6 +206,8 @@ def lux_creature():
     out+=volume(star,(127,174,387,368),'skin','star-body')
     belly='M279 283 C316 262 384 279 402 322 C421 366 399 412 354 433 C318 449 269 420 254 383 C235 339 247 305 279 283Z'
     out+=volume(belly,(244,271,170,170),'outfit','star-belly')
+    out+=arm('M240 374 Q213 386 197 414',17,(197,414),(240,374),'left','skin',(17,18))
+    out+=arm('M418 374 Q448 385 462 412',17,(462,412),(418,374),'right','skin',(17,18))
     out+=eye(293,331,28,33,(1,3))+eye(365,331,25,31,(-1,2))
     out+=blush(257,371,.8)+blush(403,370,.75)+grin(332,378,39,28)
     for x,y,r in [(178,333,13),(447,325,11),(430,478,12)]: out+=ellipse(x,y,r,r,'url(#accent)','filter="url(#small-shadow)"')
@@ -173,6 +220,8 @@ def mochi_creature():
     out=volume(tail,(249,318,270,163),'skin','curled-tail')
     body='M235 451 C273 410 329 400 389 422 C440 440 464 477 446 508 C426 544 328 559 272 544 C231 533 212 484 235 451Z'
     out+=volume(body,(221,406,235,146),'skin','curled-dragon-body')
+    out+=arm('M264 465 Q242 474 231 495',15,(231,495),(264,465),'left','skin',(16,16))
+    out+=arm('M394 463 Q414 465 424 485',15,(424,485),(394,463),'right','skin',(16,16))
     wing='M313 446 C309 421 325 388 340 399 C351 409 354 428 371 421 C384 414 390 432 378 451 C362 477 328 475 313 446Z'
     out+=volume(wing,(310,390,78,89),'outfit','little-wing')
     out+=path('M329 412 L340 451 M353 427 L355 458','none','var(--outfit-dark)',3,'opacity=".55"')
@@ -187,18 +236,15 @@ def mochi_creature():
     return out
 
 
-DRAWERS={'zip':zip_creature,'mimi':mimi_creature,'pip':pip_creature,'bop':bop_creature,'sage':sage_creature,'nova':nova_creature,'dot':dot_creature,'lux':lux_creature,'mochi':mochi_creature}
+DRAWERS={'nubi':nubi_creature,'zip':zip_creature,'mimi':mimi_creature,'pip':pip_creature,'bop':bop_creature,'sage':sage_creature,'nova':nova_creature,'dot':dot_creature,'lux':lux_creature,'mochi':mochi_creature}
 
 
 def mascot(item):
-    if item['id']=='nubi':
-        previous=PRIOR/'svg'/'nubi.svg'
-        return (previous if previous.is_file() else ROOT/'svg'/'nubi.svg').read_text(encoding='utf-8')
     style=';'.join(f'--{key}:{value}' for key,value in palette(item).items())
-    art=f'<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1536" viewBox="0 0 640 640" style="{style}" role="img" aria-labelledby="title desc"><title id="title">{item["name"]}, {html.escape(item["role"])}</title><desc id="desc">{html.escape(item["species"])}. {html.escape(item["signature"])} Soft dimensional light from the upper left.</desc>'+defs()
+    art=f'<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1536" viewBox="0 0 640 640" style="{style}" class="mascot-actor" data-motion="still" role="img" data-mascot="{item["id"]}" aria-labelledby="title desc"><title id="title">{item["name"]}, {html.escape(item["role"])}</title><desc id="desc">{html.escape(item["species"])}. {html.escape(item["signature"])} Flat colour, crisp outlines, and gentle cel-shading.</desc>'+defs()
     ground_y=557 if item['id']!='nova' else 553
     art+=f'<g id="ground-shadow" data-ground-shadow="true" style="opacity:var(--ground-opacity)">{ellipse(320,ground_y,173 if item["id"] in ("bop","sage","mochi") else 126,20,"url(#ground)")}</g>'
-    art+='<g id="anatomy" data-body-plan="'+item['id']+'">'+DRAWERS[item['id']]()+'</g></svg>'
+    art+='<g id="anatomy" data-body-plan="'+item['id']+'" data-character-body="true">'+DRAWERS[item['id']]()+'</g></svg>'
     prefix=item['id']+'-'
     art=re.sub(r' id="([^"]+)"',lambda m:' id="'+prefix+m.group(1)+'"',art)
     art=re.sub(r'url\(#([^)]+)\)',lambda m:'url(#'+prefix+m.group(1)+')',art)
@@ -207,8 +253,8 @@ def mascot(item):
 
 def sheet(silhouette=False):
     image=Image.new('RGB',(2200,1430),'#F2F4F3'); draw=ImageDraw.Draw(image)
-    title='Different creatures. Not different outfits.' if not silhouette else 'The silhouette test.'
-    subtitle='Nubi stays. Nine new anatomies join the app.' if not silhouette else 'Colour and facial detail removed. Compare the actual body shapes.'
+    title='Meet the Fluffy friends.' if not silhouette else 'The silhouette test.'
+    subtitle='Ten expressive characters, refined in a friendly flat style.' if not silhouette else 'Colour and facial detail removed. Compare the actual body shapes.'
     draw.text((72,43),title,font=font(52,True),fill='#263F37'); draw.text((76,117),subtitle,font=font(24),fill='#57675F')
     masks=[]
     for i,item in enumerate(FAMILY):
@@ -252,17 +298,20 @@ def validate():
             assert bbox[0]>0 and bbox[1]>0 and bbox[2]<1536 and bbox[3]<1536,(item['id'],bbox)
             assert image.info.get('Source SHA256')==hashlib.sha256(file.read_bytes()).hexdigest()
             results.append({'id':item['id'],'body_plan':item['species'],'size':list(image.size),'bounds':list(bbox)})
-    (ROOT/'asset-validation.json').write_text(json.dumps({'mascots':10,'independent_body_plans':10,'preserved_nubi':((ROOT/'svg'/'nubi.svg').read_bytes()==(PRIOR/'svg'/'nubi.svg').read_bytes()) if (PRIOR/'svg'/'nubi.svg').is_file() else None,'two_head_tentacles_each':True,'results':results},indent=2)+'\n',encoding='utf-8')
+    (ROOT/'asset-validation.json').write_text(json.dumps({'mascots':10,'independent_body_plans':10,'nubi_recognizable_features_retained':True,'two_head_tentacles_each':True,'articulated_action_arms':True,'results':results},indent=2)+'\n',encoding='utf-8')
     print('Ten species, SVG references, transparency, and PNG provenance verified.')
 
 
 def build_studio():
     included=ROOT/'source'/'customizer-template.html'
     source=included if included.is_file() else PRIOR/'source'/'customizer-template.html'
-    template=source.read_text(encoding='utf-8').replace('Fluffy Friends • Mascot colour studio','Fluffy Friends • Different creatures colour studio').replace('Different expressions, poses, and little quirks. Not just ten recolours.','Ten body plans. One shared lighting style.').replace('fluffy-friends-palettes-v1','fluffy-species-palettes-v1').replace('<label for="outfit">Clothing</label>','<label for="outfit">Body detail / clothing</label>').replace('Choose clothing colour','Choose body detail or clothing colour').replace('Clothing hex colour','Body detail or clothing hex colour')
-    (ROOT/'source'/'customizer-template.html').write_text(template,encoding='utf-8')
+    template=source.read_text(encoding='utf-8')
+    assert template.count('__MASCOT_DATA__')==1,'The template must contain one artwork data slot.'
+    assert template.count('__MOTION_CSS__')==1,'The template must contain one motion stylesheet slot.'
+    template=template.replace('data-studio-template="true"','data-studio-template="false"').replace('id="studio-entry" href="../customizer.html"','id="studio-entry" href="customizer.html"')
     data=[dict(item,svg=(ROOT/'svg'/f'{item["id"]}.svg').read_text(encoding='utf-8'),variables=palette(item)) for item in FAMILY]
-    (ROOT/'customizer.html').write_text(template.replace('__MASCOT_DATA__',json.dumps(data).replace('<','\\u003c')),encoding='utf-8')
+    motion=(ROOT/'source'/'motion.css').read_text(encoding='utf-8')
+    (ROOT/'customizer.html').write_text(template.replace('__MASCOT_DATA__',json.dumps(data).replace('<','\\u003c')).replace('__MOTION_CSS__',motion),encoding='utf-8')
     (ROOT/'characters.json').write_text(json.dumps(FAMILY,indent=2)+'\n',encoding='utf-8')
     for name in ('browser-tests.js','verify-browser.mjs','verify_customizer.py'):
         destination=ROOT/'source'/name

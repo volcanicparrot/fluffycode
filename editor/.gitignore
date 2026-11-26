@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/editor-workers/
+__pycache__/
+*.pyc
+.env*
+!.env.example
+review/*.png
+review/chrome-profile/

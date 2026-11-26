@@ -1,89 +1,73 @@
-# Different creatures, not Nubi variants
+# Fluffy friends: character and motion studio
 
-This revision responds to the central design criticism: the earlier collection reused Nubi's large round head, small hoodie body, and short legs. Changing colours, expressions, and accessories did not produce different characters.
+Ten original characters, refined with flat colors, clear facial features, and small cel-shaded edges. Nubi keeps its large head, curled feelers, hoodie, and coding badge. Every creature retains a distinct body plan and two head feelers.
 
-**Nubi is preserved. The other nine are redrawn from independent anatomical plans.** They share dimensional lighting and an editable palette system, not a head/body template.
+## Preview
 
-## Review the drawings
+- [Before and after](review/style-comparison.png)
+- [Full character lineup](new-species-lineup.png)
+- [Wave, point, and celebration poses](review/action-poses.png)
+- [Local character and motion studio](customizer.html)
+- [Nubi waving at 60 FPS](review/nubi-wave-60fps.png)
+- [Pip pointing at 60 FPS](review/pip-point-60fps.png)
+- [Dot celebrating at 60 FPS](review/dot-cheer-60fps.png)
 
-- [New species lineup](<new-species-lineup.png>)
-- [Solid silhouette comparison](<silhouette-comparison.png>)
-- [Local colour studio](<customizer.html>)
+The last three files are looping animated PNGs. A viewer that supports APNG plays them; other viewers show their first frame.
 
-The silhouette sheet uses the opaque alpha of each actual illustration, removing colour, shading, and facial detail. It is a visual design check, not a claim that a numerical similarity score proves originality.
+## Characters
 
-## Body plans
-
-| Name | Structural identity | Personality |
+| Name | Body plan | Personality |
 |---|---|---|
-| Nubi | Original oversized-head alien with little hoodie body | Welcoming |
-| Zip | Small tapered teardrop head, narrow torso, long running legs | Restless, daring |
-| Mimi | Single pear-shaped body; narrow top, broad lower body, small low-set face | Gentle, quiet |
-| Pip | Egg-shaped creature with one enormous eye and broad paddle feet | Inquisitive |
-| Bop | Low, wide loaf-like body on four splayed paws | Bouncy, cheeky |
-| Sage | Large domed shell, small forward head, low four-legged body | Patient, observant |
-| Nova | Floating bell body, scalloped lower rim, four hanging limbs | Dreamy |
-| Dot | Rounded-square head, blocky torso, chunky rectangular feet | Methodical |
-| Lux | The whole body is a five-lobed star; no separate head/torso | Expressive |
-| Mochi | Long-snouted baby dragon, curled tail, small folded wing, sleeping pose | Cosy |
+| Nubi | Oversized-head alien with a little hoodie | Welcoming |
+| Zip | Tapered teardrop head, narrow torso, long running legs | Restless, daring |
+| Mimi | Pear body, small low-set face, floppy feelers | Gentle, quiet |
+| Pip | Egg-shaped creature with one enormous eye | Inquisitive |
+| Bop | Wide loaf body on four splayed paws | Bouncy, cheeky |
+| Sage | Domed shell, small forward head, low four-legged body | Patient, observant |
+| Nova | Floating bell body, scalloped rim, hanging limbs | Dreamy |
+| Dot | Rounded-square head, block torso, chunky feet | Methodical |
+| Lux | Soft five-lobed star with no separate head | Expressive |
+| Mochi | Long-snouted baby dragon with a curled tail and folded wing | Cosy |
 
-Each still has two soft head feelers/tentacles. Nubi's original silhouette remains one member, rather than the blueprint for every member.
+## Actions and colors
 
-## Editable colours
+Open customizer.html in Chrome or Edge. Choose a character, then select **Still**, **Wave**, **Point**, or **Cheer**. Each action has an explicit hand/arm pose, and the motion adds a wrist wave, body sway, reaching gesture, or anticipation and bounce.
 
-Download/open [the self-contained colour studio](<customizer.html>) in current Chrome or Edge. Choose a character, then change:
+The complete page is **mascot-species/customizer.html**; it can be opened directly without a server. The HTML under source/ is an authoring template and forwards to the complete page when opened. For a standalone copy, copy customizer.html rather than the source template.
 
-- **Skin**: primary body colour.
-- **Body detail / clothing**: clothing for Nubi/Zip/Dot, and body panels, shell, skirt, wing, or foot material for other creatures.
-- **Accessory / accent**: secondary coloured details.
+The three base color controls edit skin, clothing/body detail, and accents. Apply a palette to all ten, reset one character, choose a preview background, or hide the ground shadow. Palettes are remembered in local browser storage when it is available.
 
-Highlights and shadows recalculate with all three colours. You can apply a palette to every creature, reset one, choose a preview backdrop, turn the floor shadow off, and download a coloured SVG or a 1536 × 1536 transparent PNG. The preview backdrop is not exported.
+Exports:
 
-The files use SVG gradients and soft filters to create a **2.5D dimensional illustration**. They are not 3D meshes, Blender models, or rigged/animated characters.
+- **SVG**: transparent, recolored still vector.
+- **PNG**: 1536 × 1536 transparent still.
+- **Animated SVG**: self-contained looping vector with the selected colors and action. If Still is selected, this exports Wave.
 
-## Assets
+The animations directory includes all **30 character/action combinations** with baked colors. Animation uses CSS transforms and opacity without a JavaScript frame loop. Playback follows the browser and display refresh rate; live 60 FPS cannot be guaranteed on every device. The three APNG review clips are deterministic samples at 60 FPS. Timing and hashes are recorded in [the motion receipt](review/motion-validation.json).
 
-Each character is supplied in the SVG and PNG folders:
+All animated SVGs respect the reduced-motion preference and display a static action pose in that mode. Still is available in the studio for an entirely neutral pose.
 
-- [Nubi SVG](<svg/nubi.svg>) / [PNG](<png/nubi.png>)
-- [Zip SVG](<svg/zip.svg>) / [PNG](<png/zip.png>)
-- [Mimi SVG](<svg/mimi.svg>) / [PNG](<png/mimi.png>)
-- [Pip SVG](<svg/pip.svg>) / [PNG](<png/pip.png>)
-- [Bop SVG](<svg/bop.svg>) / [PNG](<png/bop.png>)
-- [Sage SVG](<svg/sage.svg>) / [PNG](<png/sage.png>)
-- [Nova SVG](<svg/nova.svg>) / [PNG](<png/nova.png>)
-- [Dot SVG](<svg/dot.svg>) / [PNG](<png/dot.png>)
-- [Lux SVG](<svg/lux.svg>) / [PNG](<png/lux.png>)
-- [Mochi SVG](<svg/mochi.svg>) / [PNG](<png/mochi.png>)
+## Integration
 
-[Character metadata](<characters.json>) records the species, personality, and default palette. [Asset validation](<asset-validation.json>) checks vector references, two head tentacles, PNG dimensions, transparency, and source provenance. Browser verification results are in the review folder.
+Use a generated file such as animations/nubi-wave.svg through an image element, or inline it. Each file includes its CSS and resolved colors; no network requests, packages, or accounts are needed. The studio also runs offline.
 
-The older kits are kept separately. This revision does not delete or overwrite them, and it is not an installed application-interface change.
+The static SVG sources expose skin, outfit, accent, and derived color variables. For live inline recoloring, apply all tones from the studio. CSS cannot recolor an SVG inside an image element; use the studio export to bake colors for that case.
 
-## Source and integration
+IDs are namespaced per character. Give duplicate inline instances their own ID prefixes and update fragment and ARIA references. The shared [motion stylesheet](source/motion.css) is the same one embedded in animated exports.
 
-[The drawing source](<source/draw_species.py>) contains nine separate creature drawings. [The shared lighting module](<source/lighting.py>) contains only materials, shading primitives, and the local rasterizer: it does not supply a common head or body.
+## Rebuild and verification
 
-The parameterized SVGs define `--skin`, `--outfit`, `--accent`, and five derived tones for each. Use the colour studio to regenerate a whole tone ramp. Eye whites, pupils, blush, and neutral cast shadows intentionally remain readable and stable.
+Requires Python with Pillow, local Chrome, and Node 22+ for browser checks. The scripts do not install dependencies or download anything.
 
-For `<img>` use, export an SVG from the colour studio to bake the selected tones into ordinary SVG attributes. For live in-app recolouring, inline the parameterized SVG and apply all generated tones. CSS cannot reach variables inside an SVG loaded through `<img>`.
+~~~powershell
+python -B mascot-species/source/draw_species.py
+python -B mascot-species/source/build_animations.py
+python -B mascot-species/source/verify_customizer.py --motion
+python -B mascot-species/source/package_species.py
+~~~
 
-Definitions are namespaced per character. For multiple inline instances of the same character, add a per-instance prefix to IDs, `url(#...)`, and ARIA references. If a design tool or mobile SVG implementation does not support the filter effects, use the transparent PNGs.
+Omit --motion for browser checks and desktop/mobile screenshots without regenerating the APNG clips. Rebuild just one character with draw_species.py --only mochi, then run draw_species.py --sheet-only and build_animations.py.
 
-## Rebuild
+build_animations.py --comparison optionally regenerates the style comparison using the artwork in the current Git HEAD as its before image; it requires the repository history. Ordinary rebuilds work without Git and preserve that design review image.
 
-Requires Python with Pillow, local Chrome, and Node 22+ only for the optional browser verifier. No external service or installation is performed by these scripts.
-
-```powershell
-python mascot-species/source/draw_species.py
-python mascot-species/source/verify_customizer.py
-```
-
-To redraw one creature:
-
-```powershell
-python mascot-species/source/draw_species.py --only mochi
-python mascot-species/source/draw_species.py --sheet-only
-```
-
-The included Nubi vector is the unchanged dimensional original. Rebuilds use the preceding kit when it is available, otherwise the included copy. The colour-studio template and verifier are also included. All artwork was produced directly by the root agent without subagents, stock characters, or external image generation.
+The builder verifies vector references, two head feelers, transparency, dimensions, and PNG source hashes. Browser checks cover all characters and actions, palette editing, validation, exports, and responsive controls. The package script checks source/output consistency and rebuilds new-species-mascot-kit.zip atomically. Other mascot kits remain historical snapshots.

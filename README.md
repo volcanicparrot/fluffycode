@@ -50,4 +50,20 @@ Earlier iterations are preserved for reference, not marked as the current approv
 - [Original flat Nubi](mascot/) and [its download kit](nubi-mascot-kit.zip).
 - [Earlier dimensional family](mascot-collection/) and [its download kit](fluffy-friends-mascot-kit.zip).
 
-This repository currently contains mascot artwork, design tools, and export sources. It does not yet contain or deploy an application interface.
+## Programming learning material
+
+A content-only, language-selection curriculum pack is now available. It organizes 31 course choices into eight milestones each, with written/code readings, original activities, projects, fixtures and mastery gates. Source-depth gaps and outstanding editorial/runtime work are explicitly labeled; this is not an exhaustive all-language inventory or an implemented app.
+
+- [Start with the curriculum guide](curriculum/README.md).
+- [Browse language choices](curriculum/LANGUAGE-CATALOG.md).
+- [Download the organized material pack](fluffycode-learning-materials.zip).
+
+This repository contains mascot artwork, design tools, export sources and organized curriculum material. It does not yet contain or deploy an application interface.
+
+## Interactive curriculum development
+
+The curriculum now includes distinct prediction/implementation/debugging activities, explicit completion competencies, track-appropriate portfolio projects, and a deterministic checker with Python/JavaScript Docker execution and a local API. AI review is blocked until required deterministic checks pass. Other runtime and original project adapters remain visibly incomplete.
+
+- [Interactive checker and commands](curriculum/checker/README.md)
+- [Completion competency gate](curriculum/CORE-COMPETENCIES.md)
+- [Recommended language additions](curriculum/LANGUAGE-EXPANSION.md)

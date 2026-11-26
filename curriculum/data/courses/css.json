@@ -1,0 +1,2263 @@
+{
+  "schema_version": "1.0.0",
+  "id": "css",
+  "title": "CSS",
+  "language_kind": "style",
+  "toolchain_target": "Current browser",
+  "preparation": "HTML fundamentals or bridge",
+  "caution": "CSS is a style language; accessibility and responsive behavior are observable requirements, not screenshots alone.",
+  "source_ids": [
+    "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+    "fcc-css-interactive"
+  ],
+  "coverage_tier": "substantial_written_anchor",
+  "release_readiness": "editorial_and_runtime_review_required",
+  "source_limitations": [],
+  "source_coverage_note": "Substantive written course/handbook anchors verified. Modern extensions and exact lesson-to-reading mapping still need editorial review; this is not a provider-authored certification.",
+  "first_example": "/* Apply to the supplied semantic HTML fixture. */\n* { box-sizing: border-box; }\nmain { max-width: 60rem; margin-inline: auto; padding: 1rem; }\na:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }",
+  "code_fence": "css",
+  "content_status": "organized_material; linked_readings; original_activity_specs",
+  "runtime_verified": false,
+  "milestones": [
+    {
+      "id": "css-m01",
+      "order": 1,
+      "title": "Cascade and selectors",
+      "prerequisite_milestone_ids": [],
+      "skills": [
+        "Selectors",
+        "Cascade and inheritance",
+        "Specificity and source order"
+      ],
+      "teaching_note": "Several declarations can target one element. Determine the winning rule from cascade origin/layer/importance, specificity and order rather than scattering !important.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "css-m01-l01",
+          "order": 1,
+          "title": "Selectors",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for selectors in CSS using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal CSS syntax example for selectors from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+              "source_url": "https://www.freecodecamp.org/news/the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "SELECTORS",
+                "CASCADE",
+                "SPECIFICITY",
+                "INHERITANCE",
+                "ATTRIBUTE SELECTORS"
+              ],
+              "selector": "SELECTORS; CASCADE; SPECIFICITY; INHERITANCE; ATTRIBUTE SELECTORS",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "fcc-css-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "Use Attribute Selectors to Style Elements"
+              ],
+              "selector": "Use Attribute Selectors to Style Elements",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Text remains readable at 200% zoom; no !important needed; explain the winning declaration for two conflicting selectors."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid CSS construct for selectors, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "css-m01-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Text remains readable at 200% zoom; no !important needed; explain the winning declaration for two conflicting selectors.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "css-m01-l02",
+          "order": 2,
+          "title": "Cascade and inheritance",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement cascade and inheritance in CSS using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to cascade and inheritance in CSS; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Style supplied semantic markup with type/class selectors; set readable body text and section spacing without changing HTML meaning.",
+            "cases": [
+              {
+                "id": "css-m01-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Text remains readable at 200% zoom; no !important needed; explain the winning declaration for two conflicting selectors.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "css-m01-l03",
+          "order": 3,
+          "title": "Specificity and source order",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color, then repair the unintended override. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named source-order defect violate its contract?",
+            "expected_answer": "Expected: The final winning declaration makes the paragraph blue. Seeded faulty behavior: The seeded later red rule wins, violating the blue contract."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity. Witness: Compute the color, then repair the unintended override. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "css-m01-l03-case-01",
+                "scenario": "Compute the color, then repair the unintended override.",
+                "expected": "The final winning declaration makes the paragraph blue.",
+                "mutant_result": "The seeded later red rule wins, violating the blue contract.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "source-order",
+            "mutation": "The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity.",
+            "witness": "Compute the color, then repair the unintended override.",
+            "expected": "The final winning declaration makes the paragraph blue.",
+            "mutant_result": "The seeded later red rule wins, violating the blue contract.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "css-m01-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Text remains readable at 200% zoom; no !important needed; explain the winning declaration for two conflicting selectors.",
+          "points": 20
+        },
+        {
+          "id": "css-m01-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Text remains readable at 200% zoom; no !important needed; explain the winning declaration for two conflicting selectors.",
+          "points": 20
+        },
+        {
+          "id": "css-m01-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "css-m01-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: The contract requires blue paragraphs. Append p{color:red} after p{color:blue} with equal origin/layer/specificity. Explain what the witness demonstrates: Compute the color, then repair the unintended override.",
+          "answer": "Correct: The final winning declaration makes the paragraph blue. Mutant: The seeded later red rule wins, violating the blue contract.",
+          "points": 20
+        },
+        {
+          "id": "css-m01-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "css-m01-project",
+        "title": "Readable study page",
+        "brief": "Style supplied semantic markup with type/class selectors; set readable body text and section spacing without changing HTML meaning.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Text remains readable at 200% zoom; no !important needed; explain the winning declaration for two conflicting selectors.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "css-m02",
+      "order": 2,
+      "title": "Boxes and sizing",
+      "prerequisite_milestone_ids": [
+        "css-m01"
+      ],
+      "skills": [
+        "Box model",
+        "border-box",
+        "Intrinsic sizing and overflow"
+      ],
+      "teaching_note": "A box includes content, padding, border and margins. border-box changes width accounting. Let content grow rather than assigning fixed heights to text containers.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "css-m02-l01",
+          "order": 1,
+          "title": "Box model",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for box model in CSS using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal CSS syntax example for box model from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+              "source_url": "https://www.freecodecamp.org/news/the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "BOX MODEL",
+                "BOX SIZING"
+              ],
+              "selector": "BOX MODEL; BOX SIZING",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "No clipped text or horizontal page scroll at 320px; a 200-character label wraps; padding does not unexpectedly exceed declared width."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid CSS construct for box model, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "css-m02-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "No clipped text or horizontal page scroll at 320px; a 200-character label wraps; padding does not unexpectedly exceed declared width.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "css-m02-l02",
+          "order": 2,
+          "title": "border-box",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement border-box in CSS using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to border-box in CSS; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Style three cards with padding, borders and long content. Use a max-width container and preserve complete text.",
+            "cases": [
+              {
+                "id": "css-m02-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "No clipped text or horizontal page scroll at 320px; a 200-character label wraps; padding does not unexpectedly exceed declared width.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "css-m02-l03",
+          "order": 3,
+          "title": "Intrinsic sizing and overflow",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named fixed-height-clipping defect violate its contract?",
+            "expected_answer": "Expected: All text remains available without clipping. Seeded faulty behavior: Text is clipped."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "css-m02-l03-case-01",
+                "scenario": "Render the card with a 200-character label at 320px width.",
+                "expected": "All text remains available without clipping.",
+                "mutant_result": "Text is clipped.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "fixed-height-clipping",
+            "mutation": "Give a text card height:20px and overflow:hidden.",
+            "witness": "Render the card with a 200-character label at 320px width.",
+            "expected": "All text remains available without clipping.",
+            "mutant_result": "Text is clipped.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "css-m02-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "No clipped text or horizontal page scroll at 320px; a 200-character label wraps; padding does not unexpectedly exceed declared width.",
+          "points": 20
+        },
+        {
+          "id": "css-m02-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "No clipped text or horizontal page scroll at 320px; a 200-character label wraps; padding does not unexpectedly exceed declared width.",
+          "points": 20
+        },
+        {
+          "id": "css-m02-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "css-m02-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width.",
+          "answer": "Correct: All text remains available without clipping. Mutant: Text is clipped.",
+          "points": 20
+        },
+        {
+          "id": "css-m02-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "css-m02-project",
+        "title": "Flexible resource cards",
+        "brief": "Style three cards with padding, borders and long content. Use a max-width container and preserve complete text.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "No clipped text or horizontal page scroll at 320px; a 200-character label wraps; padding does not unexpectedly exceed declared width.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "css-m03",
+      "order": 3,
+      "title": "Responsive layout",
+      "prerequisite_milestone_ids": [
+        "css-m02"
+      ],
+      "skills": [
+        "Flexbox",
+        "Grid",
+        "Media queries and reflow"
+      ],
+      "teaching_note": "Flexbox aligns a sequence on one main axis; grid organizes two-dimensional tracks. Select breakpoints based on content failure, not assumed device models.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "css-m03-l01",
+          "order": 1,
+          "title": "Flexbox",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for flexbox in CSS using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal CSS syntax example for flexbox from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+              "source_url": "https://www.freecodecamp.org/news/the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "CSS GRID",
+                "More grid configuration",
+                "FLEXBOX",
+                "Enable Flexbox",
+                "MEDIA QUERIES AND RESPONSIVE DESIGN"
+              ],
+              "selector": "CSS GRID; More grid configuration; FLEXBOX; Enable Flexbox; MEDIA QUERIES AND RESPONSIVE DESIGN",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "At 320px/768px/1280px cards fit; source order remains reading order; no fixed height clips descriptions."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid CSS construct for flexbox, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "css-m03-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "At 320px/768px/1280px cards fit; source order remains reading order; no fixed height clips descriptions.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "css-m03-l02",
+          "order": 2,
+          "title": "Grid",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement grid in CSS using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to grid in CSS; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Make a 1-column narrow, 2-column medium and 3-column wide directory using intrinsic sizes. Keep DOM reading order logical.",
+            "cases": [
+              {
+                "id": "css-m03-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "At 320px/768px/1280px cards fit; source order remains reading order; no fixed height clips descriptions.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "css-m03-l03",
+          "order": 3,
+          "title": "Media queries and reflow",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Use three fixed300px columns at a320px viewport. Witness: Render the three-card directory at320px. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named fixed-grid defect violate its contract?",
+            "expected_answer": "Expected: Cards fit without page overflow. Seeded faulty behavior: The fixed columns overflow the page."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Use three fixed300px columns at a320px viewport. Witness: Render the three-card directory at320px. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "css-m03-l03-case-01",
+                "scenario": "Render the three-card directory at320px.",
+                "expected": "Cards fit without page overflow.",
+                "mutant_result": "The fixed columns overflow the page.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "fixed-grid",
+            "mutation": "Use three fixed300px columns at a320px viewport.",
+            "witness": "Render the three-card directory at320px.",
+            "expected": "Cards fit without page overflow.",
+            "mutant_result": "The fixed columns overflow the page.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "css-m03-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "At 320px/768px/1280px cards fit; source order remains reading order; no fixed height clips descriptions.",
+          "points": 20
+        },
+        {
+          "id": "css-m03-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "At 320px/768px/1280px cards fit; source order remains reading order; no fixed height clips descriptions.",
+          "points": 20
+        },
+        {
+          "id": "css-m03-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "css-m03-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Use three fixed300px columns at a320px viewport. Explain what the witness demonstrates: Render the three-card directory at320px.",
+          "answer": "Correct: Cards fit without page overflow. Mutant: The fixed columns overflow the page.",
+          "points": 20
+        },
+        {
+          "id": "css-m03-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "css-m03-project",
+        "title": "Responsive lesson directory",
+        "brief": "Make a 1-column narrow, 2-column medium and 3-column wide directory using intrinsic sizes. Keep DOM reading order logical.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "At 320px/768px/1280px cards fit; source order remains reading order; no fixed height clips descriptions.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "css-m04",
+      "order": 4,
+      "title": "Tokens and interaction",
+      "prerequisite_milestone_ids": [
+        "css-m03"
+      ],
+      "skills": [
+        "Custom properties",
+        "Pseudo-classes",
+        "Visible focus and contrast"
+      ],
+      "teaching_note": "Custom properties centralize design values. Focus is not identical to hover; keyboard users need a visible indicator that is not removed by reset styles.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "css-m04-l01",
+          "order": 1,
+          "title": "Custom properties",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for custom properties in CSS using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal CSS syntax example for custom properties from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+              "source_url": "https://www.freecodecamp.org/news/the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "PSEUDO-CLASSES",
+                "PSEUDO-ELEMENTS",
+                "COLORS",
+                "CUSTOM PROPERTIES"
+              ],
+              "selector": "PSEUDO-CLASSES; PSEUDO-ELEMENTS; COLORS; CUSTOM PROPERTIES",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Keyboard focus always visible; hover is not the only signal; normal text contrast meets 4.5:1 and large text 3:1."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid CSS construct for custom properties, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "css-m04-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Keyboard focus always visible; hover is not the only signal; normal text contrast meets 4.5:1 and large text 3:1.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "css-m04-l02",
+          "order": 2,
+          "title": "Pseudo-classes",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement pseudo-classes in CSS using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to pseudo-classes in CSS; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Create text/space/color tokens and link/button states for normal, hover, focus-visible and disabled states.",
+            "cases": [
+              {
+                "id": "css-m04-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Keyboard focus always visible; hover is not the only signal; normal text contrast meets 4.5:1 and large text 3:1.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "css-m04-l03",
+          "order": 3,
+          "title": "Visible focus and contrast",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Remove outline without an equivalent focus-visible indicator. Witness: Tab to the component link. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named hidden-focus defect violate its contract?",
+            "expected_answer": "Expected: Keyboard focus has a visible indicator. Seeded faulty behavior: Focus location cannot be seen."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Remove outline without an equivalent focus-visible indicator. Witness: Tab to the component link. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "css-m04-l03-case-01",
+                "scenario": "Tab to the component link.",
+                "expected": "Keyboard focus has a visible indicator.",
+                "mutant_result": "Focus location cannot be seen.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hidden-focus",
+            "mutation": "Remove outline without an equivalent focus-visible indicator.",
+            "witness": "Tab to the component link.",
+            "expected": "Keyboard focus has a visible indicator.",
+            "mutant_result": "Focus location cannot be seen.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "css-m04-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Keyboard focus always visible; hover is not the only signal; normal text contrast meets 4.5:1 and large text 3:1.",
+          "points": 20
+        },
+        {
+          "id": "css-m04-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Keyboard focus always visible; hover is not the only signal; normal text contrast meets 4.5:1 and large text 3:1.",
+          "points": 20
+        },
+        {
+          "id": "css-m04-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "css-m04-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Remove outline without an equivalent focus-visible indicator. Explain what the witness demonstrates: Tab to the component link.",
+          "answer": "Correct: Keyboard focus has a visible indicator. Mutant: Focus location cannot be seen.",
+          "points": 20
+        },
+        {
+          "id": "css-m04-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "css-m04-project",
+        "title": "Accessible component theme",
+        "brief": "Create text/space/color tokens and link/button states for normal, hover, focus-visible and disabled states.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Keyboard focus always visible; hover is not the only signal; normal text contrast meets 4.5:1 and large text 3:1.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "css-m05",
+      "order": 5,
+      "title": "Language-specific abstraction",
+      "prerequisite_milestone_ids": [
+        "css-m04"
+      ],
+      "skills": [
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
+      ],
+      "teaching_note": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "css-m05-l01",
+          "order": 1,
+          "title": "Layout and cascade requirements",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Responsive component system before implementation.",
+          "instruction": "Before coding Responsive component system, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+              "source_url": "https://www.freecodecamp.org/news/the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "CUSTOM PROPERTIES",
+                "CSS GRID",
+                "More grid configuration",
+                "FLEXBOX",
+                "Enable Flexbox"
+              ],
+              "selector": "CUSTOM PROPERTIES; CSS GRID; More grid configuration; FLEXBOX; Enable Flexbox",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Responsive component system, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "css-m05-l01-case-01",
+                "scenario": "Use 320px,768px,1280px with long labels",
+                "expected": "Cards fit and text does not clip",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "css-m05-l02",
+          "order": 2,
+          "title": "Reflow, focus and state visibility",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement valid state and invariants in CSS using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Responsive component system; then implement the rejected-input behavior before adding the remaining features. Required project contract: flex/grid with intrinsic sizing; custom properties; no text clipping at narrow widths.",
+            "cases": [
+              {
+                "id": "css-m05-l02-case-01",
+                "scenario": "Use 320px,768px,1280px with long labels",
+                "expected": "Cards fit and text does not clip",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "css-m05-l02-case-02",
+                "scenario": "Zoom200% and tab through components",
+                "expected": "Content reflows and focus remains visible",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "css-m05-l03",
+          "order": 3,
+          "title": "Browser fixture comparison",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Hard-code one card border color instead of using the documented --border token. Witness: Change --border in the root theme. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named token-bypass defect violate its contract?",
+            "expected_answer": "Expected: Every intended card border updates consistently. Seeded faulty behavior: The hard-coded card keeps its old color."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Hard-code one card border color instead of using the documented --border token. Witness: Change --border in the root theme. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "css-m05-l03-case-01",
+                "scenario": "Change --border in the root theme.",
+                "expected": "Every intended card border updates consistently.",
+                "mutant_result": "The hard-coded card keeps its old color.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "token-bypass",
+            "mutation": "Hard-code one card border color instead of using the documented --border token.",
+            "witness": "Change --border in the root theme.",
+            "expected": "Every intended card border updates consistently.",
+            "mutant_result": "The hard-coded card keeps its old color.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "css-m05-q1",
+          "kind": "explain",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
+          "points": 20
+        },
+        {
+          "id": "css-m05-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Cards fit and text does not clip",
+          "points": 20
+        },
+        {
+          "id": "css-m05-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Content reflows and focus remains visible",
+          "points": 20
+        },
+        {
+          "id": "css-m05-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Hard-code one card border color instead of using the documented --border token. Explain what the witness demonstrates: Change --border in the root theme.",
+          "answer": "Correct: Every intended card border updates consistently. Mutant: The hard-coded card keeps its old color.",
+          "points": 20
+        },
+        {
+          "id": "css-m05-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "css-m05-project",
+        "title": "Responsive component system",
+        "brief": "flex/grid with intrinsic sizing; custom properties; no text clipping at narrow widths. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Use 320px,768px,1280px with long labels",
+            "expected": "Cards fit and text does not clip",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Zoom200% and tab through components",
+            "expected": "Content reflows and focus remains visible",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Change one custom property",
+            "expected": "All dependent intended components update consistently",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "css-m06",
+      "order": 6,
+      "title": "Inputs, outputs and boundaries",
+      "prerequisite_milestone_ids": [
+        "css-m05"
+      ],
+      "skills": [
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
+      ],
+      "teaching_note": "Use local HTML fixtures and stylesheets; reduced motion and keyboard focus remain visible.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "css-m06-l01",
+          "order": 1,
+          "title": "Layout and cascade requirements",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Accessible state styling before implementation.",
+          "instruction": "Before coding Accessible state styling, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+              "source_url": "https://www.freecodecamp.org/news/the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "PSEUDO-CLASSES",
+                "PSEUDO-ELEMENTS",
+                "TRANSITIONS",
+                "ANIMATIONS"
+              ],
+              "selector": "PSEUDO-CLASSES; PSEUDO-ELEMENTS; TRANSITIONS; ANIMATIONS",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Accessible state styling, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "css-m06-l01-case-01",
+                "scenario": "Navigate the deliverable using keyboard",
+                "expected": "Meaningful controls reachable; focus visible",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "css-m06-l02",
+          "order": 2,
+          "title": "Reflow, focus and state visibility",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement validation and failure outcomes in CSS using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Use local HTML fixtures and stylesheets; reduced motion and keyboard focus remain visible."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Accessible state styling; then implement the rejected-input behavior before adding the remaining features. Required project contract: visible focus; hover not sole state signal; reduced-motion support and adequate contrast.",
+            "cases": [
+              {
+                "id": "css-m06-l02-case-01",
+                "scenario": "Navigate the deliverable using keyboard",
+                "expected": "Meaningful controls reachable; focus visible",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "css-m06-l02-case-02",
+                "scenario": "Inspect every requirement in the project brief",
+                "expected": "Every required structure/style behavior demonstrated",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "css-m06-l03",
+          "order": 3,
+          "title": "Browser fixture comparison",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Keep a nonessential infinite animation active in prefers-reduced-motion:reduce. Witness: Enable reduced motion. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named reduced-motion defect violate its contract?",
+            "expected_answer": "Expected: Nonessential animation stops while content remains available. Seeded faulty behavior: The animation continues."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Keep a nonessential infinite animation active in prefers-reduced-motion:reduce. Witness: Enable reduced motion. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "css-m06-l03-case-01",
+                "scenario": "Enable reduced motion.",
+                "expected": "Nonessential animation stops while content remains available.",
+                "mutant_result": "The animation continues.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "reduced-motion",
+            "mutation": "Keep a nonessential infinite animation active in prefers-reduced-motion:reduce.",
+            "witness": "Enable reduced motion.",
+            "expected": "Nonessential animation stops while content remains available.",
+            "mutant_result": "The animation continues.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "css-m06-q1",
+          "kind": "explain",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Use local HTML fixtures and stylesheets; reduced motion and keyboard focus remain visible.",
+          "points": 20
+        },
+        {
+          "id": "css-m06-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Meaningful controls reachable; focus visible",
+          "points": 20
+        },
+        {
+          "id": "css-m06-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Every required structure/style behavior demonstrated",
+          "points": 20
+        },
+        {
+          "id": "css-m06-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Keep a nonessential infinite animation active in prefers-reduced-motion:reduce. Explain what the witness demonstrates: Enable reduced motion.",
+          "answer": "Correct: Nonessential animation stops while content remains available. Mutant: The animation continues.",
+          "points": 20
+        },
+        {
+          "id": "css-m06-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "css-m06-project",
+        "title": "Accessible state styling",
+        "brief": "visible focus; hover not sole state signal; reduced-motion support and adequate contrast. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Navigate the deliverable using keyboard",
+            "expected": "Meaningful controls reachable; focus visible",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Inspect every requirement in the project brief",
+            "expected": "Every required structure/style behavior demonstrated",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Use relative/local assets or long text fixture",
+            "expected": "No broken local links or clipped content",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "css-m07",
+      "order": 7,
+      "title": "Testing, debugging and reliability",
+      "prerequisite_milestone_ids": [
+        "css-m06"
+      ],
+      "skills": [
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
+      ],
+      "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "css-m07-l01",
+          "order": 1,
+          "title": "Layout and cascade requirements",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Regression and repair lab before implementation.",
+          "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-css-the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11",
+              "source_url": "https://www.freecodecamp.org/news/the-css-handbook-a-handy-guide-to-css-for-developers-b56695917d11/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "MEDIA QUERIES AND RESPONSIVE DESIGN",
+                "contrast()"
+              ],
+              "selector": "MEDIA QUERIES AND RESPONSIVE DESIGN; contrast()",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "css-m07-l01-case-01",
+                "scenario": "Use 320px,768px,1280px with long labels",
+                "expected": "Cards fit and text does not clip",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "css-m07-l02",
+          "order": 2,
+          "title": "Reflow, focus and state visibility",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement boundary/failure regression in CSS using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Regression and repair lab; then implement the rejected-input behavior before adding the remaining features. Required project contract: Revisit Responsive component system and Accessible state styling. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited..",
+            "cases": [
+              {
+                "id": "css-m07-l02-case-01",
+                "scenario": "Use 320px,768px,1280px with long labels",
+                "expected": "Cards fit and text does not clip",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "css-m07-l02-case-02",
+                "scenario": "Zoom200% and tab through components",
+                "expected": "Content reflows and focus remains visible",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "css-m07-l03",
+          "order": 3,
+          "title": "Browser fixture comparison",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named fixed-height-clipping defect violate its contract?",
+            "expected_answer": "Expected: All text remains available without clipping. Seeded faulty behavior: Text is clipped."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Give a text card height:20px and overflow:hidden. Witness: Render the card with a 200-character label at 320px width. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "css-m07-l03-case-01",
+                "scenario": "Render the card with a 200-character label at 320px width.",
+                "expected": "All text remains available without clipping.",
+                "mutant_result": "Text is clipped.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "fixed-height-clipping",
+            "mutation": "Give a text card height:20px and overflow:hidden.",
+            "witness": "Render the card with a 200-character label at 320px width.",
+            "expected": "All text remains available without clipping.",
+            "mutant_result": "Text is clipped.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "css-m07-q1",
+          "kind": "explain",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+          "points": 20
+        },
+        {
+          "id": "css-m07-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Cards fit and text does not clip",
+          "points": 20
+        },
+        {
+          "id": "css-m07-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Content reflows and focus remains visible",
+          "points": 20
+        },
+        {
+          "id": "css-m07-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Give a text card height:20px and overflow:hidden. Explain what the witness demonstrates: Render the card with a 200-character label at 320px width.",
+          "answer": "Correct: All text remains available without clipping. Mutant: Text is clipped.",
+          "points": 20
+        },
+        {
+          "id": "css-m07-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "css-m07-project",
+        "title": "Regression and repair lab",
+        "brief": "Revisit Responsive component system and Accessible state styling. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited.. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Use 320px,768px,1280px with long labels",
+            "expected": "Cards fit and text does not clip",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Zoom200% and tab through components",
+            "expected": "Content reflows and focus remains visible",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Change one custom property",
+            "expected": "All dependent intended components update consistently",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Navigate the deliverable using keyboard",
+            "expected": "Meaningful controls reachable; focus visible",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Inspect every requirement in the project brief",
+            "expected": "Every required structure/style behavior demonstrated",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Use relative/local assets or long text fixture",
+            "expected": "No broken local links or clipped content",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Introduce and repair a deliberate defect",
+            "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "css-m08",
+      "order": 8,
+      "title": "Independent capstone",
+      "prerequisite_milestone_ids": [
+        "css-m07"
+      ],
+      "skills": [
+        "State the domain contract",
+        "Build an independent deliverable",
+        "Explain and verify an unseen change"
+      ],
+      "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "css-m08-l01",
+          "order": 1,
+          "title": "State the domain contract",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Responsive learning dashboard before implementation.",
+          "instruction": "Before coding Responsive learning dashboard, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Responsive learning dashboard, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "css-m08-l01-case-01",
+                "scenario": "Navigate the deliverable using keyboard",
+                "expected": "Meaningful controls reachable; focus visible",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "css-m08-l02",
+          "order": 2,
+          "title": "Build an independent deliverable",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement build and verify in CSS using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in CSS. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Responsive learning dashboard; then implement the rejected-input behavior before adding the remaining features. Required project contract: use supplied semantic HTML; narrow/wide/reflow checks; consistent tokens; keyboard focus and reduced motion.",
+            "cases": [
+              {
+                "id": "css-m08-l02-case-01",
+                "scenario": "Navigate the deliverable using keyboard",
+                "expected": "Meaningful controls reachable; focus visible",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "css-m08-l02-case-02",
+                "scenario": "Inspect every requirement in the project brief",
+                "expected": "Every required structure/style behavior demonstrated",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "css-m08-l03",
+          "order": 3,
+          "title": "Explain and verify an unseen change",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Give the final dashboard min-width:900px. Witness: Use a320px-wide viewport. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named mobile-overflow defect violate its contract?",
+            "expected_answer": "Expected: Dashboard content reflows without horizontal page scrolling. Seeded faulty behavior: The dashboard overflows the viewport."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Give the final dashboard min-width:900px. Witness: Use a320px-wide viewport. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "css-m08-l03-case-01",
+                "scenario": "Use a320px-wide viewport.",
+                "expected": "Dashboard content reflows without horizontal page scrolling.",
+                "mutant_result": "The dashboard overflows the viewport.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "mobile-overflow",
+            "mutation": "Give the final dashboard min-width:900px.",
+            "witness": "Use a320px-wide viewport.",
+            "expected": "Dashboard content reflows without horizontal page scrolling.",
+            "mutant_result": "The dashboard overflows the viewport.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "css-m08-q1",
+          "kind": "explain",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+          "points": 20
+        },
+        {
+          "id": "css-m08-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Meaningful controls reachable; focus visible",
+          "points": 20
+        },
+        {
+          "id": "css-m08-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Every required structure/style behavior demonstrated",
+          "points": 20
+        },
+        {
+          "id": "css-m08-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Give the final dashboard min-width:900px. Explain what the witness demonstrates: Use a320px-wide viewport.",
+          "answer": "Correct: Dashboard content reflows without horizontal page scrolling. Mutant: The dashboard overflows the viewport.",
+          "points": 20
+        },
+        {
+          "id": "css-m08-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "css-m08-project",
+        "title": "Responsive learning dashboard",
+        "brief": "use supplied semantic HTML; narrow/wide/reflow checks; consistent tokens; keyboard focus and reduced motion. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Navigate the deliverable using keyboard",
+            "expected": "Meaningful controls reachable; focus visible",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Inspect every requirement in the project brief",
+            "expected": "Every required structure/style behavior demonstrated",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Use relative/local assets or long text fixture",
+            "expected": "No broken local links or clipped content",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    }
+  ],
+  "portfolio_projects": [
+    {
+      "id": "css-portfolio-responsive-directory",
+      "title": "Responsive resource directory",
+      "brief": "Style supplied semantic HTML containing three cards and a 200-character label. Use intrinsic sizing, border-box, and Grid/Flexbox; preserve DOM reading order.",
+      "language_focus": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
+      "toolchain_target": "Current browser",
+      "acceptance_cases": [
+        {
+          "scenario": "Render at widths 320,768,1280 CSS pixels",
+          "expected": "No page overflow or clipped text; cards fit their container.",
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "Zoom to 200% and enlarge text",
+          "expected": "Content remains available and controls stay usable.",
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "browser_fixture_v1",
+        "invocation": "Serve only the supplied local fixture in an isolated headless browser; assert DOM/accessibility properties, not pixel identity.",
+        "runtime": "Current browser",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "css-portfolio-focus-theme",
+      "title": "Keyboard and contrast theme",
+      "brief": "Create reusable color/space tokens and normal, hover, focus-visible, and disabled states for supplied links/buttons. Hover must not be the only state signal.",
+      "language_focus": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
+      "toolchain_target": "Current browser",
+      "acceptance_cases": [
+        {
+          "scenario": "Use Tab without a mouse",
+          "expected": "Focus is visible on every interactive element.",
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "Measure contrast",
+          "expected": "Normal text is at least 4.5:1, large text 3:1, and required control boundaries 3:1.",
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "browser_fixture_v1",
+        "invocation": "Serve only the supplied local fixture in an isolated headless browser; assert DOM/accessibility properties, not pixel identity.",
+        "runtime": "Current browser",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "css-portfolio-motion-preferences",
+      "title": "Reduced-motion component kit",
+      "brief": "Style an accordion fixture using open/closed HTML details states. Keep summaries usable and ensure motion responds to prefers-reduced-motion.",
+      "language_focus": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
+      "toolchain_target": "Current browser",
+      "acceptance_cases": [
+        {
+          "scenario": "Enable prefers-reduced-motion",
+          "expected": "Nonessential motion is removed without hiding content.",
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "Open/close by keyboard with long content",
+          "expected": "Focus stays visible and no fixed height truncates expanded content.",
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "browser_fixture_v1",
+        "invocation": "Serve only the supplied local fixture in an isolated headless browser; assert DOM/accessibility properties, not pixel identity.",
+        "runtime": "Current browser",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    }
+  ],
+  "completion_policy": {
+    "required_lessons": "all",
+    "retrieval_min_percent": 80,
+    "practice_cases": "all required cases pass",
+    "project_min_score": 80,
+    "critical_constraints": "all pass",
+    "grader_status": "checker_core_requires_sandbox_adapter",
+    "retry_policy": "unlimited; fresh variant after remediation"
+  },
+  "original_foundation": null,
+  "competency_map": [
+    {
+      "id": "css-competency-01",
+      "milestone_id": "css-m01",
+      "skills": [
+        "Selectors",
+        "Cascade and inheritance",
+        "Specificity and source order"
+      ],
+      "syntax_or_domain_note": "Several declarations can target one element. Determine the winning rule from cascade origin/layer/importance, specificity and order rather than scattering !important.",
+      "required_evidence": [
+        "css-m01-l01",
+        "css-m01-l02",
+        "css-m01-l03",
+        "css-m01-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "css-competency-02",
+      "milestone_id": "css-m02",
+      "skills": [
+        "Box model",
+        "border-box",
+        "Intrinsic sizing and overflow"
+      ],
+      "syntax_or_domain_note": "A box includes content, padding, border and margins. border-box changes width accounting. Let content grow rather than assigning fixed heights to text containers.",
+      "required_evidence": [
+        "css-m02-l01",
+        "css-m02-l02",
+        "css-m02-l03",
+        "css-m02-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "css-competency-03",
+      "milestone_id": "css-m03",
+      "skills": [
+        "Flexbox",
+        "Grid",
+        "Media queries and reflow"
+      ],
+      "syntax_or_domain_note": "Flexbox aligns a sequence on one main axis; grid organizes two-dimensional tracks. Select breakpoints based on content failure, not assumed device models.",
+      "required_evidence": [
+        "css-m03-l01",
+        "css-m03-l02",
+        "css-m03-l03",
+        "css-m03-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "css-competency-04",
+      "milestone_id": "css-m04",
+      "skills": [
+        "Custom properties",
+        "Pseudo-classes",
+        "Visible focus and contrast"
+      ],
+      "syntax_or_domain_note": "Custom properties centralize design values. Focus is not identical to hover; keyboard users need a visible indicator that is not removed by reset styles.",
+      "required_evidence": [
+        "css-m04-l01",
+        "css-m04-l02",
+        "css-m04-l03",
+        "css-m04-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "css-competency-05",
+      "milestone_id": "css-m05",
+      "skills": [
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
+      ],
+      "syntax_or_domain_note": "Flexbox and grid express layout constraints; responsiveness is not a pile of fixed pixel positions.",
+      "required_evidence": [
+        "css-m05-l01",
+        "css-m05-l02",
+        "css-m05-l03",
+        "css-m05-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "css-competency-06",
+      "milestone_id": "css-m06",
+      "skills": [
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
+      ],
+      "syntax_or_domain_note": "Use local HTML fixtures and stylesheets; reduced motion and keyboard focus remain visible.",
+      "required_evidence": [
+        "css-m06-l01",
+        "css-m06-l02",
+        "css-m06-l03",
+        "css-m06-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "css-competency-07",
+      "milestone_id": "css-m07",
+      "skills": [
+        "Layout and cascade requirements",
+        "Reflow, focus and state visibility",
+        "Browser fixture comparison"
+      ],
+      "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "required_evidence": [
+        "css-m07-l01",
+        "css-m07-l02",
+        "css-m07-l03",
+        "css-m07-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "css-competency-08",
+      "milestone_id": "css-m08",
+      "skills": [
+        "State the domain contract",
+        "Build an independent deliverable",
+        "Explain and verify an unseen change"
+      ],
+      "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "required_evidence": [
+        "css-m08-l01",
+        "css-m08-l02",
+        "css-m08-l03",
+        "css-m08-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    }
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "* { box-sizing: border-box; }\nmain { max-width: 60rem; margin-inline: auto; }"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": ".cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }"
+      }
+    ],
+    "explanation": "Selectors choose elements; declarations set properties. Cascade, specificity and source order determine the winner. Focus must survive reset rules.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  },
+  "checker_support": {
+    "syntax": "adapter_required",
+    "behavior": "adapter_required",
+    "full_course_automated": false
+  }
+}

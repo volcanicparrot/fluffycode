@@ -1,0 +1,22 @@
+{
+  "pass": true,
+  "source_sha256": "b1cec27e1556f9c2ae9d834bd18d07d67157bfc170eb798cf23ef09a9ebdc772",
+  "template_sha256": "409bb02cbe149206cd505f6f3f085b81b1d23881d368206f851a85a1a0d2ec85",
+  "scenarios": [
+    {
+      "name": "Source template forwards to the complete studio with its character and action",
+      "pass": true,
+      "uncaught_errors": []
+    },
+    {
+      "name": "Standalone HTML works without sibling assets or local storage",
+      "pass": true,
+      "uncaught_errors": []
+    },
+    {
+      "name": "Missing artwork shows a useful message instead of dead controls",
+      "pass": true,
+      "uncaught_errors": []
+    }
+  ]
+}

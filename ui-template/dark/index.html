@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FluffyCode · Learn</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="ux.css">
+</head>
+<body>
+<div class="desktop screen" id="desktop" data-screen="Desktop · Learn">
+  <aside class="sidebar">
+    <a class="brand" href="#desktop"><span class="brand-symbol" data-icon="code"></span><span>fluffycode</span></a>
+    <nav class="side-links" aria-label="Main navigation">
+      <button class="nav-link active" data-component="Nav-Learn" data-icon="book"><span>Learn</span></button>
+      <button class="nav-link" data-view="lesson" data-icon="code"><span>Practice</span></button>
+      <button class="nav-link" data-view="progress" data-icon="chart"><span>Progress</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-link" data-view="settings" data-icon="settings"><span>Settings</span></button>
+      <div class="account"><span class="avatar">A</span><div><strong>Alex</strong><span>Learning Python</span></div><i data-icon="chevron"></i></div>
+    </div>
+  </aside>
+  <main class="workspace">
+    <header class="page-header"><div><h1>Learn</h1><p>Pick up where you left off.</p></div><button class="course-picker" data-view="courses"><span class="python-code" data-icon="code"></span><span>Python</span><i data-icon="down"></i></button></header>
+    <div class="workspace-columns">
+      <section class="course-column">
+        <div class="unit-summary">
+          <div class="unit-heading"><div><h2>First program &amp; values</h2><p>Run code, work with values, and format your first output.</p></div><button class="icon-button" data-view="guide" aria-label="Open unit guide" data-icon="book"></button></div>
+          <div class="unit-progress"><span>Unit 1 of 8</span><div class="progress-track"><div style="width:40%"></div></div><span class="course-completion">2 of 5 complete</span></div>
+        </div>
+        <div class="path-heading"><h3>Your path</h3><span>5 lessons · 1 challenge</span></div>
+        <div class="path-stage">
+          <svg class="path-wire" viewBox="0 0 760 606" aria-hidden="true"><path d="M92 62 C92 115 144 119 144 172 S92 260 92 331 S132 476 190 507 S340 545 384 601"/></svg>
+          <div class="path-step step-one"><button class="lesson-node done" data-component="Lesson-Done" data-icon="check" data-view="lesson" aria-label="Review Run your first line"></button><div class="step-copy"><strong>Run your first line</strong><span class="completed"><i data-icon="check"></i>Completed</span></div></div>
+          <div class="path-step step-two"><button class="lesson-node done" data-component="Lesson-Done" data-icon="check" data-view="lesson" aria-label="Review Values and types"></button><div class="step-copy"><strong>Values &amp; types</strong><span class="completed"><i data-icon="check"></i>Completed</span></div></div>
+          <div class="active-lesson">
+            <button class="lesson-node current" data-component="Lesson-Current" data-icon="play" data-view="lesson" aria-label="Start Named values and output"></button>
+            <div class="active-copy"><div class="lesson-meta"><span>Lesson 3</span><span class="dot"></span><span>3 min</span></div><h3>Named values &amp; output</h3><p>Give values a name. Put them to work.</p><button class="primary" data-component="Button-Primary" data-view="lesson"><span>Continue lesson</span><i data-icon="arrow"></i></button></div>
+          </div>
+          <div class="path-step future-one"><button class="lesson-node locked" data-component="Lesson-Locked" data-icon="lock" disabled aria-label="Practice your skills, locked"></button><div class="step-copy"><strong>Practice your skills</strong><span>Unlocks after lesson 3</span></div></div>
+          <div class="path-step future-two"><button class="lesson-node challenge" data-component="Lesson-Challenge" data-icon="flag" disabled aria-label="Unit challenge, locked"></button><div class="step-copy"><strong>Unit challenge</strong><span>Build a receipt calculator</span></div></div>
+        </div>
+      </section>
+      <aside class="learning-rail">
+        <section class="streak-panel"><div class="streak-title"><span class="flame" data-icon="fire"></span><div><h3>12 day streak</h3><p>One lesson keeps it going.</p></div></div><div class="week"><div><span>M</span><b class="done" data-icon="check"></b></div><div><span>T</span><b class="done" data-icon="check"></b></div><div><span>W</span><b class="today">25</b></div><div><span>T</span><b class="next">26</b></div><div><span>F</span><b class="next">27</b></div><div><span>S</span><b class="next">28</b></div><div><span>S</span><b class="next">29</b></div></div></section>
+        <section class="goals-panel"><div class="section-header"><h3>Today’s goal</h3><span>20 / 30 XP</span></div><div class="progress-track peach"><div style="width:66.67%"></div></div><div class="goal-row"><i data-icon="check"></i><div><strong>Finish a lesson</strong><span>2 of 3 complete</span></div><span class="goal-count">2 / 3</span></div><div class="goal-row"><i data-icon="target"></i><div><strong>Get 5 in a row</strong><span>Keep your answers accurate</span></div><span class="goal-count">3 / 5</span></div></section>
+        <section class="review-panel"><h3>Keep it fresh</h3><p>Revisit what you’ve learned.</p><div class="review-topic"><span data-icon="code"></span><div><strong>Values &amp; types</strong><span>2 min practice</span></div></div><button class="secondary" data-component="Button-Secondary" data-view="lesson"><span>Practice</span><i data-icon="arrow"></i></button></section>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<div class="mobile screen" id="learn" data-screen="Mobile · Learn">
+  <div class="statusbar"><span>9:41</span><div><i data-icon="signal"></i><i data-icon="wifi"></i><i data-icon="battery"></i></div></div>
+  <header class="mobile-heading"><h1>Learn</h1><button class="streak-inline" data-view="streak" aria-label="12 day streak"><i class="flame" data-icon="fire"></i><span>12</span></button></header>
+  <div class="mobile-course"><button class="course-text" data-view="courses"><i data-icon="code"></i><span>Python</span><i data-icon="down"></i></button><span>Unit 1 of 8</span></div>
+  <section class="mobile-unit"><h2>First program<br>&amp; values</h2><div class="unit-progress"><div class="progress-track"><div style="width:40%"></div></div><span class="course-completion">2 of 5 complete</span></div></section>
+  <div class="mobile-path">
+    <svg class="mobile-wire" viewBox="0 0 350 407" aria-hidden="true"><path d="M35 29 C35 72 65 72 65 112 S35 162 35 209 S35 299 65 339"/></svg>
+    <div class="mobile-step first"><button class="lesson-node done" data-component="Lesson-Done-Mobile" data-icon="check" data-view="lesson" aria-label="Review Run your first line"></button><div><strong>Run your first line</strong><span class="completed">Completed</span></div></div>
+    <div class="mobile-step second"><button class="lesson-node done" data-component="Lesson-Done-Mobile" data-icon="check" data-view="lesson" aria-label="Review Values and types"></button><div><strong>Values &amp; types</strong><span class="completed">Completed</span></div></div>
+    <div class="mobile-step current-step"><button class="lesson-node current" data-component="Lesson-Current-Mobile" data-icon="play" data-view="lesson" aria-label="Start Named values and output"></button><div><span class="lesson-meta">Lesson 3 · 3 min</span><strong>Named values<br>&amp; output</strong></div></div>
+    <button class="primary mobile-continue" data-component="Button-Primary-Mobile" data-view="lesson"><span>Continue lesson</span><i data-icon="arrow"></i></button>
+    <div class="mobile-step next-step"><button class="lesson-node locked" data-component="Lesson-Locked-Mobile" data-icon="lock" disabled aria-label="Practice your skills, locked"></button><div><strong>Practice your skills</strong><span>Up next</span></div></div>
+  </div>
+  <nav class="bottom-nav" aria-label="Main navigation"><button class="selected" data-view="learn" data-icon="book"><span>Learn</span></button><button data-view="practice" data-icon="code"><span>Practice</span></button><button data-view="progress" data-icon="chart"><span>Progress</span></button><button data-view="profile" data-icon="user"><span>You</span></button></nav><div class="home-indicator"></div>
+</div>
+
+<div class="mobile screen" id="lesson" data-screen="Mobile · Python lesson">
+  <div class="statusbar"><span>9:41</span><div><i data-icon="signal"></i><i data-icon="wifi"></i><i data-icon="battery"></i></div></div>
+  <header class="lesson-top"><button class="icon-button" data-view="pause" aria-label="Pause and save lesson" data-icon="close"></button><div class="session-progress" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><span></span><span></span><span></span></div><span id="step-counter">1 / 3</span></header>
+  <div class="session-context"><span id="session-name">Named values &amp; output</span><span id="session-earned">3 quick challenges</span></div>
+  <section class="question"><h1>Read the output</h1><p>What does this code print?</p><div class="code-panel"><div class="code-title"><span>hello.py</span><span>Python</span></div><div class="code-line"><span class="line-number">1</span><span>name = </span><span class="code-string">"Nubi"</span></div><div class="code-line"><span class="line-number">2</span><span class="code-fn">print</span><span>(f"Hi, {name}!")</span></div></div><fieldset class="answers"><legend class="sr-only">Choose the output</legend><button class="answer" data-component="Answer-Default" data-answer="1" aria-pressed="false"><span class="key">1</span><code>Hi, name!</code></button><button class="answer selected" data-component="Answer-Selected" data-answer="2" aria-pressed="true"><span class="key">2</span><code>Hi, Nubi!</code><i data-icon="check"></i></button><button class="answer" data-component="Answer-Default" data-answer="3" aria-pressed="false"><span class="key">3</span><code>Hi, {name}!</code></button></fieldset><button class="hint" id="hint-button" data-view="hint"><i data-icon="bulb"></i><span>Need a hint?</span></button><p class="hint-copy" id="hint-copy" hidden>The f-string replaces {name} with the value "Nubi".</p></section>
+  <footer class="lesson-footer" id="answer-footer"><div class="answer-feedback" id="answer-feedback" role="status" aria-live="polite" hidden><div class="feedback-heading"><span id="feedback-mark"></span><strong id="feedback-title"></strong><span id="feedback-xp"></span></div><p id="feedback-description"></p></div><button class="primary" data-component="Button-Primary-Mobile" id="check-answer" disabled><span>Check answer</span><i data-icon="arrow"></i></button><span class="keyboard-tip">Choose 1–3, then press Enter</span></footer><div class="home-indicator"></div>
+</div>
+
+<div class="mobile screen" id="complete" data-screen="Mobile · Lesson complete">
+  <div class="statusbar"><span>9:41</span><div><i data-icon="signal"></i><i data-icon="wifi"></i><i data-icon="battery"></i></div></div>
+  <div class="completion-streak"><i data-icon="target"></i><span id="completion-goal">Daily goal complete · 35 / 30 XP</span></div>
+  <img class="completion-mascot" src="../assets/nubi.png" alt="Nubi celebrating your lesson completion" data-figma-component="3:15">
+  <section class="completion-copy"><h1>Make it personal.</h1><p>You can now use named values<br>in formatted output.</p></section>
+  <div class="result-band"><div><strong class="peach-text" id="result-xp">+15</strong><span>XP earned</span></div><div><strong class="teal-text" id="result-accuracy">3 / 3</strong><span>First try</span></div><div><strong class="violet-text" id="result-time">0:00</strong><span>Time</span></div></div>
+  <div class="next-lesson"><div class="next-icon" data-icon="lock"></div><div><span id="next-state">Just unlocked</span><strong>Practice your skills</strong><p>3 challenges · about 2 min</p></div><i data-icon="check"></i></div>
+  <footer class="lesson-footer completion-footer"><button class="primary" data-component="Button-Primary-Mobile" data-view="practice" id="next-session"><span>Try it yourself · 2 min</span><i data-icon="arrow"></i></button><button class="finish-session" data-view="learn">Done for now</button></footer><div class="home-indicator"></div>
+</div>
+
+<dialog id="detail"><button id="close-detail" class="icon-button" data-icon="close" aria-label="Close"></button><h2 id="detail-title"></h2><p id="detail-copy"></p></dialog>
+<div id="app-status" class="sr-only" role="status" aria-live="polite"></div>
+<script src="prototype.js"></script>
+</body>
+</html>

@@ -1,0 +1,3634 @@
+{
+  "schema_version": "1.0.0",
+  "id": "solidity",
+  "title": "Solidity",
+  "language_kind": "programming",
+  "toolchain_target": "Solidity 0.8.x; local test VM only",
+  "preparation": "Programming basics and integer arithmetic bridge",
+  "caution": "This is an educational local-only course, not a security audit or production/deployment recommendation.",
+  "source_ids": [
+    "fcc-solidity-learn-solidity-handbook"
+  ],
+  "coverage_tier": "substantial_written_anchor",
+  "release_readiness": "editorial_and_runtime_review_required",
+  "source_limitations": [],
+  "source_coverage_note": "Substantive written course/handbook anchors verified. Modern extensions and exact lesson-to-reading mapping still need editorial review; this is not a provider-authored certification.",
+  "first_example": "// SPDX-License-Identifier: UNLICENSED\npragma solidity ^0.8.20;\ncontract Receipt {\n    function totalCents() external pure returns (uint256) {\n        return 750 * 3;\n    }\n}",
+  "code_fence": "solidity",
+  "content_status": "organized_material; linked_readings; original_activity_specs",
+  "runtime_verified": false,
+  "milestones": [
+    {
+      "id": "solidity-m01",
+      "order": 1,
+      "title": "First program and values",
+      "prerequisite_milestone_ids": [],
+      "skills": [
+        "Running source and reading errors",
+        "Values, types and arithmetic",
+        "Named values and formatted output"
+      ],
+      "teaching_note": "Contracts execute against state; uint arithmetic is checked in ordinary Solidity 0.8 code. Every external input is untrusted.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "solidity-m01-l01",
+          "order": 1,
+          "title": "Running source and reading errors",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for running source and reading errors in Solidity using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Solidity syntax example for running source and reading errors from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Why keep this exercise in integer cents rather than round floating-point money after every operation?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-solidity-learn-solidity-handbook",
+              "source_url": "https://www.freecodecamp.org/news/learn-solidity-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "How to Declare Variables and Functions in Solidity",
+                "Variable Scope in Smart Contracts"
+              ],
+              "selector": "How to Declare Variables and Functions in Solidity; Variable Scope in Smart Contracts",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Why keep this exercise in integer cents rather than round floating-point money after every operation?",
+            "expected_answer": "The contract uses whole cents. Integer arithmetic preserves the exact subtotal; decimal display can be handled separately."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Solidity construct for running source and reading errors, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "solidity-m01-l01-case-01",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 3
+                },
+                "expected": 2250
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "solidity-m01-l02",
+          "order": 2,
+          "title": "Values, types and arithmetic",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement values, types and arithmetic in Solidity using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Solidity. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to values, types and arithmetic in Solidity; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Calculate subtotal_cents = price_cents * quantity for the three supplied cases. Change only the values, not the arithmetic expression. Call the function on a local test VM only.",
+            "cases": [
+              {
+                "id": "solidity-m01-l02-case-01",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 3
+                },
+                "expected": 2250
+              },
+              {
+                "id": "solidity-m01-l02-case-02",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 0
+                },
+                "expected": 0
+              },
+              {
+                "id": "solidity-m01-l02-case-03",
+                "input": {
+                  "price_cents": 1000,
+                  "quantity": 3
+                },
+                "expected": 3000
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "solidity-m01-l03",
+          "order": 3,
+          "title": "Named values and formatted output",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair named values and formatted output in Solidity using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "solidity-m01-l03-case-01",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 3
+                },
+                "expected": {
+                  "subtotal_cents": 2250,
+                  "total_cents": 2350
+                }
+              },
+              {
+                "id": "solidity-m01-l03-case-02",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 0
+                },
+                "expected": {
+                  "subtotal_cents": 0,
+                  "total_cents": 100
+                }
+              },
+              {
+                "id": "solidity-m01-l03-case-03",
+                "input": {
+                  "price_cents": 1000,
+                  "quantity": 3
+                },
+                "expected": {
+                  "subtotal_cents": 3000,
+                  "total_cents": 3100
+                }
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": {
+              "price_cents": 750,
+              "quantity": 0
+            },
+            "expected": {
+              "subtotal_cents": 0,
+              "total_cents": 100
+            },
+            "mutant_result": {
+              "subtotal_cents": 2250,
+              "total_cents": 2350
+            },
+            "evaluation": "automated_if_project_runner_is_available"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "solidity-m01-q1",
+          "kind": "explain",
+          "question": "Why keep this exercise in integer cents rather than round floating-point money after every operation?",
+          "answer": "The contract uses whole cents. Integer arithmetic preserves the exact subtotal; decimal display can be handled separately.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m01-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": 2250,
+          "points": 20
+        },
+        {
+          "id": "solidity-m01-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": {
+            "subtotal_cents": 0,
+            "total_cents": 100
+          },
+          "points": 20
+        },
+        {
+          "id": "solidity-m01-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: {'subtotal_cents': 0, 'total_cents': 100}; mutant result: {'subtotal_cents': 2250, 'total_cents': 2350}. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m01-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "solidity-m01-project",
+        "title": "Receipt calculator",
+        "brief": "Build a receipt from named price_cents and quantity values using nonnegative integer literal fixtures. Print a labeled subtotal and a total with a fixed 100-cent fee. Input parsing and invalid-input rejection are introduced in later milestones. Express operations as pure/view functions in a local test contract; no ordinary console stdin or file access is assumed.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "input": {
+              "price_cents": 750,
+              "quantity": 3
+            },
+            "expected": {
+              "subtotal_cents": 2250,
+              "total_cents": 2350
+            }
+          },
+          {
+            "input": {
+              "price_cents": 750,
+              "quantity": 0
+            },
+            "expected": {
+              "subtotal_cents": 0,
+              "total_cents": 100
+            }
+          },
+          {
+            "input": {
+              "price_cents": 1000,
+              "quantity": 3
+            },
+            "expected": {
+              "subtotal_cents": 3000,
+              "total_cents": 3100
+            }
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract.",
+          "Local VM only; no production contracts, real funds, wallet secrets or network deployment."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "solidity-m01-predict-01",
+          "title": "Reassignment",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "price = 120; count = 3; total = price * count; count = 4; report total",
+          "expected": 360,
+          "explanation": "total stores the earlier calculation; changing count does not recalculate total.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m01-predict-02",
+          "title": "Operator precedence",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "report 2 + 3 * 4",
+          "expected": 14,
+          "explanation": "Multiplication is evaluated before addition.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m01-predict-03",
+          "title": "Exact cents",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "subtotal = 199 * 4; fee = 100; report subtotal + fee",
+          "expected": 896,
+          "explanation": "Use integer cents and add the fee once.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "receipt",
+        "duration"
+      ]
+    },
+    {
+      "id": "solidity-m02",
+      "order": 2,
+      "title": "Decisions and repeated work",
+      "prerequisite_milestone_ids": [
+        "solidity-m01"
+      ],
+      "skills": [
+        "Comparisons and truth values",
+        "Exclusive branches and boundary values",
+        "Bounded loops or recursive repetition"
+      ],
+      "teaching_note": "Contracts execute against state; uint arithmetic is checked in ordinary Solidity 0.8 code. Every external input is untrusted. Repetition must have a documented termination condition; in functional courses express it with recursive cases.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "solidity-m02-l01",
+          "order": 1,
+          "title": "Comparisons and truth values",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for comparisons and truth values in Solidity using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Solidity syntax example for comparisons and truth values from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Why test ages 11, 12, 64 and 65 rather than only age 30?",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why test ages 11, 12, 64 and 65 rather than only age 30?",
+            "expected_answer": "They lie on either side of the category boundaries and reveal misplaced comparisons or overlapping branches."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Solidity construct for comparisons and truth values, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "solidity-m02-l01-case-01",
+                "input": 11,
+                "expected": 200
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "solidity-m02-l02",
+          "order": 2,
+          "title": "Exclusive branches and boundary values",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement exclusive branches and boundary values in Solidity using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Solidity. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to exclusive branches and boundary values in Solidity; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the single-traveler fare rule before processing a list. Call the function on a local test VM only.",
+            "cases": [
+              {
+                "id": "solidity-m02-l02-case-01",
+                "input": 11,
+                "expected": 200
+              },
+              {
+                "id": "solidity-m02-l02-case-02",
+                "input": 12,
+                "expected": 500
+              },
+              {
+                "id": "solidity-m02-l02-case-03",
+                "input": 65,
+                "expected": 300
+              },
+              {
+                "id": "solidity-m02-l02-case-04",
+                "input": -1,
+                "expected": "invalid age"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "solidity-m02-l03",
+          "order": 3,
+          "title": "Bounded loops or recursive repetition",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair bounded loops or recursive repetition in Solidity using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "solidity-m02-l03-case-01",
+                "input": [
+                  0,
+                  11,
+                  12,
+                  64,
+                  65,
+                  120
+                ],
+                "expected": {
+                  "fares": [
+                    200,
+                    200,
+                    500,
+                    500,
+                    300,
+                    300
+                  ],
+                  "total_cents": 2000
+                }
+              },
+              {
+                "id": "solidity-m02-l03-case-02",
+                "input": [],
+                "expected": {
+                  "fares": [],
+                  "total_cents": 0
+                }
+              },
+              {
+                "id": "solidity-m02-l03-case-03",
+                "input": [
+                  -1
+                ],
+                "expected": "invalid age"
+              },
+              {
+                "id": "solidity-m02-l03-case-04",
+                "input": [
+                  121
+                ],
+                "expected": "invalid age"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": [],
+            "expected": {
+              "fares": [],
+              "total_cents": 0
+            },
+            "mutant_result": {
+              "fares": [
+                200,
+                200,
+                500,
+                500,
+                300,
+                300
+              ],
+              "total_cents": 2000
+            },
+            "evaluation": "automated_if_project_runner_is_available"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "solidity-m02-q1",
+          "kind": "explain",
+          "question": "Why test ages 11, 12, 64 and 65 rather than only age 30?",
+          "answer": "They lie on either side of the category boundaries and reveal misplaced comparisons or overlapping branches.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m02-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": 200,
+          "points": 20
+        },
+        {
+          "id": "solidity-m02-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": {
+            "fares": [],
+            "total_cents": 0
+          },
+          "points": 20
+        },
+        {
+          "id": "solidity-m02-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: {'fares': [], 'total_cents': 0}; mutant result: {'fares': [200, 200, 500, 500, 300, 300], 'total_cents': 2000}. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m02-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "solidity-m02-project",
+        "title": "Fare desk",
+        "brief": "For integer age 0–120, charge 200 cents below 12, 500 cents from 12 through 64, and 300 cents from 65 onward. Reject other ages. Produce one fare per traveler and the total for a list, including the empty list. Use explicit branches and bounded repetition. Express operations as pure/view functions in a local test contract; no ordinary console stdin or file access is assumed.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "input": [
+              0,
+              11,
+              12,
+              64,
+              65,
+              120
+            ],
+            "expected": {
+              "fares": [
+                200,
+                200,
+                500,
+                500,
+                300,
+                300
+              ],
+              "total_cents": 2000
+            }
+          },
+          {
+            "input": [],
+            "expected": {
+              "fares": [],
+              "total_cents": 0
+            }
+          },
+          {
+            "input": [
+              -1
+            ],
+            "expected": "invalid age"
+          },
+          {
+            "input": [
+              121
+            ],
+            "expected": "invalid age"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract.",
+          "Local VM only; no production contracts, real funds, wallet secrets or network deployment."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "solidity-m02-predict-01",
+          "title": "Boundary branch",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "age = 12; if age < 12 return 200; else if age < 65 return 500; else return 300",
+          "expected": 500,
+          "explanation": "The first comparison is false at exactly 12.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m02-predict-02",
+          "title": "Empty repetition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "total = 0; for each item in [] add item to total; report total",
+          "expected": 0,
+          "explanation": "An empty sequence executes the loop body zero times.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m02-predict-03",
+          "title": "Loop trace",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "n = 4; total = 0; while n > 0: total = total + n; n = n - 1; report total",
+          "expected": 10,
+          "explanation": "The body adds 4, 3, 2, and 1 exactly once.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "fare",
+        "running-total"
+      ]
+    },
+    {
+      "id": "solidity-m03",
+      "order": 3,
+      "title": "Functions and contracts",
+      "prerequisite_milestone_ids": [
+        "solidity-m02"
+      ],
+      "skills": [
+        "Parameters versus arguments",
+        "Return values and local scope",
+        "Decomposition and repeatable checks"
+      ],
+      "teaching_note": "Use int256 parameters and return values with an explicit hundredths-of-a-degree scale. Pure functions cannot read or update storage. Multiply before signed division, which truncates toward zero; there is no floating-point runtime arithmetic in this exercise.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "solidity-m03-l01",
+          "order": 1,
+          "title": "Parameters versus arguments",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for parameters versus arguments in Solidity using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Solidity syntax example for parameters versus arguments from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Why does a signed fixed-point conversion need explicit units and a rounding rule?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-solidity-learn-solidity-handbook",
+              "source_url": "https://www.freecodecamp.org/news/learn-solidity-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "How to Declare Variables and Functions in Solidity",
+                "Variable Scope in Smart Contracts",
+                "What are Function Modifiers?",
+                "Inheritance with Constructor Parameters",
+                "How to Call Contracts and Use the Fallback Function"
+              ],
+              "selector": "How to Declare Variables and Functions in Solidity; Variable Scope in Smart Contracts; What are Function Modifiers?; Inheritance with Constructor Parameters; How to Call Contracts and Use the Fallback Function",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Why does a signed fixed-point conversion need explicit units and a rounding rule?",
+            "expected_answer": "The integer 1750 represents 17.50 degrees, not 1750 degrees. Signed integer division truncates toward zero, so inverse conversion may lose a hundredth; tests assert the stated integer result exactly."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Solidity construct for parameters versus arguments, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "solidity-m03-l01-case-01",
+                "input": {
+                  "operation": "c_to_f",
+                  "value_hundredths": -1
+                },
+                "expected": 3199
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "solidity-m03-l02",
+          "order": 2,
+          "title": "Return values and local scope",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement return values and local scope in Solidity using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Solidity. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to return values and local scope in Solidity; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the two signed, scaled-integer pure functions. Predict cToF(-1)=3199 and fToC(3199)=0 before running, then explain why truncation toward zero is not floor division. Call the function on a local test VM only.",
+            "cases": [
+              {
+                "id": "solidity-m03-l02-case-01",
+                "input": {
+                  "operation": "c_to_f",
+                  "value_hundredths": -1
+                },
+                "expected": 3199
+              },
+              {
+                "id": "solidity-m03-l02-case-02",
+                "input": {
+                  "operation": "f_to_c",
+                  "value_hundredths": 3199
+                },
+                "expected": 0
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "solidity-m03-l03",
+          "order": 3,
+          "title": "Decomposition and repeatable checks",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair decomposition and repeatable checks in Solidity using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "solidity-m03-l03-case-01",
+                "input": {
+                  "operation": "c_to_f",
+                  "values_hundredths": [
+                    -4000,
+                    0,
+                    10000,
+                    1750,
+                    -1,
+                    1
+                  ]
+                },
+                "expected": [
+                  -4000,
+                  3200,
+                  21200,
+                  6350,
+                  3199,
+                  3201
+                ]
+              },
+              {
+                "id": "solidity-m03-l03-case-02",
+                "input": {
+                  "operation": "f_to_c",
+                  "values_hundredths": [
+                    -4000,
+                    3200,
+                    21200,
+                    6350,
+                    3199,
+                    3201
+                  ]
+                },
+                "expected": [
+                  -4000,
+                  0,
+                  10000,
+                  1750,
+                  0,
+                  0
+                ]
+              },
+              {
+                "id": "solidity-m03-l03-case-03",
+                "input": {
+                  "operation": "roundtrip",
+                  "value_hundredths": 1751
+                },
+                "expected": 1750
+              },
+              {
+                "id": "solidity-m03-l03-case-04",
+                "input": {
+                  "operation": "c_to_f",
+                  "values_hundredths": [
+                    -1000000,
+                    1000000
+                  ]
+                },
+                "expected": [
+                  -1796800,
+                  1803200
+                ]
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": {
+              "operation": "f_to_c",
+              "values_hundredths": [
+                -4000,
+                3200,
+                21200,
+                6350,
+                3199,
+                3201
+              ]
+            },
+            "expected": [
+              -4000,
+              0,
+              10000,
+              1750,
+              0,
+              0
+            ],
+            "mutant_result": [
+              -4000,
+              3200,
+              21200,
+              6350,
+              3199,
+              3201
+            ],
+            "evaluation": "automated_if_project_runner_is_available"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "solidity-m03-q1",
+          "kind": "explain",
+          "question": "Why does a signed fixed-point conversion need explicit units and a rounding rule?",
+          "answer": "The integer 1750 represents 17.50 degrees, not 1750 degrees. Signed integer division truncates toward zero, so inverse conversion may lose a hundredth; tests assert the stated integer result exactly.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m03-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": 3199,
+          "points": 20
+        },
+        {
+          "id": "solidity-m03-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": [
+            -4000,
+            0,
+            10000,
+            1750,
+            0,
+            0
+          ],
+          "points": 20
+        },
+        {
+          "id": "solidity-m03-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: [-4000, 0, 10000, 1750, 0, 0]; mutant result: [-4000, 3200, 21200, 6350, 3199, 3201]. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m03-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "solidity-m03-project",
+        "title": "Signed fixed-point temperature toolkit",
+        "brief": "Implement external pure cToF(int256 c100) and fToC(int256 f100), returning int256 values in hundredths of a degree. Inputs are signed integers from -1000000 through 1000000. Use cToF(c100) = (c100 * 9) / 5 + 3200 and fToC(f100) = ((f100 - 3200) * 5) / 9. Solidity integer division truncates toward zero; multiply before dividing. Do not use floating-point variables or a tolerance. Test each function independently on a local VM; rounding can lose one hundredth on a roundtrip. Express operations as pure/view functions in a local test contract; no ordinary console stdin or file access is assumed.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "input": {
+              "operation": "c_to_f",
+              "values_hundredths": [
+                -4000,
+                0,
+                10000,
+                1750,
+                -1,
+                1
+              ]
+            },
+            "expected": [
+              -4000,
+              3200,
+              21200,
+              6350,
+              3199,
+              3201
+            ]
+          },
+          {
+            "input": {
+              "operation": "f_to_c",
+              "values_hundredths": [
+                -4000,
+                3200,
+                21200,
+                6350,
+                3199,
+                3201
+              ]
+            },
+            "expected": [
+              -4000,
+              0,
+              10000,
+              1750,
+              0,
+              0
+            ]
+          },
+          {
+            "input": {
+              "operation": "roundtrip",
+              "value_hundredths": 1751
+            },
+            "expected": 1750
+          },
+          {
+            "input": {
+              "operation": "c_to_f",
+              "values_hundredths": [
+                -1000000,
+                1000000
+              ]
+            },
+            "expected": [
+              -1796800,
+              1803200
+            ]
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract.",
+          "Local VM only; no production contracts, real funds, wallet secrets or network deployment."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "solidity-m03-predict-01",
+          "title": "Return and caller",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "define double(x): return x * 2; a = 5; result = double(a); report [a, result]",
+          "expected": [
+            5,
+            10
+          ],
+          "explanation": "The returned number is separate from the caller's original number.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m03-predict-02",
+          "title": "Composition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "define increment(x): return x + 1; report increment(increment(3))",
+          "expected": 5,
+          "explanation": "Evaluate the inner call before passing its value to the outer call.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m03-predict-03",
+          "title": "Local scope",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "x = 8; define local(): x = 2; return x; report [local(), x] (local binding is independent)",
+          "expected": [
+            2,
+            8
+          ],
+          "explanation": "A local binding does not rebind the declared outer binding.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "clamp"
+      ]
+    },
+    {
+      "id": "solidity-m04",
+      "order": 4,
+      "title": "Collections and data transformation",
+      "prerequisite_milestone_ids": [
+        "solidity-m03"
+      ],
+      "skills": [
+        "Sequences and keyed data",
+        "Search, counting and duplicate policy",
+        "Stable output and empty inputs"
+      ],
+      "teaching_note": "Storage, memory and calldata have different lifetimes and costs; mappings do not provide general key enumeration.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "solidity-m04-l01",
+          "order": 1,
+          "title": "Sequences and keyed data",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for sequences and keyed data in Solidity using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Solidity syntax example for sequences and keyed data from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Why explicitly sort keys before producing a report?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-solidity-learn-solidity-handbook",
+              "source_url": "https://www.freecodecamp.org/news/learn-solidity-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "How to Declare and Initialize Arrays in Solidity",
+                "Hashing, ABI Encoding and Decoding"
+              ],
+              "selector": "How to Declare and Initialize Arrays in Solidity; Hashing, ABI Encoding and Decoding",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Why explicitly sort keys before producing a report?",
+            "expected_answer": "A map or hash may not promise the report order. Explicit ordering makes output predictable across runs and implementations."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Solidity construct for sequences and keyed data, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "solidity-m04-l01-case-01",
+                "input": [
+                  "code",
+                  "learn",
+                  "code"
+                ],
+                "expected": {
+                  "code": 2,
+                  "learn": 1
+                }
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "solidity-m04-l02",
+          "order": 2,
+          "title": "Search, counting and duplicate policy",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement search, counting and duplicate policy in Solidity using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Solidity. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to search, counting and duplicate policy in Solidity; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Produce the frequency map for the supplied token arrays; the result may be represented as a map or sorted key/count records. Call the function on a local test VM only.",
+            "cases": [
+              {
+                "id": "solidity-m04-l02-case-01",
+                "input": [
+                  "code",
+                  "learn",
+                  "code"
+                ],
+                "expected": {
+                  "code": 2,
+                  "learn": 1
+                }
+              },
+              {
+                "id": "solidity-m04-l02-case-02",
+                "input": [],
+                "expected": {}
+              },
+              {
+                "id": "solidity-m04-l02-case-03",
+                "input": [
+                  "a",
+                  "a",
+                  "b"
+                ],
+                "expected": {
+                  "a": 2,
+                  "b": 1
+                }
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "solidity-m04-l03",
+          "order": 3,
+          "title": "Stable output and empty inputs",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair stable output and empty inputs in Solidity using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "solidity-m04-l03-case-01",
+                "input": [
+                  "code",
+                  "learn",
+                  "code"
+                ],
+                "expected": {
+                  "counts": [
+                    [
+                      "code",
+                      2
+                    ],
+                    [
+                      "learn",
+                      1
+                    ]
+                  ],
+                  "total_tokens": 3,
+                  "unique_tokens": 2
+                }
+              },
+              {
+                "id": "solidity-m04-l03-case-02",
+                "input": [],
+                "expected": {
+                  "counts": [],
+                  "total_tokens": 0,
+                  "unique_tokens": 0
+                }
+              },
+              {
+                "id": "solidity-m04-l03-case-03",
+                "input": [
+                  "z",
+                  "a",
+                  "z",
+                  "a",
+                  "b"
+                ],
+                "expected": {
+                  "counts": [
+                    [
+                      "a",
+                      2
+                    ],
+                    [
+                      "b",
+                      1
+                    ],
+                    [
+                      "z",
+                      2
+                    ]
+                  ],
+                  "total_tokens": 5,
+                  "unique_tokens": 3
+                }
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": [],
+            "expected": {
+              "counts": [],
+              "total_tokens": 0,
+              "unique_tokens": 0
+            },
+            "mutant_result": {
+              "counts": [
+                [
+                  "code",
+                  2
+                ],
+                [
+                  "learn",
+                  1
+                ]
+              ],
+              "total_tokens": 3,
+              "unique_tokens": 2
+            },
+            "evaluation": "automated_if_project_runner_is_available"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "solidity-m04-q1",
+          "kind": "explain",
+          "question": "Why explicitly sort keys before producing a report?",
+          "answer": "A map or hash may not promise the report order. Explicit ordering makes output predictable across runs and implementations.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m04-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": {
+            "code": 2,
+            "learn": 1
+          },
+          "points": 20
+        },
+        {
+          "id": "solidity-m04-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": {
+            "counts": [],
+            "total_tokens": 0,
+            "unique_tokens": 0
+          },
+          "points": 20
+        },
+        {
+          "id": "solidity-m04-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: {'counts': [], 'total_tokens': 0, 'unique_tokens': 0}; mutant result: {'counts': [['code', 2], ['learn', 1]], 'total_tokens': 3, 'unique_tokens': 2}. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m04-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "solidity-m04-project",
+        "title": "Token frequency report",
+        "brief": "Count already-tokenized lowercase ASCII words. Do not introduce a full Unicode tokenizer yet. Return keys in lexicographic order and their counts; include total_tokens and unique_tokens. Processing must not modify the supplied token sequence. Express operations as pure/view functions in a local test contract; no ordinary console stdin or file access is assumed.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "input": [
+              "code",
+              "learn",
+              "code"
+            ],
+            "expected": {
+              "counts": [
+                [
+                  "code",
+                  2
+                ],
+                [
+                  "learn",
+                  1
+                ]
+              ],
+              "total_tokens": 3,
+              "unique_tokens": 2
+            }
+          },
+          {
+            "input": [],
+            "expected": {
+              "counts": [],
+              "total_tokens": 0,
+              "unique_tokens": 0
+            }
+          },
+          {
+            "input": [
+              "z",
+              "a",
+              "z",
+              "a",
+              "b"
+            ],
+            "expected": {
+              "counts": [
+                [
+                  "a",
+                  2
+                ],
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "z",
+                  2
+                ]
+              ],
+              "total_tokens": 5,
+              "unique_tokens": 3
+            }
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract.",
+          "Local VM only; no production contracts, real funds, wallet secrets or network deployment."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "algorithm_lab": {
+        "id": "solidity-m04-search-tradeoff",
+        "contract_id": "search-tradeoff",
+        "required": true,
+        "guide_path": "ALGORITHM-LABS.md",
+        "data_path": "data/algorithm-labs.json"
+      },
+      "reasoning_practice": [
+        {
+          "id": "solidity-m04-predict-01",
+          "title": "Duplicate counting",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "count each token in [a, b, a, a]; report sorted [token,count] records",
+          "expected": [
+            [
+              "a",
+              3
+            ],
+            [
+              "b",
+              1
+            ]
+          ],
+          "explanation": "Every occurrence increments its token's count.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m04-predict-02",
+          "title": "Search termination",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Find the first index of x in [a, x, x]; indices start at 0; report the index",
+          "expected": 1,
+          "explanation": "The first match terminates this search.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m04-predict-03",
+          "title": "No aliasing assumption",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "a = [1,2]; b = an independent copy of a; append 3 to b; report [a,b]",
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "explanation": "The stated copy contract makes b independent; language copying APIs differ.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "tokens",
+        "stable-unique"
+      ]
+    },
+    {
+      "id": "solidity-m05",
+      "order": 5,
+      "title": "Language-specific abstraction",
+      "prerequisite_milestone_ids": [
+        "solidity-m04"
+      ],
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "teaching_note": "State transitions, access control and checks-effects-interactions matter more than merely getting a contract to compile.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "solidity-m05-l01",
+          "order": 1,
+          "title": "Domain model",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Local role-based registry before implementation.",
+          "instruction": "Before coding Local role-based registry, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-solidity-learn-solidity-handbook",
+              "source_url": "https://www.freecodecamp.org/news/learn-solidity-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "Interfaces and Abstract Contracts"
+              ],
+              "selector": "Interfaces and Abstract Contracts",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Local role-based registry, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "solidity-m05-l01-case-01",
+                "scenario": "Authorized test admin updates local registry",
+                "expected": "Allowed update",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "solidity-m05-l02",
+          "order": 2,
+          "title": "Valid state and invariants",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement valid state and invariants in Solidity using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Solidity. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to valid state and invariants in Solidity; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Local role-based registry; then implement the rejected-input behavior before adding the remaining features. Required project contract: explicit admin/member roles; checks before updates; rejected calls preserve storage.",
+            "cases": [
+              {
+                "id": "solidity-m05-l02-case-01",
+                "scenario": "Authorized test admin updates local registry",
+                "expected": "Allowed update",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m05-l02-case-02",
+                "scenario": "Non-admin attempts same update",
+                "expected": "Revert; previous storage unchanged",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "solidity-m05-l03",
+          "order": 3,
+          "title": "Representation and API boundaries",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair representation and api boundaries in Solidity using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "solidity-m05-l03-case-01",
+                "scenario": "Authorized test admin updates local registry",
+                "expected": "Allowed update",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m05-l03-case-02",
+                "scenario": "Non-admin attempts same update",
+                "expected": "Revert; previous storage unchanged",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m05-l03-case-03",
+                "scenario": "Malformed or repeated prohibited request",
+                "expected": "Rejected; no real chain or assets involved",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Non-admin attempts same update",
+            "expected": "Revert; previous storage unchanged",
+            "mutant_result": "Allowed update",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "solidity-m05-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m05-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Allowed update",
+          "points": 20
+        },
+        {
+          "id": "solidity-m05-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Revert; previous storage unchanged",
+          "points": 20
+        },
+        {
+          "id": "solidity-m05-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: Revert; previous storage unchanged; mutant result: Allowed update. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m05-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "solidity-m05-project",
+        "title": "Local role-based registry",
+        "brief": "explicit admin/member roles; checks before updates; rejected calls preserve storage. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Authorized test admin updates local registry",
+            "expected": "Allowed update",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Non-admin attempts same update",
+            "expected": "Revert; previous storage unchanged",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Malformed or repeated prohibited request",
+            "expected": "Rejected; no real chain or assets involved",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract.",
+          "Local VM only; no production contracts, real funds, wallet secrets or network deployment."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "solidity-m05-predict-01",
+          "title": "Rejected transition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "state = available; borrow changes available to borrowed; a second borrow rejects unchanged; report state",
+          "expected": "borrowed",
+          "explanation": "Rejection preserves the accepted state.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m05-predict-02",
+          "title": "Unique identity",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted IDs = [A]; attempt to add A rejects; then add B; report accepted IDs",
+          "expected": [
+            "A",
+            "B"
+          ],
+          "explanation": "Rejecting a duplicate does not remove the original.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m05-predict-03",
+          "title": "Validation order",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "balance = 500; withdraw 600 only if balance >= 600; reject otherwise; report balance",
+          "expected": 500,
+          "explanation": "Validate before mutation, or roll back the entire operation.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "solidity-m06",
+      "order": 6,
+      "title": "Inputs, outputs and boundaries",
+      "prerequisite_milestone_ids": [
+        "solidity-m05"
+      ],
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "teaching_note": "Exercise only on a local simulated chain with test accounts and no real assets, wallet keys or paid RPC.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "solidity-m06-l01",
+          "order": 1,
+          "title": "Fixture parsing or domain inputs",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Simulated escrow transitions before implementation.",
+          "instruction": "Before coding Simulated escrow transitions, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-solidity-learn-solidity-handbook",
+              "source_url": "https://www.freecodecamp.org/news/learn-solidity-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "Error Handling in Solidity - Require, Assert, Revert"
+              ],
+              "selector": "Error Handling in Solidity - Require, Assert, Revert",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Simulated escrow transitions, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "solidity-m06-l01-case-01",
+                "scenario": "Test admin accepts local reservation A",
+                "expected": "Valid state/event observed",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "solidity-m06-l02",
+          "order": 2,
+          "title": "Validation and failure outcomes",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement validation and failure outcomes in Solidity using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Solidity. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to validation and failure outcomes in Solidity; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Simulated escrow transitions; then implement the rejected-input behavior before adding the remaining features. Required project contract: local VM only; assert state transitions; reject duplicate settlement and unauthorized withdrawal.",
+            "cases": [
+              {
+                "id": "solidity-m06-l02-case-01",
+                "scenario": "Test admin accepts local reservation A",
+                "expected": "Valid state/event observed",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m06-l02-case-02",
+                "scenario": "Unauthorized account calls restricted operation",
+                "expected": "Revert with unchanged storage",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "solidity-m06-l03",
+          "order": 3,
+          "title": "Safe local I/O or domain integration",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair safe local i/o or domain integration in Solidity using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "solidity-m06-l03-case-01",
+                "scenario": "Test admin accepts local reservation A",
+                "expected": "Valid state/event observed",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m06-l03-case-02",
+                "scenario": "Unauthorized account calls restricted operation",
+                "expected": "Revert with unchanged storage",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m06-l03-case-03",
+                "scenario": "Repeat completed settlement or invalid amount",
+                "expected": "Rejected; no double payout or real assets",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Unauthorized account calls restricted operation",
+            "expected": "Revert with unchanged storage",
+            "mutant_result": "Valid state/event observed",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "solidity-m06-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m06-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Valid state/event observed",
+          "points": 20
+        },
+        {
+          "id": "solidity-m06-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Revert with unchanged storage",
+          "points": 20
+        },
+        {
+          "id": "solidity-m06-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: Revert with unchanged storage; mutant result: Valid state/event observed. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m06-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "solidity-m06-project",
+        "title": "Simulated escrow transitions",
+        "brief": "local VM only; assert state transitions; reject duplicate settlement and unauthorized withdrawal. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Test admin accepts local reservation A",
+            "expected": "Valid state/event observed",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Unauthorized account calls restricted operation",
+            "expected": "Revert with unchanged storage",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Repeat completed settlement or invalid amount",
+            "expected": "Rejected; no double payout or real assets",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract.",
+          "Local VM only; no production contracts, real funds, wallet secrets or network deployment."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "solidity-m06-predict-01",
+          "title": "Parsing is not coercion",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "An integer parser accepts optional '-' followed by one or more ASCII digits; classify ['12','12x','-3',''] as valid booleans",
+          "expected": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "explanation": "Partial numbers and empty strings do not satisfy the complete grammar.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m06-predict-02",
+          "title": "Atomic input",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted = [A]; import batch [B, invalid C] with all-or-nothing policy; report accepted",
+          "expected": [
+            "A"
+          ],
+          "explanation": "The declared atomic policy rejects the whole batch.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m06-predict-03",
+          "title": "Partial input",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted = [A]; import batch [B, invalid C] with per-record policy; report accepted",
+          "expected": [
+            "A",
+            "B"
+          ],
+          "explanation": "Per-record acceptance is distinct from atomic batches.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "parse-integers"
+      ]
+    },
+    {
+      "id": "solidity-m07",
+      "order": 7,
+      "title": "Testing, debugging and reliability",
+      "prerequisite_milestone_ids": [
+        "solidity-m06"
+      ],
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "solidity-m07-l01",
+          "order": 1,
+          "title": "Example-based checks",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Regression and repair lab before implementation.",
+          "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-solidity-learn-solidity-handbook",
+              "source_url": "https://www.freecodecamp.org/news/learn-solidity-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "Error Handling in Solidity - Require, Assert, Revert"
+              ],
+              "selector": "Error Handling in Solidity - Require, Assert, Revert",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "solidity-m07-l01-case-01",
+                "scenario": "Authorized test admin updates local registry",
+                "expected": "Allowed update",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "solidity-m07-l02",
+          "order": 2,
+          "title": "Boundary/failure regression",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement boundary/failure regression in Solidity using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Solidity. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to boundary/failure regression in Solidity; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Regression and repair lab; then implement the rejected-input behavior before adding the remaining features. Required project contract: Revisit Local role-based registry and Simulated escrow transitions. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited..",
+            "cases": [
+              {
+                "id": "solidity-m07-l02-case-01",
+                "scenario": "Authorized test admin updates local registry",
+                "expected": "Allowed update",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m07-l02-case-02",
+                "scenario": "Non-admin attempts same update",
+                "expected": "Revert; previous storage unchanged",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "solidity-m07-l03",
+          "order": 3,
+          "title": "Reproducibility and explanatory review",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair reproducibility and explanatory review in Solidity using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "solidity-m07-l03-case-01",
+                "scenario": "Authorized test admin updates local registry",
+                "expected": "Allowed update",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m07-l03-case-02",
+                "scenario": "Non-admin attempts same update",
+                "expected": "Revert; previous storage unchanged",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m07-l03-case-03",
+                "scenario": "Malformed or repeated prohibited request",
+                "expected": "Rejected; no real chain or assets involved",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m07-l03-case-04",
+                "scenario": "Test admin accepts local reservation A",
+                "expected": "Valid state/event observed",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m07-l03-case-05",
+                "scenario": "Unauthorized account calls restricted operation",
+                "expected": "Revert with unchanged storage",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m07-l03-case-06",
+                "scenario": "Repeat completed settlement or invalid amount",
+                "expected": "Rejected; no double payout or real assets",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m07-l03-case-07",
+                "scenario": "Introduce and repair a deliberate defect",
+                "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Non-admin attempts same update",
+            "expected": "Revert; previous storage unchanged",
+            "mutant_result": "Allowed update",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "solidity-m07-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m07-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Allowed update",
+          "points": 20
+        },
+        {
+          "id": "solidity-m07-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Revert; previous storage unchanged",
+          "points": 20
+        },
+        {
+          "id": "solidity-m07-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: Revert; previous storage unchanged; mutant result: Allowed update. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m07-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "solidity-m07-project",
+        "title": "Regression and repair lab",
+        "brief": "Revisit Local role-based registry and Simulated escrow transitions. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited.. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Authorized test admin updates local registry",
+            "expected": "Allowed update",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Non-admin attempts same update",
+            "expected": "Revert; previous storage unchanged",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Malformed or repeated prohibited request",
+            "expected": "Rejected; no real chain or assets involved",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Test admin accepts local reservation A",
+            "expected": "Valid state/event observed",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Unauthorized account calls restricted operation",
+            "expected": "Revert with unchanged storage",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Repeat completed settlement or invalid amount",
+            "expected": "Rejected; no double payout or real assets",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Introduce and repair a deliberate defect",
+            "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract.",
+          "Local VM only; no production contracts, real funds, wallet secrets or network deployment."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "solidity-m07-predict-01",
+          "title": "Find a counterexample",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Spec: age < 12 gets 200; mutant: age <= 12 gets 200. Choose the smallest counterexample from [11,12,13]",
+          "expected": 12,
+          "explanation": "Only 12 distinguishes < from <= at this boundary.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m07-predict-02",
+          "title": "Regression witness",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Spec: sum([])=0; mutant initializes total=1. Predict mutant outputs for [] and [2,3]",
+          "expected": [
+            1,
+            6
+          ],
+          "explanation": "A wrong initial value shifts every sum, including the empty case.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m07-predict-03",
+          "title": "Property reasoning",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "A pure token counter sees [a,b,a]. Append b; report [new total, new unique count]",
+          "expected": [
+            4,
+            2
+          ],
+          "explanation": "Adding a previously seen token increases total but not unique count.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "intervals"
+      ]
+    },
+    {
+      "id": "solidity-m08",
+      "order": 8,
+      "title": "Independent capstone",
+      "prerequisite_milestone_ids": [
+        "solidity-m07"
+      ],
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "solidity-m08-l01",
+          "order": 1,
+          "title": "Plan and decompose",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Local-only reservation contract before implementation.",
+          "instruction": "Before coding Local-only reservation contract, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Local-only reservation contract, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "solidity-m08-l01-case-01",
+                "scenario": "Test admin accepts local reservation A",
+                "expected": "Valid state/event observed",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "solidity-m08-l02",
+          "order": 2,
+          "title": "Build and verify",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement build and verify in Solidity using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Solidity. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to build and verify in Solidity; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Local-only reservation contract; then implement the rejected-input behavior before adding the remaining features. Required project contract: roles; bounded booking state; event assertions; revert tests; no real deployment, keys or assets.",
+            "cases": [
+              {
+                "id": "solidity-m08-l02-case-01",
+                "scenario": "Test admin accepts local reservation A",
+                "expected": "Valid state/event observed",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m08-l02-case-02",
+                "scenario": "Unauthorized account calls restricted operation",
+                "expected": "Revert with unchanged storage",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "solidity-m08-l03",
+          "order": 3,
+          "title": "Explain and deliver",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair explain and deliver in Solidity using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "solidity-m08-l03-case-01",
+                "scenario": "Test admin accepts local reservation A",
+                "expected": "Valid state/event observed",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m08-l03-case-02",
+                "scenario": "Unauthorized account calls restricted operation",
+                "expected": "Revert with unchanged storage",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "solidity-m08-l03-case-03",
+                "scenario": "Repeat completed settlement or invalid amount",
+                "expected": "Rejected; no double payout or real assets",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Unauthorized account calls restricted operation",
+            "expected": "Revert with unchanged storage",
+            "mutant_result": "Valid state/event observed",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "solidity-m08-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m08-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Valid state/event observed",
+          "points": 20
+        },
+        {
+          "id": "solidity-m08-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Revert with unchanged storage",
+          "points": 20
+        },
+        {
+          "id": "solidity-m08-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: Revert with unchanged storage; mutant result: Valid state/event observed. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "solidity-m08-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "solidity-m08-project",
+        "title": "Local-only reservation contract",
+        "brief": "roles; bounded booking state; event assertions; revert tests; no real deployment, keys or assets. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Test admin accepts local reservation A",
+            "expected": "Valid state/event observed",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Unauthorized account calls restricted operation",
+            "expected": "Revert with unchanged storage",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Repeat completed settlement or invalid amount",
+            "expected": "Rejected; no double payout or real assets",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract.",
+          "Local VM only; no production contracts, real funds, wallet secrets or network deployment."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "solidity-m08-predict-01",
+          "title": "Decompose an unseen rule",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Booking A=[540,600), B=[600,660), C=[570,630). Report which pairs overlap: [AB,AC,BC]",
+          "expected": [
+            false,
+            true,
+            true
+          ],
+          "explanation": "Half-open overlap is a.start < b.end and b.start < a.end.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m08-predict-02",
+          "title": "Deterministic tie",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Sort records [(B,2),(A,2),(C,3)] by descending score then ascending ID; report IDs",
+          "expected": [
+            "C",
+            "A",
+            "B"
+          ],
+          "explanation": "The explicit secondary key resolves equal scores.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "solidity-m08-predict-03",
+          "title": "Conservation",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "A=500, B=100; atomically move 100 from A to B; report [A,B,A+B]",
+          "expected": [
+            400,
+            200,
+            600
+          ],
+          "explanation": "A transfer changes distribution while preserving the total.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "search"
+      ]
+    }
+  ],
+  "portfolio_projects": [
+    {
+      "id": "solidity-portfolio-study-planner",
+      "title": "Study planner",
+      "brief": "Build a planner that accepts appointments in input order. Each appointment has a unique non-empty id and integer start/end minutes in 0..1440. Intervals are half-open [start,end): adjacent appointments are allowed. Reject duplicate IDs, invalid intervals, and appointments that overlap already accepted appointments. Rejections must not alter accepted appointments. Return accepted IDs and rejection records in input order; overlap conflict IDs use accepted input order. Inputs are arrays of objects with string IDs and JSON numeric times. Validation priority is invalid_id (missing/non-string/empty id), duplicate_id (an already accepted id), invalid_interval (non-integer/boolean/out-of-range time or end<=start), then overlap. Rejected IDs are echoed as supplied, or null when missing; all non-overlap rejections use conflicts_with:[]. Only accepted records reserve their IDs.",
+      "language_focus": "Use the course's language-specific data abstraction and error/result conventions.",
+      "toolchain_target": "Solidity 0.8.x; local test VM only",
+      "acceptance_cases": [
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 540,
+                "end": 600
+              },
+              {
+                "id": "B",
+                "start": 600,
+                "end": 660
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B"
+            ],
+            "rejected": []
+          },
+          "tags": [
+            "normal",
+            "adjacent-boundary"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 540,
+                "end": 600
+              },
+              {
+                "id": "B",
+                "start": 600,
+                "end": 660
+              },
+              {
+                "id": "C",
+                "start": 570,
+                "end": 630
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B"
+            ],
+            "rejected": [
+              {
+                "id": "C",
+                "reason": "overlap",
+                "conflicts_with": [
+                  "A",
+                  "B"
+                ]
+              }
+            ]
+          },
+          "tags": [
+            "overlap",
+            "state-preservation"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 700,
+                "end": 650
+              },
+              {
+                "id": "B",
+                "start": 1380,
+                "end": 1440
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "B"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "invalid_interval",
+                "conflicts_with": []
+              }
+            ]
+          },
+          "tags": [
+            "invalid",
+            "day-boundary"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": []
+          },
+          "expected": {
+            "accepted_ids": [],
+            "rejected": []
+          },
+          "tags": [
+            "empty"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "id": "A",
+                "start": 2,
+                "end": 3
+              },
+              {
+                "id": "",
+                "start": 2,
+                "end": 3
+              },
+              {
+                "id": "B",
+                "start": true,
+                "end": 3
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "duplicate_id",
+                "conflicts_with": []
+              },
+              {
+                "id": "",
+                "reason": "invalid_id",
+                "conflicts_with": []
+              },
+              {
+                "id": "B",
+                "reason": "invalid_interval",
+                "conflicts_with": []
+              }
+            ]
+          },
+          "tags": [
+            "duplicate",
+            "invalid-id",
+            "boolean-time"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": -1,
+                "end": 2
+              },
+              {
+                "id": "A",
+                "start": 0,
+                "end": 1440
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "invalid_interval",
+                "conflicts_with": []
+              }
+            ]
+          },
+          "tags": [
+            "range",
+            "rejected-id-reuse"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "Solidity 0.8.x; local test VM only",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: State transitions, access control and checks-effects-interactions matter more than merely getting a contract to compile."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    },
+    {
+      "id": "solidity-portfolio-expense-ledger",
+      "title": "Offline expense ledger",
+      "brief": "Validate a supplied list of expense records. Each record needs a non-empty unique id, non-empty category, and nonnegative integer amount_cents. Reject each invalid record without losing other valid records. Return accepted/rejected IDs in input order and category totals sorted by category; use integer cents throughout. Validate in this order: invalid_id (missing/non-string/empty), duplicate_id (already accepted ID), invalid_category (missing/non-string/empty), invalid_amount (missing/non-integer/boolean/negative). Echo a rejected record's id as supplied, or null if missing. Only accepted records reserve IDs. Amounts are bounded0..1000000 and there are at most100 records; no string-to-number coercion.",
+      "language_focus": "Use the course's language-specific file/data boundary and validation features; keep parsing separate from totals.",
+      "toolchain_target": "Solidity 0.8.x; local test VM only",
+      "acceptance_cases": [
+        {
+          "input": {
+            "entries": [
+              {
+                "id": "A",
+                "category": "food",
+                "amount_cents": 200
+              },
+              {
+                "id": "B",
+                "category": "food",
+                "amount_cents": 300
+              },
+              {
+                "id": "C",
+                "category": "books",
+                "amount_cents": 125
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "rejected": [],
+            "category_totals": [
+              [
+                "books",
+                125
+              ],
+              [
+                "food",
+                500
+              ]
+            ],
+            "total_cents": 625
+          },
+          "tags": [
+            "normal",
+            "aggregation",
+            "stable-order"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": []
+          },
+          "expected": {
+            "accepted_ids": [],
+            "rejected": [],
+            "category_totals": [],
+            "total_cents": 0
+          },
+          "tags": [
+            "empty"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": [
+              {
+                "id": "A",
+                "category": "food",
+                "amount_cents": 200
+              },
+              {
+                "id": "A",
+                "category": "travel",
+                "amount_cents": 50
+              },
+              {
+                "id": "B",
+                "category": "food",
+                "amount_cents": -1
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "duplicate_id"
+              },
+              {
+                "id": "B",
+                "reason": "invalid_amount"
+              }
+            ],
+            "category_totals": [
+              [
+                "food",
+                200
+              ]
+            ],
+            "total_cents": 200
+          },
+          "tags": [
+            "duplicate",
+            "invalid",
+            "partial-acceptance"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": [
+              {
+                "id": "A",
+                "category": "",
+                "amount_cents": 0
+              },
+              {
+                "id": "A",
+                "category": "food",
+                "amount_cents": 0
+              },
+              {
+                "id": "B",
+                "category": "food",
+                "amount_cents": true
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "invalid_category"
+              },
+              {
+                "id": "B",
+                "reason": "invalid_amount"
+              }
+            ],
+            "category_totals": [
+              [
+                "food",
+                0
+              ]
+            ],
+            "total_cents": 0
+          },
+          "tags": [
+            "category",
+            "boolean-amount",
+            "rejected-id-reuse"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": [
+              {
+                "category": "food",
+                "amount_cents": 1
+              },
+              {
+                "id": "",
+                "category": "food",
+                "amount_cents": 1
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [],
+            "rejected": [
+              {
+                "id": null,
+                "reason": "invalid_id"
+              },
+              {
+                "id": "",
+                "reason": "invalid_id"
+              }
+            ],
+            "category_totals": [],
+            "total_cents": 0
+          },
+          "tags": [
+            "missing-id",
+            "empty-id"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "Solidity 0.8.x; local test VM only",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: State transitions, access control and checks-effects-interactions matter more than merely getting a contract to compile."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    },
+    {
+      "id": "solidity-portfolio-text-search-index",
+      "title": "Text search index",
+      "brief": "Index already-tokenized lowercase ASCII terms in documents with unique non-empty IDs. For a query term, return matching documents ordered by descending frequency, then ascending document ID. Include total occurrences and matching-document count. Do not mutate the supplied documents; do not tokenize unrestricted prose.",
+      "language_focus": "Use the course's language-specific collection, ordering, and pure-transformation features.",
+      "toolchain_target": "Solidity 0.8.x; local test VM only",
+      "acceptance_cases": [
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "A",
+                "tokens": [
+                  "code",
+                  "learn",
+                  "code"
+                ]
+              },
+              {
+                "id": "B",
+                "tokens": [
+                  "learn",
+                  "code"
+                ]
+              },
+              {
+                "id": "C",
+                "tokens": []
+              }
+            ],
+            "query": "code"
+          },
+          "expected": {
+            "matches": [
+              {
+                "id": "A",
+                "count": 2
+              },
+              {
+                "id": "B",
+                "count": 1
+              }
+            ],
+            "total_occurrences": 3,
+            "documents_matched": 2
+          },
+          "tags": [
+            "normal",
+            "frequency-order"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "A",
+                "tokens": [
+                  "code"
+                ]
+              },
+              {
+                "id": "B",
+                "tokens": [
+                  "code"
+                ]
+              }
+            ],
+            "query": "missing"
+          },
+          "expected": {
+            "matches": [],
+            "total_occurrences": 0,
+            "documents_matched": 0
+          },
+          "tags": [
+            "no-match"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "B",
+                "tokens": [
+                  "learn"
+                ]
+              },
+              {
+                "id": "A",
+                "tokens": [
+                  "learn"
+                ]
+              }
+            ],
+            "query": "learn"
+          },
+          "expected": {
+            "matches": [
+              {
+                "id": "A",
+                "count": 1
+              },
+              {
+                "id": "B",
+                "count": 1
+              }
+            ],
+            "total_occurrences": 2,
+            "documents_matched": 2
+          },
+          "tags": [
+            "tie-break",
+            "input-order-independence"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "Solidity 0.8.x; local test VM only",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: State transitions, access control and checks-effects-interactions matter more than merely getting a contract to compile."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    }
+  ],
+  "completion_policy": {
+    "required_lessons": "all",
+    "retrieval_min_percent": 80,
+    "practice_cases": "all required cases pass",
+    "project_min_score": 80,
+    "critical_constraints": "all pass",
+    "grader_status": "checker_core_requires_sandbox_adapter",
+    "retry_policy": "unlimited; fresh variant after remediation"
+  },
+  "original_foundation": null,
+  "competency_map": [
+    {
+      "id": "solidity-competency-01",
+      "milestone_id": "solidity-m01",
+      "skills": [
+        "Running source and reading errors",
+        "Values, types and arithmetic",
+        "Named values and formatted output"
+      ],
+      "syntax_or_domain_note": "Contracts execute against state; uint arithmetic is checked in ordinary Solidity 0.8 code. Every external input is untrusted.",
+      "required_evidence": [
+        "solidity-m01-l01",
+        "solidity-m01-l02",
+        "solidity-m01-l03",
+        "solidity-m01-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "solidity-competency-02",
+      "milestone_id": "solidity-m02",
+      "skills": [
+        "Comparisons and truth values",
+        "Exclusive branches and boundary values",
+        "Bounded loops or recursive repetition"
+      ],
+      "syntax_or_domain_note": "Contracts execute against state; uint arithmetic is checked in ordinary Solidity 0.8 code. Every external input is untrusted. Repetition must have a documented termination condition; in functional courses express it with recursive cases.",
+      "required_evidence": [
+        "solidity-m02-l01",
+        "solidity-m02-l02",
+        "solidity-m02-l03",
+        "solidity-m02-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "solidity-competency-03",
+      "milestone_id": "solidity-m03",
+      "skills": [
+        "Parameters versus arguments",
+        "Return values and local scope",
+        "Decomposition and repeatable checks"
+      ],
+      "syntax_or_domain_note": "Use int256 parameters and return values with an explicit hundredths-of-a-degree scale. Pure functions cannot read or update storage. Multiply before signed division, which truncates toward zero; there is no floating-point runtime arithmetic in this exercise.",
+      "required_evidence": [
+        "solidity-m03-l01",
+        "solidity-m03-l02",
+        "solidity-m03-l03",
+        "solidity-m03-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "solidity-competency-04",
+      "milestone_id": "solidity-m04",
+      "skills": [
+        "Sequences and keyed data",
+        "Search, counting and duplicate policy",
+        "Stable output and empty inputs"
+      ],
+      "syntax_or_domain_note": "Storage, memory and calldata have different lifetimes and costs; mappings do not provide general key enumeration.",
+      "required_evidence": [
+        "solidity-m04-l01",
+        "solidity-m04-l02",
+        "solidity-m04-l03",
+        "solidity-m04-project",
+        "solidity-m04-search-tradeoff"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "solidity-competency-05",
+      "milestone_id": "solidity-m05",
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "syntax_or_domain_note": "State transitions, access control and checks-effects-interactions matter more than merely getting a contract to compile.",
+      "required_evidence": [
+        "solidity-m05-l01",
+        "solidity-m05-l02",
+        "solidity-m05-l03",
+        "solidity-m05-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "solidity-competency-06",
+      "milestone_id": "solidity-m06",
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "syntax_or_domain_note": "Exercise only on a local simulated chain with test accounts and no real assets, wallet keys or paid RPC.",
+      "required_evidence": [
+        "solidity-m06-l01",
+        "solidity-m06-l02",
+        "solidity-m06-l03",
+        "solidity-m06-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "solidity-competency-07",
+      "milestone_id": "solidity-m07",
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "required_evidence": [
+        "solidity-m07-l01",
+        "solidity-m07-l02",
+        "solidity-m07-l03",
+        "solidity-m07-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "solidity-competency-08",
+      "milestone_id": "solidity-m08",
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "required_evidence": [
+        "solidity-m08-l01",
+        "solidity-m08-l02",
+        "solidity-m08-l03",
+        "solidity-m08-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    }
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "uint256 count = 3;\nif (count > 0) { count -= 1; }"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": "function twice(uint256 value) public pure returns(uint256) { return value * 2; }"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "uint256[] memory items = new uint256[](2);\nitems[0] = 1; items[1] = 2;"
+      }
+    ],
+    "explanation": "Place these in a local Solidity0.8.x test contract. Checked arithmetic reverts on overflow; mappings do not enumerate their keys.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  },
+  "checker_support": {
+    "syntax": "adapter_required",
+    "behavior": "adapter_required",
+    "full_course_automated": false
+  }
+}

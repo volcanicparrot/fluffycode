@@ -1,0 +1,62 @@
+name: Editor build and execution
+
+on:
+  push:
+    branches: [main, 'codex/**']
+    paths: ['editor/**', 'curriculum/data/catalog.json', '.github/workflows/editor.yml']
+  pull_request:
+    paths: ['editor/**', 'curriculum/data/catalog.json', '.github/workflows/editor.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-and-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: editor/package-lock.json
+      - run: npm ci --ignore-scripts
+        working-directory: editor
+      - run: npm run build
+        working-directory: editor
+      - run: python -B -m unittest discover -s editor/backend/tests -v
+      - name: Real desktop/mobile browser execution
+        run: npm run verify:browser
+        working-directory: editor
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: editor-browser-evidence
+          path: |
+            editor/review/browser-results.json
+            editor/review/desktop.png
+            editor/review/mobile.png
+          if-no-files-found: ignore
+
+  core-compilers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Deliberately build the core runtime images
+        run: |
+          for target in python node gcc native; do
+            docker build -f editor/runtimes/Dockerfile --target "$target" -t "fluffycode/$target:1" editor/runtimes
+          done
+      - name: Real compiler, stdin, error and execution-limit checks
+        env:
+          FLUFFYCODE_EDITOR_DOCKER_TESTS: '1'
+        run: python -B -m unittest discover -s editor/backend/tests -p test_sandbox.py -v

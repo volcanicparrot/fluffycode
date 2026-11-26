@@ -1,0 +1,3668 @@
+{
+  "schema_version": "1.0.0",
+  "id": "java",
+  "title": "Java",
+  "language_kind": "programming",
+  "toolchain_target": "JDK 21; console-first, no framework required",
+  "preparation": "None",
+  "caution": "Older MIT examples require updating JDK setup; avoid applets and obsolete browser plugins.",
+  "source_ids": [
+    "mit-java-6092-iap2010",
+    "fcc-java-the-java-handbook"
+  ],
+  "coverage_tier": "substantial_written_anchor",
+  "release_readiness": "editorial_and_runtime_review_required",
+  "source_limitations": [
+    "Installation instructions target Sun Java 6 and historic Eclipse; choose maintained JDK instead.",
+    "Graphics assignments require compatible desktop environment.",
+    "Modern collections and testing supplement needed.",
+    "Linked assets not individually verified or executed."
+  ],
+  "source_coverage_note": "Substantive written course/handbook anchors verified. Modern extensions and exact lesson-to-reading mapping still need editorial review; this is not a provider-authored certification.",
+  "first_example": "class Receipt {\n    public static void main(String[] args) {\n        int priceCents = 750, quantity = 3;\n        System.out.println(priceCents * quantity);\n    }\n}",
+  "code_fence": "java",
+  "content_status": "organized_material; linked_readings; original_activity_specs",
+  "runtime_verified": false,
+  "milestones": [
+    {
+      "id": "java-m01",
+      "order": 1,
+      "title": "First program and values",
+      "prerequisite_milestone_ids": [],
+      "skills": [
+        "Running source and reading errors",
+        "Values, types and arithmetic",
+        "Named values and formatted output"
+      ],
+      "teaching_note": "Java uses static types; primitive values and object references behave differently. Use equals for string content, not ==.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "java-m01-l01",
+          "order": 1,
+          "title": "Running source and reading errors",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for running source and reading errors in Java using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Java syntax example for running source and reading errors from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Why keep this exercise in integer cents rather than round floating-point money after every operation?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-java-6092-iap2010",
+              "source_url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "types/variables/operators"
+              ],
+              "selector": "types/variables/operators",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "fcc-java-the-java-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-java-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "How to Install a Java IDE on Your Computer",
+                "How to Work with Variables in Java",
+                "What Are the Rules for Declaring Variables?",
+                "What Are  final  Variables?",
+                "How to Use Operators in Java",
+                "What Are the Arithmetic Operators?",
+                "What Are the Assignment Operators?",
+                "What Are the Relational Operators?"
+              ],
+              "selector": "How to Install a Java IDE on Your Computer; How to Work with Variables in Java; What Are the Rules for Declaring Variables?; What Are  final  Variables?; How to Use Operators in Java; What Are the Arithmetic Operators?; What Are the Assignment Operators?; What Are the Relational Operators?",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Why keep this exercise in integer cents rather than round floating-point money after every operation?",
+            "expected_answer": "The contract uses whole cents. Integer arithmetic preserves the exact subtotal; decimal display can be handled separately."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Java construct for running source and reading errors, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "java-m01-l01-case-01",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 3
+                },
+                "expected": 2250
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "java-m01-l02",
+          "order": 2,
+          "title": "Values, types and arithmetic",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement values, types and arithmetic in Java using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Java. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to values, types and arithmetic in Java; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Calculate subtotal_cents = price_cents * quantity for the three supplied cases. Change only the values, not the arithmetic expression.",
+            "cases": [
+              {
+                "id": "java-m01-l02-case-01",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 3
+                },
+                "expected": 2250
+              },
+              {
+                "id": "java-m01-l02-case-02",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 0
+                },
+                "expected": 0
+              },
+              {
+                "id": "java-m01-l02-case-03",
+                "input": {
+                  "price_cents": 1000,
+                  "quantity": 3
+                },
+                "expected": 3000
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "java-m01-l03",
+          "order": 3,
+          "title": "Named values and formatted output",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair named values and formatted output in Java using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "java-m01-l03-case-01",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 3
+                },
+                "expected": {
+                  "subtotal_cents": 2250,
+                  "total_cents": 2350
+                }
+              },
+              {
+                "id": "java-m01-l03-case-02",
+                "input": {
+                  "price_cents": 750,
+                  "quantity": 0
+                },
+                "expected": {
+                  "subtotal_cents": 0,
+                  "total_cents": 100
+                }
+              },
+              {
+                "id": "java-m01-l03-case-03",
+                "input": {
+                  "price_cents": 1000,
+                  "quantity": 3
+                },
+                "expected": {
+                  "subtotal_cents": 3000,
+                  "total_cents": 3100
+                }
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": {
+              "price_cents": 750,
+              "quantity": 0
+            },
+            "expected": {
+              "subtotal_cents": 0,
+              "total_cents": 100
+            },
+            "mutant_result": {
+              "subtotal_cents": 2250,
+              "total_cents": 2350
+            },
+            "evaluation": "automated_if_project_runner_is_available"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "java-m01-q1",
+          "kind": "explain",
+          "question": "Why keep this exercise in integer cents rather than round floating-point money after every operation?",
+          "answer": "The contract uses whole cents. Integer arithmetic preserves the exact subtotal; decimal display can be handled separately.",
+          "points": 20
+        },
+        {
+          "id": "java-m01-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": 2250,
+          "points": 20
+        },
+        {
+          "id": "java-m01-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": {
+            "subtotal_cents": 0,
+            "total_cents": 100
+          },
+          "points": 20
+        },
+        {
+          "id": "java-m01-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: {'subtotal_cents': 0, 'total_cents': 100}; mutant result: {'subtotal_cents': 2250, 'total_cents': 2350}. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "java-m01-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "java-m01-project",
+        "title": "Receipt calculator",
+        "brief": "Build a receipt from named price_cents and quantity values using nonnegative integer literal fixtures. Print a labeled subtotal and a total with a fixed 100-cent fee. Input parsing and invalid-input rejection are introduced in later milestones.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "input": {
+              "price_cents": 750,
+              "quantity": 3
+            },
+            "expected": {
+              "subtotal_cents": 2250,
+              "total_cents": 2350
+            }
+          },
+          {
+            "input": {
+              "price_cents": 750,
+              "quantity": 0
+            },
+            "expected": {
+              "subtotal_cents": 0,
+              "total_cents": 100
+            }
+          },
+          {
+            "input": {
+              "price_cents": 1000,
+              "quantity": 3
+            },
+            "expected": {
+              "subtotal_cents": 3000,
+              "total_cents": 3100
+            }
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "java-m01-predict-01",
+          "title": "Reassignment",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "price = 120; count = 3; total = price * count; count = 4; report total",
+          "expected": 360,
+          "explanation": "total stores the earlier calculation; changing count does not recalculate total.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m01-predict-02",
+          "title": "Operator precedence",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "report 2 + 3 * 4",
+          "expected": 14,
+          "explanation": "Multiplication is evaluated before addition.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m01-predict-03",
+          "title": "Exact cents",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "subtotal = 199 * 4; fee = 100; report subtotal + fee",
+          "expected": 896,
+          "explanation": "Use integer cents and add the fee once.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "receipt",
+        "duration"
+      ]
+    },
+    {
+      "id": "java-m02",
+      "order": 2,
+      "title": "Decisions and repeated work",
+      "prerequisite_milestone_ids": [
+        "java-m01"
+      ],
+      "skills": [
+        "Comparisons and truth values",
+        "Exclusive branches and boundary values",
+        "Bounded loops or recursive repetition"
+      ],
+      "teaching_note": "Java uses static types; primitive values and object references behave differently. Use equals for string content, not ==. Repetition must have a documented termination condition; in functional courses express it with recursive cases.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "java-m02-l01",
+          "order": 1,
+          "title": "Comparisons and truth values",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for comparisons and truth values in Java using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Java syntax example for comparisons and truth values from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Why test ages 11, 12, 64 and 65 rather than only age 30?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-java-6092-iap2010",
+              "source_url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "methods and conditionals",
+                "loops and arrays",
+                "access control/scope/packages/API"
+              ],
+              "selector": "methods and conditionals; loops and arrays; access control/scope/packages/API",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "fcc-java-the-java-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-java-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "How to Use Conditional Statements in Java",
+                "How to Use Loops in Java",
+                "For Loop",
+                "For-Each Loop",
+                "While Loop",
+                "Do-While Loop",
+                "How to Remove Elements Based on a Condition"
+              ],
+              "selector": "How to Use Conditional Statements in Java; How to Use Loops in Java; For Loop; For-Each Loop; While Loop; Do-While Loop; How to Remove Elements Based on a Condition",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Why test ages 11, 12, 64 and 65 rather than only age 30?",
+            "expected_answer": "They lie on either side of the category boundaries and reveal misplaced comparisons or overlapping branches."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Java construct for comparisons and truth values, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "java-m02-l01-case-01",
+                "input": 11,
+                "expected": 200
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "java-m02-l02",
+          "order": 2,
+          "title": "Exclusive branches and boundary values",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement exclusive branches and boundary values in Java using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Java. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to exclusive branches and boundary values in Java; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the single-traveler fare rule before processing a list.",
+            "cases": [
+              {
+                "id": "java-m02-l02-case-01",
+                "input": 11,
+                "expected": 200
+              },
+              {
+                "id": "java-m02-l02-case-02",
+                "input": 12,
+                "expected": 500
+              },
+              {
+                "id": "java-m02-l02-case-03",
+                "input": 65,
+                "expected": 300
+              },
+              {
+                "id": "java-m02-l02-case-04",
+                "input": -1,
+                "expected": "invalid age"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "java-m02-l03",
+          "order": 3,
+          "title": "Bounded loops or recursive repetition",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair bounded loops or recursive repetition in Java using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "java-m02-l03-case-01",
+                "input": [
+                  0,
+                  11,
+                  12,
+                  64,
+                  65,
+                  120
+                ],
+                "expected": {
+                  "fares": [
+                    200,
+                    200,
+                    500,
+                    500,
+                    300,
+                    300
+                  ],
+                  "total_cents": 2000
+                }
+              },
+              {
+                "id": "java-m02-l03-case-02",
+                "input": [],
+                "expected": {
+                  "fares": [],
+                  "total_cents": 0
+                }
+              },
+              {
+                "id": "java-m02-l03-case-03",
+                "input": [
+                  -1
+                ],
+                "expected": "invalid age"
+              },
+              {
+                "id": "java-m02-l03-case-04",
+                "input": [
+                  121
+                ],
+                "expected": "invalid age"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": [],
+            "expected": {
+              "fares": [],
+              "total_cents": 0
+            },
+            "mutant_result": {
+              "fares": [
+                200,
+                200,
+                500,
+                500,
+                300,
+                300
+              ],
+              "total_cents": 2000
+            },
+            "evaluation": "automated_if_project_runner_is_available"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "java-m02-q1",
+          "kind": "explain",
+          "question": "Why test ages 11, 12, 64 and 65 rather than only age 30?",
+          "answer": "They lie on either side of the category boundaries and reveal misplaced comparisons or overlapping branches.",
+          "points": 20
+        },
+        {
+          "id": "java-m02-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": 200,
+          "points": 20
+        },
+        {
+          "id": "java-m02-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": {
+            "fares": [],
+            "total_cents": 0
+          },
+          "points": 20
+        },
+        {
+          "id": "java-m02-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: {'fares': [], 'total_cents': 0}; mutant result: {'fares': [200, 200, 500, 500, 300, 300], 'total_cents': 2000}. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "java-m02-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "java-m02-project",
+        "title": "Fare desk",
+        "brief": "For integer age 0–120, charge 200 cents below 12, 500 cents from 12 through 64, and 300 cents from 65 onward. Reject other ages. Produce one fare per traveler and the total for a list, including the empty list. Use explicit branches and bounded repetition.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "input": [
+              0,
+              11,
+              12,
+              64,
+              65,
+              120
+            ],
+            "expected": {
+              "fares": [
+                200,
+                200,
+                500,
+                500,
+                300,
+                300
+              ],
+              "total_cents": 2000
+            }
+          },
+          {
+            "input": [],
+            "expected": {
+              "fares": [],
+              "total_cents": 0
+            }
+          },
+          {
+            "input": [
+              -1
+            ],
+            "expected": "invalid age"
+          },
+          {
+            "input": [
+              121
+            ],
+            "expected": "invalid age"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "java-m02-predict-01",
+          "title": "Boundary branch",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "age = 12; if age < 12 return 200; else if age < 65 return 500; else return 300",
+          "expected": 500,
+          "explanation": "The first comparison is false at exactly 12.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m02-predict-02",
+          "title": "Empty repetition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "total = 0; for each item in [] add item to total; report total",
+          "expected": 0,
+          "explanation": "An empty sequence executes the loop body zero times.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m02-predict-03",
+          "title": "Loop trace",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "n = 4; total = 0; while n > 0: total = total + n; n = n - 1; report total",
+          "expected": 10,
+          "explanation": "The body adds 4, 3, 2, and 1 exactly once.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "fare",
+        "running-total"
+      ]
+    },
+    {
+      "id": "java-m03",
+      "order": 3,
+      "title": "Functions and contracts",
+      "prerequisite_milestone_ids": [
+        "java-m02"
+      ],
+      "skills": [
+        "Parameters versus arguments",
+        "Return values and local scope",
+        "Decomposition and repeatable checks"
+      ],
+      "teaching_note": "Methods pass values, including copies of object references. A parameter reassignment does not rebind the caller variable.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "java-m03-l01",
+          "order": 1,
+          "title": "Parameters versus arguments",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for parameters versus arguments in Java using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Java syntax example for parameters versus arguments from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: What is the difference between printing a result and returning it?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-java-6092-iap2010",
+              "source_url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "methods and conditionals",
+                "access control/scope/packages/API"
+              ],
+              "selector": "methods and conditionals; access control/scope/packages/API",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "fcc-java-the-java-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-java-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "What is Variable Scope in Java?",
+                "What Are the Getter and Setter Methods in Java?"
+              ],
+              "selector": "What is Variable Scope in Java?; What Are the Getter and Setter Methods in Java?",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "What is the difference between printing a result and returning it?",
+            "expected_answer": "Printing is an output side effect; returning supplies a value that the caller can compose, check or display independently."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Java construct for parameters versus arguments, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "java-m03-l01-case-01",
+                "input": 0,
+                "expected": 32
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "java-m03-l02",
+          "order": 2,
+          "title": "Return values and local scope",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement return values and local scope in Java using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Java. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to return values and local scope in Java; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement c_to_f(c) = c * 9 / 5 + 32. Choose numeric types that do not accidentally perform integer-only division.",
+            "cases": [
+              {
+                "id": "java-m03-l02-case-01",
+                "input": 0,
+                "expected": 32
+              },
+              {
+                "id": "java-m03-l02-case-02",
+                "input": 100,
+                "expected": 212
+              },
+              {
+                "id": "java-m03-l02-case-03",
+                "input": -40,
+                "expected": -40
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "java-m03-l03",
+          "order": 3,
+          "title": "Decomposition and repeatable checks",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair decomposition and repeatable checks in Java using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "java-m03-l03-case-01",
+                "input": {
+                  "celsius": [
+                    0,
+                    100,
+                    -40
+                  ]
+                },
+                "expected": {
+                  "fahrenheit": [
+                    32,
+                    212,
+                    -40
+                  ]
+                }
+              },
+              {
+                "id": "java-m03-l03-case-02",
+                "input": {
+                  "fahrenheit": 32
+                },
+                "expected": {
+                  "celsius": 0
+                }
+              },
+              {
+                "id": "java-m03-l03-case-03",
+                "input": {
+                  "roundtrip_celsius": 17.5
+                },
+                "expected": 17.5,
+                "absolute_tolerance": 1e-06
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": {
+              "fahrenheit": 32
+            },
+            "expected": {
+              "celsius": 0
+            },
+            "mutant_result": {
+              "fahrenheit": [
+                32,
+                212,
+                -40
+              ]
+            },
+            "evaluation": "automated_if_project_runner_is_available"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "java-m03-q1",
+          "kind": "explain",
+          "question": "What is the difference between printing a result and returning it?",
+          "answer": "Printing is an output side effect; returning supplies a value that the caller can compose, check or display independently.",
+          "points": 20
+        },
+        {
+          "id": "java-m03-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": 32,
+          "points": 20
+        },
+        {
+          "id": "java-m03-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": {
+            "celsius": 0
+          },
+          "points": 20
+        },
+        {
+          "id": "java-m03-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: {'celsius': 0}; mutant result: {'fahrenheit': [32, 212, -40]}. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "java-m03-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "java-m03-project",
+        "title": "Temperature toolkit",
+        "brief": "Create c_to_f and f_to_c operations that return numbers without printing. Add a separate presentation layer for a list of Celsius readings. Numeric input is supplied as literals; parsing comes later. Compare floating-point results with absolute tolerance 0.000001.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "input": {
+              "celsius": [
+                0,
+                100,
+                -40
+              ]
+            },
+            "expected": {
+              "fahrenheit": [
+                32,
+                212,
+                -40
+              ]
+            }
+          },
+          {
+            "input": {
+              "fahrenheit": 32
+            },
+            "expected": {
+              "celsius": 0
+            }
+          },
+          {
+            "input": {
+              "roundtrip_celsius": 17.5
+            },
+            "expected": 17.5,
+            "absolute_tolerance": 1e-06
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "java-m03-predict-01",
+          "title": "Return and caller",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "define double(x): return x * 2; a = 5; result = double(a); report [a, result]",
+          "expected": [
+            5,
+            10
+          ],
+          "explanation": "The returned number is separate from the caller's original number.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m03-predict-02",
+          "title": "Composition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "define increment(x): return x + 1; report increment(increment(3))",
+          "expected": 5,
+          "explanation": "Evaluate the inner call before passing its value to the outer call.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m03-predict-03",
+          "title": "Local scope",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "x = 8; define local(): x = 2; return x; report [local(), x] (local binding is independent)",
+          "expected": [
+            2,
+            8
+          ],
+          "explanation": "A local binding does not rebind the declared outer binding.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "temperature",
+        "clamp"
+      ]
+    },
+    {
+      "id": "java-m04",
+      "order": 4,
+      "title": "Collections and data transformation",
+      "prerequisite_milestone_ids": [
+        "java-m03"
+      ],
+      "skills": [
+        "Sequences and keyed data",
+        "Search, counting and duplicate policy",
+        "Stable output and empty inputs"
+      ],
+      "teaching_note": "Use List and Map with generics; do not rely on HashMap iteration order. Handle empty collections explicitly.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "java-m04-l01",
+          "order": 1,
+          "title": "Sequences and keyed data",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for sequences and keyed data in Java using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal Java syntax example for sequences and keyed data from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Why explicitly sort keys before producing a report?",
+          "reading_assignments": [
+            {
+              "source_id": "mit-java-6092-iap2010",
+              "source_url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "loops and arrays"
+              ],
+              "selector": "loops and arrays",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "fcc-java-the-java-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-java-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "How to Work with Arrays in Java",
+                "How to Sort an Array",
+                "How to Perform Binary Search on an Array",
+                "How to Fill an Array",
+                "How to Make Copies of an Array",
+                "How to Compare Two Arrays",
+                "How to Work with Array Lists in Java",
+                "How to Clone and Compare Array Lists"
+              ],
+              "selector": "How to Work with Arrays in Java; How to Sort an Array; How to Perform Binary Search on an Array; How to Fill an Array; How to Make Copies of an Array; How to Compare Two Arrays; How to Work with Array Lists in Java; How to Clone and Compare Array Lists",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Why explicitly sort keys before producing a report?",
+            "expected_answer": "A map or hash may not promise the report order. Explicit ordering makes output predictable across runs and implementations."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid Java construct for sequences and keyed data, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "java-m04-l01-case-01",
+                "input": [
+                  "code",
+                  "learn",
+                  "code"
+                ],
+                "expected": {
+                  "code": 2,
+                  "learn": 1
+                }
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "java-m04-l02",
+          "order": 2,
+          "title": "Search, counting and duplicate policy",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement search, counting and duplicate policy in Java using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Java. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to search, counting and duplicate policy in Java; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Produce the frequency map for the supplied token arrays; the result may be represented as a map or sorted key/count records.",
+            "cases": [
+              {
+                "id": "java-m04-l02-case-01",
+                "input": [
+                  "code",
+                  "learn",
+                  "code"
+                ],
+                "expected": {
+                  "code": 2,
+                  "learn": 1
+                }
+              },
+              {
+                "id": "java-m04-l02-case-02",
+                "input": [],
+                "expected": {}
+              },
+              {
+                "id": "java-m04-l02-case-03",
+                "input": [
+                  "a",
+                  "a",
+                  "b"
+                ],
+                "expected": {
+                  "a": 2,
+                  "b": 1
+                }
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "java-m04-l03",
+          "order": 3,
+          "title": "Stable output and empty inputs",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair stable output and empty inputs in Java using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. automated_if_project_runner_is_available"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "java-m04-l03-case-01",
+                "input": [
+                  "code",
+                  "learn",
+                  "code"
+                ],
+                "expected": {
+                  "counts": [
+                    [
+                      "code",
+                      2
+                    ],
+                    [
+                      "learn",
+                      1
+                    ]
+                  ],
+                  "total_tokens": 3,
+                  "unique_tokens": 2
+                }
+              },
+              {
+                "id": "java-m04-l03-case-02",
+                "input": [],
+                "expected": {
+                  "counts": [],
+                  "total_tokens": 0,
+                  "unique_tokens": 0
+                }
+              },
+              {
+                "id": "java-m04-l03-case-03",
+                "input": [
+                  "z",
+                  "a",
+                  "z",
+                  "a",
+                  "b"
+                ],
+                "expected": {
+                  "counts": [
+                    [
+                      "a",
+                      2
+                    ],
+                    [
+                      "b",
+                      1
+                    ],
+                    [
+                      "z",
+                      2
+                    ]
+                  ],
+                  "total_tokens": 5,
+                  "unique_tokens": 3
+                }
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": [],
+            "expected": {
+              "counts": [],
+              "total_tokens": 0,
+              "unique_tokens": 0
+            },
+            "mutant_result": {
+              "counts": [
+                [
+                  "code",
+                  2
+                ],
+                [
+                  "learn",
+                  1
+                ]
+              ],
+              "total_tokens": 3,
+              "unique_tokens": 2
+            },
+            "evaluation": "automated_if_project_runner_is_available"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "java-m04-q1",
+          "kind": "explain",
+          "question": "Why explicitly sort keys before producing a report?",
+          "answer": "A map or hash may not promise the report order. Explicit ordering makes output predictable across runs and implementations.",
+          "points": 20
+        },
+        {
+          "id": "java-m04-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": {
+            "code": 2,
+            "learn": 1
+          },
+          "points": 20
+        },
+        {
+          "id": "java-m04-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": {
+            "counts": [],
+            "total_tokens": 0,
+            "unique_tokens": 0
+          },
+          "points": 20
+        },
+        {
+          "id": "java-m04-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: {'counts': [], 'total_tokens': 0, 'unique_tokens': 0}; mutant result: {'counts': [['code', 2], ['learn', 1]], 'total_tokens': 3, 'unique_tokens': 2}. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "java-m04-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "java-m04-project",
+        "title": "Token frequency report",
+        "brief": "Count already-tokenized lowercase ASCII words. Do not introduce a full Unicode tokenizer yet. Return keys in lexicographic order and their counts; include total_tokens and unique_tokens. Processing must not modify the supplied token sequence.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "input": [
+              "code",
+              "learn",
+              "code"
+            ],
+            "expected": {
+              "counts": [
+                [
+                  "code",
+                  2
+                ],
+                [
+                  "learn",
+                  1
+                ]
+              ],
+              "total_tokens": 3,
+              "unique_tokens": 2
+            }
+          },
+          {
+            "input": [],
+            "expected": {
+              "counts": [],
+              "total_tokens": 0,
+              "unique_tokens": 0
+            }
+          },
+          {
+            "input": [
+              "z",
+              "a",
+              "z",
+              "a",
+              "b"
+            ],
+            "expected": {
+              "counts": [
+                [
+                  "a",
+                  2
+                ],
+                [
+                  "b",
+                  1
+                ],
+                [
+                  "z",
+                  2
+                ]
+              ],
+              "total_tokens": 5,
+              "unique_tokens": 3
+            }
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "algorithm_lab": {
+        "id": "java-m04-search-tradeoff",
+        "contract_id": "search-tradeoff",
+        "required": true,
+        "guide_path": "ALGORITHM-LABS.md",
+        "data_path": "data/algorithm-labs.json"
+      },
+      "reasoning_practice": [
+        {
+          "id": "java-m04-predict-01",
+          "title": "Duplicate counting",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "count each token in [a, b, a, a]; report sorted [token,count] records",
+          "expected": [
+            [
+              "a",
+              3
+            ],
+            [
+              "b",
+              1
+            ]
+          ],
+          "explanation": "Every occurrence increments its token's count.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m04-predict-02",
+          "title": "Search termination",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Find the first index of x in [a, x, x]; indices start at 0; report the index",
+          "expected": 1,
+          "explanation": "The first match terminates this search.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m04-predict-03",
+          "title": "No aliasing assumption",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "a = [1,2]; b = an independent copy of a; append 3 to b; report [a,b]",
+          "expected": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "explanation": "The stated copy contract makes b independent; language copying APIs differ.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "tokens",
+        "stable-unique"
+      ]
+    },
+    {
+      "id": "java-m05",
+      "order": 5,
+      "title": "Language-specific abstraction",
+      "prerequisite_milestone_ids": [
+        "java-m04"
+      ],
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "teaching_note": "Interfaces separate a contract from implementations; favor small cohesive classes and composition.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "java-m05-l01",
+          "order": 1,
+          "title": "Domain model",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Interface-driven library model before implementation.",
+          "instruction": "Before coding Interface-driven library model, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "mit-java-6092-iap2010",
+              "source_url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "objects/classes",
+                "design/debugging/interfaces"
+              ],
+              "selector": "objects/classes; design/debugging/interfaces",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "fcc-java-the-java-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-java-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "What are Wrapper Classes in Java?",
+                "Classes and Objects in Java"
+              ],
+              "selector": "What are Wrapper Classes in Java?; Classes and Objects in Java",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Interface-driven library model, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "java-m05-l01-case-01",
+                "scenario": "Demonstrate Interface-driven library model requirement: Book value object",
+                "expected": "Book value object is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "java-m05-l02",
+          "order": 2,
+          "title": "Valid state and invariants",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement valid state and invariants in Java using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Java. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to valid state and invariants in Java; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Interface-driven library model; then implement the rejected-input behavior before adding the remaining features. Required project contract: Book value object; repository interface; checkout invariants and duplicate-ID rejection.",
+            "cases": [
+              {
+                "id": "java-m05-l02-case-01",
+                "scenario": "Demonstrate Interface-driven library model requirement: Book value object",
+                "expected": "Book value object is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m05-l02-case-02",
+                "scenario": "Demonstrate Interface-driven library model requirement: repository interface",
+                "expected": "repository interface is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "java-m05-l03",
+          "order": 3,
+          "title": "Representation and API boundaries",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair representation and api boundaries in Java using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "java-m05-l03-case-01",
+                "scenario": "Demonstrate Interface-driven library model requirement: Book value object",
+                "expected": "Book value object is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m05-l03-case-02",
+                "scenario": "Demonstrate Interface-driven library model requirement: repository interface",
+                "expected": "repository interface is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m05-l03-case-03",
+                "scenario": "Demonstrate Interface-driven library model requirement: checkout invariants and duplicate-ID rejection",
+                "expected": "checkout invariants and duplicate-ID rejection is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m05-l03-case-04",
+                "scenario": "Malformed input or prohibited transition",
+                "expected": "Rejected without corrupting previously accepted state",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Demonstrate Interface-driven library model requirement: repository interface",
+            "expected": "repository interface is observable in a normal case and explained",
+            "mutant_result": "Book value object is observable in a normal case and explained",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "java-m05-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "java-m05-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Book value object is observable in a normal case and explained",
+          "points": 20
+        },
+        {
+          "id": "java-m05-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "repository interface is observable in a normal case and explained",
+          "points": 20
+        },
+        {
+          "id": "java-m05-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: repository interface is observable in a normal case and explained; mutant result: Book value object is observable in a normal case and explained. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "java-m05-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "java-m05-project",
+        "title": "Interface-driven library model",
+        "brief": "Book value object; repository interface; checkout invariants and duplicate-ID rejection. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Demonstrate Interface-driven library model requirement: Book value object",
+            "expected": "Book value object is observable in a normal case and explained",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Demonstrate Interface-driven library model requirement: repository interface",
+            "expected": "repository interface is observable in a normal case and explained",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Demonstrate Interface-driven library model requirement: checkout invariants and duplicate-ID rejection",
+            "expected": "checkout invariants and duplicate-ID rejection is observable in a normal case and explained",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Malformed input or prohibited transition",
+            "expected": "Rejected without corrupting previously accepted state",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "java-m05-predict-01",
+          "title": "Rejected transition",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "state = available; borrow changes available to borrowed; a second borrow rejects unchanged; report state",
+          "expected": "borrowed",
+          "explanation": "Rejection preserves the accepted state.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m05-predict-02",
+          "title": "Unique identity",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted IDs = [A]; attempt to add A rejects; then add B; report accepted IDs",
+          "expected": [
+            "A",
+            "B"
+          ],
+          "explanation": "Rejecting a duplicate does not remove the original.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m05-predict-03",
+          "title": "Validation order",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "balance = 500; withdraw 600 only if balance >= 600; reject otherwise; report balance",
+          "expected": 500,
+          "explanation": "Validate before mutation, or roll back the entire operation.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "java-m06",
+      "order": 6,
+      "title": "Inputs, outputs and boundaries",
+      "prerequisite_milestone_ids": [
+        "java-m05"
+      ],
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "teaching_note": "Use Files APIs and try-with-resources; distinguish parse failures from valid domain results.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "java-m06-l01",
+          "order": 1,
+          "title": "Fixture parsing or domain inputs",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Checked CSV report reader before implementation.",
+          "instruction": "Before coding Checked CSV report reader, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "mit-java-6092-iap2010",
+              "source_url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "inheritance/exceptions/file I/O"
+              ],
+              "selector": "inheritance/exceptions/file I/O",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "fcc-java-the-java-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-java-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "What Are the Different Ways of Inputting and Outputting Data?"
+              ],
+              "selector": "What Are the Different Ways of Inputting and Outputting Data?",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Checked CSV report reader, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "java-m06-l01-case-01",
+                "scenario": "Read two valid fixture records matching learner-documented schema",
+                "expected": "Both imported with same IDs/values and deterministic order",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "java-m06-l02",
+          "order": 2,
+          "title": "Validation and failure outcomes",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement validation and failure outcomes in Java using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Java. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to validation and failure outcomes in Java; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Checked CSV report reader; then implement the rejected-input behavior before adding the remaining features. Required project contract: Files/try-with-resources; line-specific errors; stable sorting and an explicit missing-data policy.",
+            "cases": [
+              {
+                "id": "java-m06-l02-case-01",
+                "scenario": "Read two valid fixture records matching learner-documented schema",
+                "expected": "Both imported with same IDs/values and deterministic order",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m06-l02-case-02",
+                "scenario": "Malformed third record or missing required field",
+                "expected": "Record/line-specific diagnostic; no silent type coercion",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "java-m06-l03",
+          "order": 3,
+          "title": "Safe local I/O or domain integration",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair safe local i/o or domain integration in Java using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "java-m06-l03-case-01",
+                "scenario": "Read two valid fixture records matching learner-documented schema",
+                "expected": "Both imported with same IDs/values and deterministic order",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m06-l03-case-02",
+                "scenario": "Malformed third record or missing required field",
+                "expected": "Record/line-specific diagnostic; no silent type coercion",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m06-l03-case-03",
+                "scenario": "Missing/unreadable file",
+                "expected": "Useful I/O failure; resources cleaned up and no success mislabeled",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Malformed third record or missing required field",
+            "expected": "Record/line-specific diagnostic; no silent type coercion",
+            "mutant_result": "Both imported with same IDs/values and deterministic order",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "java-m06-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "java-m06-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Both imported with same IDs/values and deterministic order",
+          "points": 20
+        },
+        {
+          "id": "java-m06-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Record/line-specific diagnostic; no silent type coercion",
+          "points": 20
+        },
+        {
+          "id": "java-m06-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: Record/line-specific diagnostic; no silent type coercion; mutant result: Both imported with same IDs/values and deterministic order. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "java-m06-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "java-m06-project",
+        "title": "Checked CSV report reader",
+        "brief": "Files/try-with-resources; line-specific errors; stable sorting and an explicit missing-data policy. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Read two valid fixture records matching learner-documented schema",
+            "expected": "Both imported with same IDs/values and deterministic order",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Malformed third record or missing required field",
+            "expected": "Record/line-specific diagnostic; no silent type coercion",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Missing/unreadable file",
+            "expected": "Useful I/O failure; resources cleaned up and no success mislabeled",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "java-m06-predict-01",
+          "title": "Parsing is not coercion",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "An integer parser accepts optional '-' followed by one or more ASCII digits; classify ['12','12x','-3',''] as valid booleans",
+          "expected": [
+            true,
+            false,
+            true,
+            false
+          ],
+          "explanation": "Partial numbers and empty strings do not satisfy the complete grammar.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m06-predict-02",
+          "title": "Atomic input",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted = [A]; import batch [B, invalid C] with all-or-nothing policy; report accepted",
+          "expected": [
+            "A"
+          ],
+          "explanation": "The declared atomic policy rejects the whole batch.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m06-predict-03",
+          "title": "Partial input",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "accepted = [A]; import batch [B, invalid C] with per-record policy; report accepted",
+          "expected": [
+            "A",
+            "B"
+          ],
+          "explanation": "Per-record acceptance is distinct from atomic batches.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "parse-integers"
+      ]
+    },
+    {
+      "id": "java-m07",
+      "order": 7,
+      "title": "Testing, debugging and reliability",
+      "prerequisite_milestone_ids": [
+        "java-m06"
+      ],
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "java-m07-l01",
+          "order": 1,
+          "title": "Example-based checks",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Regression and repair lab before implementation.",
+          "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "mit-java-6092-iap2010",
+              "source_url": "https://ocw.mit.edu/courses/6-092-introduction-to-programming-in-java-january-iap-2010/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "design/debugging/interfaces",
+                "inheritance/exceptions/file I/O"
+              ],
+              "selector": "design/debugging/interfaces; inheritance/exceptions/file I/O",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "java-m07-l01-case-01",
+                "scenario": "Demonstrate Interface-driven library model requirement: Book value object",
+                "expected": "Book value object is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "java-m07-l02",
+          "order": 2,
+          "title": "Boundary/failure regression",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement boundary/failure regression in Java using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Java. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to boundary/failure regression in Java; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Regression and repair lab; then implement the rejected-input behavior before adding the remaining features. Required project contract: Revisit Interface-driven library model and Checked CSV report reader. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited..",
+            "cases": [
+              {
+                "id": "java-m07-l02-case-01",
+                "scenario": "Demonstrate Interface-driven library model requirement: Book value object",
+                "expected": "Book value object is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m07-l02-case-02",
+                "scenario": "Demonstrate Interface-driven library model requirement: repository interface",
+                "expected": "repository interface is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "java-m07-l03",
+          "order": 3,
+          "title": "Reproducibility and explanatory review",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair reproducibility and explanatory review in Java using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "java-m07-l03-case-01",
+                "scenario": "Demonstrate Interface-driven library model requirement: Book value object",
+                "expected": "Book value object is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m07-l03-case-02",
+                "scenario": "Demonstrate Interface-driven library model requirement: repository interface",
+                "expected": "repository interface is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m07-l03-case-03",
+                "scenario": "Demonstrate Interface-driven library model requirement: checkout invariants and duplicate-ID rejection",
+                "expected": "checkout invariants and duplicate-ID rejection is observable in a normal case and explained",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m07-l03-case-04",
+                "scenario": "Malformed input or prohibited transition",
+                "expected": "Rejected without corrupting previously accepted state",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m07-l03-case-05",
+                "scenario": "Read two valid fixture records matching learner-documented schema",
+                "expected": "Both imported with same IDs/values and deterministic order",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m07-l03-case-06",
+                "scenario": "Malformed third record or missing required field",
+                "expected": "Record/line-specific diagnostic; no silent type coercion",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m07-l03-case-07",
+                "scenario": "Missing/unreadable file",
+                "expected": "Useful I/O failure; resources cleaned up and no success mislabeled",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m07-l03-case-08",
+                "scenario": "Introduce and repair a deliberate defect",
+                "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Demonstrate Interface-driven library model requirement: repository interface",
+            "expected": "repository interface is observable in a normal case and explained",
+            "mutant_result": "Book value object is observable in a normal case and explained",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "java-m07-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "java-m07-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Book value object is observable in a normal case and explained",
+          "points": 20
+        },
+        {
+          "id": "java-m07-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "repository interface is observable in a normal case and explained",
+          "points": 20
+        },
+        {
+          "id": "java-m07-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: repository interface is observable in a normal case and explained; mutant result: Book value object is observable in a normal case and explained. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "java-m07-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "java-m07-project",
+        "title": "Regression and repair lab",
+        "brief": "Revisit Interface-driven library model and Checked CSV report reader. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited.. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Demonstrate Interface-driven library model requirement: Book value object",
+            "expected": "Book value object is observable in a normal case and explained",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Demonstrate Interface-driven library model requirement: repository interface",
+            "expected": "repository interface is observable in a normal case and explained",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Demonstrate Interface-driven library model requirement: checkout invariants and duplicate-ID rejection",
+            "expected": "checkout invariants and duplicate-ID rejection is observable in a normal case and explained",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Malformed input or prohibited transition",
+            "expected": "Rejected without corrupting previously accepted state",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Read two valid fixture records matching learner-documented schema",
+            "expected": "Both imported with same IDs/values and deterministic order",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Malformed third record or missing required field",
+            "expected": "Record/line-specific diagnostic; no silent type coercion",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Missing/unreadable file",
+            "expected": "Useful I/O failure; resources cleaned up and no success mislabeled",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Introduce and repair a deliberate defect",
+            "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "java-m07-predict-01",
+          "title": "Find a counterexample",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Spec: age < 12 gets 200; mutant: age <= 12 gets 200. Choose the smallest counterexample from [11,12,13]",
+          "expected": 12,
+          "explanation": "Only 12 distinguishes < from <= at this boundary.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m07-predict-02",
+          "title": "Regression witness",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Spec: sum([])=0; mutant initializes total=1. Predict mutant outputs for [] and [2,3]",
+          "expected": [
+            1,
+            6
+          ],
+          "explanation": "A wrong initial value shifts every sum, including the empty case.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m07-predict-03",
+          "title": "Property reasoning",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "A pure token counter sees [a,b,a]. Append b; report [new total, new unique count]",
+          "expected": [
+            4,
+            2
+          ],
+          "explanation": "Adding a previously seen token increases total but not unique count.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "intervals"
+      ]
+    },
+    {
+      "id": "java-m08",
+      "order": 8,
+      "title": "Independent capstone",
+      "prerequisite_milestone_ids": [
+        "java-m07"
+      ],
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "java-m08-l01",
+          "order": 1,
+          "title": "Plan and decompose",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Console lending library before implementation.",
+          "instruction": "Before coding Console lending library, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Console lending library, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "java-m08-l01-case-01",
+                "scenario": "Add book A,borrow,return",
+                "expected": "available->borrowed->available",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "java-m08-l02",
+          "order": 2,
+          "title": "Build and verify",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement build and verify in Java using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in Java. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to build and verify in Java; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Console lending library; then implement the rejected-input behavior before adding the remaining features. Required project contract: add/search/borrow/return; local persistence; validated restart; interfaces plus reproducible tests.",
+            "cases": [
+              {
+                "id": "java-m08-l02-case-01",
+                "scenario": "Add book A,borrow,return",
+                "expected": "available->borrowed->available",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m08-l02-case-02",
+                "scenario": "Borrow borrowed/return available book",
+                "expected": "Rejected with unchanged state",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "java-m08-l03",
+          "order": 3,
+          "title": "Explain and deliver",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Diagnose and repair explain and deliver in Java using a distinct practice task.",
+          "instruction": "Debug from evidence, not guesswork. Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. Run the witness case, record its expected and observed results, repair the smallest cause, then rerun the complete project suite.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which named defect did the witness case expose, and why did the smallest repair restore the contract?",
+            "expected_answer": "The mutated rule conflicts with its witness case; repair changes that rule only and leaves other accepted cases passing. manual_review_required"
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Seed this named defect: Temporarily return the first case result for every input instead of applying the rule. The witness case must fail before repair and pass afterward; keep the contract unchanged.",
+            "cases": [
+              {
+                "id": "java-m08-l03-case-01",
+                "scenario": "Add book A,borrow,return",
+                "expected": "available->borrowed->available",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m08-l03-case-02",
+                "scenario": "Borrow borrowed/return available book",
+                "expected": "Rejected with unchanged state",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "java-m08-l03-case-03",
+                "scenario": "Duplicate ID or malformed saved data",
+                "expected": "Rejected with useful diagnostic",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "hard-coded-first-result",
+            "mutation": "Temporarily return the first case result for every input instead of applying the rule.",
+            "seed_case_index": 0,
+            "witness_case_index": 1,
+            "witness_input": "Borrow borrowed/return available book",
+            "expected": "Rejected with unchanged state",
+            "mutant_result": "available->borrowed->available",
+            "evaluation": "manual_review_required"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "java-m08-q1",
+          "kind": "explain",
+          "question": "What must remain true when this operation rejects invalid input?",
+          "answer": "Previously accepted state stays valid and unchanged, unless a documented transaction/recovery contract explicitly specifies otherwise; the caller receives a useful failure outcome.",
+          "points": 20
+        },
+        {
+          "id": "java-m08-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "available->borrowed->available",
+          "points": 20
+        },
+        {
+          "id": "java-m08-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Rejected with unchanged state",
+          "points": 20
+        },
+        {
+          "id": "java-m08-q4",
+          "kind": "diagnose",
+          "question": "Apply the seeded fault: Temporarily return the first case result for every input instead of applying the rule. Which witness case exposes it, and what is the smallest repair?",
+          "answer": "Witness expected: Rejected with unchanged state; mutant result: available->borrowed->available. Restore the stated rule and rerun regression cases.",
+          "points": 20
+        },
+        {
+          "id": "java-m08-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "java-m08-project",
+        "title": "Console lending library",
+        "brief": "add/search/borrow/return; local persistence; validated restart; interfaces plus reproducible tests. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Add book A,borrow,return",
+            "expected": "available->borrowed->available",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Borrow borrowed/return available book",
+            "expected": "Rejected with unchanged state",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Duplicate ID or malformed saved data",
+            "expected": "Rejected with useful diagnostic",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [
+        {
+          "id": "java-m08-predict-01",
+          "title": "Decompose an unseen rule",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Booking A=[540,600), B=[600,660), C=[570,630). Report which pairs overlap: [AB,AC,BC]",
+          "expected": [
+            false,
+            true,
+            true
+          ],
+          "explanation": "Half-open overlap is a.start < b.end and b.start < a.end.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m08-predict-02",
+          "title": "Deterministic tie",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "Sort records [(B,2),(A,2),(C,3)] by descending score then ascending ID; report IDs",
+          "expected": [
+            "C",
+            "A",
+            "B"
+          ],
+          "explanation": "The explicit secondary key resolves equal scores.",
+          "evaluation": "json_value_exact"
+        },
+        {
+          "id": "java-m08-predict-03",
+          "title": "Conservation",
+          "notation": "language-neutral pseudocode; not executable source",
+          "prompt": "A=500, B=100; atomically move 100 from A to B; report [A,B,A+B]",
+          "expected": [
+            400,
+            200,
+            600
+          ],
+          "explanation": "A transfer changes distribution while preserving the total.",
+          "evaluation": "json_value_exact"
+        }
+      ],
+      "interactive_exercise_ids": [
+        "search"
+      ]
+    }
+  ],
+  "portfolio_projects": [
+    {
+      "id": "java-portfolio-study-planner",
+      "title": "Study planner",
+      "brief": "Build a planner that accepts appointments in input order. Each appointment has a unique non-empty id and integer start/end minutes in 0..1440. Intervals are half-open [start,end): adjacent appointments are allowed. Reject duplicate IDs, invalid intervals, and appointments that overlap already accepted appointments. Rejections must not alter accepted appointments. Return accepted IDs and rejection records in input order; overlap conflict IDs use accepted input order. Inputs are arrays of objects with string IDs and JSON numeric times. Validation priority is invalid_id (missing/non-string/empty id), duplicate_id (an already accepted id), invalid_interval (non-integer/boolean/out-of-range time or end<=start), then overlap. Rejected IDs are echoed as supplied, or null when missing; all non-overlap rejections use conflicts_with:[]. Only accepted records reserve their IDs.",
+      "language_focus": "Use the course's language-specific data abstraction and error/result conventions.",
+      "toolchain_target": "JDK 21; console-first, no framework required",
+      "acceptance_cases": [
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 540,
+                "end": 600
+              },
+              {
+                "id": "B",
+                "start": 600,
+                "end": 660
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B"
+            ],
+            "rejected": []
+          },
+          "tags": [
+            "normal",
+            "adjacent-boundary"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 540,
+                "end": 600
+              },
+              {
+                "id": "B",
+                "start": 600,
+                "end": 660
+              },
+              {
+                "id": "C",
+                "start": 570,
+                "end": 630
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B"
+            ],
+            "rejected": [
+              {
+                "id": "C",
+                "reason": "overlap",
+                "conflicts_with": [
+                  "A",
+                  "B"
+                ]
+              }
+            ]
+          },
+          "tags": [
+            "overlap",
+            "state-preservation"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 700,
+                "end": 650
+              },
+              {
+                "id": "B",
+                "start": 1380,
+                "end": 1440
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "B"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "invalid_interval",
+                "conflicts_with": []
+              }
+            ]
+          },
+          "tags": [
+            "invalid",
+            "day-boundary"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": []
+          },
+          "expected": {
+            "accepted_ids": [],
+            "rejected": []
+          },
+          "tags": [
+            "empty"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": 0,
+                "end": 1
+              },
+              {
+                "id": "A",
+                "start": 2,
+                "end": 3
+              },
+              {
+                "id": "",
+                "start": 2,
+                "end": 3
+              },
+              {
+                "id": "B",
+                "start": true,
+                "end": 3
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "duplicate_id",
+                "conflicts_with": []
+              },
+              {
+                "id": "",
+                "reason": "invalid_id",
+                "conflicts_with": []
+              },
+              {
+                "id": "B",
+                "reason": "invalid_interval",
+                "conflicts_with": []
+              }
+            ]
+          },
+          "tags": [
+            "duplicate",
+            "invalid-id",
+            "boolean-time"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "appointments": [
+              {
+                "id": "A",
+                "start": -1,
+                "end": 2
+              },
+              {
+                "id": "A",
+                "start": 0,
+                "end": 1440
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "invalid_interval",
+                "conflicts_with": []
+              }
+            ]
+          },
+          "tags": [
+            "range",
+            "rejected-id-reuse"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "JDK 21; console-first, no framework required",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: Interfaces separate a contract from implementations; favor small cohesive classes and composition."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    },
+    {
+      "id": "java-portfolio-expense-ledger",
+      "title": "Offline expense ledger",
+      "brief": "Validate a supplied list of expense records. Each record needs a non-empty unique id, non-empty category, and nonnegative integer amount_cents. Reject each invalid record without losing other valid records. Return accepted/rejected IDs in input order and category totals sorted by category; use integer cents throughout. Validate in this order: invalid_id (missing/non-string/empty), duplicate_id (already accepted ID), invalid_category (missing/non-string/empty), invalid_amount (missing/non-integer/boolean/negative). Echo a rejected record's id as supplied, or null if missing. Only accepted records reserve IDs. Amounts are bounded0..1000000 and there are at most100 records; no string-to-number coercion.",
+      "language_focus": "Use the course's language-specific file/data boundary and validation features; keep parsing separate from totals.",
+      "toolchain_target": "JDK 21; console-first, no framework required",
+      "acceptance_cases": [
+        {
+          "input": {
+            "entries": [
+              {
+                "id": "A",
+                "category": "food",
+                "amount_cents": 200
+              },
+              {
+                "id": "B",
+                "category": "food",
+                "amount_cents": 300
+              },
+              {
+                "id": "C",
+                "category": "books",
+                "amount_cents": 125
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A",
+              "B",
+              "C"
+            ],
+            "rejected": [],
+            "category_totals": [
+              [
+                "books",
+                125
+              ],
+              [
+                "food",
+                500
+              ]
+            ],
+            "total_cents": 625
+          },
+          "tags": [
+            "normal",
+            "aggregation",
+            "stable-order"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": []
+          },
+          "expected": {
+            "accepted_ids": [],
+            "rejected": [],
+            "category_totals": [],
+            "total_cents": 0
+          },
+          "tags": [
+            "empty"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": [
+              {
+                "id": "A",
+                "category": "food",
+                "amount_cents": 200
+              },
+              {
+                "id": "A",
+                "category": "travel",
+                "amount_cents": 50
+              },
+              {
+                "id": "B",
+                "category": "food",
+                "amount_cents": -1
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "duplicate_id"
+              },
+              {
+                "id": "B",
+                "reason": "invalid_amount"
+              }
+            ],
+            "category_totals": [
+              [
+                "food",
+                200
+              ]
+            ],
+            "total_cents": 200
+          },
+          "tags": [
+            "duplicate",
+            "invalid",
+            "partial-acceptance"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": [
+              {
+                "id": "A",
+                "category": "",
+                "amount_cents": 0
+              },
+              {
+                "id": "A",
+                "category": "food",
+                "amount_cents": 0
+              },
+              {
+                "id": "B",
+                "category": "food",
+                "amount_cents": true
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [
+              "A"
+            ],
+            "rejected": [
+              {
+                "id": "A",
+                "reason": "invalid_category"
+              },
+              {
+                "id": "B",
+                "reason": "invalid_amount"
+              }
+            ],
+            "category_totals": [
+              [
+                "food",
+                0
+              ]
+            ],
+            "total_cents": 0
+          },
+          "tags": [
+            "category",
+            "boolean-amount",
+            "rejected-id-reuse"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "entries": [
+              {
+                "category": "food",
+                "amount_cents": 1
+              },
+              {
+                "id": "",
+                "category": "food",
+                "amount_cents": 1
+              }
+            ]
+          },
+          "expected": {
+            "accepted_ids": [],
+            "rejected": [
+              {
+                "id": null,
+                "reason": "invalid_id"
+              },
+              {
+                "id": "",
+                "reason": "invalid_id"
+              }
+            ],
+            "category_totals": [],
+            "total_cents": 0
+          },
+          "tags": [
+            "missing-id",
+            "empty-id"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "JDK 21; console-first, no framework required",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: Interfaces separate a contract from implementations; favor small cohesive classes and composition."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    },
+    {
+      "id": "java-portfolio-text-search-index",
+      "title": "Text search index",
+      "brief": "Index already-tokenized lowercase ASCII terms in documents with unique non-empty IDs. For a query term, return matching documents ordered by descending frequency, then ascending document ID. Include total occurrences and matching-document count. Do not mutate the supplied documents; do not tokenize unrestricted prose.",
+      "language_focus": "Use the course's language-specific collection, ordering, and pure-transformation features.",
+      "toolchain_target": "JDK 21; console-first, no framework required",
+      "acceptance_cases": [
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "A",
+                "tokens": [
+                  "code",
+                  "learn",
+                  "code"
+                ]
+              },
+              {
+                "id": "B",
+                "tokens": [
+                  "learn",
+                  "code"
+                ]
+              },
+              {
+                "id": "C",
+                "tokens": []
+              }
+            ],
+            "query": "code"
+          },
+          "expected": {
+            "matches": [
+              {
+                "id": "A",
+                "count": 2
+              },
+              {
+                "id": "B",
+                "count": 1
+              }
+            ],
+            "total_occurrences": 3,
+            "documents_matched": 2
+          },
+          "tags": [
+            "normal",
+            "frequency-order"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "A",
+                "tokens": [
+                  "code"
+                ]
+              },
+              {
+                "id": "B",
+                "tokens": [
+                  "code"
+                ]
+              }
+            ],
+            "query": "missing"
+          },
+          "expected": {
+            "matches": [],
+            "total_occurrences": 0,
+            "documents_matched": 0
+          },
+          "tags": [
+            "no-match"
+          ],
+          "oracle_kind": "json_value"
+        },
+        {
+          "input": {
+            "documents": [
+              {
+                "id": "B",
+                "tokens": [
+                  "learn"
+                ]
+              },
+              {
+                "id": "A",
+                "tokens": [
+                  "learn"
+                ]
+              }
+            ],
+            "query": "learn"
+          },
+          "expected": {
+            "matches": [
+              {
+                "id": "A",
+                "count": 1
+              },
+              {
+                "id": "B",
+                "count": 1
+              }
+            ],
+            "total_occurrences": 2,
+            "documents_matched": 2
+          },
+          "tags": [
+            "tie-break",
+            "input-order-independence"
+          ],
+          "oracle_kind": "json_value"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "json_function_v1",
+        "invocation": "Call the learner's solve(input) entry point once per case in a fresh isolated process and compare its JSON value.",
+        "runtime": "JDK 21; console-first, no framework required",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "deliverables": [
+        "Source written from a blank file",
+        "A short explanation of one design decision",
+        "A prediction for every published case",
+        "One new learner-authored case and its expected result"
+      ],
+      "critical_constraints": [
+        "Use no network, credentials, paid services, or production data.",
+        "Preserve accepted state when an operation rejects input.",
+        "Apply the language-specific focus: Interfaces separate a contract from implementations; favor small cohesive classes and composition."
+      ],
+      "rubric": [
+        {
+          "criterion": "Required observable behavior",
+          "points": 40
+        },
+        {
+          "criterion": "Boundary and invalid input behavior",
+          "points": 20
+        },
+        {
+          "criterion": "Language-specific constructs and decomposition",
+          "points": 15
+        },
+        {
+          "criterion": "Independent prediction and regression case",
+          "points": 15
+        },
+        {
+          "criterion": "Explainability and reproducibility",
+          "points": 10
+        }
+      ],
+      "evaluation_status": "machine_oracle_defined; sandbox_provider_required; explanation_review_required"
+    }
+  ],
+  "completion_policy": {
+    "required_lessons": "all",
+    "retrieval_min_percent": 80,
+    "practice_cases": "all required cases pass",
+    "project_min_score": 80,
+    "critical_constraints": "all pass",
+    "grader_status": "checker_core_requires_sandbox_adapter",
+    "retry_policy": "unlimited; fresh variant after remediation"
+  },
+  "original_foundation": null,
+  "competency_map": [
+    {
+      "id": "java-competency-01",
+      "milestone_id": "java-m01",
+      "skills": [
+        "Running source and reading errors",
+        "Values, types and arithmetic",
+        "Named values and formatted output"
+      ],
+      "syntax_or_domain_note": "Java uses static types; primitive values and object references behave differently. Use equals for string content, not ==.",
+      "required_evidence": [
+        "java-m01-l01",
+        "java-m01-l02",
+        "java-m01-l03",
+        "java-m01-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "java-competency-02",
+      "milestone_id": "java-m02",
+      "skills": [
+        "Comparisons and truth values",
+        "Exclusive branches and boundary values",
+        "Bounded loops or recursive repetition"
+      ],
+      "syntax_or_domain_note": "Java uses static types; primitive values and object references behave differently. Use equals for string content, not ==. Repetition must have a documented termination condition; in functional courses express it with recursive cases.",
+      "required_evidence": [
+        "java-m02-l01",
+        "java-m02-l02",
+        "java-m02-l03",
+        "java-m02-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "java-competency-03",
+      "milestone_id": "java-m03",
+      "skills": [
+        "Parameters versus arguments",
+        "Return values and local scope",
+        "Decomposition and repeatable checks"
+      ],
+      "syntax_or_domain_note": "Methods pass values, including copies of object references. A parameter reassignment does not rebind the caller variable.",
+      "required_evidence": [
+        "java-m03-l01",
+        "java-m03-l02",
+        "java-m03-l03",
+        "java-m03-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "java-competency-04",
+      "milestone_id": "java-m04",
+      "skills": [
+        "Sequences and keyed data",
+        "Search, counting and duplicate policy",
+        "Stable output and empty inputs"
+      ],
+      "syntax_or_domain_note": "Use List and Map with generics; do not rely on HashMap iteration order. Handle empty collections explicitly.",
+      "required_evidence": [
+        "java-m04-l01",
+        "java-m04-l02",
+        "java-m04-l03",
+        "java-m04-project",
+        "java-m04-search-tradeoff"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "java-competency-05",
+      "milestone_id": "java-m05",
+      "skills": [
+        "Domain model",
+        "Valid state and invariants",
+        "Representation and API boundaries"
+      ],
+      "syntax_or_domain_note": "Interfaces separate a contract from implementations; favor small cohesive classes and composition.",
+      "required_evidence": [
+        "java-m05-l01",
+        "java-m05-l02",
+        "java-m05-l03",
+        "java-m05-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "java-competency-06",
+      "milestone_id": "java-m06",
+      "skills": [
+        "Fixture parsing or domain inputs",
+        "Validation and failure outcomes",
+        "Safe local I/O or domain integration"
+      ],
+      "syntax_or_domain_note": "Use Files APIs and try-with-resources; distinguish parse failures from valid domain results.",
+      "required_evidence": [
+        "java-m06-l01",
+        "java-m06-l02",
+        "java-m06-l03",
+        "java-m06-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "java-competency-07",
+      "milestone_id": "java-m07",
+      "skills": [
+        "Example-based checks",
+        "Boundary/failure regression",
+        "Reproducibility and explanatory review"
+      ],
+      "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "required_evidence": [
+        "java-m07-l01",
+        "java-m07-l02",
+        "java-m07-l03",
+        "java-m07-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "java-competency-08",
+      "milestone_id": "java-m08",
+      "skills": [
+        "Plan and decompose",
+        "Build and verify",
+        "Explain and deliver"
+      ],
+      "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "required_evidence": [
+        "java-m08-l01",
+        "java-m08-l02",
+        "java-m08-l03",
+        "java-m08-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    }
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "int count = 3;\nif (count > 0) { count--; }"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": "static int twice(int value) { return value * 2; }"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "List<Integer> items = List.of(1, 2);\nMap<String,Integer> counts = Map.of(\"code\", 2);"
+      }
+    ],
+    "explanation": "Place methods in a class and import java.util types. Use equals for string contents; primitive and reference values differ.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  },
+  "checker_support": {
+    "syntax": "adapter_required",
+    "behavior": "adapter_required",
+    "full_course_automated": false
+  }
+}

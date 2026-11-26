@@ -1,0 +1,34 @@
+{
+  "format": "Self-contained SVG with CSS transform and opacity animation",
+  "frame_rate": "Display refresh rate; 60 FPS review renders supplied separately",
+  "reduced_motion": "Respects prefers-reduced-motion",
+  "actions": [
+    {
+      "id": "wave",
+      "duration_ms": 2400,
+      "loop": true
+    },
+    {
+      "id": "point",
+      "duration_ms": 3000,
+      "loop": true
+    },
+    {
+      "id": "cheer",
+      "duration_ms": 1500,
+      "loop": true
+    }
+  ],
+  "characters": [
+    "nubi",
+    "zip",
+    "mimi",
+    "pip",
+    "bop",
+    "sage",
+    "nova",
+    "dot",
+    "lux",
+    "mochi"
+  ]
+}

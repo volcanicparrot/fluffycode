@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="FluffyCode code editor foundation: write, check and run learning projects.">
+    <title>FluffyCode · Editor</title>
+</head>
+<body>
+    <a class="skip-link" href="#editor">Skip to code editor</a>
+    <div class="workbench">
+        <header class="toolbar">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">{ }</span><strong>FluffyCode</strong><span class="subtitle">Editor foundation</span></div>
+            <div class="toolbar-controls">
+                <label>Language <select id="language"></select></label>
+                <label>Run in <select id="provider"><option value="browser">Browser</option><option value="sandbox">Sandbox</option></select></label>
+                <button id="check" type="button" title="Check source (Ctrl+Shift+Enter)">Check</button>
+                <button id="run" type="button" class="primary" title="Run entry file (Ctrl+Enter)">Run</button>
+                <button id="stop" type="button" disabled>Stop</button>
+            </div>
+        </header>
+
+        <aside class="explorer" aria-label="Workspace files">
+            <div class="section-heading"><h1>Explorer</h1><button id="new-file" type="button">New file</button></div>
+            <p class="explorer-caption">Learning workspace</p>
+            <ul id="files" class="file-list"></ul>
+            <div class="entry-control"><label for="entry">Program entry</label><select id="entry"></select></div>
+            <div class="workspace-actions">
+                <button id="download" type="button">Export workspace</button>
+                <button id="import" type="button">Import workspace</button>
+                <input id="import-file" type="file" accept=".json,application/json" hidden>
+                <button id="download-file" type="button">Download file</button>
+                <button id="reset" type="button" class="quiet">Reset this language…</button>
+            </div>
+            <details class="help">
+                <summary>Editor shortcuts</summary>
+                <dl><dt>Run</dt><dd>Ctrl / ⌘ + Enter</dd><dt>Check</dt><dd>Ctrl / ⌘ + Shift + Enter</dd><dt>Suggestions</dt><dd>Ctrl + Space</dd><dt>Find</dt><dd>Ctrl / ⌘ + F</dd><dt>Commands</dt><dd>F1</dd><dt>Accessibility help</dt><dd>Alt + F1</dd></dl>
+            </details>
+            <p id="save-state" class="save-state" role="status">Local workspace</p>
+        </aside>
+
+        <main class="workspace">
+            <nav id="tabs" class="file-tabs" aria-label="Open files"></nav>
+            <div class="editor-caption"><span id="active-path"></span><span id="cursor">Ln 1, Col 1</span></div>
+            <div id="editor" class="editor" tabindex="-1" aria-label="Source code editor"><p class="loading">Loading the code editor…</p></div>
+            <div class="panel-divider" id="panel-divider" role="separator" aria-label="Resize output panel" aria-orientation="horizontal" tabindex="0" aria-valuemin="140" aria-valuemax="600" aria-valuenow="250"></div>
+            <section class="panel" aria-label="Compiler and program panels">
+                <div class="panel-toolbar">
+                    <div role="tablist" aria-label="Editor panels">
+                        <button id="tab-output" role="tab" aria-selected="true" aria-controls="output-panel" tabindex="0">Output</button>
+                        <button id="tab-problems" role="tab" aria-selected="false" aria-controls="problems-panel" tabindex="-1">Problems <span id="problem-count">0</span></button>
+                        <button id="tab-input" role="tab" aria-selected="false" aria-controls="input-panel" tabindex="-1">Program input</button>
+                        <button id="tab-preview" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Preview</button>
+                    </div>
+                    <button id="clear" type="button" class="quiet">Clear output</button>
+                </div>
+                <div id="output-panel" class="panel-body" role="tabpanel" aria-labelledby="tab-output"><pre id="output" tabindex="0">Your program output will appear here. Choose a language, edit its starter, then Run.</pre></div>
+                <div id="problems-panel" class="panel-body" role="tabpanel" aria-labelledby="tab-problems" hidden><ul id="problems" class="problems"></ul><p id="problems-empty" class="panel-empty">No diagnostics reported. Not every language has a live checker; use Check for its compiler.</p></div>
+                <div id="input-panel" class="panel-body" role="tabpanel" aria-labelledby="tab-input" hidden><label for="stdin">Input is sent to stdin when the program starts. Put each response on its own line.</label><textarea id="stdin" spellcheck="false" placeholder="For example:&#10;Nubi&#10;42"></textarea><p>Browser JavaScript / TypeScript: use <code>input()</code> or <code>readline()</code>. Sandbox programs use their language’s stdin APIs.</p></div>
+                <div id="preview-panel" class="panel-body preview-panel" role="tabpanel" aria-labelledby="tab-preview" hidden><iframe id="preview" title="Isolated HTML and CSS preview" sandbox="" referrerpolicy="no-referrer"></iframe><p>HTML/CSS only. Scripts, external resources, forms and popups are disabled.</p></div>
+            </section>
+        </main>
+
+        <footer class="statusbar"><span id="status" role="status" aria-live="polite">Ready</span><span id="runtime-state">Compiler service disconnected</span><button id="connect" type="button">Connect compiler</button><button id="wrap" type="button" aria-pressed="false">Word wrap: off</button></footer>
+    </div>
+    <div id="notice" class="notice" role="alert" hidden><span id="notice-text"></span><button id="dismiss-notice" type="button" aria-label="Dismiss message">Dismiss</button></div>
+    <dialog id="file-dialog"><form id="file-form"><h2>New file</h2><label for="file-path">Relative path</label><input id="file-path" name="path" placeholder="src/helpers.py" required maxlength="120" autocomplete="off"><p id="file-error" class="field-error" role="alert"></p><div class="dialog-actions"><button id="cancel-file" type="button">Cancel</button><button type="submit" class="primary">Create file</button></div></form></dialog>
+    <dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title">Confirm change</h2><p id="confirm-message"></p><div class="dialog-actions"><button value="cancel">Cancel</button><button value="confirm" class="danger">Continue</button></div></form></dialog>
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

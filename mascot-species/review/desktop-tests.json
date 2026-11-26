@@ -1,6 +1,6 @@
 {
   "pass": true,
-  "checks": 56,
+  "checks": 104,
   "results": [
     {
       "name": "Ten characters are available",
@@ -8,6 +8,14 @@
     },
     {
       "name": "Ten labelled selection buttons",
+      "pass": true
+    },
+    {
+      "name": "Generated studio starts without a template or startup error",
+      "pass": true
+    },
+    {
+      "name": "All ten character thumbnails are visible images",
       "pass": true
     },
     {
@@ -19,11 +27,43 @@
       "pass": true
     },
     {
+      "name": "Nubi has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Nubi supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Nubi supports point action",
+      "pass": true
+    },
+    {
+      "name": "Nubi supports cheer action",
+      "pass": true
+    },
+    {
       "name": "Zip selection renders correct title",
       "pass": true
     },
     {
       "name": "Zip has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Zip has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Zip supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Zip supports point action",
+      "pass": true
+    },
+    {
+      "name": "Zip supports cheer action",
       "pass": true
     },
     {
@@ -35,11 +75,43 @@
       "pass": true
     },
     {
+      "name": "Mimi has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Mimi supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Mimi supports point action",
+      "pass": true
+    },
+    {
+      "name": "Mimi supports cheer action",
+      "pass": true
+    },
+    {
       "name": "Pip selection renders correct title",
       "pass": true
     },
     {
       "name": "Pip has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Pip has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Pip supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Pip supports point action",
+      "pass": true
+    },
+    {
+      "name": "Pip supports cheer action",
       "pass": true
     },
     {
@@ -51,11 +123,43 @@
       "pass": true
     },
     {
+      "name": "Bop has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Bop supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Bop supports point action",
+      "pass": true
+    },
+    {
+      "name": "Bop supports cheer action",
+      "pass": true
+    },
+    {
       "name": "Sage selection renders correct title",
       "pass": true
     },
     {
       "name": "Sage has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Sage has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Sage supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Sage supports point action",
+      "pass": true
+    },
+    {
+      "name": "Sage supports cheer action",
       "pass": true
     },
     {
@@ -67,11 +171,43 @@
       "pass": true
     },
     {
+      "name": "Nova has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Nova supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Nova supports point action",
+      "pass": true
+    },
+    {
+      "name": "Nova supports cheer action",
+      "pass": true
+    },
+    {
       "name": "Dot selection renders correct title",
       "pass": true
     },
     {
       "name": "Dot has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Dot has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Dot supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Dot supports point action",
+      "pass": true
+    },
+    {
+      "name": "Dot supports cheer action",
       "pass": true
     },
     {
@@ -83,11 +219,43 @@
       "pass": true
     },
     {
+      "name": "Lux has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Lux supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Lux supports point action",
+      "pass": true
+    },
+    {
+      "name": "Lux supports cheer action",
+      "pass": true
+    },
+    {
       "name": "Mochi selection renders correct title",
       "pass": true
     },
     {
       "name": "Mochi has exactly two tentacle groups",
+      "pass": true
+    },
+    {
+      "name": "Mochi has an articulated right arm",
+      "pass": true
+    },
+    {
+      "name": "Mochi supports wave action",
+      "pass": true
+    },
+    {
+      "name": "Mochi supports point action",
+      "pass": true
+    },
+    {
+      "name": "Mochi supports cheer action",
       "pass": true
     },
     {
@@ -179,6 +347,10 @@
       "pass": true
     },
     {
+      "name": "Animation button exports the chosen motion",
+      "pass": true
+    },
+    {
       "name": "Nubi reset restores default palette",
       "pass": true
     },
@@ -225,11 +397,33 @@
     {
       "name": "Main controls have touch-size targets",
       "pass": true
+    },
+    {
+      "name": "Wave action starts a smooth hand animation",
+      "pass": true
+    },
+    {
+      "name": "Point action reveals the pointing hand",
+      "pass": true
+    },
+    {
+      "name": "Cheer action animates the character body",
+      "pass": true
+    },
+    {
+      "name": "Still action stops the character animations",
+      "pass": true
+    },
+    {
+      "name": "Animated export is standalone with the selected motion",
+      "pass": true
     }
   ],
+  "uncaught_errors": [],
+  "reduced_motion_pass": true,
   "viewport": [
     1440,
     960
   ],
-  "source_sha256": "5b6139b7f90d88af68c471ba099bc441c76d27ef1c858e2e4647f0ac282f8562"
+  "source_sha256": "b1cec27e1556f9c2ae9d834bd18d07d67157bfc170eb798cf23ef09a9ebdc772"
 }

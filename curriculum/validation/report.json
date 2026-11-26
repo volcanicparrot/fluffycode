@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "checks_run": 11455,
+  "checks_passed": 11455,
+  "failure_count": 0,
+  "failures": [],
+  "counts": {
+    "courses": 31,
+    "milestones": 248,
+    "projects": 248,
+    "guided_sessions": 744,
+    "checkpoint_questions": 1240,
+    "eligible_sources": 40,
+    "source_records_including_ineligible": 55,
+    "supplemental_only_courses": 8,
+    "original_foundation_courses": 8,
+    "original_foundation_chapters": 64,
+    "foundation_material_missing": []
+  },
+  "scope": "Structural/content consistency and local link checks; not executable learner grading, formal exhaustive JSON Schema execution or runtime/browser/compiler/source-download validation.",
+  "content_pack_complete": true,
+  "global_language_inventory_exhaustive": false,
+  "release_ready": false,
+  "review_corrections": [
+    "Supplemental-only choices visibly flagged",
+    "Early arithmetic has no untaught rejection requirement",
+    "SQL transfer cases exercise conservation and rollback",
+    "Beta capstone five-word fixture matches brief",
+    "Verilog exact clock sequence matches shared fixture",
+    "Per-project shared fixture links added"
+  ],
+  "remaining_gaps": [
+    "Complete historical language inventory if every available language is required",
+    "Review exact source selectors and linked binary/notebook assets",
+    "Implement remaining original-project invocation adapters and runtime providers beyond Python/JavaScript",
+    "Validate the remaining declared toolchains and examples",
+    "Deploy learner UI, progress storage and AI provider integration",
+    "Review licensing for future hosting/monetization"
+  ]
+}

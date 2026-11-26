@@ -1,0 +1,2277 @@
+{
+  "schema_version": "1.0.0",
+  "id": "html",
+  "title": "HTML",
+  "language_kind": "markup",
+  "toolchain_target": "Current browser and plain text editor",
+  "preparation": "None",
+  "caution": "No JavaScript or CSS required for initial semantic milestones; visual polish is a separate course.",
+  "source_ids": [
+    "fcc-html-the-html-handbook",
+    "fcc-html-interactive"
+  ],
+  "coverage_tier": "substantial_written_anchor",
+  "release_readiness": "editorial_and_runtime_review_required",
+  "source_limitations": [],
+  "source_coverage_note": "Substantive written course/handbook anchors verified. Modern extensions and exact lesson-to-reading mapping still need editorial review; this is not a provider-authored certification.",
+  "first_example": "<!doctype html>\n<html lang=\"en\">\n<head><meta charset=\"utf-8\"><title>Study log</title></head>\n<body><main><h1>Study log</h1><p>First session: 20 minutes.</p></main></body>\n</html>",
+  "code_fence": "html",
+  "content_status": "organized_material; linked_readings; original_activity_specs",
+  "runtime_verified": false,
+  "milestones": [
+    {
+      "id": "html-m01",
+      "order": 1,
+      "title": "Document structure",
+      "prerequisite_milestone_ids": [],
+      "skills": [
+        "Document skeleton and language",
+        "Head metadata and title",
+        "Semantic main content"
+      ],
+      "teaching_note": "Create a document with a title, declared language, one main region and one h1. Meaning is encoded in elements, not invented visual tags.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "html-m01-l01",
+          "order": 1,
+          "title": "Document skeleton and language",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for document skeleton and language in HTML using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal HTML syntax example for document skeleton and language from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-html-the-html-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-html-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "THE DOCUMENT HEADING",
+                "The  title  tag",
+                "THE DOCUMENT BODY",
+                "The heading tags",
+                "header",
+                "Column headers",
+                "Row headings",
+                "Use semantic HTML"
+              ],
+              "selector": "THE DOCUMENT HEADING; The  title  tag; THE DOCUMENT BODY; The heading tags; header; Column headers; Row headings; Use semantic HTML",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            },
+            {
+              "source_id": "fcc-html-interactive",
+              "source_url": "https://www.freecodecamp.org/learn/responsive-web-design-v9/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "Define the Head and Body of an HTML Document"
+              ],
+              "selector": "Define the Head and Body of an HTML Document",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "DOM has exactly one main and one h1; browser title is Study log; document language is en."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid HTML construct for document skeleton and language, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "html-m01-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "DOM has exactly one main and one h1; browser title is Study log; document language is en.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "html-m01-l02",
+          "order": 2,
+          "title": "Head metadata and title",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement head metadata and title in HTML using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to head metadata and title in HTML; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Use the supplied example as a syntax reference, then rebuild from a blank document. Add two h2 sections with text paragraphs.",
+            "cases": [
+              {
+                "id": "html-m01-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "DOM has exactly one main and one h1; browser title is Study log; document language is en.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "html-m01-l03",
+          "order": 3,
+          "title": "Semantic main content",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Remove the lang attribute from html. Witness: Inspect the root of the study page. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named document-language defect violate its contract?",
+            "expected_answer": "Expected: html declares lang=en. Seeded faulty behavior: The document language is unspecified."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Remove the lang attribute from html. Witness: Inspect the root of the study page. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "html-m01-l03-case-01",
+                "scenario": "Inspect the root of the study page.",
+                "expected": "html declares lang=en.",
+                "mutant_result": "The document language is unspecified.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "document-language",
+            "mutation": "Remove the lang attribute from html.",
+            "witness": "Inspect the root of the study page.",
+            "expected": "html declares lang=en.",
+            "mutant_result": "The document language is unspecified.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "html-m01-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "DOM has exactly one main and one h1; browser title is Study log; document language is en.",
+          "points": 20
+        },
+        {
+          "id": "html-m01-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "DOM has exactly one main and one h1; browser title is Study log; document language is en.",
+          "points": 20
+        },
+        {
+          "id": "html-m01-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "html-m01-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Remove the lang attribute from html. Explain what the witness demonstrates: Inspect the root of the study page.",
+          "answer": "Correct: html declares lang=en. Mutant: The document language is unspecified.",
+          "points": 20
+        },
+        {
+          "id": "html-m01-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "html-m01-project",
+        "title": "Semantic study page",
+        "brief": "Use the supplied example as a syntax reference, then rebuild from a blank document. Add two h2 sections with text paragraphs.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "DOM has exactly one main and one h1; browser title is Study log; document language is en.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "html-m02",
+      "order": 2,
+      "title": "Text and navigation",
+      "prerequisite_milestone_ids": [
+        "html-m01"
+      ],
+      "skills": [
+        "Heading hierarchy",
+        "Lists and meaningful links",
+        "Relative paths"
+      ],
+      "teaching_note": "Headings describe section hierarchy, while lists group related items. A meaningful link label explains its destination without surrounding context.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "html-m02-l01",
+          "order": 1,
+          "title": "Heading hierarchy",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for heading hierarchy in HTML using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal HTML syntax example for heading hierarchy from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-html-the-html-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-html-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "THE DOCUMENT HEADING",
+                "The  link  tag",
+                "The heading tags",
+                "Lists",
+                "Other text tags",
+                "The  textarea  tag",
+                "Row headings"
+              ],
+              "selector": "THE DOCUMENT HEADING; The  link  tag; The heading tags; Lists; Other text tags; The  textarea  tag; Row headings",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Six links have distinct meaningful labels; each destination opens locally; no heading level is skipped."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid HTML construct for heading hierarchy, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "html-m02-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Six links have distinct meaningful labels; each destination opens locally; no heading level is skipped.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "html-m02-l02",
+          "order": 2,
+          "title": "Lists and meaningful links",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement lists and meaningful links in HTML using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to lists and meaningful links in HTML; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Create three topic sections, each with a list of two local resource links. Preserve heading levels and working relative destinations.",
+            "cases": [
+              {
+                "id": "html-m02-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Six links have distinct meaningful labels; each destination opens locally; no heading level is skipped.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "html-m02-l03",
+          "order": 3,
+          "title": "Relative paths",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Change one local link destination to missing.html. Witness: Follow that resource link. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named relative-link defect violate its contract?",
+            "expected_answer": "Expected: The expected local resource opens. Seeded faulty behavior: The local destination does not exist."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Change one local link destination to missing.html. Witness: Follow that resource link. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "html-m02-l03-case-01",
+                "scenario": "Follow that resource link.",
+                "expected": "The expected local resource opens.",
+                "mutant_result": "The local destination does not exist.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "relative-link",
+            "mutation": "Change one local link destination to missing.html.",
+            "witness": "Follow that resource link.",
+            "expected": "The expected local resource opens.",
+            "mutant_result": "The local destination does not exist.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "html-m02-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Six links have distinct meaningful labels; each destination opens locally; no heading level is skipped.",
+          "points": 20
+        },
+        {
+          "id": "html-m02-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Six links have distinct meaningful labels; each destination opens locally; no heading level is skipped.",
+          "points": 20
+        },
+        {
+          "id": "html-m02-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "html-m02-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Change one local link destination to missing.html. Explain what the witness demonstrates: Follow that resource link.",
+          "answer": "Correct: The expected local resource opens. Mutant: The local destination does not exist.",
+          "points": 20
+        },
+        {
+          "id": "html-m02-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "html-m02-project",
+        "title": "Resource directory",
+        "brief": "Create three topic sections, each with a list of two local resource links. Preserve heading levels and working relative destinations.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Six links have distinct meaningful labels; each destination opens locally; no heading level is skipped.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "html-m03",
+      "order": 3,
+      "title": "Images and tabular data",
+      "prerequisite_milestone_ids": [
+        "html-m02"
+      ],
+      "skills": [
+        "Purpose-driven alternative text",
+        "Decorative images",
+        "Tables with captions and headers"
+      ],
+      "teaching_note": "Alternative text conveys an informative image’s purpose. A decorative image has empty alt text. Table headers identify relationships, not visual bolding.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "html-m03-l01",
+          "order": 1,
+          "title": "Purpose-driven alternative text",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for purpose-driven alternative text in HTML using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal HTML syntax example for purpose-driven alternative text from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-html-the-html-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-html-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "The  table  tag",
+                "The table content",
+                "More tags to organize the table",
+                "Table caption",
+                "Responsive images using  srcset",
+                "Use  alt  attributes for images"
+              ],
+              "selector": "The  table  tag; The table content; More tags to organize the table; Table caption; Responsive images using  srcset; Use  alt  attributes for images",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Informative alt describes the image; decorative alt is empty; every table column has a header; caption names the data."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid HTML construct for purpose-driven alternative text, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "html-m03-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Informative alt describes the image; decorative alt is empty; every table column has a header; caption names the data.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "html-m03-l02",
+          "order": 2,
+          "title": "Decorative images",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement decorative images in HTML using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to decorative images in HTML; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Add one informative local image, one decorative image and a table of day/topic/minutes with caption and associated headers.",
+            "cases": [
+              {
+                "id": "html-m03-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Informative alt describes the image; decorative alt is empty; every table column has a header; caption names the data.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "html-m03-l03",
+          "order": 3,
+          "title": "Tables with captions and headers",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Replace the minutes column th with td. Witness: Inspect the study-report header row. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named table-headers defect violate its contract?",
+            "expected_answer": "Expected: Every data column has its associated header. Seeded faulty behavior: The minutes column has no semantic header."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Replace the minutes column th with td. Witness: Inspect the study-report header row. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "html-m03-l03-case-01",
+                "scenario": "Inspect the study-report header row.",
+                "expected": "Every data column has its associated header.",
+                "mutant_result": "The minutes column has no semantic header.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "table-headers",
+            "mutation": "Replace the minutes column th with td.",
+            "witness": "Inspect the study-report header row.",
+            "expected": "Every data column has its associated header.",
+            "mutant_result": "The minutes column has no semantic header.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "html-m03-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Informative alt describes the image; decorative alt is empty; every table column has a header; caption names the data.",
+          "points": 20
+        },
+        {
+          "id": "html-m03-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Informative alt describes the image; decorative alt is empty; every table column has a header; caption names the data.",
+          "points": 20
+        },
+        {
+          "id": "html-m03-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "html-m03-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Replace the minutes column th with td. Explain what the witness demonstrates: Inspect the study-report header row.",
+          "answer": "Correct: Every data column has its associated header. Mutant: The minutes column has no semantic header.",
+          "points": 20
+        },
+        {
+          "id": "html-m03-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "html-m03-project",
+        "title": "Accessible study report",
+        "brief": "Add one informative local image, one decorative image and a table of day/topic/minutes with caption and associated headers.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Informative alt describes the image; decorative alt is empty; every table column has a header; caption names the data.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "html-m04",
+      "order": 4,
+      "title": "Forms and validation",
+      "prerequisite_milestone_ids": [
+        "html-m03"
+      ],
+      "skills": [
+        "Labels and input types",
+        "Fieldsets and legends",
+        "Instructions and constraints"
+      ],
+      "teaching_note": "A label’s for attribute must match a control ID. Related choices need a group name and legend. Client validation helps users but cannot validate data on a future server.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "html-m04-l01",
+          "order": 1,
+          "title": "Labels and input types",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "Predict and write syntax for labels and input types in HTML using a distinct practice task.",
+          "instruction": "Read the assigned text/code. Write a minimal HTML syntax example for labels and input types from memory. Predict the first case before running anything, then record the parser/compiler result. Explain: Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-html-the-html-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-html-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "The  input  tag",
+                "Hidden field",
+                "Form submit",
+                "Form validation",
+                "Set fields as required",
+                "Enforce a specific format",
+                "Other fields",
+                "aria-label"
+              ],
+              "selector": "The  input  tag; Hidden field; Form submit; Form validation; Set fields as required; Enforce a specific format; Other fields; aria-label",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+            "expected_answer": "Keyboard reaches all controls; labels activate correct inputs; invalid email and minutes outside 5–120 are rejected by browser constraints."
+          },
+          "practice": {
+            "kind": "syntax_prediction",
+            "prompt": "Syntax and prediction drill: write the smallest valid HTML construct for labels and input types, predict the result for the first case, then use the local diagnostic adapter when available. A missing adapter is not a learner failure.",
+            "cases": [
+              {
+                "id": "html-m04-l01-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Keyboard reaches all controls; labels activate correct inputs; invalid email and minutes outside 5–120 are rejected by browser constraints.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Record the prediction and syntax diagnostic before viewing a run result."
+        },
+        {
+          "id": "html-m04-l02",
+          "order": 2,
+          "title": "Fieldsets and legends",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement fieldsets and legends in HTML using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which syntax construct did you use for the unit rule, and what result did you predict before running the first case?",
+            "expected_answer": "Use a construct appropriate to fieldsets and legends in HTML; the result must agree with the first implementation case."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Build name/email/topic/minutes inputs with explicit labels, required fields, and a 5–120 minutes numeric constraint. No submission backend is required.",
+            "cases": [
+              {
+                "id": "html-m04-l02-case-01",
+                "scenario": "Inspect or execute the required exercise",
+                "expected": "Keyboard reaches all controls; labels activate correct inputs; invalid email and minutes outside 5–120 are rejected by browser constraints.",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "html-m04-l03",
+          "order": 3,
+          "title": "Instructions and constraints",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Remove min=5 and max=120 from the numeric minutes field. Witness: Submit minutes4 and121. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named minutes-constraint defect violate its contract?",
+            "expected_answer": "Expected: Both values are rejected by native constraints. Seeded faulty behavior: The out-of-range values are accepted."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Remove min=5 and max=120 from the numeric minutes field. Witness: Submit minutes4 and121. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "html-m04-l03-case-01",
+                "scenario": "Submit minutes4 and121.",
+                "expected": "Both values are rejected by native constraints.",
+                "mutant_result": "The out-of-range values are accepted.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "minutes-constraint",
+            "mutation": "Remove min=5 and max=120 from the numeric minutes field.",
+            "witness": "Submit minutes4 and121.",
+            "expected": "Both values are rejected by native constraints.",
+            "mutant_result": "The out-of-range values are accepted.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "html-m04-q1",
+          "kind": "explain",
+          "question": "Which observable requirement distinguishes a correct solution from one that only looks right?",
+          "answer": "Keyboard reaches all controls; labels activate correct inputs; invalid email and minutes outside 5–120 are rejected by browser constraints.",
+          "points": 20
+        },
+        {
+          "id": "html-m04-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Keyboard reaches all controls; labels activate correct inputs; invalid email and minutes outside 5–120 are rejected by browser constraints.",
+          "points": 20
+        },
+        {
+          "id": "html-m04-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Use the documented project case and state the boundary or invariant it exercises.",
+          "points": 20
+        },
+        {
+          "id": "html-m04-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Remove min=5 and max=120 from the numeric minutes field. Explain what the witness demonstrates: Submit minutes4 and121.",
+          "answer": "Correct: Both values are rejected by native constraints. Mutant: The out-of-range values are accepted.",
+          "points": 20
+        },
+        {
+          "id": "html-m04-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "html-m04-project",
+        "title": "Study preference form",
+        "brief": "Build name/email/topic/minutes inputs with explicit labels, required fields, and a 5–120 minutes numeric constraint. No submission backend is required.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Check the full milestone deliverable",
+            "expected": "Keyboard reaches all controls; labels activate correct inputs; invalid email and minutes outside 5–120 are rejected by browser constraints.",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "html-m05",
+      "order": 5,
+      "title": "Language-specific abstraction",
+      "prerequisite_milestone_ids": [
+        "html-m04"
+      ],
+      "skills": [
+        "Semantic document invariants",
+        "Accessible relationships and navigation",
+        "Local document validation"
+      ],
+      "teaching_note": "Forms associate labels with controls; browser constraint validation is not server-side security.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "html-m05-l01",
+          "order": 1,
+          "title": "Semantic document invariants",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Accessible form document before implementation.",
+          "instruction": "Before coding Accessible form document, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-html-the-html-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-html-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "The  input  tag",
+                "Form submit",
+                "Form validation",
+                "Enforce a specific format",
+                "aria-label",
+                "aria-labelledby"
+              ],
+              "selector": "The  input  tag; Form submit; Form validation; Enforce a specific format; aria-label; aria-labelledby",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Accessible form document, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "html-m05-l01-case-01",
+                "scenario": "Activate every label",
+                "expected": "Correct unique input receives focus",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "html-m05-l02",
+          "order": 2,
+          "title": "Accessible relationships and navigation",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement valid state and invariants in HTML using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Forms associate labels with controls; browser constraint validation is not server-side security."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Accessible form document; then implement the rejected-input behavior before adding the remaining features. Required project contract: label each control; group related inputs; meaningful validation and error instructions.",
+            "cases": [
+              {
+                "id": "html-m05-l02-case-01",
+                "scenario": "Activate every label",
+                "expected": "Correct unique input receives focus",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "html-m05-l02-case-02",
+                "scenario": "Use keyboard to complete form",
+                "expected": "Every control reachable with meaningful instruction",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "html-m05-l03",
+          "order": 3,
+          "title": "Local document validation",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named label-reference defect violate its contract?",
+            "expected_answer": "Expected: The email input receives focus. Seeded faulty behavior: No associated input receives focus."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Change a label's for attribute to an ID that does not exist. Witness: Activate the label for the email input. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "html-m05-l03-case-01",
+                "scenario": "Activate the label for the email input.",
+                "expected": "The email input receives focus.",
+                "mutant_result": "No associated input receives focus.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "label-reference",
+            "mutation": "Change a label's for attribute to an ID that does not exist.",
+            "witness": "Activate the label for the email input.",
+            "expected": "The email input receives focus.",
+            "mutant_result": "No associated input receives focus.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "html-m05-q1",
+          "kind": "explain",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Forms associate labels with controls; browser constraint validation is not server-side security.",
+          "points": 20
+        },
+        {
+          "id": "html-m05-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Correct unique input receives focus",
+          "points": 20
+        },
+        {
+          "id": "html-m05-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Every control reachable with meaningful instruction",
+          "points": 20
+        },
+        {
+          "id": "html-m05-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Change a label's for attribute to an ID that does not exist. Explain what the witness demonstrates: Activate the label for the email input.",
+          "answer": "Correct: The email input receives focus. Mutant: No associated input receives focus.",
+          "points": 20
+        },
+        {
+          "id": "html-m05-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "html-m05-project",
+        "title": "Accessible form document",
+        "brief": "label each control; group related inputs; meaningful validation and error instructions. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Activate every label",
+            "expected": "Correct unique input receives focus",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Use keyboard to complete form",
+            "expected": "Every control reachable with meaningful instruction",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Submit invalid email/minutes",
+            "expected": "Browser constraints reject invalid values; no backend falsely implied",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "html-m06",
+      "order": 6,
+      "title": "Inputs, outputs and boundaries",
+      "prerequisite_milestone_ids": [
+        "html-m05"
+      ],
+      "skills": [
+        "Semantic document invariants",
+        "Accessible relationships and navigation",
+        "Local document validation"
+      ],
+      "teaching_note": "Use local images/text and relative paths; no network embeds or tracking.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "html-m06-l01",
+          "order": 1,
+          "title": "Semantic document invariants",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Linked document collection before implementation.",
+          "instruction": "Before coding Linked document collection, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-html-the-html-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-html-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "The  link  tag",
+                "URL",
+                "Responsive images using  srcset",
+                "Use  alt  attributes for images"
+              ],
+              "selector": "The  link  tag; URL; Responsive images using  srcset; Use  alt  attributes for images",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Linked document collection, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "html-m06-l01-case-01",
+                "scenario": "Navigate the deliverable using keyboard",
+                "expected": "Meaningful controls reachable; focus visible",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "html-m06-l02",
+          "order": 2,
+          "title": "Accessible relationships and navigation",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement validation and failure outcomes in HTML using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Use local images/text and relative paths; no network embeds or tracking."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Linked document collection; then implement the rejected-input behavior before adding the remaining features. Required project contract: relative links; local assets with useful alt text; no broken navigation or heading hierarchy.",
+            "cases": [
+              {
+                "id": "html-m06-l02-case-01",
+                "scenario": "Navigate the deliverable using keyboard",
+                "expected": "Meaningful controls reachable; focus visible",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "html-m06-l02-case-02",
+                "scenario": "Inspect every requirement in the project brief",
+                "expected": "Every required structure/style behavior demonstrated",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "html-m06-l03",
+          "order": 3,
+          "title": "Local document validation",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Change a local image source to a non-existent path. Witness: Load the linked collection offline. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named asset-path defect violate its contract?",
+            "expected_answer": "Expected: The informative image loads from its relative local path. Seeded faulty behavior: The image is broken."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Change a local image source to a non-existent path. Witness: Load the linked collection offline. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "html-m06-l03-case-01",
+                "scenario": "Load the linked collection offline.",
+                "expected": "The informative image loads from its relative local path.",
+                "mutant_result": "The image is broken.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "asset-path",
+            "mutation": "Change a local image source to a non-existent path.",
+            "witness": "Load the linked collection offline.",
+            "expected": "The informative image loads from its relative local path.",
+            "mutant_result": "The image is broken.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "html-m06-q1",
+          "kind": "explain",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Use local images/text and relative paths; no network embeds or tracking.",
+          "points": 20
+        },
+        {
+          "id": "html-m06-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Meaningful controls reachable; focus visible",
+          "points": 20
+        },
+        {
+          "id": "html-m06-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Every required structure/style behavior demonstrated",
+          "points": 20
+        },
+        {
+          "id": "html-m06-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Change a local image source to a non-existent path. Explain what the witness demonstrates: Load the linked collection offline.",
+          "answer": "Correct: The informative image loads from its relative local path. Mutant: The image is broken.",
+          "points": 20
+        },
+        {
+          "id": "html-m06-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "html-m06-project",
+        "title": "Linked document collection",
+        "brief": "relative links; local assets with useful alt text; no broken navigation or heading hierarchy. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Navigate the deliverable using keyboard",
+            "expected": "Meaningful controls reachable; focus visible",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Inspect every requirement in the project brief",
+            "expected": "Every required structure/style behavior demonstrated",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Use relative/local assets or long text fixture",
+            "expected": "No broken local links or clipped content",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "html-m07",
+      "order": 7,
+      "title": "Testing, debugging and reliability",
+      "prerequisite_milestone_ids": [
+        "html-m06"
+      ],
+      "skills": [
+        "Semantic document invariants",
+        "Accessible relationships and navigation",
+        "Local document validation"
+      ],
+      "teaching_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "source_mapping_status": "Assigned source headings/topics observed in inspected navigation; source-specific scope/legacy caveats still apply.",
+      "lessons": [
+        {
+          "id": "html-m07-l01",
+          "order": 1,
+          "title": "Semantic document invariants",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Regression and repair lab before implementation.",
+          "instruction": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [
+            {
+              "source_id": "fcc-html-the-html-handbook",
+              "source_url": "https://www.freecodecamp.org/news/the-html-handbook/",
+              "selector_type": "observed_heading_or_topic",
+              "selectors": [
+                "Form validation",
+                "Use semantic HTML"
+              ],
+              "selector": "Form validation; Use semantic HTML",
+              "media": "text_and_code_only",
+              "coverage": "observed_navigation_topics; body/runtime completeness remains as source record states"
+            }
+          ],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Regression and repair lab, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "html-m07-l01-case-01",
+                "scenario": "Activate every label",
+                "expected": "Correct unique input receives focus",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "html-m07-l02",
+          "order": 2,
+          "title": "Accessible relationships and navigation",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement boundary/failure regression in HTML using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Regression and repair lab; then implement the rejected-input behavior before adding the remaining features. Required project contract: Revisit Accessible form document and Linked document collection. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited..",
+            "cases": [
+              {
+                "id": "html-m07-l02-case-01",
+                "scenario": "Activate every label",
+                "expected": "Correct unique input receives focus",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "html-m07-l02-case-02",
+                "scenario": "Use keyboard to complete form",
+                "expected": "Every control reachable with meaningful instruction",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "html-m07-l03",
+          "order": 3,
+          "title": "Local document validation",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Give the email and name inputs the same id. Witness: Validate IDs and activate each field label. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named duplicate-id defect violate its contract?",
+            "expected_answer": "Expected: IDs are unique and each label identifies one control. Seeded faulty behavior: The label association is ambiguous."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Give the email and name inputs the same id. Witness: Validate IDs and activate each field label. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "html-m07-l03-case-01",
+                "scenario": "Validate IDs and activate each field label.",
+                "expected": "IDs are unique and each label identifies one control.",
+                "mutant_result": "The label association is ambiguous.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "duplicate-id",
+            "mutation": "Give the email and name inputs the same id.",
+            "witness": "Validate IDs and activate each field label.",
+            "expected": "IDs are unique and each label identifies one control.",
+            "mutant_result": "The label association is ambiguous.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "html-m07-q1",
+          "kind": "explain",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+          "points": 20
+        },
+        {
+          "id": "html-m07-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Correct unique input receives focus",
+          "points": 20
+        },
+        {
+          "id": "html-m07-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Every control reachable with meaningful instruction",
+          "points": 20
+        },
+        {
+          "id": "html-m07-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Give the email and name inputs the same id. Explain what the witness demonstrates: Validate IDs and activate each field label.",
+          "answer": "Correct: IDs are unique and each label identifies one control. Mutant: The label association is ambiguous.",
+          "points": 20
+        },
+        {
+          "id": "html-m07-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "html-m07-project",
+        "title": "Regression and repair lab",
+        "brief": "Revisit Accessible form document and Linked document collection. Write reproducible checks for a normal case, boundary case and rejected case. Introduce one defect, prove a check detects it, repair it and add a regression check. Document the expected result rather than only reporting that a command exited.. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Activate every label",
+            "expected": "Correct unique input receives focus",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Use keyboard to complete form",
+            "expected": "Every control reachable with meaningful instruction",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Submit invalid email/minutes",
+            "expected": "Browser constraints reject invalid values; no backend falsely implied",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Navigate the deliverable using keyboard",
+            "expected": "Meaningful controls reachable; focus visible",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Inspect every requirement in the project brief",
+            "expected": "Every required structure/style behavior demonstrated",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Use relative/local assets or long text fixture",
+            "expected": "No broken local links or clipped content",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Introduce and repair a deliberate defect",
+            "expected": "At least one regression check fails before repair and passes afterward; expected contract is unchanged",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    },
+    {
+      "id": "html-m08",
+      "order": 8,
+      "title": "Independent capstone",
+      "prerequisite_milestone_ids": [
+        "html-m07"
+      ],
+      "skills": [
+        "State the domain contract",
+        "Build an independent deliverable",
+        "Explain and verify an unseen change"
+      ],
+      "teaching_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "source_mapping_status": "Original activity/teaching note; no matching external topic claimed. Consult broader source only as optional reference.",
+      "lessons": [
+        {
+          "id": "html-m08-l01",
+          "order": 1,
+          "title": "State the domain contract",
+          "mode": "read-and-retrieve",
+          "estimated_minutes": 20,
+          "objective": "State and predict the observable requirements of Semantic learning resource site before implementation.",
+          "instruction": "Before coding Semantic learning resource site, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant. Read the assigned explanation and connect each requirement to an observable check.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which project invariant must hold before and after this operation, and which case demonstrates it?",
+            "expected_answer": "Name a requirement from this project brief, its preconditions, and the corresponding normal/rejected observation; do not invent a new rule."
+          },
+          "practice": {
+            "kind": "design_prediction",
+            "prompt": "Before coding Semantic learning resource site, write its accepted input/state contract, predict one normal and one rejected case, and identify the language feature used to represent the invariant.",
+            "cases": [
+              {
+                "id": "html-m08-l01-case-01",
+                "scenario": "Navigate the deliverable using keyboard",
+                "expected": "Meaningful controls reachable; focus visible",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Submit the stated invariant and predictions before coding; explain the observed result after running or manually inspecting its cases."
+        },
+        {
+          "id": "html-m08-l02",
+          "order": 2,
+          "title": "Build an independent deliverable",
+          "mode": "implement",
+          "estimated_minutes": 30,
+          "objective": "Implement build and verify in HTML using a distinct practice task.",
+          "instruction": "Implement the stated behavior from a blank file in HTML. Use the language constructs from this unit, run every implementation case, and compare observed results with the published oracle.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Which observable native-domain requirement is implemented here, and how does this track express it?",
+            "expected_answer": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required."
+          },
+          "practice": {
+            "kind": "implementation",
+            "prompt": "Implement the smallest valid operation for Semantic learning resource site; then implement the rejected-input behavior before adding the remaining features. Required project contract: three linked local pages; navigable headings; accessible form markup; no required script, embed or CSS.",
+            "cases": [
+              {
+                "id": "html-m08-l02-case-01",
+                "scenario": "Navigate the deliverable using keyboard",
+                "expected": "Meaningful controls reachable; focus visible",
+                "method": "manual reproducible check"
+              },
+              {
+                "id": "html-m08-l02-case-02",
+                "scenario": "Inspect every requirement in the project brief",
+                "expected": "Every required structure/style behavior demonstrated",
+                "method": "manual reproducible check"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Implement from a blank file and account for every listed case."
+        },
+        {
+          "id": "html-m08-l03",
+          "order": 3,
+          "title": "Explain and verify an unseen change",
+          "mode": "debug-and-explain",
+          "estimated_minutes": 30,
+          "objective": "Demonstrate a known track-specific fault with its explicit witness and explain a minimal repair.",
+          "instruction": "Track regression exercise: Copy the first page title unchanged into all three final pages. Witness: Open the resource and contact pages. Predict the wrong result, then repair the declared defect.",
+          "reading_assignments": [],
+          "retrieval": {
+            "question": "Why does the named page-title defect violate its contract?",
+            "expected_answer": "Expected: Each browser title identifies its own page. Seeded faulty behavior: Both pages announce the unrelated first title."
+          },
+          "practice": {
+            "kind": "seeded_debug",
+            "prompt": "Track regression exercise: Copy the first page title unchanged into all three final pages. Witness: Open the resource and contact pages. Predict the wrong result, then repair the declared defect.",
+            "cases": [
+              {
+                "id": "html-m08-l03-case-01",
+                "scenario": "Open the resource and contact pages.",
+                "expected": "Each browser title identifies its own page.",
+                "mutant_result": "Both pages announce the unrelated first title.",
+                "method": "manual reproducible track fixture"
+              }
+            ],
+            "evaluation": "source_diagnostics_then_sandbox_oracle; manual_cases_remain_explicit"
+          },
+          "completion": "Prove the named mutant fails, repair it, and preserve the passing regression cases.",
+          "debug_fault": {
+            "kind": "page-title",
+            "mutation": "Copy the first page title unchanged into all three final pages.",
+            "witness": "Open the resource and contact pages.",
+            "expected": "Each browser title identifies its own page.",
+            "mutant_result": "Both pages announce the unrelated first title.",
+            "evaluation": "manual_track_exercise; requires appropriate fixture"
+          }
+        }
+      ],
+      "checkpoint": [
+        {
+          "id": "html-m08-q1",
+          "kind": "explain",
+          "question": "Name a native-domain requirement from this project, the relevant language construct, and its witness.",
+          "answer": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+          "points": 20
+        },
+        {
+          "id": "html-m08-q2",
+          "kind": "predict",
+          "question": "Before running the implementation cases, predict the result of the first case and name the syntax that expresses the rule.",
+          "answer": "Meaningful controls reachable; focus visible",
+          "points": 20
+        },
+        {
+          "id": "html-m08-q3",
+          "kind": "boundary",
+          "question": "State the first project case that differs from the normal case and explain the boundary it tests.",
+          "answer": "Every required structure/style behavior demonstrated",
+          "points": 20
+        },
+        {
+          "id": "html-m08-q4",
+          "kind": "diagnose",
+          "question": "Seed this fault: Copy the first page title unchanged into all three final pages. Explain what the witness demonstrates: Open the resource and contact pages.",
+          "answer": "Correct: Each browser title identifies its own page. Mutant: Both pages announce the unrelated first title.",
+          "points": 20
+        },
+        {
+          "id": "html-m08-q5",
+          "kind": "transfer",
+          "question": "Create a fresh input within the declared contract, predict its result, and explain which language construct implements the rule.",
+          "answer": "Fresh input/result agrees with the published contract; explanation correctly uses this unit teaching note and language-specific semantics. Assessed manually.",
+          "points": 20
+        }
+      ],
+      "project": {
+        "id": "html-m08-project",
+        "title": "Semantic learning resource site",
+        "brief": "three linked local pages; navigable headings; accessible form markup; no required script, embed or CSS. Implement each semicolon-separated requirement, not only the project name.",
+        "fixture_contract_path": "PROJECT-FIXTURES.md",
+        "acceptance_cases": [
+          {
+            "scenario": "Navigate the deliverable using keyboard",
+            "expected": "Meaningful controls reachable; focus visible",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Inspect every requirement in the project brief",
+            "expected": "Every required structure/style behavior demonstrated",
+            "method": "manual reproducible check"
+          },
+          {
+            "scenario": "Use relative/local assets or long text fixture",
+            "expected": "No broken local links or clipped content",
+            "method": "manual reproducible check"
+          }
+        ],
+        "runner_contract": null,
+        "deliverables": [
+          "Source/query/document written by learner",
+          "Fixture inputs and observed outputs",
+          "Setup/run instructions",
+          "Short design and debugging explanation"
+        ],
+        "critical_constraints": [
+          "Use only fixtures and local disposable workspaces; no credentials or paid services.",
+          "Do not copy upstream solutions; implement from the stated contract."
+        ],
+        "rubric": [
+          {
+            "criterion": "Required behavior",
+            "points": 40
+          },
+          {
+            "criterion": "Boundary and failure behavior",
+            "points": 20
+          },
+          {
+            "criterion": "Language constructs and decomposition",
+            "points": 15
+          },
+          {
+            "criterion": "Reproducible checks",
+            "points": 15
+          },
+          {
+            "criterion": "Explanation and setup",
+            "points": 10
+          }
+        ],
+        "evaluation_status": "behavior_contract_written; early-project invocation contract and sandbox adapter required"
+      },
+      "mastery_gate": {
+        "required_lessons": "all",
+        "retrieval_min_percent": 80,
+        "practice_cases": "all required cases pass",
+        "project_min_score": 80,
+        "critical_constraints": "all pass",
+        "grader_status": "checker_core_requires_sandbox_adapter",
+        "retry_policy": "unlimited; fresh variant after remediation"
+      },
+      "original_reading": null,
+      "reasoning_practice": [],
+      "interactive_exercise_ids": []
+    }
+  ],
+  "portfolio_projects": [
+    {
+      "id": "html-portfolio-resource-site",
+      "title": "Linked resource handbook",
+      "brief": "Build three local HTML pages with a shared navigation list, one main/h1 per page, meaningful headings, working relative links, and informative/empty decorative alt text as appropriate.",
+      "language_focus": "Forms associate labels with controls; browser constraint validation is not server-side security.",
+      "toolchain_target": "Current browser and plain text editor",
+      "acceptance_cases": [
+        {
+          "scenario": "Follow each navigation link using only the keyboard",
+          "expected": "Each destination exists; the page title and h1 identify the selected topic.",
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "Inspect the document tree",
+          "expected": "Every page has a declared language, one main, one h1, and sequential section headings.",
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "browser_fixture_v1",
+        "invocation": "Serve only the supplied local fixture in an isolated headless browser; assert DOM/accessibility properties, not pixel identity.",
+        "runtime": "Current browser and plain text editor",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "html-portfolio-accessible-form",
+      "title": "Accessible study preference form",
+      "brief": "Build a form with name/email and minutes fields, associated labels, a fieldset/legend for topic choices, required fields, and numeric minutes between 5 and 120. No JavaScript or backend is required.",
+      "language_focus": "Forms associate labels with controls; browser constraint validation is not server-side security.",
+      "toolchain_target": "Current browser and plain text editor",
+      "acceptance_cases": [
+        {
+          "scenario": "Activate every label and navigate controls with Tab",
+          "expected": "Each label focuses its own control; all controls are reachable.",
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "Enter invalid email or minutes 4/121",
+          "expected": "Native browser constraint validation rejects the values; 5 and 120 are valid.",
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "browser_fixture_v1",
+        "invocation": "Serve only the supplied local fixture in an isolated headless browser; assert DOM/accessibility properties, not pixel identity.",
+        "runtime": "Current browser and plain text editor",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    },
+    {
+      "id": "html-portfolio-semantic-report",
+      "title": "Semantic progress report",
+      "brief": "Create a local table of day/topic/minutes with caption, column headers, and a separate ordered list of next actions. Explain which markup conveys each relationship.",
+      "language_focus": "Forms associate labels with controls; browser constraint validation is not server-side security.",
+      "toolchain_target": "Current browser and plain text editor",
+      "acceptance_cases": [
+        {
+          "scenario": "Inspect table relationships",
+          "expected": "Caption names the table; th/scope associates every column with a header.",
+          "oracle_kind": "manual_track_fixture"
+        },
+        {
+          "scenario": "Read the page without CSS",
+          "expected": "Content order and relationships remain understandable.",
+          "oracle_kind": "manual_track_fixture"
+        }
+      ],
+      "runner_contract": {
+        "protocol": "browser_fixture_v1",
+        "invocation": "Serve only the supplied local fixture in an isolated headless browser; assert DOM/accessibility properties, not pixel identity.",
+        "runtime": "Current browser and plain text editor",
+        "network": "disabled",
+        "filesystem": "read-only source plus fresh per-case temporary fixture",
+        "limits": {
+          "wall_ms": 3000,
+          "memory_mb": 128,
+          "process_count": 32,
+          "output_bytes": 65536
+        }
+      },
+      "evaluation_status": "track_contract_written; fixture_adapter_required",
+      "deliverables": [
+        "Source and local fixtures",
+        "Normal and boundary observations",
+        "One unseen change explained"
+      ],
+      "critical_constraints": [
+        "Use only supplied local disposable fixtures."
+      ],
+      "rubric": [
+        {
+          "criterion": "Observable requirements",
+          "points": 60
+        },
+        {
+          "criterion": "Boundary/rejection checks",
+          "points": 20
+        },
+        {
+          "criterion": "Independent explanation",
+          "points": 20
+        }
+      ]
+    }
+  ],
+  "completion_policy": {
+    "required_lessons": "all",
+    "retrieval_min_percent": 80,
+    "practice_cases": "all required cases pass",
+    "project_min_score": 80,
+    "critical_constraints": "all pass",
+    "grader_status": "checker_core_requires_sandbox_adapter",
+    "retry_policy": "unlimited; fresh variant after remediation"
+  },
+  "original_foundation": null,
+  "competency_map": [
+    {
+      "id": "html-competency-01",
+      "milestone_id": "html-m01",
+      "skills": [
+        "Document skeleton and language",
+        "Head metadata and title",
+        "Semantic main content"
+      ],
+      "syntax_or_domain_note": "Create a document with a title, declared language, one main region and one h1. Meaning is encoded in elements, not invented visual tags.",
+      "required_evidence": [
+        "html-m01-l01",
+        "html-m01-l02",
+        "html-m01-l03",
+        "html-m01-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "html-competency-02",
+      "milestone_id": "html-m02",
+      "skills": [
+        "Heading hierarchy",
+        "Lists and meaningful links",
+        "Relative paths"
+      ],
+      "syntax_or_domain_note": "Headings describe section hierarchy, while lists group related items. A meaningful link label explains its destination without surrounding context.",
+      "required_evidence": [
+        "html-m02-l01",
+        "html-m02-l02",
+        "html-m02-l03",
+        "html-m02-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "html-competency-03",
+      "milestone_id": "html-m03",
+      "skills": [
+        "Purpose-driven alternative text",
+        "Decorative images",
+        "Tables with captions and headers"
+      ],
+      "syntax_or_domain_note": "Alternative text conveys an informative image’s purpose. A decorative image has empty alt text. Table headers identify relationships, not visual bolding.",
+      "required_evidence": [
+        "html-m03-l01",
+        "html-m03-l02",
+        "html-m03-l03",
+        "html-m03-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "html-competency-04",
+      "milestone_id": "html-m04",
+      "skills": [
+        "Labels and input types",
+        "Fieldsets and legends",
+        "Instructions and constraints"
+      ],
+      "syntax_or_domain_note": "A label’s for attribute must match a control ID. Related choices need a group name and legend. Client validation helps users but cannot validate data on a future server.",
+      "required_evidence": [
+        "html-m04-l01",
+        "html-m04-l02",
+        "html-m04-l03",
+        "html-m04-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "html-competency-05",
+      "milestone_id": "html-m05",
+      "skills": [
+        "Semantic document invariants",
+        "Accessible relationships and navigation",
+        "Local document validation"
+      ],
+      "syntax_or_domain_note": "Forms associate labels with controls; browser constraint validation is not server-side security.",
+      "required_evidence": [
+        "html-m05-l01",
+        "html-m05-l02",
+        "html-m05-l03",
+        "html-m05-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "html-competency-06",
+      "milestone_id": "html-m06",
+      "skills": [
+        "Semantic document invariants",
+        "Accessible relationships and navigation",
+        "Local document validation"
+      ],
+      "syntax_or_domain_note": "Use local images/text and relative paths; no network embeds or tracking.",
+      "required_evidence": [
+        "html-m06-l01",
+        "html-m06-l02",
+        "html-m06-l03",
+        "html-m06-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "html-competency-07",
+      "milestone_id": "html-m07",
+      "skills": [
+        "Semantic document invariants",
+        "Accessible relationships and navigation",
+        "Local document validation"
+      ],
+      "syntax_or_domain_note": "Tests are examples of the contract, not proofs of all behavior. Separate expected results from observed results. A failure should identify the smallest reproducible input; never weaken a contract to make a faulty program pass.",
+      "required_evidence": [
+        "html-m07-l01",
+        "html-m07-l02",
+        "html-m07-l03",
+        "html-m07-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    },
+    {
+      "id": "html-competency-08",
+      "milestone_id": "html-m08",
+      "skills": [
+        "State the domain contract",
+        "Build an independent deliverable",
+        "Explain and verify an unseen change"
+      ],
+      "syntax_or_domain_note": "Start from a blank project, write the accepted input grammar and domain rules first, then implement one verified behavior at a time. Reuse your own earlier components only when their contracts fit. Record the toolchain and every assumption; no production deployment is required.",
+      "required_evidence": [
+        "html-m08-l01",
+        "html-m08-l02",
+        "html-m08-l03",
+        "html-m08-project"
+      ],
+      "transfer_requirement": "Explain and implement an unseen change without a generated solution.",
+      "retention_days": [
+        1,
+        3,
+        7,
+        14,
+        30
+      ]
+    }
+  ],
+  "syntax_reference": {
+    "constructs": [
+      {
+        "title": "Bindings / domain structure",
+        "code": "<!doctype html>\n<html lang=\"en\"><head><title>Study</title></head><body><main><h1>Study</h1></main></body></html>"
+      },
+      {
+        "title": "Control / procedure or composition",
+        "code": "<label for=\"email\">Email</label>\n<input id=\"email\" type=\"email\" required>"
+      },
+      {
+        "title": "Collections / domain data",
+        "code": "<ul><li><a href=\"notes.html\">Study notes</a></li></ul>"
+      }
+    ],
+    "explanation": "HTML conveys document meaning; labels refer to element IDs. Void elements such as input have no closing tag; do not invent procedural HTML syntax.",
+    "scope": "contextual syntax fragments; not standalone programs",
+    "runtime_verified": false
+  },
+  "checker_support": {
+    "syntax": "adapter_required",
+    "behavior": "adapter_required",
+    "full_course_automated": false
+  }
+}
