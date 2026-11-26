@@ -1,8 +1,8 @@
 {
   "name": "FluffyCode · Dark learning UI",
-  "revision": 3,
+  "revision": 4,
   "figma_applied_revision": 2,
-  "figma_sync_status": "Blocked by Figma Starter MCP tool quota; pending scripts prepared locally",
+  "figma_sync_status": "Dark and UX revisions remain pending after Figma Starter MCP quota rejection; latest scripts prepared locally",
   "file_key": "c2FYr61URRa2df0LPnPI77",
   "url": "https://www.figma.com/design/c2FYr61URRa2df0LPnPI77",
   "page_id": "0:1",
@@ -21,7 +21,11 @@
   "direction": "Black background; mascot violet, teal and peach; named lessons and weighted controls",
   "authoring_revision": "source/figma-dark/",
   "local_prototype": "dark/index.html",
-  "prototype": "Learning path → preselected Python question → lesson complete → learning path",
+  "prototype": "Learning path → three challenges with explanations and retry → skill completion → unlocked practice; saved progress supports return visits",
+  "interaction_source": "dark/prototype.js",
+  "interaction_styles": "dark/ux.css",
+  "storage_key": "fluffycode-learning-loop-v4",
+  "preview_states": ["review/dark/mobile-feedback.png", "review/dark/mobile-fill.png", "review/dark/mobile-retry.png", "review/dark/mobile-resume.png", "review/dark/desktop-lesson.png"],
   "review_status": "Local desktop and mobile images visually reviewed; awaiting user design review; Figma revision pending",
   "github_push_authorized": false
 }

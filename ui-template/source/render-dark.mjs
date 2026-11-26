@@ -39,14 +39,27 @@ try{
  if(!port&&!endpoint)throw Error('Chrome startup failed. '+launchLog);socket=new WebSocket(endpoint||'ws://127.0.0.1:'+port[0]+port[1]);await new Promise((r,j)=>{socket.addEventListener('open',r,{once:true});socket.addEventListener('error',j,{once:true});});
  socket.addEventListener('message',e=>{const m=JSON.parse(e.data);const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);});
  const layouts=[];
- for(const [id,width,height,name] of [['desktop',1440,1000,'desktop-dashboard'],['learn',390,844,'mobile-learn'],['lesson',390,844,'mobile-lesson'],['complete',390,844,'mobile-complete']]){
+ for(const [id,width,height,name,stage] of [['desktop',1440,1000,'desktop-dashboard'],['desktop',1280,1000,'desktop-compact','compact'],['learn',390,844,'mobile-learn'],['learn',390,844,'mobile-resume','resume'],['lesson',390,844,'mobile-lesson'],['lesson',390,844,'mobile-feedback','feedback'],['lesson',390,844,'mobile-retry','retry'],['lesson',390,844,'mobile-fill','fill'],['complete',390,844,'mobile-complete','complete'],['lesson',1440,1000,'desktop-lesson','feedback']]){
   const target=await call('Target.createTarget',{url:'about:blank'});const attached=await call('Target.attachToTarget',{targetId:target.targetId,flatten:true});const sid=attached.sessionId;
   await call('Page.enable',{},sid);await call('Runtime.enable',{},sid);await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false},sid);
+  await call('Page.addScriptToEvaluateOnNewDocument',{source:"if(!sessionStorage.getItem('fluffyCaptureStarted')){localStorage.removeItem('fluffycode-learning-loop-v4');sessionStorage.setItem('fluffyCaptureStarted','1');}"},sid);
   await call('Page.navigate',{url:pathToFileURL(join(root,'dark','index.html')).href+'#'+id},sid);
   for(let i=0;i<100;i++){if(await evaluate('Boolean(window.fluffyTemplate)',sid))break;await delay(50);}
   await evaluate('document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))))',sid);
   await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))',sid);
-  layouts.push(await evaluate(exportExpression,sid));
+  if(stage==='feedback')await evaluate("window.fluffyTemplate.start('named');window.fluffyTemplate.choose(1);window.fluffyTemplate.submit();",sid);
+  if(stage==='retry')await evaluate("window.fluffyTemplate.start('named');window.fluffyTemplate.choose(0);window.fluffyTemplate.submit();",sid);
+  if(stage==='fill')await evaluate("window.fluffyTemplate.start('named');window.fluffyTemplate.choose(1);window.fluffyTemplate.submit();window.fluffyTemplate.submit();window.fluffyTemplate.choose(0);",sid);
+  if(stage==='resume'){
+   await evaluate("window.fluffyTemplate.start('named');window.fluffyTemplate.choose(1);window.fluffyTemplate.submit();document.querySelector('[data-view=pause]').click();",sid);
+   await call('Page.reload',{},sid);await delay(250);
+   for(let attempt=0;attempt<100;attempt++){if(await evaluate('Boolean(window.fluffyTemplate)',sid))break;await delay(50);}
+   await evaluate('document.fonts.ready',sid);
+  }
+  if(stage==='complete')await evaluate("window.fluffyTemplate.start('named');for(const index of [1,0,2]){window.fluffyTemplate.choose(index);window.fluffyTemplate.submit();window.fluffyTemplate.submit();}",sid);
+  await evaluate('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))',sid);
+  await evaluate('document.activeElement?.blur()',sid);
+  if(!stage||stage==='complete')layouts.push(await evaluate(exportExpression,sid));
   const shot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false},sid);await writeFile(join(root,'review','dark',name+'.png'),Buffer.from(shot.data,'base64'));
   console.log(name+'.png');await call('Target.closeTarget',{targetId:target.targetId});
  }
