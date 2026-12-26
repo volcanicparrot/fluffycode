@@ -1,17 +1,15 @@
 # FluffyCode dark UI
 
-The current brief is a black default interface with density between the first decorative mockup and the sparse Duolingo revision. Keep the learning loop familiar while giving FluffyCode its own color and control system.
+The interface is monochrome and dark, with concise learning steps and an original FluffyCode voice. Use a restrained Liquid Glass-inspired treatment for depth; do not reproduce another product's screens, copy, or identity.
 
 ## Color and surfaces
 
-- Page: `#000000`.
-- Quiet panels: `#101013` / `#141117`.
-- Text: `#F5F3F8`; secondary text: `#A3A0AC`.
-- Nubi's violet `#A891E6` and lighter `#C4B4EE`: primary action, current lesson, selected answer.
-- Nubi's teal `#65BCA6`: completed learning state.
-- Nubi's peach `#F2AF83`: streak and earned XP.
+- Page: near-black with soft grayscale ambient light.
+- Surfaces: translucent black/white layers with low-contrast white edges.
+- Text: white primary, neutral gray secondary.
+- Actions and learning states: grayscale only; use shape, labels, and progress to communicate meaning, never hue alone.
 
-No colored page tint, decorative atmosphere, or glass layers. Colors identify state or action. DM Sans carries UI text and Roboto Mono is confined to code.
+Glass surfaces use backdrop blur, specular highlights, and soft edge lighting. Keep content readable if blur is unavailable or reduced transparency is preferred. DM Sans carries UI text and Roboto Mono is confined to code.
 
 ## Density and structure
 
@@ -21,7 +19,7 @@ Hearts and gem currency are excluded. The streak uses the Phosphor filled fire s
 
 ## Weight and lighting
 
-Primary buttons have a broad lit upper face, a darker violet lower bevel, a short extruded base, and a soft contact shadow. Depth follows one light direction. Pressing reduces the base and moves the control down 4px. Completed nodes are quieter; future lessons use low-contrast neutral surfaces.
+Primary buttons use a lit white upper face, a gray lower bevel, a short extruded base, and a soft contact shadow. Pressing reduces the base and moves the control down 4px. Completed and future states remain distinguishable by icons, labels, and contrast rather than color.
 
 ## Mascot
 
@@ -29,7 +27,9 @@ Nubi appears on lesson completion, where the character celebrates a concrete res
 
 ## Delivery
 
-The local HTML/CSS prototype and PNG exports are revision 4. The connected Figma file remains revision 2; the later revisions have not been synced after its Starter tool quota rejected edits. Measured editable-layer scripts are prepared under `source/figma-dark/`; they are pending execution and visual review in Figma. No flattened UI raster is used in those scripts.
+The local HTML/CSS prototype and PNG exports are revision 5. The connected Figma file remains revision 2 and the editable-layer scripts under `source/figma-dark/` still describe an earlier design; they have not been synced or visually reviewed in Figma. No flattened UI raster is used in those scripts.
+
+The web prototype has a monochrome glass skin in `glass.css`. It uses translucent layers, soft specular edges, blur, and a reduced-transparency fallback; the layout and learning states remain readable without color.
 
 ## Learning loop
 
@@ -42,3 +42,5 @@ Completion acknowledges the skill, first-attempt answers, actual elapsed active 
 Progress, answer selections, feedback state, paused sessions, completion state, and daily goal choice save locally. Switching to a review keeps the other session's draft. A replay earns session XP while unit completion is counted once per lesson. Starter XP, the two previously completed lessons, and the 12-day streak are illustrative data, not a connected account.
 
 The focal motion is the unlock changing state on completion. Routine motion acknowledges selection, answer confirmation, progress, and button press. Reduced-motion settings keep state and feedback visible while removing spatial animation.
+
+The first-unit guide is original FluffyCode material with seven short chapters: assignment, value types, output, f-strings, updating values, arithmetic, and a receipt program. A small editable code pad is available from guide examples and quiz questions, with line numbers and Tab indentation. It interprets only a constrained beginner subset locally; it is deliberately not a general-purpose Python runtime.

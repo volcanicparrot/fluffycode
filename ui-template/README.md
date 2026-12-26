@@ -1,15 +1,16 @@
 # FluffyCode · Dark learning UI
 
-Revision 4 builds a functional learning loop on the black, mascot-colored design: three short challenges, immediate explanations, earned XP, saved progress, and a next skill that unlocks when you finish. Completed lessons collapse so the current action is easy to find. Nubi appears on completion. The weighted violet controls, teal progress, peach streak, and black background remain the visual system.
+Revision 5 builds on the learning loop with a monochrome, Liquid Glass-inspired treatment: translucent grayscale surfaces, soft blur, reflective edges, and readable reduced-transparency fallbacks. The interface keeps three short challenges, immediate explanations, earned progress, and a next skill that unlocks when you finish. Nubi still appears on completion, rendered in grayscale.
 
 - [Open the local prototype](dark/index.html).
 - [Desktop preview](review/dark/desktop-dashboard.png), 1440 × 1000.
-- [Mobile review sheet](review/dark/mobile-flow.png), showing entry, answer feedback, and completion.
+- [Mobile Learn](review/dark/mobile-learn.png), [quiz feedback](review/dark/mobile-feedback.png), and [completion](review/dark/mobile-complete.png).
+- [Field guide](review/dark/field-guide.png), [mobile guide](review/dark/mobile-field-guide.png), and [mobile mini sandbox](review/dark/mobile-mini-sandbox.png).
 - [Fill activity](review/dark/mobile-fill.png), [retry feedback](review/dark/mobile-retry.png), and [resume after reload](review/dark/mobile-resume.png).
 - [Design decisions](dark/DESIGN.md).
 - [Existing Figma file](https://www.figma.com/design/c2FYr61URRa2df0LPnPI77) **still contains revision 2**. The dark and UX revisions remain pending after Figma's Starter quota rejected edits.
 
-The HTML prototype includes nine authored challenges in three sequential sessions, contextual hints, retry explanations, a token inserted into code, keyboard controls, a saved return point, daily goal choices, and completion that unlocks practice. Browser localStorage holds progress under `fluffycode-learning-loop-v4`. This is a design prototype with illustrative starter data and fixed Python examples, not the application learning runtime. DM Sans and Roboto Mono are bundled under the OFL; the filled streak flame comes from Phosphor under MIT. The Nubi asset is a snapshot of the approved committed artwork, preserving changes being made elsewhere in the workspace.
+The HTML prototype includes nine authored challenges in three sequential sessions, contextual hints, retry explanations, a token inserted into code, keyboard controls, a saved return point, daily goal choices, and completion that unlocks practice. Its seven-part first-unit field guide covers assignment, value types, output, f-strings, reassignment, arithmetic, and a small receipt program. Every guide example and quiz opens a lightweight code pad backed by a deliberately small Python-like interpreter with line numbers and Tab indentation. The interpreter supports assignments, numbers, quoted text, arithmetic, `print()` and f-strings; it does not evaluate arbitrary Python or access files, the network, or the host. Browser localStorage holds progress under `fluffycode-learning-loop-v4`. This remains a local design prototype with illustrative starter data, not the application learning runtime. The learning content and interaction patterns are original FluffyCode material; they do not reproduce another app's screens, copy, or branding. DM Sans and Roboto Mono are bundled under the OFL; the filled streak flame comes from Phosphor under MIT. The Nubi asset is a snapshot of the approved committed artwork, preserving changes being made elsewhere in the workspace.
 
 For a browser preview with consistent storage, serve this directory locally:
 
@@ -21,7 +22,7 @@ Then open `http://127.0.0.1:8766/dark/index.html`. The default route adapts to d
 
 `source/figma-dark/` contains pending editable Figma screen scripts. They reconstruct frames, text, vector icons, reusable components, and the approved mascot instance from measured browser layout. They have not been executed or visually reviewed in Figma. The JavaScript learning state machine lives in the local prototype; generated Figma screens do not implement that state machine. No complete-screen raster is imported as the design.
 
-To regenerate the previews and pending Figma source with locally installed Chrome, Node 22+, and Python with Pillow:
+To regenerate the desktop/mobile previews and pending Figma source with locally installed Chrome, Node 22+, and Python with Pillow:
 
 ```powershell
 node ui-template/source/render-dark.mjs

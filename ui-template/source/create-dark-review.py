@@ -12,15 +12,15 @@ draw = ImageDraw.Draw(sheet)
 font = ROOT / "assets" / "dm-sans.ttf"
 title = ImageFont.truetype(str(font), 27)
 label = ImageFont.truetype(str(font), 14)
-draw.text((32, 25), "FluffyCode / a rewarding learning loop", font=title, fill="#E5DEF8")
-draw.text((32, 66), "Start with purpose · get feedback · unlock the next skill", font=label, fill="#A99DB9")
+draw.text((32, 25), "FluffyCode / a rewarding learning loop", font=title, fill="#E5E5E7")
+draw.text((32, 66), "Start with purpose · get feedback · unlock the next skill", font=label, fill="#AAAAAE")
 for index, (name, heading) in enumerate([
     ("mobile-learn.png", "Learn"),
     ("mobile-feedback.png", "Immediate feedback"),
     ("mobile-complete.png", "An earned next step"),
 ]):
     x = 32 + index * 426
-    draw.text((x, 119), heading, font=label, fill="#BCA7D9")
+    draw.text((x, 119), heading, font=label, fill="#D0D0D3")
     screen = Image.open(REVIEW / name).convert("RGB")
     sheet.paste(screen, (x, 153))
 sheet.save(REVIEW / "mobile-flow.png")

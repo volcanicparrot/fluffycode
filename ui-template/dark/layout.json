@@ -12,7 +12,7 @@
       "width": 1440,
       "height": 1000,
       "kind": "frame",
-      "background": "rgb(0, 0, 0)",
+      "background": null,
       "gradient": null,
       "radius": 0,
       "border": {
@@ -31,11 +31,11 @@
           "width": 216,
           "height": 1000,
           "kind": "frame",
-          "background": "rgb(5, 5, 6)",
+          "background": "rgba(11, 11, 12, 0.72)",
           "gradient": null,
           "radius": 0,
           "border": {
-            "color": "rgb(245, 243, 248)",
+            "color": "rgba(255, 255, 255, 0.16)",
             "width": 0
           },
           "shadow": "none",
@@ -54,7 +54,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(245, 243, 248)",
+                "color": "rgb(237, 237, 238)",
                 "width": 0
               },
               "shadow": "none",
@@ -70,13 +70,13 @@
                   "height": 34,
                   "kind": "frame",
                   "background": null,
-                  "gradient": "linear-gradient(145deg, rgb(196, 180, 238), rgb(142, 115, 189))",
+                  "gradient": "linear-gradient(145deg, rgb(241, 241, 242), rgb(119, 119, 123))",
                   "radius": 11,
                   "border": {
-                    "color": "rgb(47, 36, 65)",
+                    "color": "rgb(21, 21, 22)",
                     "width": 0
                   },
-                  "shadow": "rgba(229, 222, 248, 0.667) 0px 1px 0px 0px inset, rgb(78, 65, 107) 0px 3px 0px 0px",
+                  "shadow": "rgba(255, 255, 255, 0.9) 0px 1px 0px 0px inset, rgb(69, 69, 73) 0px 3px 0px 0px",
                   "opacity": 1,
                   "clip": false,
                   "children": [
@@ -88,7 +88,7 @@
                       "width": 22,
                       "height": 22,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(47, 36, 65)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"22\" height=\"22\"><path d=\"m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20\" fill=\"none\" stroke=\"rgb(47, 36, 65)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(21, 21, 22)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"22\" height=\"22\"><path d=\"m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20\" fill=\"none\" stroke=\"rgb(21, 21, 22)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 },
@@ -97,14 +97,14 @@
                   "id": 6,
                   "x": 44,
                   "y": 2.5,
-                  "width": 103.5,
+                  "width": 103.5625,
                   "height": 29,
                   "kind": "frame",
                   "background": null,
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(245, 243, 248)",
+                    "color": "rgb(237, 237, 238)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -118,13 +118,13 @@
                       "text": "fluffycode",
                       "x": 0,
                       "y": 0,
-                      "width": 104.1,
+                      "width": 104.1625,
                       "height": 29,
                       "font": "DM Sans",
                       "weight": 750,
                       "size": 22,
                       "lineHeight": 26.4,
-                      "color": "rgb(245, 243, 248)",
+                      "color": "rgb(237, 237, 238)",
                       "spacing": -0.7,
                       "align": "start"
                     }
@@ -160,14 +160,14 @@
                   "height": 48,
                   "component": "Nav-Learn",
                   "kind": "frame",
-                  "background": "rgb(33, 27, 46)",
+                  "background": "rgba(255, 255, 255, 0.09)",
                   "gradient": null,
                   "radius": 12,
                   "border": {
-                    "color": "rgb(196, 180, 238)",
+                    "color": "rgb(255, 255, 255)",
                     "width": 0
                   },
-                  "shadow": "none",
+                  "shadow": "rgba(255, 255, 255, 0.08) 0px 0px 0px 1px inset",
                   "opacity": 1,
                   "clip": false,
                   "children": [
@@ -193,7 +193,7 @@
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(196, 180, 238)",
+                        "color": "rgb(255, 255, 255)",
                         "width": 0
                       },
                       "shadow": "none",
@@ -213,7 +213,7 @@
                           "weight": 550,
                           "size": 15,
                           "lineHeight": 18,
-                          "color": "rgb(196, 180, 238)",
+                          "color": "rgb(255, 255, 255)",
                           "spacing": 0,
                           "align": "center"
                         }
@@ -787,16 +787,16 @@
                   "height": 42,
                   "view": "courses",
                   "kind": "frame",
-                  "background": "rgb(18, 16, 21)",
+                  "background": "rgba(255, 255, 255, 0.055)",
                   "gradient": null,
                   "radius": 12,
                   "border": {
-                    "color": "rgb(48, 44, 57)",
+                    "color": "rgba(255, 255, 255, 0.16)",
                     "width": 1
                   },
-                  "shadow": "none",
+                  "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                   "opacity": 1,
-                  "clip": false,
+                  "clip": true,
                   "children": [
                     {
                       "name": "python-code",
@@ -948,16 +948,16 @@
                       "width": 792,
                       "height": 151.796875,
                       "kind": "frame",
-                      "background": "rgb(18, 17, 21)",
+                      "background": "rgba(255, 255, 255, 0.055)",
                       "gradient": null,
                       "radius": 18,
                       "border": {
-                        "color": "rgb(41, 38, 47)",
+                        "color": "rgba(255, 255, 255, 0.16)",
                         "width": 1
                       },
-                      "shadow": "none",
+                      "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                       "opacity": 1,
-                      "clip": false,
+                      "clip": true,
                       "children": [
                         {
                           "name": "unit-heading",
@@ -1009,7 +1009,7 @@
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(245, 243, 248)",
+                                    "color": "rgb(244, 244, 245)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -1029,7 +1029,7 @@
                                       "weight": 650,
                                       "size": 25,
                                       "lineHeight": 30,
-                                      "color": "rgb(245, 243, 248)",
+                                      "color": "rgb(244, 244, 245)",
                                       "spacing": -0.5,
                                       "align": "start"
                                     }
@@ -1378,7 +1378,7 @@
                           "gradient": null,
                           "radius": 0,
                           "border": {
-                            "color": "rgb(155, 203, 187)",
+                            "color": "rgb(222, 222, 225)",
                             "width": 0
                           },
                           "shadow": "none",
@@ -1393,7 +1393,7 @@
                               "width": 17,
                               "height": 17,
                               "kind": "svg",
-                              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(155, 203, 187)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(155, 203, 187)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                              "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                             },
                             {
                               "name": "SPAN",
@@ -1407,7 +1407,7 @@
                               "gradient": null,
                               "radius": 0,
                               "border": {
-                                "color": "rgb(155, 203, 187)",
+                                "color": "rgb(222, 222, 225)",
                                 "width": 0
                               },
                               "shadow": "none",
@@ -1427,7 +1427,7 @@
                                   "weight": 550,
                                   "size": 13,
                                   "lineHeight": 15.6,
-                                  "color": "rgb(155, 203, 187)",
+                                  "color": "rgb(222, 222, 225)",
                                   "spacing": 0,
                                   "align": "center"
                                 }
@@ -1474,16 +1474,16 @@
                           "width": 750,
                           "height": 285.6875,
                           "kind": "frame",
-                          "background": "rgb(20, 16, 24)",
+                          "background": "rgba(255, 255, 255, 0.055)",
                           "gradient": null,
                           "radius": 20,
                           "border": {
-                            "color": "rgb(68, 52, 81)",
+                            "color": "rgba(255, 255, 255, 0.22)",
                             "width": 1
                           },
-                          "shadow": "rgba(101, 80, 119, 0.22) 0px 1px 0px 0px inset",
+                          "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                           "opacity": 1,
-                          "clip": false,
+                          "clip": true,
                           "children": [
                             {
                               "name": "Lesson-Current",
@@ -1495,13 +1495,13 @@
                               "component": "Lesson-Current",
                               "kind": "frame",
                               "background": null,
-                              "gradient": "linear-gradient(145deg, rgb(196, 180, 238) 0%, rgb(173, 148, 229) 48%, rgb(148, 120, 199) 100%)",
+                              "gradient": "linear-gradient(150deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.055))",
                               "radius": 25,
                               "border": {
-                                "color": "rgba(215, 197, 255, 0.5)",
+                                "color": "rgba(255, 255, 255, 0.2)",
                                 "width": 1
                               },
-                              "shadow": "rgba(237, 227, 255, 0.62) 0px 2px 0px 0px inset, rgb(128, 96, 175) 0px -3px 1px 0px inset, rgb(85, 65, 111) 0px 5px 0px 0px, rgb(43, 30, 61) 0px 7px 0px 0px, rgba(0, 0, 0, 0.79) 0px 14px 17px 0px",
+                              "shadow": "rgba(255, 255, 255, 0.24) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.55) 0px 4px 0px 0px, rgba(0, 0, 0, 0.3) 0px 10px 18px 0px",
                               "opacity": 1,
                               "clip": false,
                               "children": [
@@ -1513,7 +1513,7 @@
                                   "width": 30,
                                   "height": 30,
                                   "kind": "svg",
-                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"rgb(53, 35, 66)\" stroke=\"rgb(53, 35, 66)\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"30\" height=\"30\"><path d=\"m9 5 10 7-10 7V5Z\" fill=\"rgb(53, 35, 66)\" stroke=\"rgb(53, 35, 66)\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"rgb(53, 35, 66)\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"30\" height=\"30\"><path d=\"m9 5 10 7-10 7V5Z\" fill=\"rgb(53, 35, 66)\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                 }
                               ]
                             },
@@ -1541,14 +1541,14 @@
                                   "id": 84,
                                   "x": 0,
                                   "y": 0,
-                                  "width": 100.90625,
+                                  "width": 100.921875,
                                   "height": 16,
                                   "kind": "frame",
                                   "background": null,
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(185, 167, 217)",
+                                    "color": "rgb(237, 237, 238)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -1560,14 +1560,14 @@
                                       "id": 85,
                                       "x": 0,
                                       "y": 0,
-                                      "width": 50.4375,
+                                      "width": 50.453125,
                                       "height": 16,
                                       "kind": "frame",
                                       "background": null,
                                       "gradient": null,
                                       "radius": 0,
                                       "border": {
-                                        "color": "rgb(185, 167, 217)",
+                                        "color": "rgb(237, 237, 238)",
                                         "width": 0
                                       },
                                       "shadow": "none",
@@ -1581,13 +1581,13 @@
                                           "text": "Lesson 3",
                                           "x": 0,
                                           "y": 0,
-                                          "width": 51.0375,
+                                          "width": 51.053125,
                                           "height": 16,
                                           "font": "DM Sans",
                                           "weight": 550,
                                           "size": 12,
                                           "lineHeight": 14.399999999999999,
-                                          "color": "rgb(185, 167, 217)",
+                                          "color": "rgb(237, 237, 238)",
                                           "spacing": 0,
                                           "align": "start"
                                         }
@@ -1596,7 +1596,7 @@
                                     {
                                       "name": "dot",
                                       "id": 87,
-                                      "x": 58.4375,
+                                      "x": 58.453125,
                                       "y": 6.5,
                                       "width": 3,
                                       "height": 3,
@@ -1605,7 +1605,7 @@
                                       "gradient": null,
                                       "radius": 50,
                                       "border": {
-                                        "color": "rgb(185, 167, 217)",
+                                        "color": "rgb(237, 237, 238)",
                                         "width": 0
                                       },
                                       "shadow": "none",
@@ -1616,7 +1616,7 @@
                                     {
                                       "name": "SPAN",
                                       "id": 88,
-                                      "x": 69.4375,
+                                      "x": 69.453125,
                                       "y": 0,
                                       "width": 31.46875,
                                       "height": 16,
@@ -1625,7 +1625,7 @@
                                       "gradient": null,
                                       "radius": 0,
                                       "border": {
-                                        "color": "rgb(185, 167, 217)",
+                                        "color": "rgb(237, 237, 238)",
                                         "width": 0
                                       },
                                       "shadow": "none",
@@ -1645,7 +1645,7 @@
                                           "weight": 550,
                                           "size": 12,
                                           "lineHeight": 14.399999999999999,
-                                          "color": "rgb(185, 167, 217)",
+                                          "color": "rgb(237, 237, 238)",
                                           "spacing": 0,
                                           "align": "start"
                                         }
@@ -1658,14 +1658,14 @@
                                   "id": 90,
                                   "x": 0,
                                   "y": 25,
-                                  "width": 272.359375,
+                                  "width": 272.375,
                                   "height": 33,
                                   "kind": "frame",
                                   "background": null,
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(245, 243, 248)",
+                                    "color": "rgb(244, 244, 245)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -1679,13 +1679,13 @@
                                       "text": "Named values & output",
                                       "x": 0,
                                       "y": 0,
-                                      "width": 272.959375,
+                                      "width": 272.975,
                                       "height": 33,
                                       "font": "DM Sans",
                                       "weight": 650,
                                       "size": 25,
                                       "lineHeight": 30,
-                                      "color": "rgb(245, 243, 248)",
+                                      "color": "rgb(244, 244, 245)",
                                       "spacing": -0.5,
                                       "align": "start"
                                     }
@@ -1988,13 +1988,13 @@
                                   "component": "Button-Primary",
                                   "kind": "frame",
                                   "background": null,
-                                  "gradient": "linear-gradient(160deg, rgb(198, 181, 240) 0%, rgb(175, 149, 229) 45%, rgb(155, 124, 207) 100%)",
+                                  "gradient": "linear-gradient(160deg, rgb(255, 255, 255) 0%, rgb(216, 216, 218) 48%, rgb(176, 176, 180) 100%)",
                                   "radius": 14,
                                   "border": {
-                                    "color": "rgba(218, 203, 250, 0.45)",
+                                    "color": "rgba(255, 255, 255, 0.62)",
                                     "width": 1
                                   },
-                                  "shadow": "rgba(243, 235, 255, 0.7) 0px 1px 0px 0px inset, rgb(139, 105, 183) 0px -2px 1px 0px inset, rgb(87, 64, 111) 0px 4px 0px 0px, rgb(40, 27, 56) 0px 6px 0px 0px, rgba(0, 0, 0, 0.64) 0px 12px 16px 0px",
+                                  "shadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(60, 60, 64, 0.18) 0px -2px 1px 0px inset, rgb(98, 98, 102) 0px 4px 0px 0px, rgb(41, 41, 44) 0px 6px 0px 0px, rgba(0, 0, 0, 0.42) 0px 12px 18px 0px",
                                   "opacity": 1,
                                   "clip": false,
                                   "children": [
@@ -2010,7 +2010,7 @@
                                       "gradient": null,
                                       "radius": 0,
                                       "border": {
-                                        "color": "rgb(41, 29, 59)",
+                                        "color": "rgb(17, 17, 17)",
                                         "width": 0
                                       },
                                       "shadow": "none",
@@ -2030,7 +2030,7 @@
                                           "weight": 750,
                                           "size": 14,
                                           "lineHeight": 16.8,
-                                          "color": "rgb(41, 29, 59)",
+                                          "color": "rgb(17, 17, 17)",
                                           "spacing": -0.1,
                                           "align": "center"
                                         }
@@ -2048,7 +2048,7 @@
                                       "gradient": null,
                                       "radius": 0,
                                       "border": {
-                                        "color": "rgb(41, 29, 59)",
+                                        "color": "rgb(17, 17, 17)",
                                         "width": 0
                                       },
                                       "shadow": "none",
@@ -2063,7 +2063,7 @@
                                           "width": 18,
                                           "height": 18,
                                           "kind": "svg",
-                                          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(41, 29, 59)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(41, 29, 59)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                          "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(17, 17, 17)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(17, 17, 17)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                         }
                                       ]
                                     }
@@ -2116,7 +2116,7 @@
                           "id": 114,
                           "x": 60,
                           "y": 394,
-                          "width": 217.828125,
+                          "width": 217.84375,
                           "height": 54,
                           "kind": "frame",
                           "background": null,
@@ -2140,13 +2140,13 @@
                               "component": "Lesson-Locked",
                               "kind": "frame",
                               "background": null,
-                              "gradient": "linear-gradient(145deg, rgb(34, 32, 40), rgb(20, 18, 24))",
+                              "gradient": "linear-gradient(150deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.055))",
                               "radius": 19,
                               "border": {
-                                "color": "rgb(52, 48, 60)",
+                                "color": "rgba(255, 255, 255, 0.2)",
                                 "width": 1
                               },
-                              "shadow": "rgba(77, 68, 95, 0.4) 0px 1px 0px 0px inset, rgb(11, 9, 14) 0px 3px 0px 0px, rgba(0, 0, 0, 0.6) 0px 8px 10px 0px",
+                              "shadow": "rgba(255, 255, 255, 0.24) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.55) 0px 4px 0px 0px, rgba(0, 0, 0, 0.3) 0px 10px 18px 0px",
                               "opacity": 1,
                               "clip": false,
                               "children": [
@@ -2158,7 +2158,7 @@
                                   "width": 21,
                                   "height": 21,
                                   "kind": "svg",
-                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(109, 102, 122)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"21\" height=\"21\"><rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"rgb(109, 102, 122)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></rect><path d=\"M8 10V6a4 4 0 0 1 8 0v4m-4 5v2\" fill=\"none\" stroke=\"rgb(109, 102, 122)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"21\" height=\"21\"><rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></rect><path d=\"M8 10V6a4 4 0 0 1 8 0v4m-4 5v2\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                 }
                               ]
                             },
@@ -2167,7 +2167,7 @@
                               "id": 117,
                               "x": 82,
                               "y": 5,
-                              "width": 135.828125,
+                              "width": 135.84375,
                               "height": 44,
                               "kind": "frame",
                               "background": null,
@@ -2186,7 +2186,7 @@
                                   "id": 118,
                                   "x": 0,
                                   "y": 0,
-                                  "width": 135.828125,
+                                  "width": 135.84375,
                                   "height": 20,
                                   "kind": "frame",
                                   "background": null,
@@ -2224,7 +2224,7 @@
                                   "id": 120,
                                   "x": 0,
                                   "y": 28,
-                                  "width": 135.828125,
+                                  "width": 135.84375,
                                   "height": 16,
                                   "kind": "frame",
                                   "background": null,
@@ -2245,7 +2245,7 @@
                                       "text": "Unlocks after this lesson",
                                       "x": 0,
                                       "y": 0,
-                                      "width": 136.428125,
+                                      "width": 136.44375,
                                       "height": 16,
                                       "font": "DM Sans",
                                       "weight": 400,
@@ -2290,13 +2290,13 @@
                               "component": "Lesson-Challenge",
                               "kind": "frame",
                               "background": null,
-                              "gradient": "linear-gradient(145deg, rgb(34, 32, 40), rgb(20, 18, 24))",
+                              "gradient": "linear-gradient(150deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.055))",
                               "radius": 19,
                               "border": {
-                                "color": "rgb(52, 48, 60)",
+                                "color": "rgba(255, 255, 255, 0.2)",
                                 "width": 1
                               },
-                              "shadow": "rgba(77, 68, 95, 0.4) 0px 1px 0px 0px inset, rgb(11, 9, 14) 0px 3px 0px 0px, rgba(0, 0, 0, 0.6) 0px 8px 10px 0px",
+                              "shadow": "rgba(255, 255, 255, 0.24) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.55) 0px 4px 0px 0px, rgba(0, 0, 0, 0.3) 0px 10px 18px 0px",
                               "opacity": 1,
                               "clip": false,
                               "children": [
@@ -2308,7 +2308,7 @@
                                   "width": 21,
                                   "height": 21,
                                   "kind": "svg",
-                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(109, 102, 122)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"21\" height=\"21\"><path d=\"M5 21V3m0 1c4-4 9 4 14 0v10c-5 4-10-4-14 0\" fill=\"none\" stroke=\"rgb(109, 102, 122)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"21\" height=\"21\"><path d=\"M5 21V3m0 1c4-4 9 4 14 0v10c-5 4-10-4-14 0\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                 }
                               ]
                             },
@@ -2442,16 +2442,16 @@
                       "width": 324,
                       "height": 182.1875,
                       "kind": "frame",
-                      "background": "rgb(17, 16, 19)",
+                      "background": "rgba(255, 255, 255, 0.055)",
                       "gradient": null,
                       "radius": 18,
                       "border": {
-                        "color": "rgb(41, 38, 47)",
+                        "color": "rgba(255, 255, 255, 0.16)",
                         "width": 1
                       },
-                      "shadow": "none",
+                      "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                       "opacity": 1,
-                      "clip": false,
+                      "clip": true,
                       "children": [
                         {
                           "name": "streak-title",
@@ -2534,7 +2534,7 @@
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(245, 243, 248)",
+                                    "color": "rgb(244, 244, 245)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2554,7 +2554,7 @@
                                       "weight": 650,
                                       "size": 20,
                                       "lineHeight": 24,
-                                      "color": "rgb(245, 243, 248)",
+                                      "color": "rgb(244, 244, 245)",
                                       "spacing": -0.3,
                                       "align": "start"
                                     }
@@ -2568,11 +2568,11 @@
                                   "width": 144.4375,
                                   "height": 19.1875,
                                   "kind": "frame",
-                                  "background": null,
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(166, 156, 153)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2592,7 +2592,7 @@
                                       "weight": 400,
                                       "size": 12,
                                       "lineHeight": 19.2,
-                                      "color": "rgb(166, 156, 153)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
@@ -2648,11 +2648,11 @@
                                   "width": 10.03125,
                                   "height": 16,
                                   "kind": "frame",
-                                  "background": null,
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(156, 146, 149)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2672,7 +2672,7 @@
                                       "weight": 400,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(156, 146, 149)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
@@ -2686,11 +2686,11 @@
                                   "width": 29,
                                   "height": 29,
                                   "kind": "frame",
-                                  "background": "rgb(58, 41, 32)",
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 50,
                                   "border": {
-                                    "color": "rgb(242, 175, 131)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2705,7 +2705,7 @@
                                       "width": 15,
                                       "height": 15,
                                       "kind": "svg",
-                                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(242, 175, 131)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"15\" height=\"15\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(242, 175, 131)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"15\" height=\"15\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                     }
                                   ]
                                 }
@@ -2738,11 +2738,11 @@
                                   "width": 6.75,
                                   "height": 16,
                                   "kind": "frame",
-                                  "background": null,
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(156, 146, 149)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2762,7 +2762,7 @@
                                       "weight": 400,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(156, 146, 149)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
@@ -2776,11 +2776,11 @@
                                   "width": 29,
                                   "height": 29,
                                   "kind": "frame",
-                                  "background": "rgb(58, 41, 32)",
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 50,
                                   "border": {
-                                    "color": "rgb(242, 175, 131)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2795,7 +2795,7 @@
                                       "width": 15,
                                       "height": 15,
                                       "kind": "svg",
-                                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(242, 175, 131)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"15\" height=\"15\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(242, 175, 131)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"15\" height=\"15\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                     }
                                   ]
                                 }
@@ -2828,11 +2828,11 @@
                                   "width": 11.640625,
                                   "height": 16,
                                   "kind": "frame",
-                                  "background": null,
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(156, 146, 149)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2852,7 +2852,7 @@
                                       "weight": 400,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(156, 146, 149)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
@@ -2866,11 +2866,11 @@
                                   "width": 29,
                                   "height": 29,
                                   "kind": "frame",
-                                  "background": "rgb(58, 41, 32)",
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 50,
                                   "border": {
-                                    "color": "rgb(242, 175, 131)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2885,7 +2885,7 @@
                                       "width": 15,
                                       "height": 15,
                                       "kind": "svg",
-                                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(242, 175, 131)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"15\" height=\"15\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(242, 175, 131)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"15\" height=\"15\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                     }
                                   ]
                                 }
@@ -2918,11 +2918,11 @@
                                   "width": 6.75,
                                   "height": 16,
                                   "kind": "frame",
-                                  "background": null,
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(156, 146, 149)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -2942,47 +2942,40 @@
                                       "weight": 400,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(156, 146, 149)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
                                   ]
                                 },
                                 {
-                                  "name": "today",
+                                  "name": "done",
                                   "id": 159,
                                   "x": 0,
                                   "y": 27,
                                   "width": 29,
                                   "height": 29,
                                   "kind": "frame",
-                                  "background": "rgb(36, 26, 21)",
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 50,
                                   "border": {
-                                    "color": "rgb(183, 126, 88)",
-                                    "width": 1
+                                    "color": "rgba(255, 255, 255, 0.2)",
+                                    "width": 0
                                   },
                                   "shadow": "none",
                                   "opacity": 1,
                                   "clip": false,
                                   "children": [
                                     {
-                                      "kind": "text",
+                                      "name": {},
                                       "id": 160,
-                                      "name": "26",
-                                      "text": "26",
-                                      "x": 7.203125,
-                                      "y": 6.5,
-                                      "width": 15.19375,
-                                      "height": 16,
-                                      "font": "DM Sans",
-                                      "weight": 600,
-                                      "size": 12,
-                                      "lineHeight": 14.399999999999999,
-                                      "color": "rgb(242, 175, 131)",
-                                      "spacing": 0,
-                                      "align": "start"
+                                      "x": 7,
+                                      "y": 7,
+                                      "width": 15,
+                                      "height": 15,
+                                      "kind": "svg",
+                                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"15\" height=\"15\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                     }
                                   ]
                                 }
@@ -3015,11 +3008,11 @@
                                   "width": 6.453125,
                                   "height": 16,
                                   "kind": "frame",
-                                  "background": null,
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(156, 146, 149)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -3039,25 +3032,25 @@
                                       "weight": 400,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(156, 146, 149)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
                                   ]
                                 },
                                 {
-                                  "name": "next",
+                                  "name": "done",
                                   "id": 164,
                                   "x": 0,
                                   "y": 27,
                                   "width": 29,
                                   "height": 29,
                                   "kind": "frame",
-                                  "background": "rgb(32, 27, 27)",
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 50,
                                   "border": {
-                                    "color": "rgb(169, 156, 158)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -3065,21 +3058,14 @@
                                   "clip": false,
                                   "children": [
                                     {
-                                      "kind": "text",
+                                      "name": {},
                                       "id": 165,
-                                      "name": "27",
-                                      "text": "27",
-                                      "x": 7.8125,
-                                      "y": 6.5,
-                                      "width": 13.959375,
-                                      "height": 16,
-                                      "font": "DM Sans",
-                                      "weight": 600,
-                                      "size": 12,
-                                      "lineHeight": 14.399999999999999,
-                                      "color": "rgb(169, 156, 158)",
-                                      "spacing": 0,
-                                      "align": "start"
+                                      "x": 7,
+                                      "y": 7,
+                                      "width": 15,
+                                      "height": 15,
+                                      "kind": "svg",
+                                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"15\" height=\"15\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(212, 212, 214)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                     }
                                   ]
                                 }
@@ -3112,11 +3098,11 @@
                                   "width": 6.984375,
                                   "height": 16,
                                   "kind": "frame",
-                                  "background": null,
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(156, 146, 149)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -3136,26 +3122,26 @@
                                       "weight": 400,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(156, 146, 149)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
                                   ]
                                 },
                                 {
-                                  "name": "next",
+                                  "name": "today",
                                   "id": 169,
                                   "x": 0,
                                   "y": 27,
                                   "width": 29,
                                   "height": 29,
                                   "kind": "frame",
-                                  "background": "rgb(32, 27, 27)",
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 50,
                                   "border": {
-                                    "color": "rgb(169, 156, 158)",
-                                    "width": 0
+                                    "color": "rgba(255, 255, 255, 0.2)",
+                                    "width": 1
                                   },
                                   "shadow": "none",
                                   "opacity": 1,
@@ -3164,17 +3150,17 @@
                                     {
                                       "kind": "text",
                                       "id": 170,
-                                      "name": "28",
-                                      "text": "28",
-                                      "x": 7.296875,
+                                      "name": "26",
+                                      "text": "26",
+                                      "x": 7.203125,
                                       "y": 6.5,
-                                      "width": 14.990625,
+                                      "width": 15.19375,
                                       "height": 16,
                                       "font": "DM Sans",
                                       "weight": 600,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(169, 156, 158)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
@@ -3209,11 +3195,11 @@
                                   "width": 6.984375,
                                   "height": 16,
                                   "kind": "frame",
-                                  "background": null,
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 0,
                                   "border": {
-                                    "color": "rgb(156, 146, 149)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -3233,7 +3219,7 @@
                                       "weight": 400,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(156, 146, 149)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
@@ -3247,11 +3233,11 @@
                                   "width": 29,
                                   "height": 29,
                                   "kind": "frame",
-                                  "background": "rgb(32, 27, 27)",
+                                  "background": "rgba(255, 255, 255, 0.1)",
                                   "gradient": null,
                                   "radius": 50,
                                   "border": {
-                                    "color": "rgb(169, 156, 158)",
+                                    "color": "rgba(255, 255, 255, 0.2)",
                                     "width": 0
                                   },
                                   "shadow": "none",
@@ -3261,17 +3247,17 @@
                                     {
                                       "kind": "text",
                                       "id": 175,
-                                      "name": "29",
-                                      "text": "29",
-                                      "x": 7.21875,
+                                      "name": "27",
+                                      "text": "27",
+                                      "x": 7.8125,
                                       "y": 6.5,
-                                      "width": 15.146875,
+                                      "width": 13.959375,
                                       "height": 16,
                                       "font": "DM Sans",
                                       "weight": 600,
                                       "size": 12,
                                       "lineHeight": 14.399999999999999,
-                                      "color": "rgb(169, 156, 158)",
+                                      "color": "rgb(212, 212, 214)",
                                       "spacing": 0,
                                       "align": "start"
                                     }
@@ -3291,14 +3277,14 @@
                       "width": 324,
                       "height": 188,
                       "kind": "frame",
-                      "background": null,
+                      "background": "rgba(255, 255, 255, 0.055)",
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(245, 243, 248)",
+                        "color": "rgba(255, 255, 255, 0.16)",
                         "width": 0
                       },
-                      "shadow": "none",
+                      "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                       "opacity": 1,
                       "clip": false,
                       "children": [
@@ -3372,7 +3358,7 @@
                               "gradient": null,
                               "radius": 0,
                               "border": {
-                                "color": "rgb(195, 173, 215)",
+                                "color": "rgb(222, 222, 225)",
                                 "width": 0
                               },
                               "shadow": "none",
@@ -3392,7 +3378,7 @@
                                   "weight": 400,
                                   "size": 12,
                                   "lineHeight": 14.399999999999999,
-                                  "color": "rgb(195, 173, 215)",
+                                  "color": "rgb(222, 222, 225)",
                                   "spacing": 0,
                                   "align": "center"
                                 }
@@ -3468,14 +3454,14 @@
                               "width": 30,
                               "height": 30,
                               "kind": "frame",
-                              "background": "rgb(29, 24, 38)",
+                              "background": "rgba(255, 255, 255, 0.055)",
                               "gradient": null,
                               "radius": 10,
                               "border": {
-                                "color": "rgb(173, 150, 216)",
+                                "color": "rgba(255, 255, 255, 0.16)",
                                 "width": 0
                               },
-                              "shadow": "none",
+                              "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                               "opacity": 1,
                               "clip": false,
                               "children": [
@@ -3487,7 +3473,7 @@
                                   "width": 16,
                                   "height": 16,
                                   "kind": "svg",
-                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(173, 150, 216)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"16\" height=\"16\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"rgb(173, 150, 216)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></circle><circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"none\" stroke=\"rgb(173, 150, 216)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></circle><circle cx=\"12\" cy=\"12\" r=\"1\" fill=\"none\" stroke=\"rgb(173, 150, 216)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></circle></svg>"
+                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"16\" height=\"16\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></circle><circle cx=\"12\" cy=\"12\" r=\"5\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></circle><circle cx=\"12\" cy=\"12\" r=\"1\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></circle></svg>"
                                 }
                               ]
                             },
@@ -3600,7 +3586,7 @@
                               "gradient": null,
                               "radius": 0,
                               "border": {
-                                "color": "rgb(184, 167, 202)",
+                                "color": "rgb(222, 222, 225)",
                                 "width": 0
                               },
                               "shadow": "none",
@@ -3620,7 +3606,7 @@
                                   "weight": 400,
                                   "size": 12,
                                   "lineHeight": 14.399999999999999,
-                                  "color": "rgb(184, 167, 202)",
+                                  "color": "rgb(222, 222, 225)",
                                   "spacing": 0,
                                   "align": "start"
                                 }
@@ -3655,14 +3641,14 @@
                               "width": 30,
                               "height": 30,
                               "kind": "frame",
-                              "background": "rgb(29, 24, 38)",
+                              "background": "rgba(255, 255, 255, 0.055)",
                               "gradient": null,
                               "radius": 10,
                               "border": {
-                                "color": "rgb(173, 150, 216)",
+                                "color": "rgba(255, 255, 255, 0.16)",
                                 "width": 0
                               },
-                              "shadow": "none",
+                              "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                               "opacity": 1,
                               "clip": false,
                               "children": [
@@ -3674,7 +3660,7 @@
                                   "width": 16,
                                   "height": 16,
                                   "kind": "svg",
-                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(173, 150, 216)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"16\" height=\"16\"><path d=\"m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20\" fill=\"none\" stroke=\"rgb(173, 150, 216)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"16\" height=\"16\"><path d=\"m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                 }
                               ]
                             },
@@ -3787,14 +3773,14 @@
                       "width": 324,
                       "height": 202.1875,
                       "kind": "frame",
-                      "background": null,
+                      "background": "rgba(255, 255, 255, 0.055)",
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(40, 35, 47)",
+                        "color": "rgba(255, 255, 255, 0.16)",
                         "width": 1
                       },
-                      "shadow": "none",
+                      "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                       "opacity": 1,
                       "clip": false,
                       "children": [
@@ -4032,16 +4018,16 @@
                           "height": 44,
                           "component": "Button-Secondary",
                           "kind": "frame",
-                          "background": "rgb(25, 21, 31)",
+                          "background": "rgba(255, 255, 255, 0.055)",
                           "gradient": null,
                           "radius": 12,
                           "border": {
-                            "color": "rgb(58, 51, 69)",
+                            "color": "rgba(255, 255, 255, 0.16)",
                             "width": 1
                           },
-                          "shadow": "rgba(78, 67, 87, 0.36) 0px 1px 0px 0px inset, rgb(10, 8, 13) 0px 3px 0px 0px",
+                          "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                           "opacity": 1,
-                          "clip": false,
+                          "clip": true,
                           "children": [
                             {
                               "name": "SPAN",
@@ -4055,7 +4041,7 @@
                               "gradient": null,
                               "radius": 0,
                               "border": {
-                                "color": "rgb(201, 184, 226)",
+                                "color": "rgb(232, 232, 234)",
                                 "width": 0
                               },
                               "shadow": "none",
@@ -4075,7 +4061,7 @@
                                   "weight": 650,
                                   "size": 13,
                                   "lineHeight": 15.6,
-                                  "color": "rgb(201, 184, 226)",
+                                  "color": "rgb(232, 232, 234)",
                                   "spacing": 0,
                                   "align": "center"
                                 }
@@ -4093,7 +4079,7 @@
                               "gradient": null,
                               "radius": 0,
                               "border": {
-                                "color": "rgb(201, 184, 226)",
+                                "color": "rgb(232, 232, 234)",
                                 "width": 0
                               },
                               "shadow": "none",
@@ -4108,7 +4094,7 @@
                                   "width": 17,
                                   "height": 17,
                                   "kind": "svg",
-                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(201, 184, 226)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(201, 184, 226)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(232, 232, 234)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(232, 232, 234)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                                 }
                               ]
                             }
@@ -4138,7 +4124,7 @@
       "width": 390,
       "height": 844,
       "kind": "frame",
-      "background": "rgb(0, 0, 0)",
+      "background": null,
       "gradient": null,
       "radius": 0,
       "border": {
@@ -4504,7 +4490,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(191, 169, 230)",
+                "color": "rgb(237, 237, 238)",
                 "width": 0
               },
               "shadow": "none",
@@ -4523,7 +4509,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(191, 169, 230)",
+                    "color": "rgb(237, 237, 238)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -4538,7 +4524,7 @@
                       "width": 18,
                       "height": 18,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(191, 169, 230)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20\" fill=\"none\" stroke=\"rgb(191, 169, 230)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(237, 237, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20\" fill=\"none\" stroke=\"rgb(237, 237, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 },
@@ -4554,7 +4540,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(191, 169, 230)",
+                    "color": "rgb(237, 237, 238)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -4574,7 +4560,7 @@
                       "weight": 550,
                       "size": 13,
                       "lineHeight": 15.6,
-                      "color": "rgb(191, 169, 230)",
+                      "color": "rgb(237, 237, 238)",
                       "spacing": 0,
                       "align": "center"
                     }
@@ -4592,7 +4578,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(191, 169, 230)",
+                    "color": "rgb(237, 237, 238)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -4607,7 +4593,7 @@
                       "width": 12,
                       "height": 12,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(191, 169, 230)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"12\" height=\"12\"><path d=\"m6 9 6 6 6-6\" fill=\"none\" stroke=\"rgb(191, 169, 230)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(237, 237, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"12\" height=\"12\"><path d=\"m6 9 6 6 6-6\" fill=\"none\" stroke=\"rgb(237, 237, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 }
@@ -4625,7 +4611,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(145, 134, 159)",
+                "color": "rgb(237, 237, 238)",
                 "width": 0
               },
               "shadow": "none",
@@ -4645,7 +4631,7 @@
                   "weight": 400,
                   "size": 12,
                   "lineHeight": 14.399999999999999,
-                  "color": "rgb(145, 134, 159)",
+                  "color": "rgb(237, 237, 238)",
                   "spacing": 0,
                   "align": "start"
                 }
@@ -4661,30 +4647,62 @@
           "width": 350,
           "height": 125.09375,
           "kind": "frame",
-          "background": "rgb(20, 17, 23)",
+          "background": "rgba(255, 255, 255, 0.055)",
           "gradient": null,
           "radius": 16,
           "border": {
-            "color": "rgb(48, 42, 57)",
+            "color": "rgba(255, 255, 255, 0.16)",
             "width": 1
           },
-          "shadow": "none",
+          "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
           "opacity": 1,
-          "clip": false,
+          "clip": true,
           "children": [
             {
-              "name": "H2",
+              "name": "Open the first program and values guide",
               "id": 31,
+              "x": 304,
+              "y": 12,
+              "width": 34,
+              "height": 34,
+              "view": "guide",
+              "kind": "frame",
+              "background": "rgba(255, 255, 255, 0.08)",
+              "gradient": null,
+              "radius": 11,
+              "border": {
+                "color": "rgba(255, 255, 255, 0.2)",
+                "width": 1
+              },
+              "shadow": "none",
+              "opacity": 1,
+              "clip": false,
+              "children": [
+                {
+                  "name": {},
+                  "id": 32,
+                  "x": 8.5,
+                  "y": 8.5,
+                  "width": 17,
+                  "height": 17,
+                  "kind": "svg",
+                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><path d=\"M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4V4Zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3V4Z\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                }
+              ]
+            },
+            {
+              "name": "H2",
+              "id": 33,
               "x": 21,
               "y": 19,
-              "width": 308,
+              "width": 270,
               "height": 56.09375,
               "kind": "frame",
               "background": null,
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(245, 243, 248)",
+                "color": "rgb(244, 244, 245)",
                 "width": 0
               },
               "shadow": "none",
@@ -4693,7 +4711,7 @@
               "children": [
                 {
                   "kind": "text",
-                  "id": 32,
+                  "id": 34,
                   "name": "First program",
                   "text": "First program",
                   "x": 0,
@@ -4704,13 +4722,13 @@
                   "weight": 650,
                   "size": 23,
                   "lineHeight": 28.06,
-                  "color": "rgb(245, 243, 248)",
+                  "color": "rgb(244, 244, 245)",
                   "spacing": -0.4,
                   "align": "start"
                 },
                 {
                   "kind": "text",
-                  "id": 33,
+                  "id": 35,
                   "name": "& values",
                   "text": "& values",
                   "x": 0,
@@ -4721,7 +4739,7 @@
                   "weight": 650,
                   "size": 23,
                   "lineHeight": 28.06,
-                  "color": "rgb(245, 243, 248)",
+                  "color": "rgb(244, 244, 245)",
                   "spacing": -0.4,
                   "align": "start"
                 }
@@ -4729,7 +4747,7 @@
             },
             {
               "name": "unit-progress",
-              "id": 34,
+              "id": 36,
               "x": 21,
               "y": 90.09375,
               "width": 308,
@@ -4748,7 +4766,7 @@
               "children": [
                 {
                   "name": "progress-track",
-                  "id": 35,
+                  "id": 37,
                   "x": 0,
                   "y": 5,
                   "width": 207.9375,
@@ -4767,7 +4785,7 @@
                   "children": [
                     {
                       "name": "DIV",
-                      "id": 36,
+                      "id": 38,
                       "x": 0,
                       "y": 0,
                       "width": 83.171875,
@@ -4789,7 +4807,7 @@
                 },
                 {
                   "name": "course-completion",
-                  "id": 37,
+                  "id": 39,
                   "x": 219.9375,
                   "y": 0,
                   "width": 88.0625,
@@ -4808,7 +4826,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 38,
+                      "id": 40,
                       "name": "2 of 5 complete",
                       "text": "2 of 5 complete",
                       "x": 0,
@@ -4831,7 +4849,7 @@
         },
         {
           "name": "mobile-path",
-          "id": 39,
+          "id": 41,
           "x": 20,
           "y": 307,
           "width": 350,
@@ -4850,7 +4868,7 @@
           "children": [
             {
               "name": "Completed-history-toggle",
-              "id": 40,
+              "id": 42,
               "x": 3,
               "y": 0,
               "width": 350,
@@ -4861,7 +4879,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(146, 196, 177)",
+                "color": "rgb(222, 222, 225)",
                 "width": 0
               },
               "shadow": "none",
@@ -4870,17 +4888,17 @@
               "children": [
                 {
                   "name": {},
-                  "id": 41,
+                  "id": 43,
                   "x": 8,
                   "y": 13,
                   "width": 17,
                   "height": 17,
                   "kind": "svg",
-                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(146, 196, 177)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(146, 196, 177)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                 },
                 {
                   "name": "SPAN",
-                  "id": 42,
+                  "id": 44,
                   "x": 35,
                   "y": 13,
                   "width": 128.25,
@@ -4890,7 +4908,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(146, 196, 177)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -4899,7 +4917,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 43,
+                      "id": 45,
                       "name": "2 lessons completed",
                       "text": "2 lessons completed",
                       "x": 0,
@@ -4910,7 +4928,7 @@
                       "weight": 550,
                       "size": 13,
                       "lineHeight": 15.6,
-                      "color": "rgb(146, 196, 177)",
+                      "color": "rgb(222, 222, 225)",
                       "spacing": 0,
                       "align": "center"
                     }
@@ -4918,7 +4936,7 @@
                 },
                 {
                   "name": "expand-chevron",
-                  "id": 44,
+                  "id": 46,
                   "x": 180.25,
                   "y": 10.5,
                   "width": 22,
@@ -4937,7 +4955,7 @@
                   "children": [
                     {
                       "name": {},
-                      "id": 45,
+                      "id": 47,
                       "x": 0,
                       "y": 0,
                       "width": 22,
@@ -4951,7 +4969,7 @@
             },
             {
               "name": "mobile-step current-step",
-              "id": 46,
+              "id": 48,
               "x": 0,
               "y": 64,
               "width": 350,
@@ -4970,7 +4988,7 @@
               "children": [
                 {
                   "name": "Lesson-Current-Mobile",
-                  "id": 47,
+                  "id": 49,
                   "x": 0,
                   "y": 3,
                   "width": 68,
@@ -4978,31 +4996,31 @@
                   "component": "Lesson-Current-Mobile",
                   "kind": "frame",
                   "background": null,
-                  "gradient": "linear-gradient(145deg, rgb(196, 180, 238) 0%, rgb(173, 148, 229) 48%, rgb(148, 120, 199) 100%)",
+                  "gradient": "linear-gradient(150deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.055))",
                   "radius": 23,
                   "border": {
-                    "color": "rgba(215, 197, 255, 0.5)",
+                    "color": "rgba(255, 255, 255, 0.2)",
                     "width": 1
                   },
-                  "shadow": "rgba(237, 227, 255, 0.62) 0px 2px 0px 0px inset, rgb(128, 96, 175) 0px -3px 1px 0px inset, rgb(85, 65, 111) 0px 5px 0px 0px, rgb(43, 30, 61) 0px 7px 0px 0px, rgba(0, 0, 0, 0.79) 0px 14px 17px 0px",
+                  "shadow": "rgba(255, 255, 255, 0.24) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.55) 0px 4px 0px 0px, rgba(0, 0, 0, 0.3) 0px 10px 18px 0px",
                   "opacity": 1,
                   "clip": false,
                   "children": [
                     {
                       "name": {},
-                      "id": 48,
+                      "id": 50,
                       "x": 19,
                       "y": 18,
                       "width": 30,
                       "height": 30,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"rgb(53, 35, 66)\" stroke=\"rgb(53, 35, 66)\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"30\" height=\"30\"><path d=\"m9 5 10 7-10 7V5Z\" fill=\"rgb(53, 35, 66)\" stroke=\"rgb(53, 35, 66)\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"rgb(53, 35, 66)\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"30\" height=\"30\"><path d=\"m9 5 10 7-10 7V5Z\" fill=\"rgb(53, 35, 66)\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.5px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 },
                 {
                   "name": "DIV",
-                  "id": 49,
+                  "id": 51,
                   "x": 86,
                   "y": 0,
                   "width": 264,
@@ -5021,7 +5039,7 @@
                   "children": [
                     {
                       "name": "lesson-meta",
-                      "id": 50,
+                      "id": 52,
                       "x": 0,
                       "y": 0,
                       "width": 264,
@@ -5031,7 +5049,7 @@
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(185, 164, 218)",
+                        "color": "rgb(237, 237, 238)",
                         "width": 0
                       },
                       "shadow": "none",
@@ -5040,7 +5058,7 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 51,
+                          "id": 53,
                           "name": "Lesson 3 · 3 min",
                           "text": "Lesson 3 · 3 min",
                           "x": 0,
@@ -5051,7 +5069,7 @@
                           "weight": 550,
                           "size": 12,
                           "lineHeight": 14.399999999999999,
-                          "color": "rgb(185, 164, 218)",
+                          "color": "rgb(237, 237, 238)",
                           "spacing": 0,
                           "align": "start"
                         }
@@ -5059,7 +5077,7 @@
                     },
                     {
                       "name": "STRONG",
-                      "id": 52,
+                      "id": 54,
                       "x": 0,
                       "y": 23,
                       "width": 243,
@@ -5078,12 +5096,12 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 53,
+                          "id": 55,
                           "name": "Named values & output",
                           "text": "Named values & output",
                           "x": 0,
                           "y": -1,
-                          "width": 233.615625,
+                          "width": 233.6,
                           "height": 28,
                           "font": "DM Sans",
                           "weight": 600,
@@ -5101,7 +5119,7 @@
             },
             {
               "name": "Button-Primary-Mobile",
-              "id": 54,
+              "id": 56,
               "x": 0,
               "y": 264,
               "width": 350,
@@ -5109,19 +5127,19 @@
               "component": "Button-Primary-Mobile",
               "kind": "frame",
               "background": null,
-              "gradient": "linear-gradient(160deg, rgb(198, 181, 240) 0%, rgb(175, 149, 229) 45%, rgb(155, 124, 207) 100%)",
+              "gradient": "linear-gradient(160deg, rgb(255, 255, 255) 0%, rgb(216, 216, 218) 48%, rgb(176, 176, 180) 100%)",
               "radius": 14,
               "border": {
-                "color": "rgba(218, 203, 250, 0.45)",
+                "color": "rgba(255, 255, 255, 0.62)",
                 "width": 1
               },
-              "shadow": "rgba(243, 235, 255, 0.7) 0px 1px 0px 0px inset, rgb(139, 105, 183) 0px -2px 1px 0px inset, rgb(87, 64, 111) 0px 4px 0px 0px, rgb(40, 27, 56) 0px 6px 0px 0px, rgba(0, 0, 0, 0.64) 0px 12px 16px 0px",
+              "shadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(60, 60, 64, 0.18) 0px -2px 1px 0px inset, rgb(98, 98, 102) 0px 4px 0px 0px, rgb(41, 41, 44) 0px 6px 0px 0px, rgba(0, 0, 0, 0.42) 0px 12px 18px 0px",
               "opacity": 1,
               "clip": false,
               "children": [
                 {
                   "name": "SPAN",
-                  "id": 55,
+                  "id": 57,
                   "x": 21,
                   "y": 16.5,
                   "width": 127.859375,
@@ -5131,7 +5149,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(41, 29, 59)",
+                    "color": "rgb(17, 17, 17)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -5140,7 +5158,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 56,
+                      "id": 58,
                       "name": "Start lesson · 3 min",
                       "text": "Start lesson · 3 min",
                       "x": 0,
@@ -5151,7 +5169,7 @@
                       "weight": 750,
                       "size": 14,
                       "lineHeight": 16.8,
-                      "color": "rgb(41, 29, 59)",
+                      "color": "rgb(17, 17, 17)",
                       "spacing": -0.1,
                       "align": "center"
                     }
@@ -5159,7 +5177,7 @@
                 },
                 {
                   "name": "I",
-                  "id": 57,
+                  "id": 59,
                   "x": 311,
                   "y": 16.5,
                   "width": 18,
@@ -5169,7 +5187,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(41, 29, 59)",
+                    "color": "rgb(17, 17, 17)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -5178,13 +5196,13 @@
                   "children": [
                     {
                       "name": {},
-                      "id": 58,
+                      "id": 60,
                       "x": 0,
                       "y": 0,
                       "width": 18,
                       "height": 18,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(41, 29, 59)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(41, 29, 59)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(17, 17, 17)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(17, 17, 17)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 }
@@ -5192,10 +5210,10 @@
             },
             {
               "name": "mobile-step next-step",
-              "id": 59,
+              "id": 61,
               "x": 8,
               "y": 382,
-              "width": 196.828125,
+              "width": 196.84375,
               "height": 40.1875,
               "kind": "frame",
               "background": null,
@@ -5211,7 +5229,7 @@
               "children": [
                 {
                   "name": "Lesson-Locked-Mobile",
-                  "id": 60,
+                  "id": 62,
                   "x": 0,
                   "y": 0.09375,
                   "width": 44,
@@ -5219,34 +5237,34 @@
                   "component": "Lesson-Locked-Mobile",
                   "kind": "frame",
                   "background": null,
-                  "gradient": "linear-gradient(145deg, rgb(34, 32, 40), rgb(20, 18, 24))",
+                  "gradient": "linear-gradient(150deg, rgba(255, 255, 255, 0.19), rgba(255, 255, 255, 0.055))",
                   "radius": 14,
                   "border": {
-                    "color": "rgb(52, 48, 60)",
+                    "color": "rgba(255, 255, 255, 0.2)",
                     "width": 1
                   },
-                  "shadow": "rgba(77, 68, 95, 0.4) 0px 1px 0px 0px inset, rgb(11, 9, 14) 0px 3px 0px 0px, rgba(0, 0, 0, 0.6) 0px 8px 10px 0px",
+                  "shadow": "rgba(255, 255, 255, 0.24) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.55) 0px 4px 0px 0px, rgba(0, 0, 0, 0.3) 0px 10px 18px 0px",
                   "opacity": 1,
                   "clip": false,
                   "children": [
                     {
                       "name": {},
-                      "id": 61,
+                      "id": 63,
                       "x": 13.5,
                       "y": 11.5,
                       "width": 17,
                       "height": 17,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(109, 102, 122)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"rgb(109, 102, 122)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></rect><path d=\"M8 10V6a4 4 0 0 1 8 0v4m-4 5v2\" fill=\"none\" stroke=\"rgb(109, 102, 122)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"17\" height=\"17\"><rect x=\"5\" y=\"10\" width=\"14\" height=\"11\" rx=\"3\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></rect><path d=\"M8 10V6a4 4 0 0 1 8 0v4m-4 5v2\" fill=\"none\" stroke=\"rgb(238, 238, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 },
                 {
                   "name": "DIV",
-                  "id": 62,
+                  "id": 64,
                   "x": 61,
                   "y": 0,
-                  "width": 135.828125,
+                  "width": 135.84375,
                   "height": 40.1875,
                   "kind": "frame",
                   "background": null,
@@ -5262,10 +5280,10 @@
                   "children": [
                     {
                       "name": "STRONG",
-                      "id": 63,
+                      "id": 65,
                       "x": 0,
                       "y": 0,
-                      "width": 135.828125,
+                      "width": 135.84375,
                       "height": 18.1875,
                       "kind": "frame",
                       "background": null,
@@ -5281,7 +5299,7 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 64,
+                          "id": 66,
                           "name": "Practice your skills",
                           "text": "Practice your skills",
                           "x": 0,
@@ -5300,10 +5318,10 @@
                     },
                     {
                       "name": "SPAN",
-                      "id": 65,
+                      "id": 67,
                       "x": 0,
                       "y": 24.1875,
-                      "width": 135.828125,
+                      "width": 135.84375,
                       "height": 16,
                       "kind": "frame",
                       "background": null,
@@ -5319,12 +5337,12 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 66,
+                          "id": 68,
                           "name": "Unlocks after this lesson",
                           "text": "Unlocks after this lesson",
                           "x": 0,
                           "y": 0,
-                          "width": 136.428125,
+                          "width": 136.44375,
                           "height": 16,
                           "font": "DM Sans",
                           "weight": 400,
@@ -5342,7 +5360,7 @@
             },
             {
               "name": "mobile-current-info",
-              "id": 67,
+              "id": 69,
               "x": 88,
               "y": 151,
               "width": 262,
@@ -5361,7 +5379,7 @@
               "children": [
                 {
                   "name": "P",
-                  "id": 68,
+                  "id": 70,
                   "x": 0,
                   "y": 0,
                   "width": 262,
@@ -5380,7 +5398,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 69,
+                      "id": 71,
                       "name": "Make a personalized greeting with named ",
                       "text": "Make a personalized greeting with named values.",
                       "x": 0,
@@ -5399,7 +5417,7 @@
                 },
                 {
                   "name": "session-map",
-                  "id": 70,
+                  "id": 72,
                   "x": 0,
                   "y": 57,
                   "width": 262,
@@ -5418,7 +5436,7 @@
                   "children": [
                     {
                       "name": "SPAN",
-                      "id": 71,
+                      "id": 73,
                       "x": 0,
                       "y": 0,
                       "width": 47.359375,
@@ -5437,7 +5455,7 @@
                       "children": [
                         {
                           "name": "I",
-                          "id": 72,
+                          "id": 74,
                           "x": 0,
                           "y": 0,
                           "width": 17,
@@ -5456,7 +5474,7 @@
                           "children": [
                             {
                               "kind": "text",
-                              "id": 73,
+                              "id": 75,
                               "name": "1",
                               "text": "1",
                               "x": 6.609375,
@@ -5475,7 +5493,7 @@
                         },
                         {
                           "kind": "text",
-                          "id": 74,
+                          "id": 76,
                           "name": "Read",
                           "text": "Read",
                           "x": 22,
@@ -5494,7 +5512,7 @@
                     },
                     {
                       "name": "SPAN",
-                      "id": 75,
+                      "id": 77,
                       "x": 60.359375,
                       "y": 0,
                       "width": 35.515625,
@@ -5513,7 +5531,7 @@
                       "children": [
                         {
                           "name": "I",
-                          "id": 76,
+                          "id": 78,
                           "x": 0,
                           "y": 0,
                           "width": 17,
@@ -5532,7 +5550,7 @@
                           "children": [
                             {
                               "kind": "text",
-                              "id": 77,
+                              "id": 79,
                               "name": "2",
                               "text": "2",
                               "x": 5.546875,
@@ -5551,7 +5569,7 @@
                         },
                         {
                           "kind": "text",
-                          "id": 78,
+                          "id": 80,
                           "name": "Fill",
                           "text": "Fill",
                           "x": 22,
@@ -5570,7 +5588,7 @@
                     },
                     {
                       "name": "SPAN",
-                      "id": 79,
+                      "id": 81,
                       "x": 108.875,
                       "y": 0,
                       "width": 51.65625,
@@ -5589,7 +5607,7 @@
                       "children": [
                         {
                           "name": "I",
-                          "id": 80,
+                          "id": 82,
                           "x": 0,
                           "y": 0,
                           "width": 17,
@@ -5608,7 +5626,7 @@
                           "children": [
                             {
                               "kind": "text",
-                              "id": 81,
+                              "id": 83,
                               "name": "3",
                               "text": "3",
                               "x": 5.4375,
@@ -5627,7 +5645,7 @@
                         },
                         {
                           "kind": "text",
-                          "id": 82,
+                          "id": 84,
                           "name": "Apply",
                           "text": "Apply",
                           "x": 22,
@@ -5650,7 +5668,7 @@
             },
             {
               "name": "mobile-session-note",
-              "id": 83,
+              "id": 85,
               "x": 0,
               "y": 334,
               "width": 350,
@@ -5669,7 +5687,7 @@
               "children": [
                 {
                   "kind": "text",
-                  "id": 84,
+                  "id": 86,
                   "name": "3 challenges · progress saves as you go",
                   "text": "3 challenges · progress saves as you go",
                   "x": 66.296875,
@@ -5690,26 +5708,26 @@
         },
         {
           "name": "Main navigation",
-          "id": 85,
+          "id": 87,
           "x": 0,
           "y": 758,
           "width": 390,
           "height": 66,
           "kind": "frame",
-          "background": "rgb(7, 6, 8)",
+          "background": "rgba(12, 12, 13, 0.78)",
           "gradient": null,
           "radius": 0,
           "border": {
-            "color": "rgb(40, 34, 47)",
+            "color": "rgba(255, 255, 255, 0.16)",
             "width": 1
           },
-          "shadow": "none",
+          "shadow": "rgba(0, 0, 0, 0.2) 0px -12px 30px 0px",
           "opacity": 1,
           "clip": false,
           "children": [
             {
               "name": "selected",
-              "id": 86,
+              "id": 88,
               "x": 15.25,
               "y": 3.5,
               "width": 67,
@@ -5720,7 +5738,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(196, 180, 238)",
+                "color": "rgb(237, 237, 238)",
                 "width": 0
               },
               "shadow": "none",
@@ -5729,17 +5747,17 @@
               "children": [
                 {
                   "name": {},
-                  "id": 87,
+                  "id": 89,
                   "x": 22.5,
                   "y": 8.5,
                   "width": 22,
                   "height": 22,
                   "kind": "svg",
-                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(196, 180, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"22\" height=\"22\"><path d=\"M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4V4Zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3V4Z\" fill=\"none\" stroke=\"rgb(196, 180, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(237, 237, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"22\" height=\"22\"><path d=\"M4 4h6a3 3 0 0 1 3 3v14a4 4 0 0 0-4-2H4V4Zm16 0h-4a3 3 0 0 0-3 3v14a4 4 0 0 1 4-2h3V4Z\" fill=\"none\" stroke=\"rgb(237, 237, 238)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                 },
                 {
                   "name": "SPAN",
-                  "id": 88,
+                  "id": 90,
                   "x": 18.734375,
                   "y": 37.5,
                   "width": 29.515625,
@@ -5749,7 +5767,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(196, 180, 238)",
+                    "color": "rgb(237, 237, 238)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -5758,7 +5776,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 89,
+                      "id": 91,
                       "name": "Learn",
                       "text": "Learn",
                       "x": 0,
@@ -5769,7 +5787,7 @@
                       "weight": 550,
                       "size": 11,
                       "lineHeight": 13.2,
-                      "color": "rgb(196, 180, 238)",
+                      "color": "rgb(237, 237, 238)",
                       "spacing": 0,
                       "align": "center"
                     }
@@ -5779,7 +5797,7 @@
             },
             {
               "name": "BUTTON",
-              "id": 90,
+              "id": 92,
               "x": 112.75,
               "y": 3.5,
               "width": 67,
@@ -5799,7 +5817,7 @@
               "children": [
                 {
                   "name": {},
-                  "id": 91,
+                  "id": 93,
                   "x": 22.5,
                   "y": 8.5,
                   "width": 22,
@@ -5809,7 +5827,7 @@
                 },
                 {
                   "name": "SPAN",
-                  "id": 92,
+                  "id": 94,
                   "x": 11.390625,
                   "y": 37.5,
                   "width": 44.203125,
@@ -5828,7 +5846,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 93,
+                      "id": 95,
                       "name": "Practice",
                       "text": "Practice",
                       "x": 0,
@@ -5849,7 +5867,7 @@
             },
             {
               "name": "BUTTON",
-              "id": 94,
+              "id": 96,
               "x": 210.25,
               "y": 3.5,
               "width": 67,
@@ -5869,7 +5887,7 @@
               "children": [
                 {
                   "name": {},
-                  "id": 95,
+                  "id": 97,
                   "x": 22.5,
                   "y": 8.5,
                   "width": 22,
@@ -5879,7 +5897,7 @@
                 },
                 {
                   "name": "SPAN",
-                  "id": 96,
+                  "id": 98,
                   "x": 10.5625,
                   "y": 37.5,
                   "width": 45.859375,
@@ -5898,7 +5916,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 97,
+                      "id": 99,
                       "name": "Progress",
                       "text": "Progress",
                       "x": 0,
@@ -5919,7 +5937,7 @@
             },
             {
               "name": "BUTTON",
-              "id": 98,
+              "id": 100,
               "x": 307.75,
               "y": 3.5,
               "width": 67,
@@ -5939,7 +5957,7 @@
               "children": [
                 {
                   "name": {},
-                  "id": 99,
+                  "id": 101,
                   "x": 22.5,
                   "y": 8.5,
                   "width": 22,
@@ -5949,7 +5967,7 @@
                 },
                 {
                   "name": "SPAN",
-                  "id": 100,
+                  "id": 102,
                   "x": 24,
                   "y": 37.5,
                   "width": 18.984375,
@@ -5968,7 +5986,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 101,
+                      "id": 103,
                       "name": "You",
                       "text": "You",
                       "x": 0,
@@ -5991,7 +6009,7 @@
         },
         {
           "name": "home-indicator",
-          "id": 102,
+          "id": 104,
           "x": 135,
           "y": 832,
           "width": 120,
@@ -6011,7 +6029,7 @@
         },
         {
           "name": "unit-goal",
-          "id": 103,
+          "id": 105,
           "x": 20,
           "y": 278,
           "width": 350,
@@ -6030,10 +6048,10 @@
           "children": [
             {
               "name": "SPAN",
-              "id": 104,
+              "id": 106,
               "x": 0,
               "y": 0,
-              "width": 137.484375,
+              "width": 137.46875,
               "height": 14,
               "kind": "frame",
               "background": null,
@@ -6049,7 +6067,7 @@
               "children": [
                 {
                   "name": {},
-                  "id": 105,
+                  "id": 107,
                   "x": 0,
                   "y": 0,
                   "width": 14,
@@ -6059,10 +6077,10 @@
                 },
                 {
                   "name": "SPAN",
-                  "id": 106,
+                  "id": 108,
                   "x": 20,
                   "y": 0,
-                  "width": 117.484375,
+                  "width": 117.46875,
                   "height": 14,
                   "kind": "frame",
                   "background": null,
@@ -6078,12 +6096,12 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 107,
+                      "id": 109,
                       "name": "10 XP to your daily goal",
                       "text": "10 XP to your daily goal",
                       "x": 0,
                       "y": 0,
-                      "width": 118.084375,
+                      "width": 118.06875,
                       "height": 14,
                       "font": "DM Sans",
                       "weight": 400,
@@ -6099,7 +6117,7 @@
             },
             {
               "name": "tiny-track",
-              "id": 108,
+              "id": 110,
               "x": 274,
               "y": 5,
               "width": 76,
@@ -6118,7 +6136,7 @@
               "children": [
                 {
                   "name": "SPAN",
-                  "id": 109,
+                  "id": 111,
                   "x": 0,
                   "y": 0,
                   "width": 50.65625,
@@ -6156,7 +6174,7 @@
       "width": 390,
       "height": 844,
       "kind": "frame",
-      "background": "rgb(0, 0, 0)",
+      "background": null,
       "gradient": null,
       "radius": 0,
       "border": {
@@ -6484,7 +6502,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(180, 165, 200)",
+                "color": "rgb(237, 237, 238)",
                 "width": 0
               },
               "shadow": "none",
@@ -6504,7 +6522,7 @@
                   "weight": 550,
                   "size": 12,
                   "lineHeight": 14.399999999999999,
-                  "color": "rgb(180, 165, 200)",
+                  "color": "rgb(237, 237, 238)",
                   "spacing": 0,
                   "align": "start"
                 }
@@ -6581,7 +6599,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(199, 176, 224)",
+                "color": "rgb(237, 237, 238)",
                 "width": 0
               },
               "shadow": "none",
@@ -6601,7 +6619,7 @@
                   "weight": 400,
                   "size": 11,
                   "lineHeight": 13.2,
-                  "color": "rgb(199, 176, 224)",
+                  "color": "rgb(237, 237, 238)",
                   "spacing": 0,
                   "align": "start"
                 }
@@ -6615,7 +6633,7 @@
           "x": 20,
           "y": 160,
           "width": 350,
-          "height": 459.015625,
+          "height": 506.015625,
           "kind": "frame",
           "background": null,
           "gradient": null,
@@ -6640,7 +6658,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(245, 243, 248)",
+                "color": "rgb(244, 244, 245)",
                 "width": 0
               },
               "shadow": "none",
@@ -6660,7 +6678,7 @@
                   "weight": 650,
                   "size": 26,
                   "lineHeight": 31.72,
-                  "color": "rgb(245, 243, 248)",
+                  "color": "rgb(244, 244, 245)",
                   "spacing": -0.5,
                   "align": "start"
                 }
@@ -6712,16 +6730,16 @@
               "width": 350,
               "height": 116,
               "kind": "frame",
-              "background": "rgb(18, 17, 21)",
+              "background": "rgba(255, 255, 255, 0.055)",
               "gradient": null,
-              "radius": 15,
+              "radius": 14,
               "border": {
-                "color": "rgb(49, 43, 58)",
+                "color": "rgba(255, 255, 255, 0.16)",
                 "width": 1
               },
-              "shadow": "none",
+              "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
               "opacity": 1,
-              "clip": false,
+              "clip": true,
               "children": [
                 {
                   "name": "code-title",
@@ -6735,7 +6753,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(166, 156, 181)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -6754,7 +6772,7 @@
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(166, 156, 181)",
+                        "color": "rgb(222, 222, 225)",
                         "width": 0
                       },
                       "shadow": "none",
@@ -6774,7 +6792,7 @@
                           "weight": 400,
                           "size": 12,
                           "lineHeight": 14.399999999999999,
-                          "color": "rgb(166, 156, 181)",
+                          "color": "rgb(222, 222, 225)",
                           "spacing": 0,
                           "align": "start"
                         }
@@ -6832,7 +6850,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(220, 212, 231)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -6889,7 +6907,7 @@
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(220, 212, 231)",
+                        "color": "rgb(222, 222, 225)",
                         "width": 0
                       },
                       "shadow": "none",
@@ -6909,7 +6927,7 @@
                           "weight": 400,
                           "size": 13,
                           "lineHeight": 19.5,
-                          "color": "rgb(220, 212, 231)",
+                          "color": "rgb(222, 222, 225)",
                           "spacing": 0,
                           "align": "start"
                         }
@@ -6929,7 +6947,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(220, 212, 231)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -6986,7 +7004,7 @@
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(220, 212, 231)",
+                        "color": "rgb(222, 222, 225)",
                         "width": 0
                       },
                       "shadow": "none",
@@ -7006,7 +7024,7 @@
                           "weight": 400,
                           "size": 13,
                           "lineHeight": 19.5,
-                          "color": "rgb(220, 212, 231)",
+                          "color": "rgb(222, 222, 225)",
                           "spacing": 0,
                           "align": "start"
                         }
@@ -7017,10 +7035,69 @@
               ]
             },
             {
-              "name": "answers",
+              "name": "try-code-button",
               "id": 47,
               "x": 0,
-              "y": 221.015625,
+              "y": 208.015625,
+              "width": 350,
+              "height": 38,
+              "kind": "frame",
+              "background": "rgba(255, 255, 255, 0.055)",
+              "gradient": null,
+              "radius": 11,
+              "border": {
+                "color": "rgba(255, 255, 255, 0.16)",
+                "width": 1
+              },
+              "shadow": "none",
+              "opacity": 1,
+              "clip": false,
+              "children": [
+                {
+                  "name": "SPAN",
+                  "id": 48,
+                  "x": 13,
+                  "y": 12,
+                  "width": 169.25,
+                  "height": 14,
+                  "kind": "frame",
+                  "background": null,
+                  "gradient": null,
+                  "radius": 0,
+                  "border": {
+                    "color": "rgb(237, 237, 238)",
+                    "width": 0
+                  },
+                  "shadow": "none",
+                  "opacity": 1,
+                  "clip": false,
+                  "children": [
+                    {
+                      "kind": "text",
+                      "id": 49,
+                      "name": "Try this code in the mini sandbox",
+                      "text": "Try this code in the mini sandbox",
+                      "x": 0,
+                      "y": 0,
+                      "width": 169.85,
+                      "height": 14,
+                      "font": "DM Sans",
+                      "weight": 400,
+                      "size": 11,
+                      "lineHeight": 13.2,
+                      "color": "rgb(237, 237, 238)",
+                      "spacing": 0,
+                      "align": "left"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "answers",
+              "id": 50,
+              "x": 0,
+              "y": 268.015625,
               "width": 350,
               "height": 184,
               "kind": "frame",
@@ -7037,7 +7114,7 @@
               "children": [
                 {
                   "name": "sr-only",
-                  "id": 48,
+                  "id": 51,
                   "x": 0,
                   "y": 0,
                   "width": 1,
@@ -7056,7 +7133,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 49,
+                      "id": 52,
                       "name": "Choose the output",
                       "text": "Choose the output",
                       "x": 0,
@@ -7075,27 +7152,27 @@
                 },
                 {
                   "name": "Answer-Default",
-                  "id": 50,
+                  "id": 53,
                   "x": 0,
                   "y": 0,
                   "width": 350,
                   "height": 54,
                   "component": "Answer-Default",
                   "kind": "frame",
-                  "background": "rgb(17, 16, 20)",
+                  "background": "rgba(255, 255, 255, 0.055)",
                   "gradient": null,
-                  "radius": 13,
+                  "radius": 14,
                   "border": {
-                    "color": "rgb(52, 45, 64)",
+                    "color": "rgba(255, 255, 255, 0.16)",
                     "width": 1
                   },
-                  "shadow": "rgb(7, 5, 9) 0px 2px 0px 0px",
+                  "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                   "opacity": 1,
-                  "clip": false,
+                  "clip": true,
                   "children": [
                     {
                       "name": "key",
-                      "id": 51,
+                      "id": 54,
                       "x": 16,
                       "y": 14.5,
                       "width": 24,
@@ -7114,7 +7191,7 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 52,
+                          "id": 55,
                           "name": "1",
                           "text": "1",
                           "x": 10.171875,
@@ -7133,7 +7210,7 @@
                     },
                     {
                       "name": "CODE",
-                      "id": 53,
+                      "id": 56,
                       "x": 54,
                       "y": 18,
                       "width": 70.21875,
@@ -7143,7 +7220,7 @@
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(211, 201, 224)",
+                        "color": "rgb(222, 222, 225)",
                         "width": 0
                       },
                       "shadow": "none",
@@ -7152,7 +7229,7 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 54,
+                          "id": 57,
                           "name": "Hi, name!",
                           "text": "Hi, name!",
                           "x": 0,
@@ -7163,7 +7240,7 @@
                           "weight": 400,
                           "size": 13,
                           "lineHeight": 15.6,
-                          "color": "rgb(211, 201, 224)",
+                          "color": "rgb(222, 222, 225)",
                           "spacing": 0,
                           "align": "center"
                         }
@@ -7173,27 +7250,27 @@
                 },
                 {
                   "name": "Answer-Default",
-                  "id": 55,
+                  "id": 58,
                   "x": 0,
                   "y": 65,
                   "width": 350,
                   "height": 54,
                   "component": "Answer-Default",
                   "kind": "frame",
-                  "background": "rgb(17, 16, 20)",
+                  "background": "rgba(255, 255, 255, 0.055)",
                   "gradient": null,
-                  "radius": 13,
+                  "radius": 14,
                   "border": {
-                    "color": "rgb(52, 45, 64)",
+                    "color": "rgba(255, 255, 255, 0.16)",
                     "width": 1
                   },
-                  "shadow": "rgb(7, 5, 9) 0px 2px 0px 0px",
+                  "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                   "opacity": 1,
-                  "clip": false,
+                  "clip": true,
                   "children": [
                     {
                       "name": "key",
-                      "id": 56,
+                      "id": 59,
                       "x": 16,
                       "y": 14.5,
                       "width": 24,
@@ -7212,7 +7289,7 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 57,
+                          "id": 60,
                           "name": "2",
                           "text": "2",
                           "x": 8.78125,
@@ -7231,7 +7308,7 @@
                     },
                     {
                       "name": "CODE",
-                      "id": 58,
+                      "id": 61,
                       "x": 54,
                       "y": 18,
                       "width": 70.21875,
@@ -7241,7 +7318,7 @@
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(211, 201, 224)",
+                        "color": "rgb(222, 222, 225)",
                         "width": 0
                       },
                       "shadow": "none",
@@ -7250,7 +7327,7 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 59,
+                          "id": 62,
                           "name": "Hi, Nubi!",
                           "text": "Hi, Nubi!",
                           "x": 0,
@@ -7261,7 +7338,7 @@
                           "weight": 400,
                           "size": 13,
                           "lineHeight": 15.6,
-                          "color": "rgb(211, 201, 224)",
+                          "color": "rgb(222, 222, 225)",
                           "spacing": 0,
                           "align": "center"
                         }
@@ -7271,27 +7348,27 @@
                 },
                 {
                   "name": "Answer-Default",
-                  "id": 60,
+                  "id": 63,
                   "x": 0,
                   "y": 130,
                   "width": 350,
                   "height": 54,
                   "component": "Answer-Default",
                   "kind": "frame",
-                  "background": "rgb(17, 16, 20)",
+                  "background": "rgba(255, 255, 255, 0.055)",
                   "gradient": null,
-                  "radius": 13,
+                  "radius": 14,
                   "border": {
-                    "color": "rgb(52, 45, 64)",
+                    "color": "rgba(255, 255, 255, 0.16)",
                     "width": 1
                   },
-                  "shadow": "rgb(7, 5, 9) 0px 2px 0px 0px",
+                  "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
                   "opacity": 1,
-                  "clip": false,
+                  "clip": true,
                   "children": [
                     {
                       "name": "key",
-                      "id": 61,
+                      "id": 64,
                       "x": 16,
                       "y": 14.5,
                       "width": 24,
@@ -7310,7 +7387,7 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 62,
+                          "id": 65,
                           "name": "3",
                           "text": "3",
                           "x": 8.71875,
@@ -7329,7 +7406,7 @@
                     },
                     {
                       "name": "CODE",
-                      "id": 63,
+                      "id": 66,
                       "x": 54,
                       "y": 18,
                       "width": 85.828125,
@@ -7339,7 +7416,7 @@
                       "gradient": null,
                       "radius": 0,
                       "border": {
-                        "color": "rgb(211, 201, 224)",
+                        "color": "rgb(222, 222, 225)",
                         "width": 0
                       },
                       "shadow": "none",
@@ -7348,7 +7425,7 @@
                       "children": [
                         {
                           "kind": "text",
-                          "id": 64,
+                          "id": 67,
                           "name": "Hi, {name}!",
                           "text": "Hi, {name}!",
                           "x": 0,
@@ -7359,7 +7436,7 @@
                           "weight": 400,
                           "size": 13,
                           "lineHeight": 15.6,
-                          "color": "rgb(211, 201, 224)",
+                          "color": "rgb(222, 222, 225)",
                           "spacing": 0,
                           "align": "center"
                         }
@@ -7371,9 +7448,9 @@
             },
             {
               "name": "hint",
-              "id": 65,
+              "id": 68,
               "x": 0,
-              "y": 417.015625,
+              "y": 464.015625,
               "width": 94.265625,
               "height": 42,
               "view": "hint",
@@ -7382,7 +7459,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(169, 150, 195)",
+                "color": "rgb(222, 222, 225)",
                 "width": 0
               },
               "shadow": "none",
@@ -7391,7 +7468,7 @@
               "children": [
                 {
                   "name": "I",
-                  "id": 66,
+                  "id": 69,
                   "x": 0,
                   "y": 13,
                   "width": 16,
@@ -7401,7 +7478,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(169, 150, 195)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -7410,19 +7487,19 @@
                   "children": [
                     {
                       "name": {},
-                      "id": 67,
+                      "id": 70,
                       "x": 0,
                       "y": 0,
                       "width": 16,
                       "height": 16,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(169, 150, 195)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"16\" height=\"16\"><path d=\"M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 3H9l-1-3Z\" fill=\"none\" stroke=\"rgb(169, 150, 195)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"16\" height=\"16\"><path d=\"M9 18h6m-5 3h4M8 14a6 6 0 1 1 8 0l-1 3H9l-1-3Z\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 },
                 {
                   "name": "SPAN",
-                  "id": 68,
+                  "id": 71,
                   "x": 24,
                   "y": 13,
                   "width": 70.265625,
@@ -7432,7 +7509,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(169, 150, 195)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -7441,7 +7518,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 69,
+                      "id": 72,
                       "name": "Need a hint?",
                       "text": "Need a hint?",
                       "x": 0,
@@ -7452,7 +7529,7 @@
                       "weight": 400,
                       "size": 12,
                       "lineHeight": 14.399999999999999,
-                      "color": "rgb(169, 150, 195)",
+                      "color": "rgb(222, 222, 225)",
                       "spacing": 0,
                       "align": "center"
                     }
@@ -7464,17 +7541,17 @@
         },
         {
           "name": "lesson-footer",
-          "id": 70,
+          "id": 73,
           "x": 0,
           "y": 734,
           "width": 390,
           "height": 82,
           "kind": "frame",
-          "background": "rgb(0, 0, 0)",
+          "background": "rgba(12, 12, 13, 0.78)",
           "gradient": null,
           "radius": 0,
           "border": {
-            "color": "rgb(34, 29, 40)",
+            "color": "rgba(255, 255, 255, 0.16)",
             "width": 1
           },
           "shadow": "none",
@@ -7483,7 +7560,7 @@
           "children": [
             {
               "name": "Button-Primary-Mobile",
-              "id": 71,
+              "id": 74,
               "x": 20,
               "y": 18,
               "width": 350,
@@ -7491,19 +7568,19 @@
               "component": "Button-Primary-Mobile",
               "kind": "frame",
               "background": null,
-              "gradient": "linear-gradient(160deg, rgb(198, 181, 240) 0%, rgb(175, 149, 229) 45%, rgb(155, 124, 207) 100%)",
+              "gradient": "linear-gradient(160deg, rgb(255, 255, 255) 0%, rgb(216, 216, 218) 48%, rgb(176, 176, 180) 100%)",
               "radius": 14,
               "border": {
-                "color": "rgba(218, 203, 250, 0.45)",
+                "color": "rgba(255, 255, 255, 0.62)",
                 "width": 1
               },
-              "shadow": "rgba(243, 235, 255, 0.7) 0px 1px 0px 0px inset, rgb(139, 105, 183) 0px -2px 1px 0px inset, rgb(87, 64, 111) 0px 4px 0px 0px, rgb(40, 27, 56) 0px 6px 0px 0px, rgba(0, 0, 0, 0.64) 0px 12px 16px 0px",
+              "shadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(60, 60, 64, 0.18) 0px -2px 1px 0px inset, rgb(98, 98, 102) 0px 4px 0px 0px, rgb(41, 41, 44) 0px 6px 0px 0px, rgba(0, 0, 0, 0.42) 0px 12px 18px 0px",
               "opacity": 1,
               "clip": false,
               "children": [
                 {
                   "name": "SPAN",
-                  "id": 72,
+                  "id": 75,
                   "x": 21,
                   "y": 15,
                   "width": 102.75,
@@ -7513,7 +7590,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(41, 29, 59)",
+                    "color": "rgb(119, 119, 119)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -7522,7 +7599,7 @@
                   "children": [
                     {
                       "kind": "text",
-                      "id": 73,
+                      "id": 76,
                       "name": "Check answer",
                       "text": "Check answer",
                       "x": 0,
@@ -7533,7 +7610,7 @@
                       "weight": 750,
                       "size": 15,
                       "lineHeight": 18,
-                      "color": "rgb(41, 29, 59)",
+                      "color": "rgb(119, 119, 119)",
                       "spacing": -0.1,
                       "align": "center"
                     }
@@ -7541,7 +7618,7 @@
                 },
                 {
                   "name": "I",
-                  "id": 74,
+                  "id": 77,
                   "x": 311,
                   "y": 16,
                   "width": 18,
@@ -7551,7 +7628,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(41, 29, 59)",
+                    "color": "rgb(119, 119, 119)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -7560,13 +7637,13 @@
                   "children": [
                     {
                       "name": {},
-                      "id": 75,
+                      "id": 78,
                       "x": 0,
                       "y": 0,
                       "width": 18,
                       "height": 18,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(41, 29, 59)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(41, 29, 59)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(119, 119, 119)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(119, 119, 119)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 }
@@ -7576,7 +7653,7 @@
         },
         {
           "name": "home-indicator",
-          "id": 76,
+          "id": 79,
           "x": 135,
           "y": 832,
           "width": 120,
@@ -7610,7 +7687,7 @@
       "width": 390,
       "height": 844,
       "kind": "frame",
-      "background": "rgb(0, 0, 0)",
+      "background": null,
       "gradient": null,
       "radius": 0,
       "border": {
@@ -7806,7 +7883,7 @@
           "gradient": null,
           "radius": 0,
           "border": {
-            "color": "rgb(153, 210, 190)",
+            "color": "rgb(222, 222, 225)",
             "width": 0
           },
           "shadow": "none",
@@ -7856,7 +7933,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(153, 210, 190)",
+                "color": "rgb(222, 222, 225)",
                 "width": 0
               },
               "shadow": "none",
@@ -7876,7 +7953,7 @@
                   "weight": 550,
                   "size": 12,
                   "lineHeight": 14.399999999999999,
-                  "color": "rgb(153, 210, 190)",
+                  "color": "rgb(222, 222, 225)",
                   "spacing": 0,
                   "align": "start"
                 }
@@ -7924,7 +8001,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(211, 189, 241)",
+                "color": "rgb(222, 222, 225)",
                 "width": 0
               },
               "shadow": "none",
@@ -7944,7 +8021,7 @@
                   "weight": 650,
                   "size": 27,
                   "lineHeight": 33.75,
-                  "color": "rgb(211, 189, 241)",
+                  "color": "rgb(222, 222, 225)",
                   "spacing": -0.5,
                   "align": "center"
                 }
@@ -8012,26 +8089,26 @@
           "id": 24,
           "x": 20,
           "y": 414,
-          "width": 350,
+          "width": 390,
           "height": 79,
           "kind": "frame",
-          "background": "rgb(20, 16, 22)",
+          "background": "rgba(255, 255, 255, 0.055)",
           "gradient": null,
           "radius": 15,
           "border": {
-            "color": "rgb(48, 39, 53)",
+            "color": "rgba(255, 255, 255, 0.16)",
             "width": 1
           },
-          "shadow": "none",
+          "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
           "opacity": 1,
-          "clip": false,
+          "clip": true,
           "children": [
             {
               "name": "DIV",
               "id": 25,
               "x": 1,
               "y": 12.5,
-              "width": 115.328125,
+              "width": 128.65625,
               "height": 54,
               "kind": "frame",
               "background": null,
@@ -8048,7 +8125,7 @@
                 {
                   "name": "peach-text",
                   "id": 26,
-                  "x": 40.703125,
+                  "x": 47.359375,
                   "y": 0,
                   "width": 33.921875,
                   "height": 30,
@@ -8057,7 +8134,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(242, 175, 131)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -8077,7 +8154,7 @@
                       "weight": 650,
                       "size": 23,
                       "lineHeight": 27.599999999999998,
-                      "color": "rgb(242, 175, 131)",
+                      "color": "rgb(222, 222, 225)",
                       "spacing": -0.5,
                       "align": "start"
                     }
@@ -8086,7 +8163,7 @@
                 {
                   "name": "SPAN",
                   "id": 28,
-                  "x": 29.390625,
+                  "x": 36.046875,
                   "y": 38,
                   "width": 56.546875,
                   "height": 16,
@@ -8126,9 +8203,9 @@
             {
               "name": "DIV",
               "id": 30,
-              "x": 116.328125,
+              "x": 129.65625,
               "y": 12.5,
-              "width": 116.34375,
+              "width": 129.671875,
               "height": 54,
               "kind": "frame",
               "background": null,
@@ -8145,7 +8222,7 @@
                 {
                   "name": "teal-text",
                   "id": 31,
-                  "x": 35.84375,
+                  "x": 42.515625,
                   "y": 0,
                   "width": 45.640625,
                   "height": 30,
@@ -8154,7 +8231,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(131, 206, 183)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -8174,7 +8251,7 @@
                       "weight": 650,
                       "size": 23,
                       "lineHeight": 27.599999999999998,
-                      "color": "rgb(131, 206, 183)",
+                      "color": "rgb(222, 222, 225)",
                       "spacing": -0.5,
                       "align": "start"
                     }
@@ -8183,7 +8260,7 @@
                 {
                   "name": "SPAN",
                   "id": 33,
-                  "x": 36.859375,
+                  "x": 43.53125,
                   "y": 38,
                   "width": 43.609375,
                   "height": 16,
@@ -8223,9 +8300,9 @@
             {
               "name": "DIV",
               "id": 35,
-              "x": 232.671875,
+              "x": 259.328125,
               "y": 12.5,
-              "width": 116.328125,
+              "width": 129.671875,
               "height": 54,
               "kind": "frame",
               "background": null,
@@ -8242,7 +8319,7 @@
                 {
                   "name": "violet-text",
                   "id": 36,
-                  "x": 36.59375,
+                  "x": 43.265625,
                   "y": 0,
                   "width": 44.125,
                   "height": 30,
@@ -8251,7 +8328,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(196, 180, 238)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -8271,7 +8348,7 @@
                       "weight": 650,
                       "size": 23,
                       "lineHeight": 27.599999999999998,
-                      "color": "rgb(196, 180, 238)",
+                      "color": "rgb(222, 222, 225)",
                       "spacing": -0.5,
                       "align": "start"
                     }
@@ -8280,7 +8357,7 @@
                 {
                   "name": "SPAN",
                   "id": 38,
-                  "x": 45.125,
+                  "x": 51.796875,
                   "y": 38,
                   "width": 27.0625,
                   "height": 16,
@@ -8323,49 +8400,49 @@
           "name": "next-lesson",
           "id": 40,
           "x": 20,
-          "y": 526,
-          "width": 350,
+          "y": 605,
+          "width": 390,
           "height": 97.1875,
           "kind": "frame",
-          "background": "rgb(23, 16, 31)",
+          "background": "rgba(255, 255, 255, 0.055)",
           "gradient": null,
           "radius": 15,
           "border": {
-            "color": "rgb(74, 56, 90)",
+            "color": "rgba(255, 255, 255, 0.16)",
             "width": 1
           },
-          "shadow": "none",
+          "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
           "opacity": 1,
-          "clip": false,
+          "clip": true,
           "children": [
             {
               "name": "next-icon",
               "id": 41,
-              "x": 16.131629943847656,
-              "y": 29.23248291015625,
-              "width": 36.73674011230469,
-              "height": 38.7225341796875,
+              "x": 15.56146240234375,
+              "y": 28.63153076171875,
+              "width": 37.8770751953125,
+              "height": 39.9244384765625,
               "kind": "frame",
-              "background": "rgb(60, 42, 77)",
+              "background": "rgb(67, 46, 86)",
               "gradient": null,
               "radius": 12,
               "border": {
-                "color": "rgb(78, 60, 97)",
+                "color": "rgba(255, 255, 255, 0.16)",
                 "width": 1
               },
-              "shadow": "none",
+              "shadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.22) 0px 12px 32px 0px",
               "opacity": 1,
               "clip": false,
               "children": [
                 {
                   "name": {},
                   "id": 42,
-                  "x": 6.950191497802734,
-                  "y": 7.943115234375,
-                  "width": 22.836353302001953,
-                  "height": 22.8363037109375,
+                  "x": 7.165931701660156,
+                  "y": 8.18963623046875,
+                  "width": 23.545211791992188,
+                  "height": 23.545166015625,
                   "kind": "svg",
-                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(200, 179, 219)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"22.836353302001953\" height=\"22.8363037109375\"><path d=\"m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20\" fill=\"none\" stroke=\"rgb(200, 179, 219)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(218, 196, 239)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"23.545211791992188\" height=\"23.545166015625\"><path d=\"m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 20\" fill=\"none\" stroke=\"rgb(218, 196, 239)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                 }
               ]
             },
@@ -8374,7 +8451,7 @@
               "id": 43,
               "x": 65,
               "y": 17,
-              "width": 238,
+              "width": 278,
               "height": 63.1875,
               "kind": "frame",
               "background": null,
@@ -8393,14 +8470,14 @@
                   "id": 44,
                   "x": 0,
                   "y": 0,
-                  "width": 238,
+                  "width": 278,
                   "height": 14,
                   "kind": "frame",
                   "background": null,
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(201, 173, 228)",
+                    "color": "rgb(222, 222, 225)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -8420,7 +8497,7 @@
                       "weight": 400,
                       "size": 11,
                       "lineHeight": 13.2,
-                      "color": "rgb(201, 173, 228)",
+                      "color": "rgb(222, 222, 225)",
                       "spacing": 0,
                       "align": "start"
                     }
@@ -8431,7 +8508,7 @@
                   "id": 46,
                   "x": 0,
                   "y": 20,
-                  "width": 238,
+                  "width": 278,
                   "height": 18,
                   "kind": "frame",
                   "background": null,
@@ -8469,7 +8546,7 @@
                   "id": 48,
                   "x": 0,
                   "y": 44,
-                  "width": 238,
+                  "width": 278,
                   "height": 19.1875,
                   "kind": "frame",
                   "background": null,
@@ -8507,7 +8584,7 @@
             {
               "name": "I",
               "id": 50,
-              "x": 315,
+              "x": 355,
               "y": 39.09375,
               "width": 19,
               "height": 19,
@@ -8516,7 +8593,7 @@
               "gradient": null,
               "radius": 0,
               "border": {
-                "color": "rgb(156, 202, 183)",
+                "color": "rgb(222, 222, 225)",
                 "width": 0
               },
               "shadow": "none",
@@ -8531,7 +8608,7 @@
                   "width": 19,
                   "height": 19,
                   "kind": "svg",
-                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(156, 202, 183)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"19\" height=\"19\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(156, 202, 183)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                  "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"19\" height=\"19\"><path d=\"m5 12 4 4L19 6\" fill=\"none\" stroke=\"rgb(222, 222, 225)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                 }
               ]
             }
@@ -8545,11 +8622,11 @@
           "width": 390,
           "height": 122,
           "kind": "frame",
-          "background": "rgb(0, 0, 0)",
+          "background": "rgba(12, 12, 13, 0.78)",
           "gradient": null,
           "radius": 0,
           "border": {
-            "color": "rgb(34, 29, 40)",
+            "color": "rgba(255, 255, 255, 0.16)",
             "width": 1
           },
           "shadow": "none",
@@ -8566,13 +8643,13 @@
               "component": "Button-Primary-Mobile",
               "kind": "frame",
               "background": null,
-              "gradient": "linear-gradient(160deg, rgb(198, 181, 240) 0%, rgb(175, 149, 229) 45%, rgb(155, 124, 207) 100%)",
+              "gradient": "linear-gradient(160deg, rgb(255, 255, 255) 0%, rgb(216, 216, 218) 48%, rgb(176, 176, 180) 100%)",
               "radius": 14,
               "border": {
-                "color": "rgba(218, 203, 250, 0.45)",
+                "color": "rgba(255, 255, 255, 0.62)",
                 "width": 1
               },
-              "shadow": "rgba(243, 235, 255, 0.7) 0px 1px 0px 0px inset, rgb(139, 105, 183) 0px -2px 1px 0px inset, rgb(87, 64, 111) 0px 4px 0px 0px, rgb(40, 27, 56) 0px 6px 0px 0px, rgba(0, 0, 0, 0.64) 0px 12px 16px 0px",
+              "shadow": "rgba(255, 255, 255, 0.95) 0px 1px 0px 0px inset, rgba(60, 60, 64, 0.18) 0px -2px 1px 0px inset, rgb(98, 98, 102) 0px 4px 0px 0px, rgb(41, 41, 44) 0px 6px 0px 0px, rgba(0, 0, 0, 0.42) 0px 12px 18px 0px",
               "opacity": 1,
               "clip": false,
               "children": [
@@ -8588,7 +8665,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(41, 29, 59)",
+                    "color": "rgb(17, 17, 17)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -8608,7 +8685,7 @@
                       "weight": 750,
                       "size": 14,
                       "lineHeight": 16.8,
-                      "color": "rgb(41, 29, 59)",
+                      "color": "rgb(17, 17, 17)",
                       "spacing": -0.1,
                       "align": "center"
                     }
@@ -8626,7 +8703,7 @@
                   "gradient": null,
                   "radius": 0,
                   "border": {
-                    "color": "rgb(41, 29, 59)",
+                    "color": "rgb(17, 17, 17)",
                     "width": 0
                   },
                   "shadow": "none",
@@ -8641,7 +8718,7 @@
                       "width": 18,
                       "height": 18,
                       "kind": "svg",
-                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(41, 29, 59)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(41, 29, 59)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
+                      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"rgb(17, 17, 17)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" stroke-dasharray=\"none\" opacity=\"1\" width=\"18\" height=\"18\"><path d=\"M4 12h16m-6-6 6 6-6 6\" fill=\"none\" stroke=\"rgb(17, 17, 17)\" stroke-width=\"1.8px\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"none\" opacity=\"1\"></path></svg>"
                     }
                   ]
                 }
