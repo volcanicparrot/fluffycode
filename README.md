@@ -58,7 +58,7 @@ A content-only, language-selection curriculum pack is now available. It organize
 - [Browse language choices](curriculum/LANGUAGE-CATALOG.md).
 - [Download the organized material pack](fluffycode-learning-materials.zip).
 
-This repository contains mascot artwork, design tools, export sources and organized curriculum material. It does not yet contain or deploy an application interface.
+This repository contains mascot artwork, design tools, export sources, and organized curriculum material. It also includes an interactive learning UI prototype, published at the [FluffyCode learning preview](https://volcanicparrot.github.io/fluffycode/). This is a design prototype, not a complete learning application.
 
 ## Interactive curriculum development
 
