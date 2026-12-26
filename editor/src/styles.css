@@ -146,7 +146,7 @@ dialog p { line-height: 1.6; }
     #check::before { content: "✓"; font-size: 14px; }
     #stop::before { content: "■"; font-size: 11px; }
     #run { padding-inline: 12px; }
-    .explorer { max-height: 142px; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--fc-border); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .explorer { max-height: 210px; padding: 8px 10px; border-right: 0; border-bottom: 1px solid var(--fc-border); display: grid; grid-template-columns: 1fr 1fr; gap: 8px; overflow-y: auto; }
     .section-heading { grid-column: 1 / -1; padding: 0; }
     .explorer-caption, .help, .save-state, #download-file { display: none; }
     .file-list { margin: 0; max-height: 74px; overflow: auto; }
