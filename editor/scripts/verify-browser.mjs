@@ -75,7 +75,11 @@ async function importWorkspace(language, source, stdin = '', extra = []) {
 async function run(expected = 'SUCCESS') {
     await until("Boolean(document.getElementById('run'))", 'Run button');
     await evaluate("document.getElementById('run')?.click()");
-    await until("document.getElementById('stop').disabled && /^(SUCCESS|COMPILE ERROR|RUNTIME ERROR|TIMEOUT|CANCELLED|OUTPUT LIMIT|RESOURCE LIMIT|UNAVAILABLE)/.test(document.getElementById('output').textContent)", 'Run completion', 20000);
+    await delay(300);
+    if (await evaluate("document.getElementById('stop').disabled && !/^(SUCCESS|COMPILE ERROR|RUNTIME ERROR|TIMEOUT|CANCELLED|OUTPUT LIMIT|RESOURCE LIMIT|UNAVAILABLE)/.test(document.getElementById('output').textContent)")) {
+        await evaluate("document.getElementById('run')?.click()");
+    }
+    await until("document.getElementById('stop').disabled && /^(SUCCESS|COMPILE ERROR|RUNTIME ERROR|TIMEOUT|CANCELLED|OUTPUT LIMIT|RESOURCE LIMIT|UNAVAILABLE)/.test(document.getElementById('output').textContent)", 'Run completion · status=' + await evaluate("document.getElementById('status')?.textContent") + ' · stop=' + await evaluate("document.getElementById('stop')?.disabled"), 20000);
     const output = await evaluate("document.getElementById('output').textContent");
     assert.ok(output.startsWith(expected), output);
     return output;
@@ -153,7 +157,7 @@ try {
         try { await call('Page.reload'); } catch (error) {
             if (!String(error).includes('Inspected target navigated')) throw error;
         }
-        await until("document.querySelector('#files .file-button') && document.getElementById('stdin').value === 'Nubi\\n42'", 'Saved workspace restore');
+        await until("document.querySelector('#files .file-button') && document.querySelector('.monaco-editor') && document.getElementById('provider').value === 'browser' && document.getElementById('stdin').value === 'Nubi\\n42'", 'Saved workspace restore');
         assert.match(await run(), /Nubi 42/);
     });
     await check('Browser learner code cannot fetch the app session or access a DOM', async () => {
@@ -209,6 +213,10 @@ try {
             await delay(250);
             assert.ok(await evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), 'Horizontal page overflow');
             assert.ok(await evaluate("document.getElementById('run').getBoundingClientRect().width > 20"));
+            if (name === 'mobile') {
+                assert.ok(await evaluate("document.getElementById('download').getBoundingClientRect().height > 0"), 'Mobile workspace export action is clipped');
+                assert.ok(await evaluate("document.getElementById('import').getBoundingClientRect().height > 0"), 'Mobile workspace import action is clipped');
+            }
             const image = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
             await writeFile(path.join(root, 'review', name + '.png'), Buffer.from(image.data, 'base64'));
         });

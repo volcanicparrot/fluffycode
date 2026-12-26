@@ -323,7 +323,10 @@ async function removeFile(path: string): Promise<void> {
 function download(filename: string, content: string, type: string): void {
     const url = URL.createObjectURL(new Blob([content], { type }));
     const link = document.createElement('a'); link.href = url; link.download = filename;
+    link.hidden = true;
+    document.body.append(link);
     link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    link.remove();
 }
 
 languages.forEach(language => languageSelect.add(new Option(language.title, language.id)));
