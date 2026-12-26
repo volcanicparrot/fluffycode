@@ -41,6 +41,8 @@ jobs:
             editor/review/browser-results.json
             editor/review/desktop.png
             editor/review/mobile.png
+            editor/review/learn-desktop.png
+            editor/review/learn-mobile.png
           if-no-files-found: ignore
 
   core-compilers:

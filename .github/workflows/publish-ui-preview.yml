@@ -1,9 +1,12 @@
-name: Publish learning UI preview
+name: Publish FluffyCode learning site
 
 on:
   push:
     branches: [main]
     paths:
+      - 'editor/**'
+      - 'curriculum/data/catalog.json'
+      - 'curriculum/data/courses/**'
       - 'ui-template/**'
       - '.github/workflows/publish-ui-preview.yml'
   workflow_dispatch:
@@ -25,22 +28,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: editor/package-lock.json
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Assemble the prototype site
+      - name: Build the learning app and editor
+        run: npm ci --ignore-scripts && npm run build
+        working-directory: editor
+      - name: Assemble the public site
         run: |
-          mkdir -p _site/dark _site/assets
-          cp ui-template/index.html _site/index.html
+          mkdir -p _site/prototype/dark _site/prototype/assets
+          cp editor/dist/learn.html _site/index.html
+          cp editor/dist/index.html _site/studio.html
+          cp -R editor/dist/assets editor/dist/editor-workers _site/
+          cp ui-template/index.html _site/prototype/index.html
           cp ui-template/dark/index.html ui-template/dark/prototype.js \
             ui-template/dark/theme.css ui-template/dark/ux.css \
-            ui-template/dark/glass.css _site/dark/
+            ui-template/dark/glass.css _site/prototype/dark/
           cp ui-template/assets/dm-sans.ttf ui-template/assets/roboto-mono.ttf \
             ui-template/assets/fluffycode-mark.svg ui-template/assets/nubi.png \
             ui-template/assets/dm-sans-OFL.txt \
             ui-template/assets/roboto-mono-OFL.txt \
-            ui-template/assets/phosphor-LICENSE.txt _site/assets/
+            ui-template/assets/phosphor-LICENSE.txt _site/prototype/assets/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#09090a">
+    <meta name="description" content="Choose a language, follow a complete learning path, and practice in a small browser sandbox.">
+    <title>FluffyCode · Learn</title>
+</head>
+<body>
+    <div class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="#/home" aria-label="FluffyCode Learn home"><span class="brand-mark">F</span><span>fluffycode</span><span class="brand-label">LEARN</span></a>
+            <button class="mobile-menu" type="button" data-action="toggle-menu" aria-expanded="false" aria-controls="course-sidebar">Courses</button>
+            <nav class="top-links" aria-label="Main navigation">
+                <a href="#/home" data-nav="home">Learn</a>
+                <a href="#/progress" data-nav="progress">Progress</a>
+                <a href="./studio.html">Code studio <span aria-hidden="true">↗</span></a>
+            </nav>
+            <span id="save-state" class="save-state" role="status">Progress saves on this device</span>
+        </header>
+        <div class="page-layout">
+            <aside id="course-sidebar" class="sidebar" aria-label="Course navigation">
+                <div class="sidebar-heading"><span>YOUR COURSES</span><span id="course-count"></span></div>
+                <label class="search-box"><span class="sr-only">Search courses</span><input id="course-search" type="search" placeholder="Find a language" autocomplete="off"><kbd>/</kbd></label>
+                <nav id="course-list" class="course-list" aria-label="Available courses"></nav>
+                <div class="sidebar-note">Independent courses · pick any language</div>
+            </aside>
+            <main id="content" class="content" tabindex="-1">
+                <div class="loading-state" role="status">Loading your courses…</div>
+            </main>
+        </div>
+    </div>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <script type="module" src="/src/learn.ts"></script>
+</body>
+</html>

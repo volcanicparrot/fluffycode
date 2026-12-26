@@ -1,6 +1,6 @@
-# FluffyCode editor foundation
+# FluffyCode learner app and editor
 
-A working, framework independent editor package for the learning app. The reference shell is intentionally plain so another agent can apply the final FluffyCode skin without replacing the editing or execution code.
+The learner app serves the curriculum at the site root, with the full editor available separately as the Code Studio. The app includes course guides, lesson readings and practice, self-reported checkpoints and projects, local progress, and a mobile-friendly code sandbox. The editor package remains framework independent.
 
 ## Start here
 
@@ -14,7 +14,7 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173`. The initial workspace is JavaScript, which can run immediately in the browser. TypeScript and HTML/CSS browser mode also work without Docker. Each course has a separate workspace saved in this browser.
+Open `http://127.0.0.1:5173/learn.html` for the course app or `http://127.0.0.1:5173/` for Code Studio. JavaScript and HTML/CSS work without Docker in Studio.
 
 For local compilers, open another terminal at the repository root:
 
@@ -39,7 +39,15 @@ Set-Location ..
 python -B -m editor.backend.server
 ```
 
-Then open `http://127.0.0.1:8787`. The Vite development and preview servers proxy `/api` to that service. `npm run preview` is also available inside `editor/` on port 4173. Serve the page over HTTP; opening `index.html` as a local file does not load an ESM application.
+Then open `http://127.0.0.1:8787/studio.html`. The Vite development and preview servers proxy `/api` to that service. `npm run preview` is also available inside `editor/` on port 4173. Serve the page over HTTP; opening an HTML file as a local file does not load an ESM application.
+
+## Learner app
+
+Production builds include `learn.html` and the existing editor `index.html`; the Pages workflow publishes these as `/` and `/studio.html`. The earlier UI prototype remains under `/prototype/`.
+
+The app loads all 31 courses from the curriculum source data. Every course has eight milestones, lesson instructions and linked readings, practice examples, five checkpoint questions and a project brief/rubric. Progress, self-checks, notes, code drafts and JavaScript program input are stored in browser local storage and do not sync between devices.
+
+The small lesson sandbox deliberately has fewer features than Code Studio: JavaScript runs in the isolated browser worker, HTML/CSS renders in the restricted preview, and Python supports a limited subset (assignments, arithmetic, `print(...)` and simple f-strings). TypeScript and other languages have lessons and editable drafts but no public-site runtime. Course checks, checkpoints and project completion are self-reported; learner code is not automatically graded. Other toolchains require a local environment.
 
 ## Included behavior
 
@@ -103,6 +111,9 @@ For HTML/CSS, all local CSS files are appended in file order, and the first HTML
 ```text
 src/editor.ts          Monaco controller; models, diagnostics, worker setup, extension API
 src/languages.ts       Catalog-derived registry, file types, starter code, snippets
+src/learn.ts           Curriculum learner app, routes, progress and lesson sandbox
+src/learn.css          Mobile-first monochrome learner app skin
+src/python-mini.ts     Constrained non-eval Python subset for lesson exercises
 src/completions.ts     Offline keyword/builtin vocabulary and editable starter snippets
 src/monaco-languages.ts  Curriculum-only grammar and language-service imports
 src/workspace.ts       Versioned storage shape and file/import validation
