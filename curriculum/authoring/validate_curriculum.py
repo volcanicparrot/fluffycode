@@ -187,6 +187,7 @@ archive=WORKSPACE/'fluffycode-learning-materials.zip'
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for p in files+[ROOT/'validation/manifest.json']:
         z.write(p,'curriculum/'+p.relative_to(ROOT).as_posix())
+    z.write(WORKSPACE/'LICENSE','LICENSE')
 with zipfile.ZipFile(archive) as z:
     assert z.testzip() is None
     assert all(not x.startswith('/') and '..' not in Path(x).parts for x in z.namelist())

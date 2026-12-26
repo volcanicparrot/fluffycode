@@ -204,3 +204,7 @@ Other runtime recipes still need their own execution validation. A passing edito
 - [Vite worker support](https://vite.dev/guide/features.html#web-workers)
 - [Docker run options and isolation controls](https://docs.docker.com/reference/cli/docker/container/run/)
 - [Curriculum checker boundary](../curriculum/checker/ARCHITECTURE.md)
+
+## License
+
+The original editor source and documentation are licensed under **CC BY-NC 4.0**. Commercial use requires separate written permission. Third-party dependencies remain under their own licenses. See the repository [LICENSE](../LICENSE).

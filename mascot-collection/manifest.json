@@ -21,8 +21,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 7715,
-      "sha256": "c50b8f95e6703bb726dc8ef6ea7d3351f3175fc5a8d463a6d8dac5ddfda6f210"
+      "bytes": 7917,
+      "sha256": "995d76cbbef58206e70036dc528a650993a2c568a7a62fecbc280b09fbef566e"
     },
     {
       "path": "DESIGN.md",
@@ -41,13 +41,13 @@
     },
     {
       "path": "fluffy-friends-lineup.png",
-      "bytes": 671018,
-      "sha256": "d32bf88ea4df60a5c12bf048bbadb4a53420db1e636b3e1ac5f268446c9b24fd"
+      "bytes": 676288,
+      "sha256": "5468a59b8a0f0afe0e09cac72c4346c5e54672d03630986e59c18519fb371dec"
     },
     {
       "path": "nubi-before-after.png",
-      "bytes": 366707,
-      "sha256": "ab5de6aea7423fc9bd764bb3243eb9cc7b554f05cfc030eb04396c3b8cda5cf9"
+      "bytes": 369925,
+      "sha256": "c422c09b949714ef45ae2fc84fbbbf760d1550ef68c52c9e6531155d9f09acef"
     },
     {
       "path": "validation.json",
@@ -186,18 +186,18 @@
     },
     {
       "path": "source/package_collection.py",
-      "bytes": 4123,
-      "sha256": "78ca20634c89e35cb0cd9037873d06fb2f3e0eae63a2fd9e7ca0f704d68a15b8"
+      "bytes": 4249,
+      "sha256": "0b6439f8984d48395ba38d39a58600890974ca72c94970437fb8c831a2bce327"
     },
     {
       "path": "review/desktop.png",
-      "bytes": 260262,
-      "sha256": "6c0c40009114c3ec7ccc2fa152d53dc490b3a4fb9855b869187611fe898f1186"
+      "bytes": 261983,
+      "sha256": "eb8f4f5f9456b9537f466a6092e1b914e54acaf51a23a6a377478574c1d40f93"
     },
     {
       "path": "review/mobile.png",
-      "bytes": 112084,
-      "sha256": "e7b3643b9d81ca3cc62812910f60a1fdb74cfce29b1e85a18db9ce5c9fd8ff68"
+      "bytes": 112735,
+      "sha256": "0899b7f343664734e5878fcdfaadd0b05b85b7503e12a23d919fa049cf605d9f"
     },
     {
       "path": "review/desktop-tests.json",

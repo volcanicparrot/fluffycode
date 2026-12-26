@@ -67,3 +67,9 @@ The curriculum now includes distinct prediction/implementation/debugging activit
 - [Interactive checker and commands](curriculum/checker/README.md)
 - [Completion competency gate](curriculum/CORE-COMPETENCIES.md)
 - [Recommended language additions](curriculum/LANGUAGE-EXPANSION.md)
+
+## License
+
+Original FluffyCode artwork, code, curriculum content, and documentation are licensed under **Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0)**. Commercial use is prohibited without separate written permission. Third-party assets and linked external source material remain under their own licenses.
+
+See [LICENSE](LICENSE) and https://creativecommons.org/licenses/by-nc/4.0/.

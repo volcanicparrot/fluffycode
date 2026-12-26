@@ -33,6 +33,10 @@ The artwork was drawn as custom SVG paths. It does not use stock character art, 
 
 The SVG remains the source of truth. The avatar and head exports reuse its original face and tentacle groups.
 
+## License
+
+This original artwork is licensed under **CC BY-NC 4.0**. Noncommercial use may include copying and adaptation with attribution; commercial use requires separate written permission. See the repository [LICENSE](../LICENSE).
+
 ## Palette
 
 | Name | Hex | Role |

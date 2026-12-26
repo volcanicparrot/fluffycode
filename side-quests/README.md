@@ -23,3 +23,7 @@ Rebuild and audit from the repository root with:
 ```text
 python -B side-quests/author_side_quests.py
 ```
+
+## License
+
+The original side-quest briefs and source are licensed under **CC BY-NC 4.0**. Commercial use requires separate written permission. See the repository [LICENSE](../LICENSE).

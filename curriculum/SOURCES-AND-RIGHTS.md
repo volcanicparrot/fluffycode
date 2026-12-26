@@ -1,5 +1,15 @@
 # Sources, attribution and reuse
 
+## FluffyCode's repository license
+
+The original FluffyCode curriculum organization, project briefs, fixtures,
+assessments and documentation are licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). That license
+does not license external providers' materials or linked sources. A commercial
+deployment of the original pack or adaptations of it requires separate written
+permission from the FluffyCode copyright holder, and any external source rights
+must be cleared separately.
+
 ## This pack's approach
 
 This is an independently organized FluffyCode curriculum. It links to written learning resources, with original objectives, exercise contracts, project briefs and assessments. It does not download or redistribute MIT/freeCodeCamp books, lesson bodies, source projects, solutions, logos, videos or transcripts. The sources are reading assignments, not an endorsement or credential partnership.

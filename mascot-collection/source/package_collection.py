@@ -55,13 +55,15 @@ manifest={
 (ROOT/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8')
 files.append('manifest.json')
 output=ROOT.parent/'fluffy-friends-mascot-kit.zip'
-with zipfile.ZipFile(output,'x',compression=zipfile.ZIP_DEFLATED) as archive:
+with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED) as archive:
     for name in files: archive.write(ROOT/name,'fluffy-friends/'+name)
+    archive.write(ROOT.parent/'LICENSE','LICENSE')
 with zipfile.ZipFile(output,'r') as archive:
     assert archive.testzip() is None
-    assert len(archive.infolist())==len(files)
+    assert len(archive.infolist())==len(files)+1
     for name in files:
         assert hashlib.sha256(archive.read('fluffy-friends/'+name)).digest()==hashlib.sha256((ROOT/name).read_bytes()).digest()
+    assert archive.read('LICENSE')==(ROOT.parent/'LICENSE').read_bytes()
 print(f'Packaged {len(files)} verified files: {output}')
 print(f'Archive size: {output.stat().st_size:,} bytes')
 print('10 original SVGs, 10 real transparent PNGs, desktop/mobile checks, source and colour studio verified.')

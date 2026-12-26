@@ -2,6 +2,7 @@
   "name": "@fluffycode/editor",
   "version": "0.1.0",
   "private": true,
+  "license": "CC-BY-NC-4.0",
   "type": "module",
   "description": "Embeddable Monaco editor and isolated learning runtime foundation for FluffyCode",
   "engines": { "node": ">=22.12.0" },
