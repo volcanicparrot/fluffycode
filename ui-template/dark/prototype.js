@@ -7,6 +7,70 @@ function hydrate(scope=document){for(const el of scope.querySelectorAll('[data-i
 const $=selector=>document.querySelector(selector);
 const $$=selector=>[...document.querySelectorAll(selector)];
 const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tokenizeExpression(source){
+ const tokens=[];let i=0;
+ while(i<source.length){
+  const char=source[i];if(/\s/.test(char)){i++;continue;}
+  if(/[0-9]/.test(char)){const match=source.slice(i).match(/^(?:\d+\.?\d*|\.\d+)/);tokens.push({type:'number',value:Number(match[0])});i+=match[0].length;continue;}
+  if(/[A-Za-z_]/.test(char)){const match=source.slice(i).match(/^[A-Za-z_]\w*/);tokens.push({type:'name',value:match[0]});i+=match[0].length;continue;}
+  if(char==='"'||char==="'"){
+   let value='',closed=false;i++;
+   while(i<source.length){const next=source[i++];if(next===char){closed=true;break;}if(next==='\\'&&i<source.length){const escaped=source[i++];value+=escaped==='n'?'\n':escaped==='t'?'\t':escaped;}else value+=next;}
+   if(!closed)throw new Error('Add a closing quote to finish this text value.');
+   tokens.push({type:'string',value});continue;
+  }
+  if('+-*/()'.includes(char)){tokens.push({type:char,value:char});i++;continue;}
+  throw new Error(`“${char}” is not supported in this mini sandbox.`);
+ }
+ return tokens;
+}
+function parseExpression(source,values){
+ const tokens=tokenizeExpression(source);let cursor=0;
+ function factor(){
+  const token=tokens[cursor++];
+  if(!token)throw new Error('Add a value after the operator.');
+  if(token.type==='+'||token.type==='-'){const value=factor();if(typeof value!=='number')throw new Error('A plus or minus sign needs a number.');return token.type==='-'?-value:value;}
+  if(token.type==='('){const value=expression();if(tokens[cursor++]?.type!==')')throw new Error('Add a closing parenthesis.');return value;}
+  if(token.type==='number'||token.type==='string')return token.value;
+  if(token.type==='name'){
+   if(!Object.hasOwn(values,token.value))throw new Error(`“${token.value}” has no value yet. Give it a value before using it.`);
+   return values[token.value];
+  }
+  throw new Error('Use a number, text value, name, or parenthesized expression here.');
+ }
+ function term(){let value=factor();while(tokens[cursor]?.type==='*'||tokens[cursor]?.type==='/'){const operator=tokens[cursor++].type,right=factor();if(typeof value!=='number'||typeof right!=='number')throw new Error('Multiplication and division need numbers.');if(operator==='/'&&right===0)throw new Error('A number cannot be divided by zero.');value=operator==='*'?value*right:value/right;}return value;}
+ function expression(){let value=term();while(tokens[cursor]?.type==='+'||tokens[cursor]?.type==='-'){const operator=tokens[cursor++].type,right=term();if(operator==='+'&&typeof value==='string'&&typeof right==='string')value+=right;else if(typeof value==='number'&&typeof right==='number')value=operator==='+'?value+right:value-right;else throw new Error('Use + with two numbers or two pieces of text.');}return value;}
+ if(!tokens.length)throw new Error('Write a value to evaluate.');
+ const result=expression();if(cursor!==tokens.length)throw new Error('Check the expression near the end of this line.');return result;
+}
+function evaluateMiniProgram(source){
+ if(source.length>3000)throw new Error('Keep this mini program under 3,000 characters.');
+ const lines=source.split(/\r?\n/);if(lines.length>40)throw new Error('Keep this mini program to 40 lines or fewer.');
+ const values=Object.create(null),output=[];
+ const valueFor=(expression,lineNumber)=>{
+  expression=expression.trim();
+  const fstring=expression.match(/^f(["'])([\s\S]*)\1$/);
+  if(fstring){
+   const body=fstring[2];
+   const result=body.replace(/\{([^{}]+)\}/g,(_,part)=>String(parseExpression(part,values)));
+   if(/[{}]/.test(result))throw new Error(`Line ${lineNumber}: check the braces in this formatted string.`);
+   return result;
+  }
+  return parseExpression(expression,values);
+ };
+ for(const [index,raw]of lines.entries()){
+  const line=raw.trim();if(!line||line.startsWith('#'))continue;
+  try{
+   const assignment=line.match(/^([A-Za-z_]\w*)\s*=\s*(.+)$/);
+   const printed=line.match(/^print\((.*)\)$/);
+   if(assignment)values[assignment[1]]=valueFor(assignment[2],index+1);
+   else if(printed)output.push(printed[1].trim()?String(valueFor(printed[1],index+1)):'');
+   else throw new Error('Use a variable assignment or print(...) on each line.');
+  }catch(error){throw new Error(`Line ${index+1}: ${error instanceof Error?error.message:String(error)}`);}
+ }
+ const result=output.join('\n');if(result.length>2000)throw new Error('Program output is limited to 2,000 characters.');
+ return result||'(Your program ran without printing anything.)';
+}
 const STORE='fluffycode-learning-loop-v4';
 const initial=()=>({version:4,completed:[],todayXP:20,goal:30,session:null,drafts:{},lastResult:null});
 let state;
@@ -28,6 +92,16 @@ const sessions={
   {title:'Update the order',prompt:'One more item. What will this print?',file:'receipt.py',lines:['price = 4','quantity = 4','print(f"Total: {price * quantity}")'],answers:['Total: 8','Total: 16','Total: 44'],correct:1,hint:'The expression inside the braces is calculated first.',right:'4 × 4 = 16. You just finished a complete unit challenge.',wrong:'The braces evaluate price * quantity: 4 × 4 = 16.',mode:'apply'}
  ]}
 };
+const guideSections=[
+ {title:'Names and assignment',heading:'A variable is a name for a value.',body:'Assignment stores a value so you can use it later. Read the equals sign as “gets” or “is assigned”—it does not mean the two sides are permanently equal.',example:'player = "Nova"\nlevel = 4\nprint(player)',takeaway:'The name is on the left. The value is on the right.',code:'player = "Nova"\nlevel = 4\nprint(player)'},
+ {title:'Text and numbers',heading:'Values have different kinds.',body:'Text is written inside quotes. Numbers are not. Python can add numbers, but quoted digits are text; keeping the distinction clear prevents surprising results.',example:'apples = 3\npears = 2\nfruit = apples + pears\nprint(fruit)',takeaway:'Use quotes for words; leave arithmetic values unquoted.',code:'apples = 3\npears = 2\nfruit = apples + pears\nprint(fruit)'},
+ {title:'Show a result',heading:'print() puts a value in the output.',body:'Put the value you want to see inside the parentheses. You can print a name, a number, or a piece of text. Quotes tell Python to print those exact characters.',example:'name = "Nubi"\nprint(name)\nprint("Hello!")',takeaway:'Names are looked up; quoted text is printed as written.',code:'name = "Nubi"\nprint(name)\nprint("Hello!")'},
+ {title:'Format a message',heading:'An f-string combines text and values.',body:'Place the letter f before a quoted string. Put a variable inside braces to insert its current value. The rest of the message stays ordinary text.',example:'name = "Nubi"\nscore = 7\nprint(f"{name} scored {score}!")',takeaway:'An f-string starts with f; braces mark values to insert.',code:'name = "Nubi"\nscore = 7\nprint(f"{name} scored {score}!")'},
+ {title:'Update a value',heading:'A name can hold a new value.',body:'Assigning to a name again replaces its previous value. Python runs from top to bottom, so a later print uses the most recent assignment.',example:'level = 4\nlevel = level + 1\nprint(f"Level {level}")',takeaway:'Follow the lines in order to find the value used at the end.',code:'level = 4\nlevel = level + 1\nprint(f"Level {level}")'},
+ {title:'Calculate a total',heading:'Names can hold the result of arithmetic.',body:'Use the usual arithmetic symbols to combine number values. Store the result under a clear name, then use that name wherever you need the answer.',example:'price = 4\nquantity = 3\ntotal = price * quantity\nprint(total)',takeaway:'The expression is calculated before its result is assigned to total.',code:'price = 4\nquantity = 3\ntotal = price * quantity\nprint(total)'},
+ {title:'Build a receipt',heading:'Put values together into a useful result.',body:'A small program can combine text, arithmetic, and an f-string. Keep each piece of information in a named value, calculate the total, then format one clear line.',example:'item = "apples"\nprice = 4\nquantity = 3\ntotal = price * quantity\nprint(f"{quantity} {item}: {total}")',takeaway:'A few small steps make the final output easy to read and change.',code:'item = "apples"\nprice = 4\nquantity = 3\ntotal = price * quantity\nprint(f"{quantity} {item}: {total}")'}
+];
+let guideIndex=0,miniStarter='';
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state));}catch{}}
 function announce(text){$('#app-status').textContent=text;}
 function homeView(){return innerWidth>900?'desktop':'learn';}
@@ -139,11 +213,34 @@ function renderCompletion(){
  $('#next-session').dataset.start=next;delete $('#next-session').dataset.view;$('#next-session>span').textContent=next==='named'?'Revisit this skill':'Try it yourself · '+sessions[next].minutes+' min';
  $('#complete').classList.remove('unlock-once');requestAnimationFrame(()=>$('#complete').classList.add('unlock-once'));
 }
+function renderGuide(){
+ const section=guideSections[guideIndex];
+ const previous=$('#guide-previous'),next=$('#guide-next');
+ $('.guide-progress').textContent=`Guide ${guideIndex+1} of ${guideSections.length}`;
+ $('.guide-toc').innerHTML=guideSections.map((item,index)=>`<button type="button" data-guide-index="${index}" aria-current="${index===guideIndex?'step':'false'}"><span>${index+1}</span>${escapeText(item.title)}</button>`).join('');
+ $('.guide-lesson').innerHTML=`<h3>${escapeText(section.heading)}</h3><p>${escapeText(section.body)}</p><div class="guide-example"><span>EXAMPLE</span><pre>${escapeText(section.example)}</pre></div><p class="guide-takeaway"><strong>Remember</strong>${escapeText(section.takeaway)}</p><button class="try-code-button guide-try" id="guide-try" type="button"><span>Run this example in the mini sandbox</span><kbd>⌘/Ctrl ↵</kbd></button>`;
+ previous.disabled=guideIndex===0;next.querySelector('span').textContent=guideIndex===guideSections.length-1?'Done':'Next guide';
+ next.dataset.close=String(guideIndex===guideSections.length-1);
+}
+function openMiniSandbox(source,title='Try it yourself'){
+ miniStarter=source;$('#mini-lab-title').textContent=title;$('#mini-code').value=source;updateMiniLineNumbers();$('#mini-output').textContent='Run your code to see the output.';$('#mini-output').removeAttribute('data-state');
+ $('#mini-lab').showModal();requestAnimationFrame(()=>$('#mini-code').focus());
+}
+function updateMiniLineNumbers(){
+ const code=$('#mini-code'),gutter=$('#mini-line-numbers');
+ if(code&&gutter)gutter.textContent=Array.from({length:code.value.split(/\r?\n/).length},(_,index)=>index+1).join('\n');
+}
+function runMiniSandbox(){
+ try{$('#mini-output').textContent=evaluateMiniProgram($('#mini-code').value);$('#mini-output').dataset.state='success';}
+ catch(error){$('#mini-output').textContent=error instanceof Error?error.message:String(error);$('#mini-output').dataset.state='error';}
+}
 function showDetail(view){
- const content={courses:['Your course','Python is selected. This preview focuses on the first unit.'],guide:['First program & values','First, read a short program. Next, fill a gap in it. Then change a value and predict the result. Complete all three to unlock a practice session.'],streak:['12 day streak','One completed session marks today as done. Your streak and starter XP are sample data; answers and new completions save on this device.'],profile:['Your profile','Alex · Learning Python. Your lesson progress is saved on this device.'],settings:['Your learning settings','Choose a daily target that fits your day. You can pause a lesson at any time; each answer saves automatically.'],goal:['Set your daily goal','A small goal makes it easy to show up. Change it whenever you like.'],progress:['Your progress',`${state.completed.length} new lessons completed in this preview.`]};
+ const content={courses:['Your course','Python is selected. This preview focuses on an original guide to your first program and values.'],guide:['Field guide: first program & values','Seven short chapters take you from naming a value to calculating and printing a receipt. Read each idea, inspect an example, then run it in the mini sandbox.'],streak:['12 day streak','One completed session marks today as done. Your streak and starter XP are sample data; answers and new completions save on this device.'],profile:['Your profile','Alex · Learning Python. Your lesson progress is saved on this device.'],settings:['Your learning settings','Choose a daily target that fits your day. You can pause a lesson at any time; each answer saves automatically.'],goal:['Set your daily goal','A small goal makes it easy to show up. Change it whenever you like.'],progress:['Your progress',`${state.completed.length} new lessons completed in this preview.`]};
  const [title,copy]=content[view]||content.progress;$('#detail-title').textContent=title;$('#detail-copy').textContent=copy;$$('#detail .detail-actions,#detail .progress-details,#detail .choice-pills').forEach(n=>n.remove());
+ $$('#detail .guide-content').forEach(node=>node.remove());
  if(view==='goal'||view==='settings')$('#detail').insertAdjacentHTML('beforeend','<div class="choice-pills">'+[15,30,45].map(value=>`<button data-goal="${value}" aria-pressed="${state.goal===value}">${value} XP</button>`).join('')+'</div>');
  if(view==='progress')$('#detail').insertAdjacentHTML('beforeend',`<div class="progress-details"><div><span>Unit 1</span><b>${2+state.completed.length} / 5</b></div><div><span>Today’s XP</span><b>${state.todayXP}</b></div><div><span>Current skill</span><b>${escapeText(sessions[currentId()].title)}</b></div></div><div class="detail-actions"><button class="primary" data-start="current">${state.session?'Resume lesson':'Continue learning'}</button></div>`);
+ if(view==='guide'){$('#detail').insertAdjacentHTML('beforeend','<div class="guide-content"><div class="guide-progress" role="status"></div><nav class="guide-toc" aria-label="Guide chapters"></nav><section class="guide-lesson" aria-live="polite"></section><footer class="guide-navigation"><button id="guide-previous" class="secondary" type="button">Back</button><button id="guide-next" class="primary" type="button"><span>Next guide</span></button></footer></div>');guideIndex=0;renderGuide();}
  $('#detail').showModal();
 }
 function render(){
@@ -156,6 +253,18 @@ function render(){
 }
 document.addEventListener('click',event=>{
  const answer=event.target.closest('[data-answer]');if(answer){choose(answer.dataset.answer);return;}
+ if(event.target.closest('#open-sandbox')){
+  const session=state.session,q=session?sessions[session.id].questions[session.step]:sessions.named.questions[0];
+  const fill=q.lines.map(line=>line.replace('___',q.answers[session?.selected??q.correct])).join('\n');
+  openMiniSandbox(fill,'Try this lesson code');return;
+ }
+ if(event.target.closest('#run-mini-code')){runMiniSandbox();return;}
+ if(event.target.closest('#reset-mini-code')){$('#mini-code').value=miniStarter;updateMiniLineNumbers();$('#mini-output').textContent='Example restored. Run your code to see the output.';$('#mini-output').dataset.state='';$('#mini-code').focus();return;}
+ if(event.target.closest('#close-mini-lab')){$('#mini-lab').close();return;}
+ const guideIndexButton=event.target.closest('[data-guide-index]');if(guideIndexButton){guideIndex=Number(guideIndexButton.dataset.guideIndex);renderGuide();return;}
+ if(event.target.closest('#guide-previous')){guideIndex=Math.max(0,guideIndex-1);renderGuide();return;}
+ if(event.target.closest('#guide-next')){if(guideIndex===(guideSections.length-1)){$('#detail').close();return;}guideIndex++;renderGuide();return;}
+ if(event.target.closest('#guide-try')){openMiniSandbox(guideSections[guideIndex].code,'Try the guide example');return;}
  const toggle=event.target.closest('.completed-toggle');if(toggle){const expanded=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(expanded));toggle.parentElement.classList.toggle('show-history',expanded);toggle.nextElementSibling.hidden=!expanded;return;}
  const goal=event.target.closest('[data-goal]');if(goal){state.goal=Number(goal.dataset.goal);save();syncHome();for(const b of $$('.choice-pills>button'))b.setAttribute('aria-pressed',String(b===goal));announce('Daily goal set to '+state.goal+' XP.');return;}
  const starter=event.target.closest('[data-start]');if(starter){if($('#detail').open)$('#detail').close();start(starter.dataset.start==='current'?currentId():starter.dataset.start);return;}
@@ -168,9 +277,18 @@ document.addEventListener('click',event=>{
  showDetail(view);
 });
 $('#check-answer').addEventListener('click',submit);$('#close-detail').addEventListener('click',()=>$('#detail').close());
-document.addEventListener('keydown',event=>{if(document.body.dataset.view!=='lesson'||$('#detail').open||event.altKey||event.ctrlKey||event.metaKey)return;if(['1','2','3'].includes(event.key)){event.preventDefault();choose(Number(event.key)-1);}if(event.key==='Enter'&&!event.target.closest('button')){event.preventDefault();submit();}});
+$('#mini-code').addEventListener('input',updateMiniLineNumbers);$('#mini-code').addEventListener('scroll',()=>{$('#mini-line-numbers').scrollTop=$('#mini-code').scrollTop;});
+$('#mini-code').addEventListener('keydown',event=>{
+ if(event.key==='Tab'){event.preventDefault();const code=event.currentTarget,start=code.selectionStart,end=code.selectionEnd;code.setRangeText('    ',start,end,'end');updateMiniLineNumbers();}
+});
+document.addEventListener('keydown',event=>{
+ if($('#mini-lab').open&&(event.ctrlKey||event.metaKey)&&event.key==='Enter'){event.preventDefault();runMiniSandbox();return;}
+ if(document.body.dataset.view!=='lesson'||$('#detail').open||$('#mini-lab').open||event.altKey||event.ctrlKey||event.metaKey)return;
+ if(['1','2','3'].includes(event.key)){event.preventDefault();choose(Number(event.key)-1);}
+ if(event.key==='Enter'&&!event.target.closest('button')){event.preventDefault();submit();}
+});
 addEventListener('hashchange',()=>{if(location.hash!=='#lesson')suspend();render();});addEventListener('pagehide',suspend);document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();else if(document.body.dataset.view==='lesson')resume();});
 const calendarToday=new Date();const monday=new Date(calendarToday);monday.setDate(calendarToday.getDate()-((calendarToday.getDay()+6)%7));
 for(const [index,cell]of $$('.week>div').entries()){const date=new Date(monday);date.setDate(monday.getDate()+index);const mark=cell.querySelector('b');const offset=(calendarToday.getDay()+6)%7;mark.className=index<offset?'done':index===offset?'today':'next';mark.innerHTML=index<offset?icon('check'):String(date.getDate());}
 render();
-window.fluffyTemplate={ready:document.fonts.ready,render,choose,start,submit,getState:()=>JSON.parse(JSON.stringify(state))};
+window.fluffyTemplate={ready:document.fonts.ready,render,choose,start,submit,runMiniProgram:evaluateMiniProgram,getState:()=>JSON.parse(JSON.stringify(state))};

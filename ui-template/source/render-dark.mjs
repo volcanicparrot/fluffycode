@@ -1,5 +1,6 @@
 // Render the local prototype and record editable layout data for later Figma sync.
 // Uses an owned Chrome process and only Node built-ins; does not attach to a user browser.
+import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {mkdtemp,readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -39,7 +40,7 @@ try{
  if(!port&&!endpoint)throw Error('Chrome startup failed. '+launchLog);socket=new WebSocket(endpoint||'ws://127.0.0.1:'+port[0]+port[1]);await new Promise((r,j)=>{socket.addEventListener('open',r,{once:true});socket.addEventListener('error',j,{once:true});});
  socket.addEventListener('message',e=>{const m=JSON.parse(e.data);const p=pending.get(m.id);if(!p)return;pending.delete(m.id);clearTimeout(p.timer);m.error?p.reject(Error(JSON.stringify(m.error))):p.resolve(m.result);});
  const layouts=[];
- for(const [id,width,height,name,stage] of [['desktop',1440,1000,'desktop-dashboard'],['desktop',1280,1000,'desktop-compact','compact'],['learn',390,844,'mobile-learn'],['learn',390,844,'mobile-resume','resume'],['lesson',390,844,'mobile-lesson'],['lesson',390,844,'mobile-feedback','feedback'],['lesson',390,844,'mobile-retry','retry'],['lesson',390,844,'mobile-fill','fill'],['complete',390,844,'mobile-complete','complete'],['lesson',1440,1000,'desktop-lesson','feedback']]){
+ for(const [id,width,height,name,stage] of [['desktop',1440,1000,'desktop-dashboard'],['desktop',1280,1000,'desktop-compact','compact'],['learn',390,844,'mobile-learn'],['learn',390,844,'mobile-resume','resume'],['lesson',390,844,'mobile-lesson'],['lesson',390,844,'mobile-feedback','feedback'],['lesson',390,844,'mobile-retry','retry'],['lesson',390,844,'mobile-fill','fill'],['complete',390,844,'mobile-complete','complete'],['lesson',1440,1000,'desktop-lesson','feedback'],['desktop',1440,1000,'field-guide','guide'],['learn',390,844,'mobile-field-guide','mobile-guide'],['lesson',390,844,'mobile-mini-sandbox','mini-sandbox'],['lesson',1440,1000,'desktop-mini-sandbox','mini-sandbox']]){
   const target=await call('Target.createTarget',{url:'about:blank'});const attached=await call('Target.attachToTarget',{targetId:target.targetId,flatten:true});const sid=attached.sessionId;
   await call('Page.enable',{},sid);await call('Runtime.enable',{},sid);await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false},sid);
   await call('Page.addScriptToEvaluateOnNewDocument',{source:"if(!sessionStorage.getItem('fluffyCaptureStarted')){localStorage.removeItem('fluffycode-learning-loop-v4');sessionStorage.setItem('fluffyCaptureStarted','1');}"},sid);
@@ -50,6 +51,33 @@ try{
   if(stage==='feedback')await evaluate("window.fluffyTemplate.start('named');window.fluffyTemplate.choose(1);window.fluffyTemplate.submit();",sid);
   if(stage==='retry')await evaluate("window.fluffyTemplate.start('named');window.fluffyTemplate.choose(0);window.fluffyTemplate.submit();",sid);
   if(stage==='fill')await evaluate("window.fluffyTemplate.start('named');window.fluffyTemplate.choose(1);window.fluffyTemplate.submit();window.fluffyTemplate.submit();window.fluffyTemplate.choose(0);",sid);
+  if(stage==='guide')await evaluate("document.querySelector('#desktop .unit-heading .icon-button').click();",sid);
+  if(stage==='mobile-guide')await evaluate("document.querySelector('#learn .mobile-guide-button').click();",sid);
+  if(stage==='guide'||stage==='mobile-guide'){
+   assert.equal(await evaluate("document.querySelectorAll('.guide-toc [data-guide-index]').length",sid),7,'The field guide should contain seven chapters.');
+   const examples=['Nova','5','Nubi\nHello!','Nubi scored 7!','Level 5','12','3 apples: 12'];
+   for(const [index,expected]of examples.entries()){
+    await evaluate(`document.querySelector('[data-guide-index="${index}"]').click();document.querySelector('#guide-try').click();document.querySelector('#run-mini-code').click();`,sid);
+    assert.equal(await evaluate("document.querySelector('#mini-output').textContent",sid),expected,`Guide example ${index+1} should run.`);
+    await evaluate("document.querySelector('#mini-lab').close();",sid);
+   }
+   assert.equal(await evaluate("(()=>{try{window.fluffyTemplate.runMiniProgram('import os');return false;}catch(error){return error.message.startsWith('Line 1:');}})()",sid),true,'Unsupported Python must fail with an actionable message.');
+   await evaluate("document.querySelector('[data-guide-index=\"0\"]').click();",sid);
+  }
+  if(stage==='mini-sandbox'){
+   await evaluate("window.fluffyTemplate.start('named');document.querySelector('#open-sandbox').click();document.querySelector('#run-mini-code').click();",sid);
+   assert.equal(await evaluate("document.querySelector('#mini-output').textContent",sid),'Hi, Nubi!','Quiz code should run in the mini sandbox.');
+   assert.equal(await evaluate("document.querySelector('#mini-line-numbers').textContent",sid),'1\n2','The editor gutter should match the starter.');
+   await evaluate("const code=document.querySelector('#mini-code');code.value='score = 3\\nscore = score * 4\\nprint(f\"Score: {score}\")';code.dispatchEvent(new Event('input',{bubbles:true}));code.setSelectionRange(0,0);code.dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',bubbles:true,cancelable:true}));document.querySelector('#run-mini-code').click();",sid);
+   assert.equal(await evaluate("document.querySelector('#mini-output').textContent",sid),'Score: 12','Edited quiz code should run.');
+   assert.equal(await evaluate("document.querySelector('#mini-line-numbers').textContent",sid),'1\n2\n3','Editor line numbers should follow edits.');
+   assert.equal(await evaluate("document.querySelector('#mini-code').value.startsWith('    score = 3')",sid),true,'Tab should indent in the code editor.');
+   await evaluate("document.querySelector('#mini-code').value='import os';document.querySelector('#run-mini-code').click();",sid);
+   assert.ok((await evaluate("document.querySelector('#mini-output').textContent",sid)).startsWith('Line 1:'),'Unsupported code should produce a safe, visible error.');
+   await evaluate("document.querySelector('#reset-mini-code').click();document.querySelector('#run-mini-code').click();",sid);
+   assert.equal(await evaluate("document.querySelector('#mini-output').textContent",sid),'Hi, Nubi!','Reset should restore the current quiz example.');
+   assert.equal(await evaluate("document.querySelector('#mini-line-numbers').textContent",sid),'1\n2','Reset should also restore editor line numbers.');
+  }
   if(stage==='resume'){
    await evaluate("window.fluffyTemplate.start('named');window.fluffyTemplate.choose(1);window.fluffyTemplate.submit();document.querySelector('[data-view=pause]').click();",sid);
    await call('Page.reload',{},sid);await delay(250);
