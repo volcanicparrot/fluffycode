@@ -1,4 +1,8 @@
 import { defineConfig } from 'vite';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const editorRoot = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
     base: './',
@@ -14,5 +18,14 @@ export default defineConfig({
     },
     worker: { format: 'es' },
     // scripts/build-workers.mjs bundles large workers before the main graph to bound peak memory.
-    build: { chunkSizeWarningLimit: 4000, rollupOptions: { maxParallelFileOps: 16 } },
+    build: {
+        chunkSizeWarningLimit: 4000,
+        rollupOptions: {
+            input: {
+                studio: resolve(editorRoot, 'index.html'),
+                learn: resolve(editorRoot, 'learn.html'),
+            },
+            maxParallelFileOps: 16,
+        },
+    },
 });

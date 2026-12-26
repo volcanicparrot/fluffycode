@@ -1,6 +1,6 @@
 {
-  "passed": 17,
-  "build_sha256": "b4b1def538a33dc302b7c0a60744ccbed0d5f2921fcccb515a902b4d90d1b95f",
+  "passed": 27,
+  "build_sha256": "4c8e4c229b6c5ce817ed88dd02c5dc962c0f1f46eab52879c3a6fe66e5375413",
   "expected_provider_cancellations": 1,
   "uncaught_errors": [],
   "checks": [
@@ -20,6 +20,16 @@
     "JavaScript semantic autocomplete supplies console methods",
     "HTML and CSS produce an isolated preview",
     "desktop viewport fits and keeps Run reachable",
-    "mobile viewport fits and keeps Run reachable"
+    "mobile viewport fits and keeps Run reachable",
+    "Learning home lists all 31 curriculum courses",
+    "Course guide shows all milestones and lessons",
+    "Python lesson code runs in the constrained mini sandbox",
+    "Python mini sandbox rejects imports and division by zero",
+    "Lesson completion persists locally",
+    "Checkpoint self-checks and suggested answers work",
+    "Project brief, rubric and local notes are available",
+    "Progress view reflects saved lesson and project data",
+    "JavaScript worker runs learner code with local program input",
+    "Mobile learning layout has no horizontal overflow and opens course navigation"
   ]
 }

@@ -221,8 +221,108 @@ try {
             await writeFile(path.join(root, 'review', name + '.png'), Buffer.from(image.data, 'base64'));
         });
     }
+    await call('Page.navigate', { url: origin + '/learn.html' });
+    await until("document.querySelectorAll('#course-list .course-nav-item').length === 31 && document.querySelector('.hero h1')", 'Learning app startup');
+    await check('Learning home lists all 31 curriculum courses', async () => {
+        assert.equal(await evaluate("document.querySelectorAll('#course-list .course-nav-item').length"), 31);
+        assert.ok(await evaluate("document.body.textContent.includes('24 lessons')"));
+    });
+    await evaluate("document.querySelector('#course-list a[href=\"#/course/python\"]')?.click()");
+    await until("document.querySelectorAll('.milestone-card').length === 8", 'Python course guide');
+    await check('Course guide shows all milestones and lessons', async () => {
+        assert.equal(await evaluate("document.querySelectorAll('.milestone-card').length"), 8);
+        assert.equal(await evaluate("document.querySelectorAll('.lesson-row').length"), 24);
+    });
+    await evaluate("document.querySelector('.lesson-row[href=\"#/lesson/python/python-m01-l01\"]')?.click()");
+    await until("document.querySelector('.code-input') && document.querySelector('[data-action=\"run-code\"]')", 'Python lesson sandbox');
+    await check('Python lesson code runs in the constrained mini sandbox', async () => {
+        await evaluate("document.querySelector('[data-action=\"run-code\"]')?.click()");
+        await until("document.querySelector('.sandbox-output')?.textContent.includes('2250')", 'Python sandbox output');
+    });
+    await check('Python mini sandbox rejects imports and division by zero', async () => {
+        await evaluate(`(() => {
+            const code = document.querySelector('.code-input');
+            code.value = 'print(__import__("os"))';
+            code.dispatchEvent(new Event('input', {bubbles:true}));
+        })()`);
+        await evaluate("document.querySelector('[data-action=\"run-code\"]')?.click()");
+        await until("document.querySelector('.sandbox-output')?.textContent.includes('has no value yet')", 'Python unsupported call error');
+        await evaluate(`(() => {
+            const code = document.querySelector('.code-input');
+            code.value = 'print(1 / 0)';
+            code.dispatchEvent(new Event('input', {bubbles:true}));
+            document.querySelector('[data-action="run-code"]')?.click();
+        })()`);
+        await until("document.querySelector('.sandbox-output')?.textContent.includes('divided by zero')", 'Python division error');
+    });
+    await evaluate("document.querySelector('[data-action=\"complete-lesson\"]')?.click()");
+    await until("document.querySelector('[data-action=\"complete-lesson\"]')?.textContent.includes('Completed')", 'Lesson completion');
+    await check('Lesson completion persists locally', async () => {
+        assert.equal(await evaluate("JSON.parse(localStorage.getItem('fluffycode:learn:v1')).completedLessons.includes('python-m01-l01')"), true);
+    });
+    await evaluate("document.querySelector('.breadcrumb[href=\"#/course/python\"]')?.click()");
+    await until("document.querySelectorAll('.milestone-card').length === 8", 'Return to Python course');
+    await evaluate("document.querySelector('.milestone-actions a[href=\"#/checkpoint/python/python-m01\"]')?.click()");
+    await until("document.querySelectorAll('.checkpoint-question').length === 5", 'Checkpoint questions');
+    await evaluate("document.querySelector('.checkpoint-question [data-action=\"reveal\"]')?.click()");
+    await until("document.querySelector('.checkpoint-question .answer-box')", 'Checkpoint answer reveal');
+    await check('Checkpoint self-checks and suggested answers work', async () => {
+        await evaluate("document.querySelector('[data-action=\"mark-checkpoint\"][data-mark=\"got-it\"]')?.click()");
+        assert.equal(await evaluate("Object.values(JSON.parse(localStorage.getItem('fluffycode:learn:v1')).checkpointMarks).includes('got-it')"), true);
+        assert.ok(await evaluate("document.querySelector('.checkpoint-question .answer-box')?.textContent.length > 0"));
+        await evaluate("document.querySelector('[data-action=\"run-code\"]')?.click()");
+        await until("document.querySelector('.sandbox-output')?.textContent.includes('2250')", 'Checkpoint sandbox output');
+    });
+    await evaluate("document.querySelector('.footer-actions a[href=\"#/project/python/python-m01\"]')?.click()");
+    await until("document.querySelector('#project-notes') && document.querySelector('.rubric-list li')", 'Project guide');
+    await evaluate("document.querySelector('#project-notes').value = 'Verified acceptance cases'; document.querySelector('#project-notes').dispatchEvent(new Event('input', {bubbles:true}))");
+    await check('Project brief, rubric and local notes are available', async () => {
+        await delay(220);
+        assert.equal(await evaluate("JSON.parse(localStorage.getItem('fluffycode:learn:v1')).projectNotes['python-m01-project']"), 'Verified acceptance cases');
+        assert.ok(await evaluate("document.querySelectorAll('.practice-cases li').length > 0"));
+    });
+    await evaluate("document.querySelector('.top-links a[href=\"#/progress\"]')?.click()");
+    await until("document.querySelector('.course-header h1')?.textContent === 'Your progress'", 'Learner progress view');
+    await check('Progress view reflects saved lesson and project data', async () => {
+        assert.ok(await evaluate("document.querySelector('.course-header').textContent.includes('1 / 744 lessons')"));
+        assert.ok(await evaluate("document.querySelector('.course-header').textContent.includes('0 projects marked complete')"));
+    });
+    await evaluate("document.querySelector('#course-list a[href=\"#/course/javascript\"]')?.click()");
+    await until("document.querySelector('.lesson-row[href=\"#/lesson/javascript/javascript-m01-l01\"]')", 'JavaScript course');
+    await evaluate("document.querySelector('.lesson-row[href=\"#/lesson/javascript/javascript-m01-l01\"]')?.click()");
+    await until("document.querySelector('.program-input[data-stdin]') && document.querySelector('[data-action=\"run-code\"]')", 'JavaScript sandbox and program input');
+    await evaluate(`(() => {
+        const code = document.querySelector('.code-input');
+        code.value = 'console.log(input(), readline());';
+        code.dispatchEvent(new Event('input', {bubbles:true}));
+        const input = document.querySelector('.program-input');
+        input.value = 'Nubi\\n42';
+        input.dispatchEvent(new Event('input', {bubbles:true}));
+    })()`);
+    await evaluate("document.querySelector('[data-action=\"run-code\"]')?.click()");
+    await check('JavaScript worker runs learner code with local program input', async () => {
+        await until("document.querySelector('.sandbox-output')?.textContent.includes('Nubi 42')", 'JavaScript sandbox output');
+        await delay(220);
+        assert.equal(await evaluate("JSON.parse(localStorage.getItem('fluffycode:learn:v1')).stdinDrafts['lesson:javascript-m01-l01']"), 'Nubi\n42');
+    });
+    await check('Mobile learning layout has no horizontal overflow and opens course navigation', async () => {
+        await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true });
+        await delay(200);
+        assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'Learning app overflows horizontally');
+        await evaluate("document.querySelector('.mobile-menu')?.click()");
+        assert.equal(await evaluate("document.querySelector('#course-sidebar').classList.contains('open')"), true);
+        const image = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+        await writeFile(path.join(root, 'review', 'learn-mobile.png'), Buffer.from(image.data, 'base64'));
+    });
+    await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
+    await evaluate("document.querySelector('.mobile-menu')?.click()");
+    const learningImage = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
+    await writeFile(path.join(root, 'review', 'learn-desktop.png'), Buffer.from(learningImage.data, 'base64'));
     assert.deepEqual(uncaught, [], 'Uncaught application errors');
-    const buildSha256 = createHash('sha256').update(await readFile(path.join(root, 'dist', 'index.html'))).digest('hex');
+    const buildSha256 = createHash('sha256')
+        .update(await readFile(path.join(root, 'dist', 'index.html')))
+        .update(await readFile(path.join(root, 'dist', 'learn.html')))
+        .digest('hex');
     await writeFile(path.join(root, 'review', 'browser-results.json'), JSON.stringify({ passed: checks.length, build_sha256: buildSha256, expected_provider_cancellations: providerCancellations, uncaught_errors: uncaught, checks }, null, 2) + '\n');
     console.log(`Passed ${checks.length} browser checks.`);
 } finally {
