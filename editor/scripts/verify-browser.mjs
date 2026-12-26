@@ -68,12 +68,13 @@ async function importWorkspace(language, source, stdin = '', extra = []) {
     const input = await call('DOM.querySelector', { nodeId: document.root.nodeId, selector: '#import-file' });
     await call('DOM.setFileInputFiles', { nodeId: input.nodeId, files: [filename] });
     await until("document.getElementById('confirm-dialog').open", 'Import confirmation');
-    await evaluate("document.querySelector('#confirm-dialog [value=confirm]').click()");
+    await evaluate("document.querySelector('#confirm-dialog [value=confirm]')?.click()");
     const storageKey = JSON.stringify(`fluffycode:workspace:v1:${language}`);
     await until(`!document.getElementById('confirm-dialog').open && document.getElementById('language').value === ${JSON.stringify(language)} && document.querySelectorAll('#files li').length === ${workspace.files.length} && JSON.parse(localStorage.getItem(${storageKey}) || 'null')?.files[0]?.content === ${JSON.stringify(source)}`, 'Workspace import');
 }
 async function run(expected = 'SUCCESS') {
-    await evaluate("document.getElementById('run').click()");
+    await until("Boolean(document.getElementById('run'))", 'Run button');
+    await evaluate("document.getElementById('run')?.click()");
     await until("document.getElementById('stop').disabled && /^(SUCCESS|COMPILE ERROR|RUNTIME ERROR|TIMEOUT|CANCELLED|OUTPUT LIMIT|RESOURCE LIMIT|UNAVAILABLE)/.test(document.getElementById('output').textContent)", 'Run completion', 20000);
     const output = await evaluate("document.getElementById('output').textContent");
     assert.ok(output.startsWith(expected), output);
@@ -90,7 +91,7 @@ try {
         await delay(100);
     }
     assert.ok(ready, 'Editor service did not start: ' + serviceLog);
-    browser = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update', '--disable-extensions', '--disable-sync', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+    browser = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-sandbox', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--disable-component-update', '--disable-extensions', '--disable-sync', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
     let launchError;
     let launchLog = '';
     browser.on('error', error => { launchError = error; });
@@ -149,7 +150,9 @@ try {
         assert.match(await run(), /Nubi 42/);
     });
     await check('Saved source and stdin survive a reload', async () => {
-        await call('Page.reload');
+        try { await call('Page.reload'); } catch (error) {
+            if (!String(error).includes('Inspected target navigated')) throw error;
+        }
         await until("document.querySelector('#files .file-button') && document.getElementById('stdin').value === 'Nubi\\n42'", 'Saved workspace restore');
         assert.match(await run(), /Nubi 42/);
     });
