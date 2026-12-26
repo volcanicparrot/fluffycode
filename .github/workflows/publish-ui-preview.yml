@@ -1,0 +1,47 @@
+name: Publish learning UI preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ui-template/**'
+      - '.github/workflows/publish-ui-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Assemble the prototype site
+        run: |
+          mkdir -p _site/dark _site/assets
+          cp ui-template/index.html _site/index.html
+          cp ui-template/dark/index.html ui-template/dark/prototype.js \
+            ui-template/dark/theme.css ui-template/dark/ux.css \
+            ui-template/dark/glass.css _site/dark/
+          cp ui-template/assets/dm-sans.ttf ui-template/assets/roboto-mono.ttf \
+            ui-template/assets/fluffycode-mark.svg ui-template/assets/nubi.png \
+            ui-template/assets/dm-sans-OFL.txt \
+            ui-template/assets/roboto-mono-OFL.txt \
+            ui-template/assets/phosphor-LICENSE.txt _site/assets/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
