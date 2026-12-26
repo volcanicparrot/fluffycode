@@ -68,3 +68,7 @@ The builder regenerates its own course guides and data from the original specifi
 ## Before the app
 
 Extend discovery if literal all-language historical coverage is required; review actual source bodies and current runtime compatibility; settle reuse rights; complete the remaining project/runtime adapters; test their behavior; then design the selection/progress UI. Foundation explanation routes for every currently supported choice are organized, but this is not a claim of a tested deployed learning app.
+
+## License
+
+Original FluffyCode curriculum organization, project briefs, fixtures, assessments, and documentation are licensed under **CC BY-NC 4.0**. Commercial use requires separate written permission. Linked and bundled third-party resources remain under their respective licenses; see [Source rights and attribution](SOURCES-AND-RIGHTS.md) and the repository [LICENSE](../LICENSE).

@@ -68,6 +68,10 @@ An exported SVG from the colour studio has its selected tones baked into ordinar
      alt="Nubi, a smiling alien with two curled tentacles, waving hello.">
 ```
 
+## License
+
+The original artwork and source files in this collection are licensed under **CC BY-NC 4.0**. Commercial use requires separate written permission. See the repository [LICENSE](../LICENSE).
+
 For live in-app recolouring, inline the supplied parameterized SVG and set **all** generated tone variables on its root. External CSS cannot change an SVG's internal variables when it is loaded through `<img>`. Use the `tones()` function in the colour studio, or the matching `palette()` / `mix()` helpers in [the drawing source](<source/draw_collection.py>), as the reference calculation.
 
 The supplied SVG definitions are already namespaced per character. If the same character is inlined more than once in the same document, prefix its filter, gradient, mask, and clip-path IDs per instance and update the corresponding `url(#...)` and ARIA references. As separate `<img>` sources, their IDs are naturally isolated.

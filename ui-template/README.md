@@ -32,3 +32,7 @@ python -B ui-template/source/prepare-dark-figma.py
 Revision 2 exports remain in `review/`; the initial Figma authoring source is preserved in `source/build-template.js` and `source/simplify-template.js`.
 
 GitHub publication is pending explicit user approval.
+
+## License
+
+The original prototype, source, and documentation are licensed under **CC BY-NC 4.0**. Commercial use requires separate written permission. Bundled font and icon assets remain under the OFL and MIT licenses noted above. See the repository [LICENSE](../LICENSE).

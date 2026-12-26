@@ -62,9 +62,11 @@ with tempfile.NamedTemporaryFile(prefix='new-species-mascot-kit-',suffix='.zip',
 try:
     with zipfile.ZipFile(temporary_path,'w',compression=zipfile.ZIP_DEFLATED) as archive:
         for name in files:archive.write(ROOT/name,'mascot-species/'+name)
+        archive.write(ROOT.parent/'LICENSE','LICENSE')
     with zipfile.ZipFile(temporary_path) as archive:
-        assert archive.testzip() is None and len(archive.infolist())==len(files)
+        assert archive.testzip() is None and len(archive.infolist())==len(files)+1
         for name in files:assert hashlib.sha256(archive.read('mascot-species/'+name)).digest()==hashlib.sha256((ROOT/name).read_bytes()).digest()
+        assert archive.read('LICENSE')==(ROOT.parent/'LICENSE').read_bytes()
     temporary_path.replace(output)
 finally:
     if temporary_path.exists():temporary_path.unlink()

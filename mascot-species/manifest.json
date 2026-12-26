@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "75a275eeb52652779c3be74b6a113b596446aae4705f7a57c359d8ed0a299e27"
+      "sha256": "1e51eb974fa209d66423c9d9bcbfe1754c6e81b287719b3dfe35513479b10f90"
     },
     {
       "path": "characters.json",
@@ -144,7 +144,7 @@
     },
     {
       "path": "source/package_species.py",
-      "sha256": "1542f607c374330bbc00a2260f36d1b2d700910bc2a5e602768dcb8019e17058"
+      "sha256": "f73e93dc04f6d31ecc5b9ad96f00f570b6f36ff913e0e22873d1b8258429c24f"
     },
     {
       "path": "review/desktop.png",

@@ -31,3 +31,7 @@ python -B -m unittest discover -s curriculum/checker/tests -v
 ```
 
 Set `FLUFFYCODE_DOCKER_TESTS=1` to include real container regressions. Linux CI does this after pulling the images. See [architecture and API](<ARCHITECTURE.md>) for the authenticated local `/check` service and per-course coverage limits. The checker does not claim that all 31 language runtimes or original projects are automated.
+
+## License
+
+The original checker source and documentation are licensed under **CC BY-NC 4.0**. Commercial use requires separate written permission. See the repository [LICENSE](../../LICENSE).

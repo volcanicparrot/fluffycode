@@ -71,3 +71,7 @@ Omit --motion for browser checks and desktop/mobile screenshots without regenera
 build_animations.py --comparison optionally regenerates the style comparison using the artwork in the current Git HEAD as its before image; it requires the repository history. Ordinary rebuilds work without Git and preserve that design review image.
 
 The builder verifies vector references, two head feelers, transparency, dimensions, and PNG source hashes. Browser checks cover all characters and actions, palette editing, validation, exports, and responsive controls. The package script checks source/output consistency and rebuilds new-species-mascot-kit.zip atomically. Other mascot kits remain historical snapshots.
+
+## License
+
+The original characters, source code, exports, and studio in this collection are licensed under **CC BY-NC 4.0**. Commercial use requires separate written permission. See the repository [LICENSE](../LICENSE).
